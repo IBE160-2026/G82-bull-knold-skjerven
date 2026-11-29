@@ -14,6 +14,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 |---|---|---|---|---|---|
 | MAR-01 | forbedring | S1 | Innloggingsskjemaet ligger nederst på siden og er vanskelig å finne | alvorlig | åpen (PR #18 venter på merge) |
 | MAR-02 | feil | S1 | På `main` har feltene for e-post og passord ingen ramme eller bakgrunn, så de er nesten usynlige | alvorlig | åpen (rettes med PR #18) |
+| MAR-03 | observasjon | S3, toppfeltet | VoiceOver leser «brukte link» på «Tilbake», «Oversikt» og «FåreQuiz», fordi nettleseren har besøkt lenkene | kosmetisk | åpent punkt (nettleserens standard; gruppa velger om det skal endres) |
 
 ## Funn
 
@@ -49,3 +50,19 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Forslag:** Gi feltene og knappen egne klasser, slik PR #18 gjør.
 - **Skjermbilde eller lenke:** https://github.com/IBE160-2026/G82-bull-knold-skjerven/pull/18
 - **Status:** åpen (rettes med PR #18)
+
+### MAR-03: VoiceOver sier «brukte link» på noen lenker
+
+- **Type:** observasjon
+- **Skjermbilde:** S3 og toppfeltet
+- **Alvorlighet:** kosmetisk
+- **Dato og enhet:** 29.11.2026, Mac med VoiceOver
+- **Steg for å gjenskape:**
+  1. Slå på VoiceOver med Cmd+F5.
+  2. Besøk en side, og gå tilbake til samme side.
+  3. Gå til «Tilbake», «Oversikt» eller «FåreQuiz» i toppfeltet og hør hva som leses opp.
+- **Forventet:** Lenken leses opp med navnet sitt.
+- **Faktisk:** VoiceOver leser også «brukte link», fordi nettleseren har besøkt lenken.
+- **Forslag:** Ingen endring nødvendig, siden dette er nettleserens standard. Hvis gruppa vil endre det, kan det løses med en tydelig beskrivelse på lenkene.
+- **Skjermbilde eller lenke:**
+- **Status:** åpent punkt (nettleserens standard; gruppa velger om det skal endres)
