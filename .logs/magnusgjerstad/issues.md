@@ -73,5 +73,6 @@
 - [x] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — møtet avgjør D2 (Øv på feil per emne/notat/quiz), D4 (flyten S10–S12), D5 (nytt navn på notat) og D6 (små avklaringer) i test_feedback_samlet.md (D2 løst 2026-11-29; D4–D6 står som eget punkt)
 - [ ] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — D3: avgjør når et nivå er «gjort» (forslag: minst én levert økt på nivået), og om 100 % med bare lett er greit
 - [ ] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — før D2 (øv på feil per emne) og D3 (dekningsgrad) inn i PRD og arkitektur med bmad-correct-course (FR-21–FR-25, AD-4, AD-6, AD-16) før koden endres
-- [ ] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — møtet avgjør D4 (flyten S10–S12), D5 (nytt navn på notat) og D6 (små avklaringer) i test_feedback_samlet.md
+- [ ] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — møtet avgjør D4 (flyten S10–S12) og D6 (små avklaringer) i test_feedback_samlet.md (D5 avgjort 2026-11-29: MAG-06 implementeres)
 - [ ] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — løkka for videre forbedring av design og informasjonsvisning kjøres når alle funnene i test_feedback_samlet.md er rettet (D1)
+- [ ] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — MAG-06: notater trenger feltet `navn` og en migrering for å kunne få nytt navn og beholde originalnavnet. Oppdater datamodellen i arkitekturen
