@@ -97,7 +97,7 @@ Gjøres av en i gruppa, i testmodus med testbrukeren (`sensor@farequiz.no` / `se
 | 1 | Hele kjerneflyten kan gjøres med bare tastatur (Tab, Shift+Tab, Enter, mellomrom, piltaster i radiogruppen), uten mus | OK | Gjennomført med tastatur: S3, emne, quiz, lever og resultat. Fokusringen var synlig. |
 | 2 | Hele kjerneflyten med NVDA (Windows) eller VoiceOver (macOS eller iOS) | | |
 | 3 | Synlig fokus på alle lenker, knapper, felt og menyen, også i toppfeltet (mørk bakgrunn) | OK | Fokusringen var synlig på toppfeltet, innlogging, svaralternativer og meny. |
-| 4 | «Hopp til innhold» vises ved første Tab og flytter fokus til innholdet | | |
+| 4 | «Hopp til innhold» vises ved første Tab og flytter fokus til innholdet | OK | Hopp til innhold vises ved første Tab og flytter fokus til innholdet. |
 | 5 | S8: hvert steg («Leser filen», «Lager spørsmål», «Sjekker quizen») leses opp som statusmelding, uten at de samme stegene leses på nytt | | |
 | 6 | S8: timeout og feil leses opp, og «Prøv igjen» kan nås med tastatur | | |
 | 7 | S6b: fremdriften leses opp i steg på 10 %, og S6c leses opp og får fokus | | |
