@@ -21,6 +21,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 | MAR-07 | feil | S1 | Feilmeldingen «Feil e-post eller passord» leses ikke opp med VoiceOver ved feil innlogging | alvorlig | åpen |
 | MAR-08 | feil | S9 | KI-merket «Laget av KI» leses ikke før spørsmålet. Man må trykke på det for å høre det | alvorlig | åpen |
 | MAR-09 | feil | S16 | Menyen er kuttet til venstre på 320 px når «Tilbake» står ved siden av «Meny» | alvorlig | åpen |
+| MAR-10 | feil | S12 | Ved 200 % zoom går «Tilbake» utenfor høyre kant, og Meny-listen kuttes | alvorlig | åpen |
 
 ## Funn
 
@@ -166,5 +167,21 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Forventet:** Menyen vises innenfor skjermen, med alle lenkene leselige.
 - **Faktisk:** Menyen går ut til venstre, og teksten blir kuttet («versikt», «ytt emne», «ersonvernerklæring»). Det er ingen vannrett rulling, men lenkene er ikke leselige.
 - **Forslag:** Plasser menyen slik at den ikke går utenfor skjermen, for eksempel full bredde under toppfeltet på smale skjermer.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen
+
+### MAR-10: toppfeltet og menyen kuttes ved 200 % zoom
+
+- **Type:** feil
+- **Skjermbilde:** S12 (øv på feil), 200 % zoom i Chrome
+- **Alvorlighet:** alvorlig
+- **Dato og enhet:** 29.11.2026, PC, Chrome
+- **Steg for å gjenskape:**
+  1. Åpne en øvingsøkt på S12.
+  2. Sett zoom til 200 % i Chrome.
+  3. Se på toppfeltet, og trykk på «Meny».
+- **Forventet:** Tilbake, Meny og lenkene i menyen er synlige og kan leses uten å skrolle sidelengs.
+- **Faktisk:** «‹ Tilbake» går utenfor høyre kant. Meny-listen er kuttet, og teksten («Oversikt», «Nytt emne», «Personvernerklæring») forsvinner ut av skjermen.
+- **Forslag:** La toppfeltet bryte linje ved stor zoom, og la menyen være full bredde under toppfeltet på smale skjermer.
 - **Skjermbilde eller lenke:**
 - **Status:** åpen
