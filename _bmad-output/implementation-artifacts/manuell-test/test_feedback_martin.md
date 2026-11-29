@@ -15,6 +15,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 | MAR-01 | forbedring | S1 | Innloggingsskjemaet ligger nederst på siden og er vanskelig å finne | alvorlig | åpen (PR #18 venter på merge) |
 | MAR-02 | feil | S1 | På `main` har feltene for e-post og passord ingen ramme eller bakgrunn, så de er nesten usynlige | alvorlig | åpen (rettes med PR #18) |
 | MAR-03 | observasjon | S3, toppfeltet | VoiceOver leser «brukte link» på «Tilbake», «Oversikt» og «FåreQuiz», fordi nettleseren har besøkt lenkene | kosmetisk | åpent punkt (nettleserens standard; gruppa velger om det skal endres) |
+| MAR-04 | feil | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten. Svaralternativene leses opp | alvorlig | åpen (ikke testet i kode ennå) |
 
 ## Funn
 
@@ -66,3 +67,19 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Forslag:** Ingen endring nødvendig, siden dette er nettleserens standard. Hvis gruppa vil endre det, kan det løses med en tydelig beskrivelse på lenkene.
 - **Skjermbilde eller lenke:**
 - **Status:** åpent punkt (nettleserens standard; gruppa velger om det skal endres)
+
+### MAR-04: VoiceOver leser ikke spørsmålet på S9
+
+- **Type:** feil
+- **Skjermbilde:** S9 (ta quiz)
+- **Alvorlighet:** alvorlig
+- **Dato og enhet:** 29.11.2026, Mac med VoiceOver
+- **Steg for å gjenskape:**
+  1. Slå på VoiceOver med Cmd+F5.
+  2. Åpne en quiz og gå til et spørsmål (S9).
+  3. Gå til svaralternativene med Tab, og hør hva som leses opp.
+- **Forventet:** Spørsmålsteksten leses opp før svaralternativene (sjekklistens punkt 11).
+- **Faktisk:** VoiceOver leser quizens navn, men ikke spørsmålet. Svaralternativene leses opp og fungerer.
+- **Forslag:** Sjekk om spørsmålet leses når man går inn i gruppen av svaralternativer, og om `legend` må flyttes eller suppleres med `aria-labelledby` på gruppen. Dette er ikke testet i kode ennå.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen (ikke testet i kode ennå)
