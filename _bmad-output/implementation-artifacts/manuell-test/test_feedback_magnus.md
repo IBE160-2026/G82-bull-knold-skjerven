@@ -8,11 +8,16 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAG-01`, `MAG-02` …
 |---|---|---|---|
 | 29.11.2026 | Innlogging, emne, opplasting, quiz, Se over og lever, «Øv på feil». Testet uten å se på funnene til Christian og Martin | PC, Windows 11, nettleser ikke notert | testmodus |
 
-**Merknad om utseende:** funnene under er de tydeligste, ikke en fullstendig liste. Feil i utseendet (kontrast, avstander, hierarki og lesbarhet) bør vi heller finne og rette systematisk med en automatisk løkke i Claude Code, der agenten går gjennom skjermbildene, finner feilene, retter dem og sjekker på nytt.
+**Merknad om utseende og informasjonsvisning:** funnene under er bare noen få eksempler. Det finnes massevis flere slike feil, både i utseendet og i informasjonsvisningen. De skal ikke føres for hånd ett og ett. De skal rettes automatisk med en løkke i Claude Code:
+
+- **Utseende:** kontrast, avstander, hierarki, lesbarhet og hva som ser ut som knapper og felt.
+- **Informasjonsvisning:** hvilken informasjon som vises, hvor den vises, hvordan den er formulert, og når den skal forsvinne.
+
+Claude går gjennom skjermbildene selv, finner feilene, retter dem og sjekker på nytt. Den itererer til den mener riktig informasjon vises på riktige sider, med riktig utseende. Funksjonalitet rettes på vanlig måte, ett funn om gangen.
 
 ## Oversikt
 
-Funnene er gruppert: først utseende, så funksjonalitet.
+Funnene er delt i tre: utseende, informasjonsvisning og funksjonalitet. Utseende og informasjonsvisning rettes med den automatiske løkka, se merknaden over.
 
 | ID | Type | Skjermbilde | Kort beskrivelse | Alvorlighet | Status |
 |---|---|---|---|---|---|
@@ -21,16 +26,17 @@ Funnene er gruppert: først utseende, så funksjonalitet.
 | MAG-02 | forbedring | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese; mangler en boks bak | mindre | åpen |
 | MAG-03 | forbedring | S4 | «Gi nytt navn» trekker blikket mest; bør være «Rediger» ved siden av «Slett emne», like tydelig | mindre | åpen |
 | MAG-04 | forbedring | S5/S6 | Filfeltet viser «Choose File» og «No file chosen» på engelsk | mindre | åpen |
+| **Informasjonsvisning** | | | | | |
+| MAG-05 | informasjonsvisning | S5/S6 | «Velg en fil først» blir stående etter at en fil er valgt | mindre | åpen |
+| MAG-06 | informasjonsvisning | S4, S7 | Notatet får filendelsen i navnet («….pdf»), og navnet kan ikke endres | mindre | åpen |
 | **Funksjonalitet** | | | | | |
-| MAG-05 | feil | S5/S6 | «Velg en fil først» blir stående etter at en fil er valgt | mindre | åpen |
-| MAG-06 | forbedring | S4, S7 | Notatet får filendelsen i navnet («….pdf»), og navnet kan ikke endres | mindre | åpen |
 | MAG-07 | forbedring | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem, så man går gjennom resten for å komme tilbake | alvorlig | åpen |
 | MAG-08 | forbedring | S4, S12 | Man bør kunne øve på feilbanken for hele emnet, ikke bare per notat | mindre | åpen (må avgjøres i gruppa, se også CHR-06) |
 | MAG-09 | feil | S12 | Etter 2 av 3 riktige står «Øv på feil (1)», men neste økt har alle tre spørsmålene | alvorlig | åpen (må gjenskapes) |
 
-## Funn
+## Del 1: Utseende
 
-### Utseende
+Rettes med den automatiske løkka. Funnene her er eksempler, og det finnes mange flere.
 
 ### MAG-01: Det er ikke tydelig hva som er knapper og tekstfelt på innloggingssiden
 
@@ -88,11 +94,13 @@ Funnene er gruppert: først utseende, så funksjonalitet.
 - **Skjermbilde eller lenke:**
 - **Status:** åpen
 
-### Funksjonalitet
+## Del 2: Informasjonsvisning
+
+Rettes med den automatiske løkka. Funnene her er eksempler, og det finnes mange flere.
 
 ### MAG-05: «Velg en fil først» blir stående etter at en fil er valgt
 
-- **Type:** feil
+- **Type:** informasjonsvisning
 - **Skjermbilde:** S5/S6 (last opp notat)
 - **Alvorlighet:** mindre
 - **Dato og enhet:** 29.11.2026, PC med Windows 11
@@ -107,7 +115,7 @@ Funnene er gruppert: først utseende, så funksjonalitet.
 
 ### MAG-06: Notatet får filendelsen i navnet, og navnet kan ikke endres
 
-- **Type:** forbedring
+- **Type:** informasjonsvisning
 - **Skjermbilde:** S4, S7
 - **Alvorlighet:** mindre
 - **Dato og enhet:** 29.11.2026, PC med Windows 11
@@ -118,6 +126,10 @@ Funnene er gruppert: først utseende, så funksjonalitet.
 - **Forslag:** Vis navnet uten endelse som standard, og legg til «Gi nytt navn» eller «Rediger» for notatet, som for emnet. Originalnavnet kan lagres som før.
 - **Skjermbilde eller lenke:**
 - **Status:** åpen
+
+## Del 3: Funksjonalitet
+
+Rettes ett funn om gangen.
 
 ### MAG-07: Ubesvarte spørsmål kan ikke nås direkte fra meldingen
 

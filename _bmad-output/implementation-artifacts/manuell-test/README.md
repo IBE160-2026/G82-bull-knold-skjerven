@@ -28,6 +28,7 @@ Sjekklistene for det som skal testes, ligger i mappen over:
 - **Feil:** noe virker ikke som det skal.
 - **Forbedring:** noe virker, men kan bli bedre.
 - **Observasjon:** noe du la merke til, uten at det nødvendigvis må endres.
+- **Informasjonsvisning:** feil eller mangelfull informasjon på en side, for eksempel en melding som blir stående, et navn som vises feil, eller informasjon som står på feil side.
 - **UU:** brudd på universell utforming.
 
 **Alvorlighet** (samme skala som i brukertesten):
