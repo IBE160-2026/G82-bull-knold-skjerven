@@ -7,6 +7,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAG-01`, `MAG-02` …
 | Dato | Hva ble testet | Enhet, OS og nettleser | Modus (testmodus / ekte modell) |
 |---|---|---|---|
 | 29.11.2026 | Innlogging, emne, opplasting, quiz, Se over og lever, «Øv på feil». Testet uten å se på funnene til Christian og Martin | PC, Windows 11, nettleser ikke notert | testmodus |
+| 29.11.2026 | Lage quiz (S8), ta quiz (S9) og dekningsgrad | PC, Windows 11, nettleser ikke notert | ekte modell (claude-sonnet-5-5) |
 
 **Merknad om utseende og informasjonsvisning:** funnene under er bare noen få eksempler. Det finnes massevis flere slike feil, både i utseendet og i informasjonsvisningen. De skal ikke føres for hånd ett og ett. De skal rettes automatisk med en løkke i Claude Code:
 
@@ -26,6 +27,8 @@ Funnene er delt i tre: utseende, informasjonsvisning og funksjonalitet. Utseende
 | MAG-02 | forbedring | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese; mangler en boks bak | mindre | åpen |
 | MAG-03 | forbedring | S4 | «Gi nytt navn» trekker blikket mest; bør være «Rediger» ved siden av «Slett emne», like tydelig | mindre | åpen |
 | MAG-04 | forbedring | S5/S6 | Filfeltet viser «Choose File» og «No file chosen» på engelsk | mindre | åpen |
+| MAG-10 | forbedring | S8 | Ventesiden er stygg og gir ikke inntrykk av at noe laster | alvorlig | åpen |
+| MAG-11 | forbedring | S9 | Man må rulle for å trykke «Neste» på hvert spørsmål; siden må komprimeres | alvorlig | åpen |
 | **Informasjonsvisning** | | | | | |
 | MAG-05 | informasjonsvisning | S5/S6 | «Velg en fil først» blir stående etter at en fil er valgt | mindre | åpen |
 | MAG-06 | informasjonsvisning | S4, S7 | Notatet får filendelsen i navnet («….pdf»), og navnet kan ikke endres | mindre | åpen |
@@ -33,6 +36,7 @@ Funnene er delt i tre: utseende, informasjonsvisning og funksjonalitet. Utseende
 | MAG-07 | forbedring | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem, så man går gjennom resten for å komme tilbake | alvorlig | åpen |
 | MAG-08 | forbedring | S4, S12 | Man bør kunne øve på feilbanken for hele emnet, ikke bare per notat | mindre | åpen (må avgjøres i gruppa, se også CHR-06) |
 | MAG-09 | feil | S12 | Etter 2 av 3 riktige står «Øv på feil (1)», men neste økt har alle tre spørsmålene | alvorlig | åpen (må gjenskapes) |
+| MAG-12 | forbedring | S3, S4, S7 | Dekningsgraden må regnes ut på en annen måte | alvorlig | åpen (diskuteres i gruppemøtet 29.11 kveld) |
 
 ## Del 1: Utseende
 
@@ -91,6 +95,34 @@ Rettes med den automatiske løkka. Funnene her er eksempler, og det finnes mange
 - **Forventet:** Norsk tekst, for eksempel «Velg fil» og «Ingen fil valgt».
 - **Faktisk:** «Choose File» og «No file chosen». Det er nettleserens standardtekst for filfeltet, og den følger nettleserens språk, ikke `lang="nb"`.
 - **Forslag:** Skjul det innebygde feltet visuelt og bruk en egen `<label>` som knapp med «Velg fil», og vis filnavnet eller «Ingen fil valgt» ved siden av. Feltet må fortsatt kunne nås med tastatur og skjermleser.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen
+
+### MAG-10: Ventesiden ser ikke ut som om noe laster
+
+- **Type:** forbedring
+- **Skjermbilde:** S8 (lager quiz)
+- **Alvorlighet:** alvorlig
+- **Dato og enhet:** 29.11.2026, PC med Windows 11, ekte modell
+- **Steg for å gjenskape:**
+  1. Lag en ny quiz med ekte modell, slik at genereringen tar tid.
+- **Forventet:** Siden ser ordentlig ut og viser tydelig at noe skjer, for eksempel med en animasjon, en fremdriftsstolpe som beveger seg, eller tydelige steg som blir haket av.
+- **Faktisk:** Siden er stygg, og man får ikke inntrykk av at noe laster.
+- **Forslag:** Rettes i den automatiske løkka. Bruk reiseruten med fåret, som på S9, og la det aktive steget være tydelig markert. Respekter `prefers-reduced-motion`, og la statusmeldingene fortsatt leses opp (NFR-8).
+- **Skjermbilde eller lenke:**
+- **Status:** åpen
+
+### MAG-11: Man må rulle for å trykke «Neste» på hvert spørsmål
+
+- **Type:** forbedring
+- **Skjermbilde:** S9 (ta quiz)
+- **Alvorlighet:** alvorlig
+- **Dato og enhet:** 29.11.2026, PC med Windows 11, ekte modell
+- **Steg for å gjenskape:**
+  1. Start en quiz og svar på et spørsmål.
+- **Forventet:** Spørsmålet, de tre alternativene og «Neste» får plass på skjermen uten rulling.
+- **Faktisk:** Man må rulle ned for å trykke «Neste» på hvert spørsmål.
+- **Forslag:** Rettes i den automatiske løkka. Komprimer siden: mindre luft rundt reiseruten og flashcardet, mindre polstring på alternativene, og «Forrige» og «Neste» rett under alternativene. Sjekk på en vanlig PC-skjerm og på mobil, og ved 200 % tekst.
 - **Skjermbilde eller lenke:**
 - **Status:** åpen
 
@@ -175,3 +207,17 @@ Rettes ett funn om gangen.
 - **Forslag:** Gjenskap med testbrukeren. Telleren og innholdet i økten skal komme fra de samme åpne radene (`apne_rader`), så sjekk om en påbegynt øvingsøkt ble fortsatt i stedet for at en ny ble laget, eller om knappen viser feil tall.
 - **Skjermbilde eller lenke:**
 - **Status:** åpen (må gjenskapes)
+
+### MAG-12: Dekningsgraden må regnes ut på en annen måte
+
+- **Type:** forbedring
+- **Skjermbilde:** S3, S4, S7
+- **Alvorlighet:** alvorlig
+- **Dato og enhet:** 29.11.2026, PC med Windows 11, ekte modell
+- **Steg for å gjenskape:**
+  1. Ta quizer på et notat og se dekningsgraden på S7, S4 og S3.
+- **Forventet:** Dekningsgraden gir et riktig bilde av hvor godt man kan stoffet.
+- **Faktisk:** Måten den regnes ut på i dag, gir ikke det bildet. I dag er den 0,2 × lett + 0,3 × middels + 0,5 × vanskelig, der hvert nivå er andelen spørsmål med minst ett riktig svar og ingen åpen rad i feilbanken (FR-24, FR-25, AD-4).
+- **Forslag:** Diskuteres i gruppemøtet 29.11 om kvelden. En ny regel endrer FR-24, FR-25 og AD-4 og må inn i PRD-en og arkitekturen før koden endres. Regelen finnes bare i `studier/services/dekningsgrad.py`, så selve kodeendringen blir liten.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen (diskuteres i gruppemøtet 29.11 kveld)
