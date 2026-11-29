@@ -8,7 +8,6 @@ Slik fører du funn: se [README.md](README.md). ID-er: `CHR-01`, `CHR-02` …
 |---|---|---|---|
 | 26.11.2026 | Kjerneflyten med testbrukeren | PC, Windows 10, nettleser: | testmodus |
 | 26.11.2026 | Quiz og «Øv på feil» med ekte modell | PC, Windows 10, nettleser: | ekte modell (claude-sonnet-5-5) |
-| 29.11.2026 | Innlogging og kjerneflyten med testbrukeren, etter oppsett fra README | PC, Windows, nettleser: | ekte modell oppsatt, men ingen ny generering |
 
 ## Oversikt
 
@@ -20,7 +19,6 @@ Slik fører du funn: se [README.md](README.md). ID-er: `CHR-01`, `CHR-02` …
 | CHR-04 | forbedring | S4 | Emnesiden mangler en underoverskrift over notatene/quizene som er lastet opp | mindre | åpen |
 | CHR-05 | forbedring | S4 | «Gi nytt navn» tar for mye plass og er for synlig | kosmetisk | åpen |
 | CHR-06 | observasjon | S7, S12 | «Øv på feil» samler feilene fra alle quizene på notatet; skal det heller være per quiz? | mindre | åpen (må avgjøres i gruppa) |
-| CHR-07 | forbedring | S1 | Innloggingsskjemaet ligger nederst på siden og er vanskelig å finne | alvorlig | åpen (PR #18 venter på merge) |
 
 ## Funn
 
@@ -139,18 +137,3 @@ Slik fører du funn: se [README.md](README.md). ID-er: `CHR-01`, `CHR-02` …
   - **Mellomløsning:** behold én feilbank, men vis hvilken quiz eller hvilket nivå hvert spørsmål kom fra, eller la brukeren filtrere på nivå når økten startes.
 - **Skjermbilde eller lenke:** [prd.md §4.6](../../planning-artifacts/prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md)
 - **Status:** åpen (må avgjøres i gruppa)
-
-### CHR-07: innloggingsskjemaet er vanskelig å finne
-
-- **Type:** forbedring
-- **Skjermbilde:** S1
-- **Alvorlighet:** alvorlig
-- **Dato og enhet:** 29.11.2026, PC med Windows
-- **Steg for å gjenskape:**
-  1. Åpne `/logg-inn/` i nettleseren.
-  2. Se etter feltene for e-post og passord.
-- **Forventet:** Skjemaet for å logge inn er det første man ser, med tydelige felt og knapp.
-- **Faktisk:** Skjemaet ligger nederst på siden, under hero-teksten, tre flashcards og informasjonskortene. Feltene har lite stil, og det var vanskelig å se hvor man skal skrive brukernavn og passord.
-- **Forslag:** Flytt skjemaet øverst, med tydeligere felt og knapp. Det er gjort i PR #18 (`fix-logg-inn-synlig`), som ikke er merget ennå.
-- **Skjermbilde eller lenke:** https://github.com/IBE160-2026/G82-bull-knold-skjerven/pull/18
-- **Status:** åpen (PR #18 venter på merge)
