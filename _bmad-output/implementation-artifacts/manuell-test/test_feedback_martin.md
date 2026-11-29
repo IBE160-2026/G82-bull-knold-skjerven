@@ -19,6 +19,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 | MAR-05 | observasjon | S8 | I testmodus går S8 så fort at det er vanskelig å følge stegene med VoiceOver | mindre | åpent punkt (genereringen i testmodus er for rask) |
 | MAR-06 | feil | S11 | Poengsummen («6 av 10 riktige») leses ikke opp når siden åpnes, bare når man markerer den | alvorlig | åpen |
 | MAR-07 | feil | S1 | Feilmeldingen «Feil e-post eller passord» leses ikke opp med VoiceOver ved feil innlogging | alvorlig | åpen |
+| MAR-08 | feil | S9 | KI-merket «Laget av KI» leses ikke før spørsmålet. Man må trykke på det for å høre det | alvorlig | åpen |
 
 ## Funn
 
@@ -132,5 +133,21 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Forventet:** Feilmeldingen leses opp, og fokus går til den (sjekklistens punkt 10).
 - **Faktisk:** VoiceOver sier ikke feilmeldingen. Den vises på skjermen, men blir ikke lest opp.
 - **Forslag:** Feilmeldingen har `autofocus` på en `div`, og det flytter ikke fokus. Sett `tabindex="-1"` og flytt fokus med JavaScript, eller bruk `role="alert"` slik at den leses opp uten å flytte fokus.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen
+
+### MAR-08: KI-merket leses ikke før spørsmålet
+
+- **Type:** feil
+- **Skjermbilde:** S9 (ta quiz)
+- **Alvorlighet:** alvorlig
+- **Dato og enhet:** 29.11.2026, Mac med VoiceOver
+- **Steg for å gjenskape:**
+  1. Slå på VoiceOver med Cmd+F5.
+  2. Åpne et spørsmål på S9.
+  3. Lytt etter om «Laget av KI» leses før spørsmålet.
+- **Forventet:** KI-merket leses før spørsmålet (sjekklistens punkt 11, NFR-9).
+- **Faktisk:** KI-merket leses ikke før spørsmålet. For å høre det må man trykke på teksten, eller vente til hele siden er lest opp.
+- **Forslag:** Plasser KI-merket først i skjemaet, og gjør det tilgjengelig for skjermleser uten at brukeren må navigere dit.
 - **Skjermbilde eller lenke:**
 - **Status:** åpen
