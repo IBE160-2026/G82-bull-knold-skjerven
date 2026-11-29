@@ -7,7 +7,7 @@ paradigm: 'Lagdelt Django-monolitt med tjenestelag (views → services → model
 scope: 'Hele FåreQuiz v1: konto, emner, opplasting, generering, quiz, feilbank, progresjon, testmodus og lokal kjøring'
 status: final
 created: '2026-11-15'
-updated: '2026-11-25'
+updated: '2026-11-29'
 author: Christian
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9]
 sources:
@@ -18,12 +18,20 @@ sources:
   - ../../ux-designs/ux-G82-bull-knold-skjerven-2026-11-11/DESIGN.md
   - ../../sprint-change-proposal-2026-11-23.md
   - ../../sprint-change-proposal-2026-11-25-fr31.md
+  - ../../../implementation-artifacts/manuell-test/test_feedback_samlet.md
 companions: []
 ---
 
 # Arkitektur-spine – FåreQuiz v1
 
-Christians individuelle versjon, laget med `bmad-architecture` på grunnlag av PRD-en og Christians UX-versjon (15.11). **Endret 23.11:** UX-kilden er Martins design (ux-G82-bull-knold-skjerven-2026-11-11), som gruppa valgte som felles UX. Endringene er AD-8 (personvernerklæringen er offentlig), AD-13 (JavaScript-forbedringer), den nye AD-23 og konvensjonene for URL-er og CSS, se [sprint-change-proposal-2026-11-23.md](../../sprint-change-proposal-2026-11-23.md). **Endret 25.11:** FR-31 (melde et spørsmål som feil) er lagt inn i AD-1, AD-2, AD-3, AD-4, AD-16 og URL-konvensjonen, se [sprint-change-proposal-2026-11-25-fr31.md](../../sprint-change-proposal-2026-11-25-fr31.md).
+Christians individuelle versjon, laget med `bmad-architecture` på grunnlag av PRD-en og Christians UX-versjon (15.11). **Endret 23.11:** UX-kilden er Martins design (ux-G82-bull-knold-skjerven-2026-11-11), som gruppa valgte som felles UX. Endringene er AD-8 (personvernerklæringen er offentlig), AD-13 (JavaScript-forbedringer), den nye AD-23 og konvensjonene for URL-er og CSS, se [sprint-change-proposal-2026-11-23.md](../../sprint-change-proposal-2026-11-23.md). **Endret 25.11:** FR-31 (melde et spørsmål som feil) er lagt inn i AD-1, AD-2, AD-3, AD-4, AD-16 og URL-konvensjonen, se [sprint-change-proposal-2026-11-25-fr31.md](../../sprint-change-proposal-2026-11-25-fr31.md). **Endret 29.11:** Beslutningene fra gruppemøtet etter den manuelle testen, se [test_feedback_samlet.md](../../../implementation-artifacts/manuell-test/test_feedback_samlet.md):
+- **Øving for et helt emne (D2):** AD-1, AD-6, AD-8 og AD-16.
+- **Ny regel for dekningsgraden (D3):** AD-4.
+- **Navn på notater (D5, MAG-06):** AD-1 og AD-14.
+- **Forsinkelse i testmodus (D6):** AD-12.
+- **«Fortsett» og telleren på «Øv på feil» (D4):** AD-16.
+
+FR-21–FR-25 i PRD-en må oppdateres tilsvarende.
 
 ## Designparadigme
 
@@ -55,7 +63,7 @@ flowchart TD
 
 - **Binds:** FR-6–FR-8, FR-12–FR-23, FR-28, FR-31
 - **Prevents:** At views, skjemaer og seed hver får sin egen versjon av reglene.
-- **Rule:** Bare funksjoner i `studier/services/` oppretter, endrer eller sletter `Notat` (via `last_opp`), `Quiz`, `Okt`, `Svar`, `Feilbankrad`, `Genereringsjobb`, filer på disk, `Bruker.vilkar_godtatt` og `Sporsmal.meldt_tidspunkt`. Views og management-kommandoer kaller tjenestene. Bare `Emne` (opprette, gi nytt navn) kan lagres rett fra et skjema. Skjemaet får `eier` i konstruktøren og sjekker selv at navnet er unikt hos eieren, uten å skille mellom store og små bokstaver.
+- **Rule:** Bare funksjoner i `studier/services/` oppretter, endrer eller sletter `Notat` (via `last_opp`, og `navn` via `services.notater.gi_nytt_navn`), `Quiz`, `Okt`, `Svar`, `Feilbankrad`, `Genereringsjobb`, filer på disk, `Bruker.vilkar_godtatt` og `Sporsmal.meldt_tidspunkt`. Views og management-kommandoer kaller tjenestene. Bare `Emne` (opprette, gi nytt navn) kan lagres rett fra et skjema. Skjemaet får `eier` i konstruktøren og sjekker selv at navnet er unikt hos eieren, uten å skille mellom store og små bokstaver.
 - **Meldte spørsmål (FR-31):** Bare `services.sporsmal.meld_sporsmal(sporsmal)` skriver `meldt_tidspunkt`, og meldingen kan ikke angres. `Sporsmal.objects.ikke_meldt()` er eneste filter for meldte spørsmål og brukes i `apne_rader`, innholdet i nye økter (AD-16) og `services.dekningsgrad` (AD-4).
 
 ### AD-2 – Én funksjon registrerer et svar mot feilbanken
@@ -83,8 +91,9 @@ flowchart TD
 - **Rule:** `services.dekningsgrad` er eneste implementasjon.
   - Et spørsmål er **dekket** når det har minst ett riktig `Svar` i en levert `Okt` (begge typer) og ingen åpen `Feilbankrad`.
   - **Meldte spørsmål** telles verken som dekket eller i nevneren. Et nivå der alle spørsmålene er meldt, teller som et nivå uten quiz.
-  - **Notat:** vektet etter FR-24.
-  - **Emne:** snittet av notatene som har minst én quiz. Har ingen notater quiz, vises ingen dekningsgrad.
+  - **Gjort nivå (endret 29.11):** Et nivå er gjort når minst ett spørsmål på nivået, som ikke er meldt, har et `Svar` i en levert `Okt`. Nivåer som ikke er gjort, trekker ikke ned. Innenfor et gjort nivå er nevneren fortsatt alle ikke-meldte spørsmål i notatets quizer på nivået.
+  - **Notat:** vektet snitt over de gjorte nivåene, med vektene fra FR-24 (lett 0,2, middels 0,3, vanskelig 0,5) delt på summen av vektene for de gjorte nivåene. Eksempel: lett 0 %, middels 20 %, vanskelig ikke gjort gir (0,2 × 0 + 0,3 × 0,20) / 0,5 = 12 %. Har notatet ingen gjorte nivåer, har det ingen dekningsgrad.
+  - **Emne:** snittet av notatene som har minst ett gjort nivå. Har ingen notater et gjort nivå, vises ingen dekningsgrad.
 
   Regnes som et tall mellom 0 og 1 uten avrunding, og avrundes til hele prosent bare i malen.
 
@@ -100,8 +109,13 @@ flowchart TD
 - **Prevents:** To leveringsløp, og to veier til eieren.
 - **Rule:**
   - **Felter:** `type` ∈ {`forsok`, `oving`}, `status` ∈ {`pabegynt`, `levert`}, `opprettet`, `sist_endret`, `levert_tidspunkt`, `poengsum` og `antall` (satt ved levering).
-  - **Notat og quiz:** `Okt.notat` er alltid satt. `Okt.quiz` er satt hvis og bare hvis `type=forsok` (`CheckConstraint`).
-  - **Påbegynte økter:** Det finnes høyst én påbegynt `forsok` per quiz og høyst én påbegynt `oving` per notat (betinget `UniqueConstraint`). Økten startes med POST via `start_eller_fortsett_okt`, som henter den påbegynte økten hvis den finnes.
+  - **Emne, notat og quiz (endret 29.11):**
+    - `Okt.emne` er alltid satt.
+    - `Okt.notat` er satt for `forsok` og for øving på ett notat, og tom bare for øving på hele emnet. Når `notat` er satt, er `emne` lik `notat.emne`. Det sikres i `start_eller_fortsett_okt`, som er eneste sted som oppretter `Okt`.
+    - `Okt.quiz` er satt hvis og bare hvis `type=forsok`.
+    - `CheckConstraint`: `quiz` satt ⇔ `type=forsok`, og `notat` tom ⇒ `type=oving`.
+  - **Omfanget av en øving:** notatet når `notat` er satt, ellers emnet. Kode som trenger det en økt hører til, bruker omfanget og aldri `okt.notat` direkte. Det gjelder brødsmuler, «Tilbake til …», kortene under «Fortsett der du slapp» og sidetitler, siden `okt.notat` kan være tom.
+  - **Påbegynte økter:** Høyst én påbegynt `forsok` per quiz, høyst én påbegynt `oving` per notat, og høyst én påbegynt `oving` per emne med tom `notat`. Alle tre er betingede `UniqueConstraint`. Økten startes med POST via `start_eller_fortsett_okt(quiz | notat | emne)`, som henter den påbegynte økten hvis den finnes.
   - **Historikk:** `type=forsok`, `status=levert`, sortert på `levert_tidspunkt`. «Fortsett der du slapp» viser påbegynte økter sortert på `sist_endret`.
 
 ### AD-7 – Svar peker på alternativ-ID, aldri på posisjon
@@ -119,7 +133,7 @@ flowchart TD
 - **Prevents:** Et IDOR-hull fra én glemt eiersjekk.
 - **Rule:**
   - **Hjelpere:** `studier/tilgang.py` har `hent_egen(modell, pk, bruker)` og `egne(modell, bruker)`. Begge gir `Http404` for andres data.
-  - **Veien til eieren:** står bare her: `notat__emne__eier` for `Okt`, `okt__notat__emne__eier` for `Svar`, og tilsvarende for de andre modellene.
+  - **Veien til eieren:** står bare her: `emne__eier` for `Okt` (endret 29.11, fordi `notat` kan være tom), `okt__emne__eier` for `Svar`, og tilsvarende for de andre modellene.
   - **Alle ID-er:** ID-er fra URL, GET og POST løses med hjelperne, eller valideres mot et objekt som allerede er hentet med dem. Querysets i skjemaer bygges med `egne`. Et rått oppslag på pk i views er forbudt.
   - **Innlogging:** håndheves med `LoginRequiredMiddleware`. Bare innlogging, registrering og personvernerklæringen (S15) har `@login_not_required`. Vilkårene håndheves i tillegg av AD-23.
   - **Originalfiler:** serveres aldri over HTTP. Det finnes ingen URL-rute til `MEDIA_ROOT`.
@@ -182,6 +196,7 @@ stateDiagram-v2
   - **Mock-svar:** I testmodus slår `generer` opp `innhold.sha256` i `ki/mock/manifest.json` (`{sha256: dokument}` og `standard`). Den returnerer de første N spørsmålene fra `ki/mock/<dokument>/<vanskelighetsgrad>.json`, med `modell` og `prompt_versjon` fra filens metadata. En ukjent fil gir standarddokumentet med `forhandslagret=True`.
   - **Lage mock-svarene:** `manage.py lag_mocksvar` kjører testdokumentene mot ekte modell med 30 spørsmål per nivå og skriver mock-filene og manifestet.
   - **Malene:** En context processor gir malene flagget til testmodus-stripen.
+  - **Forsinkelse (endret 29.11):** I testmodus venter `generer` i `TESTMODUS_FORSINKELSE` sekunder (standard 10) før mock-svaret returneres, så S8 oppfører seg som med ekte modell. Bare steget `lager` venter. `ki.tving_testmodus()` setter forsinkelsen til 0, så tester, CI og seed ikke venter. Ingen kode utenfor `ki` leser innstillingen.
 
 ### AD-13 – Svar lagres med vanlige skjemaer, HTMX bare som forbedring
 
@@ -197,6 +212,7 @@ stateDiagram-v2
   - **Rekkefølge:** `slett_emne(emne)` samler filstiene og sletter emnet med cascade i `transaction.atomic`. Filene slettes i `transaction.on_commit`, og filer som mangler, ignoreres.
   - **Bare her:** Ingen andre steder sletter `Notat`, `Quiz`, `Okt` eller `Feilbankrad`.
   - **Filfeltene på `Notat`:** `fil` (`FileField`, `notater/<eier-id>/<uuid4><endelse>`), `originalnavn`, `filtype` ∈ {`pdf`, `docx`, `txt`} og `storrelse`.
+  - **Navnet på `Notat` (endret 29.11):** `navn` settes av `last_opp` til `originalnavn` uten endelse, og kan endres med `services.notater.gi_nytt_navn(notat, navn)`, med samme rensing og lengde som for emner. Navnet trenger ikke være unikt. `originalnavn` endres aldri. Malene og sidetitlene viser alltid `navn`.
 
 ### AD-15 – Egen brukermodell fra første migrering
 
@@ -214,12 +230,13 @@ stateDiagram-v2
 - **Rule:**
   - **Format:** `Okt.innhold` er en `JSONField` med formatet `[{"sporsmal": <id>, "alternativer": [<id>, <id>, <id>]}, …]` i visningsrekkefølge, og listen endres aldri.
   - **Forsøk:** inneholder quizens spørsmål i quizens rekkefølge, uten meldte spørsmål (FR-31). En quiz der alle spørsmålene er meldt, kan ikke startes.
-  - **Øvingsøkt:** inneholder spørsmålene med åpen `Feilbankrad` når økten opprettes, uten meldte spørsmål, sortert på når raden ble opprettet.
+  - **Øvingsøkt:** inneholder `apne_rader(omfang)` når økten opprettes, der omfanget er notatet eller emnet (AD-6). Det vil si spørsmålene med åpen `Feilbankrad`, uten meldte spørsmål, sortert på når raden ble opprettet.
+  - **Telleren (endret 29.11):** Tallet N på «Øv på feil (N)» er `apne_rader(omfang).count()`, altså den samme kilden som innholdet i en ny økt. Knappen på resultatsiden har samme omfang som økten som ble levert.
   - **Meldt etter start:** et spørsmål som meldes mens det står i en påbegynt økt, blir stående og må besvares. Ved levering gir det `ingen` (AD-2), og poengsummen telles som før.
   - **Stokking:** Alternativene stokkes for begge typer.
   - **Bruk:** Visning, telling av hva som mangler, levering og resultat bruker bare listen.
-  - **Fortsett-lenken:** peker på det første spørsmålet uten svar.
-  - **Knappen «Øv på feil»:** En påbegynt øvingsøkt kan fortsettes selv om feilbanken er blitt tom. Knappen er bare låst når feilbanken er tom og det ikke finnes noen påbegynt øvingsøkt.
+  - **Fortsett-lenken (endret 29.11):** `forste_ubesvarte(okt)` gir nummeret på det første spørsmålet uten svar, eller `None` når alle er besvart. Lenken peker på det spørsmålet, eller på S10 ved `None`. Teksten på kortene bruker den samme funksjonen: «spørsmål N av M», eller «alle M besvart».
+  - **Knappen «Øv på feil»:** Knappen gjelder ett omfang. En påbegynt øvingsøkt med samme omfang kan fortsettes selv om feilbanken er blitt tom. Knappen er bare låst når `apne_rader(omfang)` er tom og det ikke finnes noen påbegynt øvingsøkt med samme omfang. En påbegynt øving på et notat påvirker ikke knappen for emnet, og omvendt.
 
 ### AD-17 – `lagre_svar` er eneste måte å skrive et svar på
 
@@ -277,13 +294,13 @@ stateDiagram-v2
 | Navn i kode | Norske identifikatorer uten æ, ø og å (`Sporsmal`, `Okt`, `Feilbankrad`, `vilkar_godtatt`). Ord fra PRD-ens ordliste brukes med samme betydning. |
 | Navn i grensesnitt | Norsk med æ, ø og å, ordene fra ordlisten, tone etter EXPERIENCE.md. |
 | Faste verdier | `vanskelighetsgrad` ∈ {`lett`, `middels`, `vanskelig`}. Andre faste verdier er definert i AD-ene. Alle lagres som `TextChoices`. |
-| URL-er | `/` (S3 Oversikt), `/emner/ny/` (S16), `/emner/<id>/`, `/emner/<id>/last-opp/` (S5/S6), `/emner/<id>/slett/` (S13), `/notater/<id>/`, `/quizer/<id>/`, `/jobber/<id>/` (S8), `/jobber/<id>/steg/`, `/okter/<id>/sporsmal/<nr>/`, `/okter/<id>/lever/` (GET viser S10, POST leverer), `/okter/<id>/resultat/`, `/okter/<id>/meld/<nr>/` (GET bekreftelse, POST melder spørsmålet, FR-31), `/vilkar/` (S1b), `/personvern/` (S15). S-numrene viser til EXPERIENCE.md. Heltalls-pk. |
+| URL-er | `/` (S3 Oversikt), `/emner/ny/` (S16), `/emner/<id>/`, `/emner/<id>/navn/`, `/emner/<id>/ov/` (øving på emnet), `/emner/<id>/last-opp/` (S5/S6), `/emner/<id>/slett/` (S13), `/notater/<id>/`, `/notater/<id>/navn/`, `/notater/<id>/ov/` (øving på notatet), `/quizer/<id>/start/`, `/jobber/<id>/` (S8), `/jobber/<id>/steg/`, `/okter/<id>/sporsmal/<nr>/`, `/okter/<id>/lever/` (GET viser S10, POST leverer), `/okter/<id>/resultat/`, `/okter/<id>/meld/<nr>/` (GET bekreftelse, POST melder spørsmålet, FR-31), `/vilkar/` (S1b), `/personvern/` (S15). S-numrene viser til EXPERIENCE.md. Heltalls-pk. |
 | Tid og språk | Lagres i UTC (`USE_TZ=True`) og vises i `Europe/Oslo`. Sidens `lang="nb"`. Spørsmål og alternativer får `lang="{{ quiz.sprak }}"` når språket ikke er norsk. |
 | Brukerendringer | Skjema → tjeneste → redirect (POST/redirect/GET). HTMX-svar er fragmenter i `templates/<app>/_<navn>.html`. CSRF-token sendes i `hx-headers` på `<body>`. |
 | Feilmeldinger | Tekster i `farequiz/feilmeldinger.py`. Plassering og roller etter EXPERIENCE.md. |
-| Konfigurasjon | `settings.py` leser `.env`: `ANTHROPIC_API_KEY`, `KI_MODELL` (standard `claude-sonnet-5-5`), `TESTMODUS`, `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`. `.env.example` holdes oppdatert. |
+| Konfigurasjon | `settings.py` leser `.env`: `ANTHROPIC_API_KEY`, `KI_MODELL` (standard `claude-sonnet-5-5`), `TESTMODUS`, `TESTMODUS_FORSINKELSE` (sekunder, standard 10), `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`. `.env.example` holdes oppdatert. |
 | Logging | Djangos standard logging til konsollen. Feilede jobber logges med jobb-ID og feilkode, aldri med filinnhold. |
-| Migreringer | Alle modeller i AD-6, AD-7, AD-9, AD-14 og AD-15 lages i første story. Migreringer committes. Ved konflikt lages din egen migrering som ikke er merget, på nytt etter rebase. |
+| Migreringer | Alle modeller i AD-6, AD-7, AD-9, AD-14 og AD-15 lages i første story. Migreringer committes. Ved konflikt lages din egen migrering som ikke er merget, på nytt etter rebase. `Okt.emne` og `Notat.navn` (29.11) lages hver med en datamigrering som fyller feltet for eksisterende rader, fra `notat.emne` og fra `originalnavn` uten endelse. |
 | Tester | `manage.py test` med testmodus tvunget på. Regneeksemplene i FR-24 og FR-25 er testtilfeller. En test sjekker at quizsiden ikke skiller ut det riktige alternativet (AD-20). |
 | CSS og JS | Tailwind v4: `static/src/app.css` (`@theme` med tokens fra Martins DESIGN.md) bygges med `tailwindcss -i static/src/app.css -o static/css/app.css --minify`, og resultatet committes. htmx ligger som `static/js/htmx.min.js`, aldri via CDN. `favicon.svg` og `kart.svg` fra prototypen ligger i `static/img/`. |
 | Avhengigheter | `uv add`, og `uv export --no-hashes -o requirements.txt` ved hver endring. |
@@ -338,7 +355,8 @@ erDiagram
   Genereringsjobb ||--o| Quiz : gir
   Quiz ||--|{ Sporsmal : har
   Sporsmal ||--|{ Alternativ : "har 3"
-  Notat ||--o{ Okt : har
+  Emne ||--o{ Okt : "eier-sti"
+  Notat |o--o{ Okt : "forsok, notatøving"
   Quiz ||--o{ Okt : "forsok"
   Okt ||--o{ Svar : har
   Svar }o--|| Sporsmal : gjelder
