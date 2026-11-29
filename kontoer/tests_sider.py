@@ -338,7 +338,9 @@ class OffentligeSiderTest(TestCase):
             'autocomplete="current-password"',
         ):
             self.assertIn(tekst, html)
-        self.assertRegex(html, r'aria-hidden="true">\s*<div>Hva er HTML\?</div>')
+        self.assertRegex(
+            html, r'aria-hidden="true"[^>]*>\s*<div[^>]*>Hva er HTML\?</div>'
+        )
         self.assertNotIn("Logg ut", html)
 
     def test_registrer_felter(self):
