@@ -101,7 +101,7 @@ Gjøres av en i gruppa, i testmodus med testbrukeren (`sensor@farequiz.no` / `se
 | 5 | S8: hvert steg («Leser filen», «Lager spørsmål», «Sjekker quizen») leses opp som statusmelding, uten at de samme stegene leses på nytt | OK | VoiceOver leste opp stegene. Genereringen var kort, og gjentakelse ble ikke observert. |
 | 6 | S8: timeout og feil leses opp, og «Prøv igjen» kan nås med tastatur | hoppet over | Ikke testet i testmodus, der timeout ikke oppstår. Gjøres når genereringen kan feile. |
 | 7 | S6b: fremdriften leses opp i steg på 10 %, og S6c leses opp og får fokus | hoppet over | Opplastingen i testmodus er for rask til å fange S6b og S6c. Gjøres med en tregere opplasting. |
-| 8 | S11 og S12: poengsummen leses opp som status | | |
+| 8 | S11 og S12: poengsummen leses opp som status | funn | Poengsummen leses ikke opp når S11 åpnes, bare når man markerer den. Se MAR-06. |
 | 9 | S1b: fokus starter i vilkårene, holder seg der til de er godtatt, og Esc lukker ikke | | |
 | 10 | Feilmeldinger leses opp og får fokus: S1 feil innlogging, S2 feil, S6 avvist fil og ingen fil, S16 og S4 tomt navn, S9 svaret ble ikke lagret, S10 manglende svar | | |
 | 11 | S9 og S12: KI-merket leses før spørsmålet, spørsmålet er `legend`, og fokus flyttes til spørsmålet etter «Neste» | | |

@@ -17,6 +17,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 | MAR-03 | observasjon | S3, toppfeltet | VoiceOver leser «brukte link» på «Tilbake», «Oversikt» og «FåreQuiz», fordi nettleseren har besøkt lenkene | kosmetisk | åpent punkt (nettleserens standard; gruppa velger om det skal endres) |
 | MAR-04 | feil | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten. Svaralternativene leses opp | alvorlig | åpen (ikke testet i kode ennå) |
 | MAR-05 | observasjon | S8 | I testmodus går S8 så fort at det er vanskelig å følge stegene med VoiceOver | mindre | åpent punkt (genereringen i testmodus er for rask) |
+| MAR-06 | feil | S11 | Poengsummen («6 av 10 riktige») leses ikke opp når siden åpnes, bare når man markerer den | alvorlig | åpen |
 
 ## Funn
 
@@ -100,3 +101,19 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Forslag:** Test punkt 5 med ekte modell, der genereringen tar lenger tid, eller lag en kontrollert forsinkelse i testmodus for å kunne teste statusmeldingene.
 - **Skjermbilde eller lenke:**
 - **Status:** åpent punkt (genereringen i testmodus er for rask)
+
+### MAR-06: poengsummen leses ikke opp når resultatet åpnes
+
+- **Type:** feil
+- **Skjermbilde:** S11 (resultat)
+- **Alvorlighet:** alvorlig
+- **Dato og enhet:** 29.11.2026, Mac med VoiceOver
+- **Steg for å gjenskape:**
+  1. Slå på VoiceOver med Cmd+F5.
+  2. Ta en quiz og lever den, slik at S11 vises.
+  3. Lytt etter poengsummen, for eksempel «6 av 10 riktige», uten å markere den.
+- **Forventet:** Poengsummen leses opp som statusmelding når siden åpnes (sjekklistens punkt 8).
+- **Faktisk:** Poengsummen leses ikke opp. Den blir bare lest når man markerer den.
+- **Forslag:** Sett poengsummen i en element med `role="status"`, slik at den leses opp når siden vises.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen
