@@ -20,6 +20,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 | MAR-06 | feil | S11 | Poengsummen («6 av 10 riktige») leses ikke opp når siden åpnes, bare når man markerer den | alvorlig | åpen |
 | MAR-07 | feil | S1 | Feilmeldingen «Feil e-post eller passord» leses ikke opp med VoiceOver ved feil innlogging | alvorlig | åpen |
 | MAR-08 | feil | S9 | KI-merket «Laget av KI» leses ikke før spørsmålet. Man må trykke på det for å høre det | alvorlig | åpen |
+| MAR-09 | feil | S16 | Menyen er kuttet til venstre på 320 px når «Tilbake» står ved siden av «Meny» | alvorlig | åpen |
 
 ## Funn
 
@@ -149,5 +150,21 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Forventet:** KI-merket leses før spørsmålet (sjekklistens punkt 11, NFR-9).
 - **Faktisk:** KI-merket leses ikke før spørsmålet. For å høre det må man trykke på teksten, eller vente til hele siden er lest opp.
 - **Forslag:** Plasser KI-merket først i skjemaet, og gjør det tilgjengelig for skjermleser uten at brukeren må navigere dit.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen
+
+### MAR-09: menyen er kuttet til venstre på smal skjerm
+
+- **Type:** feil
+- **Skjermbilde:** S16 (Nytt emne), med 320 px bredde
+- **Alvorlighet:** alvorlig
+- **Dato og enhet:** 29.11.2026, PC, Chrome med Device toolbar satt til 320 px
+- **Steg for å gjenskape:**
+  1. Sett Chrome til 320 px bredde.
+  2. Gå til Nytt emne.
+  3. Trykk på «Meny».
+- **Forventet:** Menyen vises innenfor skjermen, med alle lenkene leselige.
+- **Faktisk:** Menyen går ut til venstre, og teksten blir kuttet («versikt», «ytt emne», «ersonvernerklæring»). Det er ingen vannrett rulling, men lenkene er ikke leselige.
+- **Forslag:** Plasser menyen slik at den ikke går utenfor skjermen, for eksempel full bredde under toppfeltet på smale skjermer.
 - **Skjermbilde eller lenke:**
 - **Status:** åpen

@@ -106,7 +106,7 @@ Gjøres av en i gruppa, i testmodus med testbrukeren (`sensor@farequiz.no` / `se
 | 10 | Feilmeldinger leses opp og får fokus: S1 feil innlogging, S2 feil, S6 avvist fil og ingen fil, S16 og S4 tomt navn, S9 svaret ble ikke lagret, S10 manglende svar | funn | Feilmeldingen ved innlogging leses ikke opp med VoiceOver. Se MAR-07. |
 | 11 | S9 og S12: KI-merket leses før spørsmålet, spørsmålet er `legend`, og fokus flyttes til spørsmålet etter «Neste» | funn | KI-merket leses ikke før spørsmålet. Man må trykke på «Laget av KI» for å høre det. Se MAR-08. Fokus etter «Neste» er ikke sjekket. |
 | 12 | S9: lag først en quiz på `javascript-og-dom.txt` (seed lager ingen quiz på den). Spørsmålene er på engelsk og skal leses med engelsk uttale (`lang`) | hoppet over | Krever ekte modell og koster penger. Gjøres når det er avtalt i gruppa. |
-| 13 | 320 px bredde: ingen vannrett rulling på S1–S16 | | |
+| 13 | 320 px bredde: ingen vannrett rulling på S1–S16 | funn | Ingen vannrett rulling på sidene, men på S16 er menyen kuttet til venstre når «Tilbake» står ved siden av «Meny». Se MAR-09. |
 | 14 | 200 % tekststørrelse (bare tekst, ikke zoom av hele siden): ingen vannrett rulling og ingen tekst som blir borte | | |
 | 15 | Ikonene ✓, ✕ og … på S8, S11 og S12 har tekst ved siden av, og kontrasten er god nok (se «incomplete» over) | | |
 | 16 | Feiltekst over kartlinjene (åpent punkt 1): vurder om den er lesbar, eller om tokenet bør endres | | |
