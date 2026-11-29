@@ -18,6 +18,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 | MAR-04 | feil | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten. Svaralternativene leses opp | alvorlig | åpen (ikke testet i kode ennå) |
 | MAR-05 | observasjon | S8 | I testmodus går S8 så fort at det er vanskelig å følge stegene med VoiceOver | mindre | åpent punkt (genereringen i testmodus er for rask) |
 | MAR-06 | feil | S11 | Poengsummen («6 av 10 riktige») leses ikke opp når siden åpnes, bare når man markerer den | alvorlig | åpen |
+| MAR-07 | feil | S1 | Feilmeldingen «Feil e-post eller passord» leses ikke opp med VoiceOver ved feil innlogging | alvorlig | åpen |
 
 ## Funn
 
@@ -115,5 +116,21 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Forventet:** Poengsummen leses opp som statusmelding når siden åpnes (sjekklistens punkt 8).
 - **Faktisk:** Poengsummen leses ikke opp. Den blir bare lest når man markerer den.
 - **Forslag:** Sett poengsummen i en element med `role="status"`, slik at den leses opp når siden vises.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen
+
+### MAR-07: feilmeldingen ved innlogging leses ikke opp
+
+- **Type:** feil
+- **Skjermbilde:** S1 (logg inn)
+- **Alvorlighet:** alvorlig
+- **Dato og enhet:** 29.11.2026, Mac med VoiceOver
+- **Steg for å gjenskape:**
+  1. Slå på VoiceOver med Cmd+F5.
+  2. Åpne `/logg-inn/`, skriv inn feil passord, og trykk Enter.
+  3. Lytt etter om «Feil e-post eller passord.» blir lest opp.
+- **Forventet:** Feilmeldingen leses opp, og fokus går til den (sjekklistens punkt 10).
+- **Faktisk:** VoiceOver sier ikke feilmeldingen. Den vises på skjermen, men blir ikke lest opp.
+- **Forslag:** Feilmeldingen har `autofocus` på en `div`, og det flytter ikke fokus. Sett `tabindex="-1"` og flytt fokus med JavaScript, eller bruk `role="alert"` slik at den leses opp uten å flytte fokus.
 - **Skjermbilde eller lenke:**
 - **Status:** åpen
