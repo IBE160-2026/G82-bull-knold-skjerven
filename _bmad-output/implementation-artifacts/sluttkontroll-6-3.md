@@ -94,7 +94,7 @@ Gjøres av en i gruppa, i testmodus med testbrukeren (`sensor@farequiz.no` / `se
 
 | # | Sjekk | OK / funn | Merknad |
 |---|---|---|---|
-Hele kjerneflyten kan gjøres med bare tastatur (Tab, Shift+Tab, Enter, mellomrom, piltaster i radiogruppen), uten mus | OK | Gjennomført med tastatur: S3, emne, quiz, lever og resultat. Fokusringen var synlig. |
+| 1 | Hele kjerneflyten kan gjøres med bare tastatur (Tab, Shift+Tab, Enter, mellomrom, piltaster i radiogruppen), uten mus | OK | Gjennomført med tastatur: S3, emne, quiz, lever og resultat. Fokusringen var synlig. |
 | 2 | Hele kjerneflyten med NVDA (Windows) eller VoiceOver (macOS eller iOS) | | |
 | 3 | Synlig fokus på alle lenker, knapper, felt og menyen, også i toppfeltet (mørk bakgrunn) | | |
 | 4 | «Hopp til innhold» vises ved første Tab og flytter fokus til innholdet | | |
