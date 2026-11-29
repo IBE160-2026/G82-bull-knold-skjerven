@@ -9,6 +9,8 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAG-01`, `MAG-02` …
 | 29.11.2026 | Innlogging, emne, opplasting, quiz, Se over og lever, «Øv på feil». Testet uten å se på funnene til Christian og Martin | PC, Windows 11, nettleser ikke notert | testmodus |
 | 29.11.2026 | Lage quiz (S8), ta quiz (S9) og dekningsgrad | PC, Windows 11, nettleser ikke notert | ekte modell (claude-sonnet-5-5) |
 
+**Endret i gruppemøtet 29.11 (D1 i [test_feedback_samlet.md](test_feedback_samlet.md)):** alle funnene under rettes først, ett om gangen, også utseende og informasjonsvisning. Løkka kjøres etterpå for å forbedre ytterligere. Merknaden under gjelder bare løkka.
+
 **Merknad om utseende og informasjonsvisning:** funnene under er bare noen få eksempler. Det finnes massevis flere slike feil, både i utseendet og i informasjonsvisningen. De skal ikke føres for hånd ett og ett. De skal rettes automatisk med en løkke i Claude Code:
 
 - **Utseende:** kontrast, avstander, hierarki, lesbarhet og hva som ser ut som knapper og felt.

@@ -7,6 +7,7 @@ Her fører hver i gruppa sine egne funn fra den manuelle testingen: feil, forbed
 | Magnus Gjerstad | [test_feedback_magnus.md](test_feedback_magnus.md) | `MAG` |
 | Christian R Bull | [test_feedback_christian.md](test_feedback_christian.md) | `CHR` |
 | Martin Skjerven | [test_feedback_martin.md](test_feedback_martin.md) | `MAR` |
+| Samlet (fra 29.11) | [test_feedback_samlet.md](test_feedback_samlet.md) | `SAM` |
 
 ## Hva skal testes
 
