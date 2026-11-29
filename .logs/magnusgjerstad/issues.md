@@ -67,3 +67,4 @@
 - [ ] 2026-11-26 [story-6-5-brukertest-med-medstudenter](978-2026-11-26-12-55-51-story-6-5-brukertest-med-medstudenter.md) — Gjennomfør brukertesten med 3–5 medstudenter etter `brukertest-6-5.md` (minst én fortsetter et påbegynt forsøk på mobil), og dokumenter funnene med alvorlighet
 - [ ] 2026-11-29 [manuell-test-magnus](984-2026-11-29-17-17-20-manuell-test-magnus.md) — sette opp en automatisk løkke i Claude Code som finner og retter feil i utseendet og informasjonsvisningen på alle skjermbildene (det finnes mange flere enn MAG-01 til MAG-06)
 - [ ] 2026-11-29 [manuell-test-magnus](984-2026-11-29-17-17-20-manuell-test-magnus.md) — gjenskape MAG-09: «Øv på feil (1)» gir en økt med alle tre spørsmålene
+- [ ] 2026-11-29 [manuell-test-magnus](984-2026-11-29-17-17-20-manuell-test-magnus.md) — MAG-12: ny regel for dekningsgraden avgjøres i gruppemøtet 29.11 kveld (endrer FR-24, FR-25 og AD-4)
