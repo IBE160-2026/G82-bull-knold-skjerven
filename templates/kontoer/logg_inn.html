@@ -4,57 +4,60 @@
 
 {% block innhold %}
 {% if okt_utlopt %}
-<p role="status">{{ okt_utlopt }}</p>
+<p role="status" class="mb-4 font-semibold">{{ okt_utlopt }}</p>
 {% endif %}
 
-<div>
-  <h1>Øv på forelesningene dine</h1>
-  <p>Last opp et notat, få en quiz laget av KI, og øv på det du svarer feil. Det tar et par minutter.</p>
-  <a href="{% url 'kontoer:registrer' %}">Registrer deg</a>
-</div>
-<div aria-hidden="true">
-  <div>Hva er HTML?</div>
-  <div>Hva brukes &lt;a&gt; til?</div>
-  <div>Hva er en nettleser?</div>
-</div>
-
-<div>
-  <div><span aria-hidden="true">1</span><h2>Last opp notatet</h2><p>PDF, DOCX eller TXT, opptil 5 MB.</p></div>
-  <div><span aria-hidden="true">2</span><h2>Ta quizen</h2><p>Ett spørsmål om gangen, med svaralternativene under kortet.</p></div>
-  <div><span aria-hidden="true">3</span><h2>Øv på feilene</h2><p>Svar du bommet på, kommer tilbake til de er lært.</p></div>
-</div>
-
-<h2>Logg inn</h2>
-{% if testmodus %}
-<section aria-labelledby="testbruker-overskrift" class="mb-4 rounded-lg border border-border-subtle bg-surface p-4">
-  <h3 id="testbruker-overskrift" class="font-semibold">Testbruker</h3>
-  <dl>
-    <div><dt class="inline">E-post:</dt> <dd class="inline">{{ testbruker_epost }}</dd></div>
-    <div><dt class="inline">Passord:</dt> <dd class="inline">{{ testbruker_passord }}</dd></div>
-  </dl>
+<section aria-labelledby="logg-inn-tittel" class="mb-8 rounded-lg border border-border-control bg-surface p-5 shadow-md">
+  <h2 id="logg-inn-tittel" class="mb-4 text-xl font-semibold">Logg inn</h2>
+  {% if testmodus %}
+  <section aria-labelledby="testbruker-overskrift" class="mb-4 rounded-lg border border-border-subtle bg-surface-muted p-4">
+    <h3 id="testbruker-overskrift" class="font-semibold">Testbruker</h3>
+    <dl>
+      <div><dt class="inline">E-post:</dt> <dd class="inline">{{ testbruker_epost }}</dd></div>
+      <div><dt class="inline">Passord:</dt> <dd class="inline">{{ testbruker_passord }}</dd></div>
+    </dl>
+  </section>
+  {% endif %}
+  {% if form.errors %}
+  <div id="feil-innlogging" role="alert" tabindex="-1" autofocus class="mb-4 rounded-md border border-error p-3 font-semibold text-error">
+    <p>{{ form.feilmelding }}</p>
+  </div>
+  {% endif %}
+  <form method="post" action="{% url 'kontoer:logg_inn' %}">
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <div class="mb-4">
+      <label for="epost" class="mb-1 block font-semibold">E-post</label>
+      <input id="epost" type="email" name="{{ form.username.html_name }}" autocomplete="email" required maxlength="254"
+             value="{{ form.username.value|default_if_none:'' }}"
+             class="w-full rounded-md border border-border-control bg-surface px-3 py-2 min-h-11"
+             {% if form.errors %}aria-invalid="true" aria-describedby="feil-innlogging"{% endif %}>
+    </div>
+    <div class="mb-4">
+      <label for="passord" class="mb-1 block font-semibold">Passord</label>
+      <input id="passord" type="password" name="{{ form.password.html_name }}" autocomplete="current-password" required
+             class="w-full rounded-md border border-border-control bg-surface px-3 py-2 min-h-11"
+             {% if form.errors %}aria-invalid="true" aria-describedby="feil-innlogging"{% endif %}>
+    </div>
+    <button type="submit" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover">Logg inn</button>
+  </form>
+  <p class="mt-4 text-sm">Har du ikke konto? <a href="{% url 'kontoer:registrer' %}" class="underline">Registrer deg</a></p>
 </section>
-{% endif %}
-{% if form.errors %}
-<div id="feil-innlogging" role="alert" tabindex="-1" autofocus>
-  <p>{{ form.feilmelding }}</p>
+
+<h1 class="mb-3 text-2xl font-semibold">Øv på forelesningene dine</h1>
+<p class="mb-6">Last opp et notat, få en quiz laget av KI, og øv på det du svarer feil. Det tar et par minutter.</p>
+
+<div class="mb-8 grid gap-3 md:grid-cols-3" aria-hidden="true">
+  <div class="rounded-lg border border-border-subtle bg-surface p-4 shadow-md">Hva er HTML?</div>
+  <div class="rounded-lg border border-border-subtle bg-surface p-4 shadow-md">Hva brukes &lt;a&gt; til?</div>
+  <div class="rounded-lg border border-border-subtle bg-surface p-4 shadow-md">Hva er en nettleser?</div>
 </div>
-{% endif %}
-<form method="post" action="{% url 'kontoer:logg_inn' %}">
-  {% csrf_token %}
-  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-  <div>
-    <label for="epost">E-post</label>
-    <input id="epost" type="email" name="{{ form.username.html_name }}" autocomplete="email" required maxlength="254"
-           value="{{ form.username.value|default_if_none:'' }}"
-           {% if form.errors %}aria-invalid="true" aria-describedby="feil-innlogging"{% endif %}>
-  </div>
-  <div>
-    <label for="passord">Passord</label>
-    <input id="passord" type="password" name="{{ form.password.html_name }}" autocomplete="current-password" required
-           {% if form.errors %}aria-invalid="true" aria-describedby="feil-innlogging"{% endif %}>
-  </div>
-  <button type="submit">Logg inn</button>
-</form>
-<p>Har du ikke konto? <a href="{% url 'kontoer:registrer' %}">Registrer deg</a></p>
-<p><a href="{% url 'kontoer:personvern' %}">Personvernerklæring</a></p>
+
+<div class="grid gap-3 md:grid-cols-3">
+  <div class="rounded-lg border border-border-subtle bg-surface p-4"><span aria-hidden="true" class="font-bold text-accent-strong">1</span><h2 class="text-lg font-semibold">Last opp notatet</h2><p class="text-sm">PDF, DOCX eller TXT, opptil 5 MB.</p></div>
+  <div class="rounded-lg border border-border-subtle bg-surface p-4"><span aria-hidden="true" class="font-bold text-accent-strong">2</span><h2 class="text-lg font-semibold">Ta quizen</h2><p class="text-sm">Ett spørsmål om gangen, med svaralternativene under kortet.</p></div>
+  <div class="rounded-lg border border-border-subtle bg-surface p-4"><span aria-hidden="true" class="font-bold text-accent-strong">3</span><h2 class="text-lg font-semibold">Øv på feilene</h2><p class="text-sm">Svar du bommet på, kommer tilbake til de er lært.</p></div>
+</div>
+
+<p class="mt-6 text-sm"><a href="{% url 'kontoer:personvern' %}" class="underline">Personvernerklæring</a></p>
 {% endblock %}
