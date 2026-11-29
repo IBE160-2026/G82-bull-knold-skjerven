@@ -13,6 +13,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 | ID | Type | Skjermbilde | Kort beskrivelse | Alvorlighet | Status |
 |---|---|---|---|---|---|
 | MAR-01 | forbedring | S1 | Innloggingsskjemaet ligger nederst på siden og er vanskelig å finne | alvorlig | åpen (PR #18 venter på merge) |
+| MAR-02 | feil | S1 | På `main` har feltene for e-post og passord ingen ramme eller bakgrunn, så de er nesten usynlige | alvorlig | åpen (rettes med PR #18) |
 
 ## Funn
 
@@ -32,3 +33,19 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Forslag:** Flytt skjemaet øverst, med tydeligere felt og knapp. Det er gjort i PR #18 (`fix-logg-inn-synlig`), som ikke er merget ennå.
 - **Skjermbilde eller lenke:** https://github.com/IBE160-2026/G82-bull-knold-skjerven/pull/18
 - **Status:** åpen (PR #18 venter på merge)
+
+### MAR-02: felter for e-post og passord er nesten usynlige på main
+
+- **Type:** feil
+- **Skjermbilde:** S1
+- **Alvorlighet:** alvorlig
+- **Dato og enhet:** 29.11.2026, PC med Windows, testmodus
+- **Steg for å gjenskape:**
+  1. Bytt til `main` og start serveren.
+  2. Åpne `/logg-inn/`.
+  3. Se etter feltene for e-post og passord.
+- **Forventet:** Feltene har en tydelig ramme, slik at man ser hvor man skal skrive.
+- **Faktisk:** Feltene har ingen ramme eller bakgrunn. Etiketten «E-post» og «Passord» står over tomt rom, og det er vanskelig å se hvor man skal skrive.
+- **Forslag:** Gi feltene og knappen egne klasser, slik PR #18 gjør.
+- **Skjermbilde eller lenke:** https://github.com/IBE160-2026/G82-bull-knold-skjerven/pull/18
+- **Status:** åpen (rettes med PR #18)
