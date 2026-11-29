@@ -6,28 +6,160 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAG-01`, `MAG-02` …
 
 | Dato | Hva ble testet | Enhet, OS og nettleser | Modus (testmodus / ekte modell) |
 |---|---|---|---|
-| | | | |
+| 29.11.2026 | Innlogging, emne, opplasting, quiz, Se over og lever, «Øv på feil». Testet uten å se på funnene til Christian og Martin | PC, Windows 11, nettleser ikke notert | testmodus |
+
+**Merknad om utseende:** funnene under er de tydeligste, ikke en fullstendig liste. Feil i utseendet (kontrast, avstander, hierarki og lesbarhet) bør vi heller finne og rette systematisk med en automatisk løkke i Claude Code, der agenten går gjennom skjermbildene, finner feilene, retter dem og sjekker på nytt.
 
 ## Oversikt
 
+Funnene er gruppert: først utseende, så funksjonalitet.
+
 | ID | Type | Skjermbilde | Kort beskrivelse | Alvorlighet | Status |
 |---|---|---|---|---|---|
-| | | | | | |
+| **Utseende** | | | | | |
+| MAG-01 | feil | S1 | Det er ikke tydelig hva som er knapper og tekstfelt på innloggingssiden | alvorlig | åpen |
+| MAG-02 | forbedring | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese; mangler en boks bak | mindre | åpen |
+| MAG-03 | forbedring | S4 | «Gi nytt navn» trekker blikket mest; bør være «Rediger» ved siden av «Slett emne», like tydelig | mindre | åpen |
+| MAG-04 | forbedring | S5/S6 | Filfeltet viser «Choose File» og «No file chosen» på engelsk | mindre | åpen |
+| **Funksjonalitet** | | | | | |
+| MAG-05 | feil | S5/S6 | «Velg en fil først» blir stående etter at en fil er valgt | mindre | åpen |
+| MAG-06 | forbedring | S4, S7 | Notatet får filendelsen i navnet («….pdf»), og navnet kan ikke endres | mindre | åpen |
+| MAG-07 | forbedring | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem, så man går gjennom resten for å komme tilbake | alvorlig | åpen |
+| MAG-08 | forbedring | S4, S12 | Man bør kunne øve på feilbanken for hele emnet, ikke bare per notat | mindre | åpen (må avgjøres i gruppa, se også CHR-06) |
+| MAG-09 | feil | S12 | Etter 2 av 3 riktige står «Øv på feil (1)», men neste økt har alle tre spørsmålene | alvorlig | åpen (må gjenskapes) |
 
 ## Funn
 
-<!-- Kopier blokken under for hvert nye funn, og fyll ut. -->
+### Utseende
 
-### MAG-01: kort tittel
+### MAG-01: Det er ikke tydelig hva som er knapper og tekstfelt på innloggingssiden
 
-- **Type:** feil / forbedring / observasjon / UU
-- **Skjermbilde:** S…
-- **Alvorlighet:** kritisk / alvorlig / mindre / kosmetisk
-- **Dato og enhet:**
+- **Type:** feil
+- **Skjermbilde:** S1
+- **Alvorlighet:** alvorlig
+- **Dato og enhet:** 29.11.2026, PC med Windows 11
 - **Steg for å gjenskape:**
-  1.
-- **Forventet:**
-- **Faktisk:**
-- **Forslag:**
+  1. Logg ut og åpne `/logg-inn/`.
+- **Forventet:** Tekstfeltene for e-post og passord og knappen «Logg inn» ser ut som felt og knapp.
+- **Faktisk:** Det er ikke tydelig hva som er knapper og hva som er tekstfelt.
+- **Forslag:** Synlig ramme og bakgrunn på feltene, og knappen i samme stil som resten av appen. Funnet ble gjort uavhengig av MAR-01 og MAR-02, men PR #18 kan rette det. Sjekk etter merge.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen / rettet (commit) / avvist (begrunnelse) / åpent punkt (begrunnelse)
+- **Status:** åpen
+
+### MAG-02: Tekst rett på den stripete bakgrunnen er vanskelig å lese
+
+- **Type:** forbedring
+- **Skjermbilde:** alle sider med kartbakgrunnen
+- **Alvorlighet:** mindre
+- **Dato og enhet:** 29.11.2026, PC med Windows 11
+- **Steg for å gjenskape:**
+  1. Åpne en side der tekst står rett på bakgrunnen, ikke i et kort.
+- **Forventet:** Teksten er lett å lese.
+- **Faktisk:** Mye tekst har ingen boks bak seg, og stripene i bakgrunnen gjør den vanskeligere å lese.
+- **Forslag:** En halvgjennomsiktig boks bak teksten, for eksempel grå med 50 % gjennomsiktighet, eller kort som på resten av siden.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen
+
+### MAG-03: «Gi nytt navn» trekker blikket på emnesiden
+
+- **Type:** forbedring
+- **Skjermbilde:** S4
+- **Alvorlighet:** mindre
+- **Dato og enhet:** 29.11.2026, PC med Windows 11
+- **Steg for å gjenskape:**
+  1. Åpne et emne.
+- **Forventet:** Det viktigste på siden (notatene og «Last opp notat») trekker blikket først.
+- **Faktisk:** Blikket trekkes mot «Gi nytt navn».
+- **Forslag:** Bytt til en knapp «Rediger» ved siden av «Slett emne», med samme visuelle vekt. Ligner CHR-05.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen
+
+### MAG-04: Filfeltet er på engelsk
+
+- **Type:** forbedring
+- **Skjermbilde:** S5/S6 (last opp notat)
+- **Alvorlighet:** mindre
+- **Dato og enhet:** 29.11.2026, PC med Windows 11
+- **Steg for å gjenskape:**
+  1. Åpne et emne og trykk «Last opp notat».
+- **Forventet:** Norsk tekst, for eksempel «Velg fil» og «Ingen fil valgt».
+- **Faktisk:** «Choose File» og «No file chosen». Det er nettleserens standardtekst for filfeltet, og den følger nettleserens språk, ikke `lang="nb"`.
+- **Forslag:** Skjul det innebygde feltet visuelt og bruk en egen `<label>` som knapp med «Velg fil», og vis filnavnet eller «Ingen fil valgt» ved siden av. Feltet må fortsatt kunne nås med tastatur og skjermleser.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen
+
+### Funksjonalitet
+
+### MAG-05: «Velg en fil først» blir stående etter at en fil er valgt
+
+- **Type:** feil
+- **Skjermbilde:** S5/S6 (last opp notat)
+- **Alvorlighet:** mindre
+- **Dato og enhet:** 29.11.2026, PC med Windows 11
+- **Steg for å gjenskape:**
+  1. Trykk «Last opp» uten å velge fil. Feilmeldingen «Velg en fil først.» vises.
+  2. Velg en fil.
+- **Forventet:** Feilmeldingen forsvinner når en fil er valgt.
+- **Faktisk:** Feilmeldingen blir stående.
+- **Forslag:** Fjern meldingen (og `aria-invalid`) i `opplasting.js` når filfeltet endres. Uten JavaScript forsvinner den ved neste innsending.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen
+
+### MAG-06: Notatet får filendelsen i navnet, og navnet kan ikke endres
+
+- **Type:** forbedring
+- **Skjermbilde:** S4, S7
+- **Alvorlighet:** mindre
+- **Dato og enhet:** 29.11.2026, PC med Windows 11
+- **Steg for å gjenskape:**
+  1. Last opp en PDF.
+- **Forventet:** Notatet heter det samme som filen, uten endelsen, og navnet kan endres.
+- **Faktisk:** Notatet heter for eksempel «html-struktur-og-semantikk.pdf» (originalnavnet), og det finnes ingen måte å endre navnet på.
+- **Forslag:** Vis navnet uten endelse som standard, og legg til «Gi nytt navn» eller «Rediger» for notatet, som for emnet. Originalnavnet kan lagres som før.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen
+
+### MAG-07: Ubesvarte spørsmål kan ikke nås direkte fra meldingen
+
+- **Type:** forbedring
+- **Skjermbilde:** S10 (Se over og lever)
+- **Alvorlighet:** alvorlig
+- **Dato og enhet:** 29.11.2026, PC med Windows 11
+- **Steg for å gjenskape:**
+  1. Svar på alle spørsmålene i en quiz unntatt for eksempel spørsmål 3.
+  2. Gå til «Se over og lever».
+- **Forventet:** Man kan gå rett til spørsmål 3, svare og levere, uten å gå gjennom 4–10 på nytt.
+- **Faktisk:** Meldingen sier for eksempel «Du har ikke svart på spørsmål 6, 7, 8, 9 og 10. Du kan levere når alle spørsmålene er besvart.», og numrene er ikke lenker. Lista over på siden («Spørsmål 3 – ikke besvart») har lenker, men den oppfattes ikke som en vei tilbake. Etter svaret på spørsmål 3 går «Neste» til spørsmål 4, ikke tilbake til S10.
+- **Forslag:** Gjør numrene i meldingen til lenker. Når man kommer fra S10, bør «Neste» eller en egen knapp gå tilbake til S10, eller til neste ubesvarte spørsmål. Skill de ubesvarte tydeligere ut i lista.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen
+
+### MAG-08: Øve på feilbanken for hele emnet
+
+- **Type:** forbedring
+- **Skjermbilde:** S4, S12
+- **Alvorlighet:** mindre
+- **Dato og enhet:** 29.11.2026, PC med Windows 11
+- **Steg for å gjenskape:**
+  1. Ha feil i flere notater i samme emne.
+- **Forventet:** Man kan øve på alle feilene i emnet i én økt.
+- **Faktisk:** «Øv på feil» finnes bare per notat (S7 og S11).
+- **Forslag:** En knapp «Øv på feil (N)» på emnesiden. Dette endrer AD-6 (`Okt.notat` er alltid satt) og AD-16, så det må avgjøres i gruppa. Henger sammen med CHR-06, som spør om det motsatte (per quiz).
+- **Skjermbilde eller lenke:**
+- **Status:** åpen (må avgjøres i gruppa)
+
+### MAG-09: «Øv på feil (1)», men neste økt har alle tre spørsmålene
+
+- **Type:** feil
+- **Skjermbilde:** S12
+- **Alvorlighet:** alvorlig
+- **Dato og enhet:** 29.11.2026, PC med Windows 11
+- **Steg for å gjenskape:**
+  1. Ha 3 spørsmål i feilbanken for et notat, og start «Øv på feil».
+  2. Svar riktig på 2 av 3 og lever.
+  3. Resultatet viser «Øv på feil (1)». Trykk på den.
+- **Forventet:** Den nye økten har bare det ene spørsmålet som er igjen i feilbanken.
+- **Faktisk:** Den nye økten har alle tre spørsmålene.
+- **Forslag:** Gjenskap med testbrukeren. Telleren og innholdet i økten skal komme fra de samme åpne radene (`apne_rader`), så sjekk om en påbegynt øvingsøkt ble fortsatt i stedet for at en ny ble laget, eller om knappen viser feil tall.
+- **Skjermbilde eller lenke:**
+- **Status:** åpen (må gjenskapes)
