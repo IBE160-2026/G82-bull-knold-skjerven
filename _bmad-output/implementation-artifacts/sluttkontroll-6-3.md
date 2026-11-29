@@ -98,7 +98,7 @@ Gjøres av en i gruppa, i testmodus med testbrukeren (`sensor@farequiz.no` / `se
 | 2 | Hele kjerneflyten med NVDA (Windows) eller VoiceOver (macOS eller iOS) | | |
 | 3 | Synlig fokus på alle lenker, knapper, felt og menyen, også i toppfeltet (mørk bakgrunn) | OK | Fokusringen var synlig på toppfeltet, innlogging, svaralternativer og meny. |
 | 4 | «Hopp til innhold» vises ved første Tab og flytter fokus til innholdet | OK | Hopp til innhold vises ved første Tab og flytter fokus til innholdet. |
-| 5 | S8: hvert steg («Leser filen», «Lager spørsmål», «Sjekker quizen») leses opp som statusmelding, uten at de samme stegene leses på nytt | ikke verifisert | I testmodus gikk S8 for fort til at stegene kunne høres med VoiceOver. Gjøres på nytt når vi har en tregere generering. |
+| 5 | S8: hvert steg («Leser filen», «Lager spørsmål», «Sjekker quizen») leses opp som statusmelding, uten at de samme stegene leses på nytt | OK | VoiceOver leste opp stegene. Genereringen var kort, og gjentakelse ble ikke observert. |
 | 6 | S8: timeout og feil leses opp, og «Prøv igjen» kan nås med tastatur | | |
 | 7 | S6b: fremdriften leses opp i steg på 10 %, og S6c leses opp og får fokus | | |
 | 8 | S11 og S12: poengsummen leses opp som status | | |

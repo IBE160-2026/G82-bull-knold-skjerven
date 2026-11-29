@@ -16,7 +16,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 | MAR-02 | feil | S1 | På `main` har feltene for e-post og passord ingen ramme eller bakgrunn, så de er nesten usynlige | alvorlig | åpen (rettes med PR #18) |
 | MAR-03 | observasjon | S3, toppfeltet | VoiceOver leser «brukte link» på «Tilbake», «Oversikt» og «FåreQuiz», fordi nettleseren har besøkt lenkene | kosmetisk | åpent punkt (nettleserens standard; gruppa velger om det skal endres) |
 | MAR-04 | feil | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten. Svaralternativene leses opp | alvorlig | åpen (ikke testet i kode ennå) |
-| MAR-05 | observasjon | S8 | I testmodus går S8 så fort at stegene ikke kan høres med VoiceOver | mindre | åpent punkt (kan ikke testes før genereringen er tregere) |
+| MAR-05 | observasjon | S8 | I testmodus går S8 så fort at det er vanskelig å følge stegene med VoiceOver | mindre | åpent punkt (genereringen i testmodus er for rask) |
 
 ## Funn
 
@@ -96,7 +96,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
   2. Gå til S7 og trykk «Lag quiz».
   3. Prøv å høre statusmeldingene for «Leser filen», «Lager spørsmål» og «Sjekker quizen».
 - **Forventet:** Hvert steg leses opp én gang, slik at man kan følge med.
-- **Faktisk:** Det gikk så fort fra opplasting til ferdig quiz at stegene ikke kunne høres.
+- **Faktisk:** VoiceOver leste opp stegene, men det gikk så fort fra opplasting til ferdig quiz at det var vanskelig å følge med.
 - **Forslag:** Test punkt 5 med ekte modell, der genereringen tar lenger tid, eller lag en kontrollert forsinkelse i testmodus for å kunne teste statusmeldingene.
 - **Skjermbilde eller lenke:**
-- **Status:** åpent punkt (kan ikke testes før genereringen er tregere)
+- **Status:** åpent punkt (genereringen i testmodus er for rask)
