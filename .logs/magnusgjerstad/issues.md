@@ -70,3 +70,4 @@
 - [ ] 2026-11-29 [manuell-test-magnus](984-2026-11-29-17-17-20-manuell-test-magnus.md) — MAG-12: ny regel for dekningsgraden avgjøres i gruppemøtet 29.11 kveld (endrer FR-24, FR-25 og AD-4)
 - [ ] 2026-11-29 [designlokke-og-pr-18](976-2026-11-29-19-36-27-designlokke-og-pr-18.md) — gruppa avgjør fremgangsmåten for designløkka (middelvei: Claude vurderer selv innenfor faste UU- og kontrastrammer, DESIGN.md/EXPERIENCE.md oppdateres etterpå) og sorterer funnene i løkke / bmad-build / gruppebeslutning
 - [ ] 2026-11-29 [designlokke-og-pr-18](976-2026-11-29-19-36-27-designlokke-og-pr-18.md) — sjekk MAG-01, MAR-01 og MAR-02 i nettleseren etter PR #18 og sett status «rettet» (744667a) i feedbackfilene
+- [ ] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — møtet avgjør D2 (Øv på feil per emne/notat/quiz), D4 (flyten S10–S12), D5 (nytt navn på notat) og D6 (små avklaringer) i test_feedback_samlet.md
