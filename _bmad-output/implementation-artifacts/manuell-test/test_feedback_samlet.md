@@ -201,6 +201,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | SAM-06 | S4 | Sauen mangler i flisen for emnets dekningsgrad | forbedring | kosmetisk | rettet i `67dceee`, må sjekkes i nettleser |
 | SAM-07 | toppfeltet | «Logg ut» skal se ut som «Tilbake» og «Meny» | forbedring | kosmetisk | rettet i `115bc7f`, må sjekkes i nettleser |
 | SAM-08 | S4 | «Notater og quizer» skal stå over «Øv på feil» | forbedring | kosmetisk | rettet i `890c74a`, må sjekkes i nettleser |
+| SAM-09 | S3 | «Vis N påbegynte til» bør være en hvit boks | forbedring | kosmetisk | rettet i `a089578`, må sjekkes i nettleser |
 
 ## Sammenslåtte og nye funn
 
@@ -324,3 +325,13 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 - **Faktisk:** Etter story 7.2 sto seksjonen «Øv på feil» for hele emnet over «Notater og quizer».
 - **Retting:** Rekkefølgen på S4 er nå: tallflisene, «Notater og quizer» (med «Last opp notat» og notatkortene), «Øv på feil», og nederst «Slett emne» og «Endre emnenavn».
 - **Status:** rettet i `890c74a`, må sjekkes i nettleser
+
+### SAM-09: «Vis N påbegynte til» som hvit boks
+
+- **Type:** forbedring (utseende)
+- **Skjermbilde:** S3
+- **Alvorlighet:** kosmetisk
+- **Dato:** 30.11.2026, Christian, testmodus
+- **Faktisk:** Knappen som åpner resten av «Fortsett der du slapp» (CHR-01), var bare fet tekst.
+- **Retting:** Den er en hvit boks med ramme, som «Last opp» og «Forrige». Full bredde på mobil.
+- **Status:** rettet i `a089578`, må sjekkes i nettleser
