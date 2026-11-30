@@ -26,7 +26,7 @@ Funnene er delt i tre: utseende, informasjonsvisning og funksjonalitet. Utseende
 |---|---|---|---|---|---|
 | **Utseende** | | | | | |
 | MAG-01 | feil | S1 | Det er ikke tydelig hva som er knapper og tekstfelt på innloggingssiden | alvorlig | åpen |
-| MAG-02 | forbedring | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese; mangler en boks bak | mindre | rettet (`89aeef7`) |
+| MAG-02 | forbedring | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese; mangler en boks bak | mindre | avvist (Christian 30.11) |
 | MAG-03 | forbedring | S4 | «Gi nytt navn» trekker blikket mest; bør være «Rediger» ved siden av «Slett emne», like tydelig | mindre | rettet (`36360cd`) |
 | MAG-04 | forbedring | S5/S6 | Filfeltet viser «Choose File» og «No file chosen» på engelsk | mindre | rettet (`e5fc0b2`) |
 | MAG-10 | forbedring | S8 | Ventesiden er stygg og gir ikke inntrykk av at noe laster | alvorlig | rettet (`617761e`) |
@@ -70,7 +70,7 @@ Rettes med den automatiske løkka. Funnene her er eksempler, og det finnes mange
 - **Faktisk:** Mye tekst har ingen boks bak seg, og stripene i bakgrunnen gjør den vanskeligere å lese.
 - **Forslag:** En halvgjennomsiktig boks bak teksten, for eksempel grå med 50 % gjennomsiktighet, eller kort som på resten av siden.
 - **Skjermbilde eller lenke:**
-- **Status:** rettet (`89aeef7`): et halvgjennomsiktig lyst felt (85 %) bak innholdskolonnen, så tekst rett på bakgrunnen har rolig bakgrunn. Kartet synes på sidene
+- **Status:** avvist 30.11 (Christian): et halvgjennomsiktig felt bak innholdet ble prøvd i `89aeef7`, men gruppa vil beholde bakgrunnen slik den var, så det ble fjernet i `cdb9aea`. Kort og bokser rundt tekst brukes i stedet der det trengs (for eksempel SAM-10)
 
 ### MAG-03: «Gi nytt navn» trekker blikket på emnesiden
 

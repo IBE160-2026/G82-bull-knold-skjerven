@@ -190,7 +190,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [CHR-03](test_feedback_christian.md) | S12 | Tre tydelige valg når «Øv på feil» er ferdig | forbedring | mindre | rettet: B i `02d9129`, C i `f028d1e` (story 7.2) |
 | [CHR-06](test_feedback_christian.md) | S7, S12 | Skal «Øv på feil» samle alle feilene i notatet, eller være per quiz? | observasjon | mindre | avvist i D2: øving per notat og per emne, ikke per quiz |
 | **Globalt: Toppfelt, meny, bakgrunn og fremdrift** | | | | | |
-| [MAG-02](test_feedback_magnus.md) | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese | forbedring | mindre | rettet i `89aeef7`: halvgjennomsiktig lyst felt bak innholdskolonnen. Feilfargen er endret i `44c560e` (D6.3) |
+| [MAG-02](test_feedback_magnus.md) | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese | forbedring | mindre | avvist 30.11 (Christian): feltet bak innholdet ble fjernet igjen i `cdb9aea`, fordi gruppa vil beholde bakgrunnen slik den var. Feilfargen er endret i `44c560e` (D6.3) |
 | [MAR-09](test_feedback_martin.md), [MAR-10](test_feedback_martin.md) | S16, S12, toppfeltet | Menyen og «Tilbake» kuttes ved 320 px og ved 200 % zoom. Se sammenslåtte funn | UU | alvorlig | rettet i `a04bed1`: sjekket med skjermbilder og nettlesertest ved 320 px og 640 px (200 %) |
 | [MAR-03](test_feedback_martin.md) | S3, toppfeltet | VoiceOver leser «brukte link» på besøkte lenker | observasjon | kosmetisk | avvist (nettleserens standard, D6) |
 | SAM-01 | S3, S4, S6b, S7, S8, S9 | Det er ikke konsistent når sauen vises i fremdriftsstolpene | forbedring | mindre | rettet i `0f59a92`: sauen er med på alle stolper, også på S8 (`617761e`) |
@@ -202,6 +202,8 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | SAM-07 | toppfeltet | «Logg ut» skal se ut som «Tilbake» og «Meny» | forbedring | kosmetisk | rettet i `115bc7f`, må sjekkes i nettleser |
 | SAM-08 | S4 | «Notater og quizer» skal stå over «Øv på feil» | forbedring | kosmetisk | rettet i `890c74a`, må sjekkes i nettleser |
 | SAM-09 | S3 | «Vis N påbegynte til» bør være en hvit boks | forbedring | kosmetisk | rettet i `a089578`, må sjekkes i nettleser |
+| SAM-10 | S3 | «Fortsett der du slapp» som én boks, med «Vis N påbegynte til» i samme boks og like stor som «Fortsett quizen» | forbedring | kosmetisk | rettet i `cdb9aea`, må sjekkes i nettleser |
+| SAM-11 | alle | En strek under overskriftene og under emnenavnene på S3 | forbedring | kosmetisk | rettet i `cdb9aea`, må sjekkes i nettleser |
 
 ## Sammenslåtte og nye funn
 
@@ -335,3 +337,22 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 - **Faktisk:** Knappen som åpner resten av «Fortsett der du slapp» (CHR-01), var bare fet tekst.
 - **Retting:** Den er en hvit boks med ramme, som «Last opp» og «Forrige». Full bredde på mobil.
 - **Status:** rettet i `a089578`, må sjekkes i nettleser
+
+### SAM-10: «Fortsett der du slapp» som én boks
+
+- **Type:** forbedring (utseende)
+- **Skjermbilde:** S3
+- **Alvorlighet:** kosmetisk
+- **Dato:** 30.11.2026, Christian, testmodus
+- **Faktisk:** Hvert påbegynte forsøk var et eget kort, og «Vis N påbegynte til» sto under kortet.
+- **Retting:** Hele seksjonen er én boks. Det siste forsøket står øverst, og under en strek står «Vis N påbegynte til». De andre forsøkene vises i samme boks, med en strek mellom hver. «Fortsett quizen» og «Vis N påbegynte til» er like store (224 × 44 px).
+- **Status:** rettet i `cdb9aea`, må sjekkes i nettleser
+
+### SAM-11: Strek under overskriftene
+
+- **Type:** forbedring (utseende)
+- **Skjermbilde:** alle sider, og emnekortene på S3
+- **Alvorlighet:** kosmetisk
+- **Dato:** 30.11.2026, Christian, testmodus
+- **Retting:** En strek på 2 px i latte (`accent`) under `h1` og `h2` i innholdet, og under emnenavnene på S3. Ikke under «Spørsmål N av M» på S9 eller skjulte overskrifter. Streken er pynt og har ikke kontrastkrav.
+- **Status:** rettet i `cdb9aea`, må sjekkes i nettleser
