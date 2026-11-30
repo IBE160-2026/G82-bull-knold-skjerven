@@ -197,6 +197,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | SAM-02 | S9 | «Se over og lever» trengs ikke på hvert spørsmål. Den bør erstatte «Neste» på siste spørsmål | forbedring | mindre | rettet i `4a9e136`, må sjekkes i nettleser |
 | SAM-03 | S11, S12 | Valgene etter resultatet bør være brune bokser ved siden av hverandre | forbedring | kosmetisk | rettet i `80c60c2`, må sjekkes i nettleser |
 | SAM-04 | S4, S7 | «Slett emne» som rød boks over «Gi nytt navn», og «Gi nytt navn» omdøpt til «Endre emnenavn» som boks | forbedring | kosmetisk | rettet i `0e029e1`, må sjekkes i nettleser |
+| SAM-05 | S5/S6 | «Last opp» hvit og over meldingen om KI-tjenesten | forbedring | kosmetisk | rettet i `84ab622`, må sjekkes i nettleser |
 
 ## Sammenslåtte og nye funn
 
@@ -279,3 +280,13 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 - **Forslag:** «Slett emne» som rød boks over «Gi nytt navn», og «Gi nytt navn» kalt «Endre emnenavn», som en boks på samme måte.
 - **Retting:** «Slett emne» er en rød boks (`bg-error`), og under den står «Endre emnenavn» som brun boks. Den er fortsatt en `<details>` som åpner skjemaet uten JavaScript. For at emne og notat skal ha samme mønster og samme type ord (D5), heter knappen på S7 «Endre notatnavn», med samme brune boks. Dette erstatter ordvalget «Gi nytt navn» fra MAG-03.
 - **Status:** rettet i `0e029e1`, må sjekkes i nettleser
+
+### SAM-05: «Last opp» hvit og over meldingen om KI-tjenesten
+
+- **Type:** forbedring (utseende)
+- **Skjermbilde:** S5/S6
+- **Alvorlighet:** kosmetisk
+- **Dato:** 30.11.2026, Christian, testmodus
+- **Faktisk:** Etter MAG-04 var både «Velg fil» og «Last opp» brune, og meldingen om at innholdet sendes til en ekstern KI-tjeneste sto mellom dem.
+- **Retting:** «Last opp» er en hvit knapp (som «Forrige») rett under filvalget, med statusen og fremdriften under. Meldingen om KI-tjenesten (FR-8) står nederst i skjemaet.
+- **Status:** rettet i `84ab622`, må sjekkes i nettleser
