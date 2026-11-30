@@ -150,7 +150,7 @@ class HverFeilkodeTest(FeilTestCase):
         jobb = opprett_jobb(self.notat, "middels", 10)
         html = self.client.get(f"/jobber/{jobb.pk}/").content.decode()
         self.assertIn(
-            f'<div id="fremdrift" aria-live="polite" class="mb-4" '
+            f'<div id="fremdrift" aria-live="polite" '
             f'data-feil-server="{feilmeldinger.INGEN_SERVERKONTAKT}">',
             html,
         )

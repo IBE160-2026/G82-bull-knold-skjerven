@@ -6,6 +6,7 @@
   byttes også #handlinger, med «Prøv igjen» (et vanlig skjema). #handlinger
   ligger utenfor aria-live-regionen. Bare genereringskjeden krever JavaScript.
   fremdrift.js viser data-feil-server i #fremdrift når spørringen feiler.
+  #fremdrift står i et kort, med reiseruten og fåret over stegene (MAG-10).
 {% endcomment %}
 
 {% block title %}Lager quiz – {{ jobb.notat.navn }}{% endblock %}
@@ -17,8 +18,10 @@
 {% block innhold %}
 <h1 class="mb-4 text-2xl font-semibold">Lager quiz</h1>
 
-<div id="fremdrift" aria-live="polite" class="mb-4" data-feil-server="{{ ingen_serverkontakt }}">
+<div class="mb-4 rounded-lg border border-border-subtle bg-surface p-4 shadow-md">
+<div id="fremdrift" aria-live="polite" data-feil-server="{{ ingen_serverkontakt }}">
 {% include "studier/_steg.html" %}
+</div>
 </div>
 {% include "studier/_fremdrift.html" with endret=False %}
 

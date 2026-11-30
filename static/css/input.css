@@ -95,6 +95,18 @@
   transform: translateX(-50%);
   transition: left 300ms ease-out;
 }
+/* S8: fåret svever mens quizen lages (MAG-10). */
+@keyframes faar-svev {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -6px); }
+}
+.reiserute-laster .faar {
+  animation: faar-svev 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reiserute-laster .faar { animation: none; }
+  .reiserute span, .reiserute-faar .faar { transition: none; }
+}
 .reiserute-faar .flagg {
   position: absolute;
   top: -20px;

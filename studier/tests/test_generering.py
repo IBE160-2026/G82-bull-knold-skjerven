@@ -565,9 +565,15 @@ class SiderTest(GenereringTestCase):
         self.assertIn('<div id="fremdrift" aria-live="polite"', html)
         self.assertRegex(html, r"<ol[^>]*>")
         self.assertIn(
-            '<span aria-hidden="true" class="font-bold">…</span><span>Leser filen (pågår)</span>',
+            '<span aria-hidden="true" class="w-5 text-center font-bold">…</span><span>Leser filen (pågår)</span>',
             html,
         )
+        # MAG-10: reiseruten med fåret står i #fremdrift, er skjult for skjermleser og svever mens jobben pågår.
+        start = html.index('<div id="fremdrift"')
+        region = html[start : html.index("<ol", start)]
+        self.assertIn('<div class="reiserute reiserute-faar reiserute-laster" aria-hidden="true">', region)
+        self.assertIn('<span style="width: 15%"></span>', region)
+        self.assertIn('<li class="flex items-center gap-2 font-semibold text-ink">', html)
         self.assertIn("Lager spørsmål (venter)", html)
         self.assertIn("Sjekker quizen (venter)", html)
         self.assertIn(

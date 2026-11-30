@@ -412,6 +412,9 @@ _STEG = (
     (Jobbstatus.SJEKKER, "Sjekker quizen"),
 )
 _IKONER = {"ferdig": "✓", "pågår": "…", "venter": "○"}
+# Hvor langt fåret har kommet på S8 (MAG-10): før start, per steg som pågår, og ferdig.
+# «Lager spørsmål» tar mest tid, så fåret står midt på ruten mens det pågår.
+_PROSENT = {-1: 0, 0: 15, 1: 50, 2: 85, 3: 100}
 # Feilkodene der S8 sier at filen er lagret (spec 2.5, B3).
 _FIL_ER_LAGRET_KODER = (Feilkode.FORMAT, Feilkode.API_FEIL, Feilkode.API_NOKKEL)
 
@@ -428,7 +431,7 @@ def _fremdrift_kontekst(jobb, vent=False):
     for nr, (_, tekst) in enumerate(_STEG):
         tilstand = "ferdig" if nr < naa else "pågår" if nr == naa else "venter"
         steg.append({"tekst": tekst, "tilstand": tilstand, "ikon": _IKONER[tilstand]})
-    kontekst = {"jobb": jobb, "steg": steg, "vent": vent}
+    kontekst = {"jobb": jobb, "steg": steg, "vent": vent, "prosent": _PROSENT[naa]}
     if jobb.status == Jobbstatus.FEILET:
         kontekst["feilmelding"] = feilmeldinger.generering_feilet(jobb.feilkode)
         # Ikke for timeout (teksten sier det selv) eller koder som ber om ny opplasting.

@@ -1,14 +1,17 @@
 {% comment %}
-  Innholdet i den faste aria-live-regionen #fremdrift på S8: stegene, eller
-  feilteksten for jobbens feilkode når jobben har feilet.
+  Innholdet i den faste aria-live-regionen #fremdrift på S8: reiseruten med fåret
+  og stegene, eller feilteksten for jobbens feilkode når jobben har feilet.
+  Reiseruten er aria-hidden, så skjermlesere leser bare stegene (NFR-8). Fåret
+  svever mens jobben pågår, men ikke ved prefers-reduced-motion (MAG-10, SAM-01).
 {% endcomment %}
 {% if jobb.status == "feilet" %}
 <p role="alert" class="mb-2 font-semibold text-error">{{ feilmelding }}</p>
 {% if fil_er_lagret %}<p class="text-sm text-ink-secondary">{{ fil_er_lagret }}</p>{% endif %}
 {% else %}
+{% include "partials/reiserute.html" with prosent=prosent laster=True %}
 <ol class="flex flex-col gap-2">
   {% for s in steg %}
-  <li class="flex items-center gap-2"><span aria-hidden="true" class="font-bold">{{ s.ikon }}</span><span>{{ s.tekst }} ({{ s.tilstand }})</span></li>
+  <li class="flex items-center gap-2{% if s.tilstand == 'ferdig' %} text-success{% elif s.tilstand == 'pågår' %} font-semibold text-ink{% else %} text-ink-secondary{% endif %}"><span aria-hidden="true" class="w-5 text-center font-bold">{{ s.ikon }}</span><span>{{ s.tekst }} ({{ s.tilstand }})</span></li>
   {% endfor %}
 </ol>
 {% endif %}
