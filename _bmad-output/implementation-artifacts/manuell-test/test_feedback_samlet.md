@@ -196,6 +196,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | SAM-01 | S3, S4, S6b, S7, S8, S9 | Det er ikke konsistent når sauen vises i fremdriftsstolpene | forbedring | mindre | åpen |
 | SAM-02 | S9 | «Se over og lever» trengs ikke på hvert spørsmål. Den bør erstatte «Neste» på siste spørsmål | forbedring | mindre | rettet i `4a9e136`, må sjekkes i nettleser |
 | SAM-03 | S11, S12 | Valgene etter resultatet bør være brune bokser ved siden av hverandre | forbedring | kosmetisk | rettet i `80c60c2`, må sjekkes i nettleser |
+| SAM-04 | S4, S7 | «Slett emne» som rød boks over «Gi nytt navn», og «Gi nytt navn» omdøpt til «Endre emnenavn» som boks | forbedring | kosmetisk | rettet i `0e029e1`, må sjekkes i nettleser |
 
 ## Sammenslåtte og nye funn
 
@@ -265,3 +266,14 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 - **Forslag:** Alle valgene som brune bokser ved siden av hverandre.
 - **Retting:** Like brede brune bokser i én rad fra `md`. På mobil står de to og to, fordi fire bokser på én rad ikke får plass ved 360 px. Rekkefølgen fra D4 er beholdt.
 - **Status:** rettet i `80c60c2`, må sjekkes i nettleser
+
+### SAM-04: «Slett emne» og «Endre emnenavn» som bokser
+
+- **Type:** forbedring (utseende)
+- **Skjermbilde:** S4 (og S7 for notatet)
+- **Alvorlighet:** kosmetisk
+- **Dato:** 30.11.2026, Christian, testmodus
+- **Faktisk:** Etter MAG-03/CHR-05 (`36360cd`) sto «Gi nytt navn» og «Slett emne» som små tekstlenker nederst på S4.
+- **Forslag:** «Slett emne» som rød boks over «Gi nytt navn», og «Gi nytt navn» kalt «Endre emnenavn», som en boks på samme måte.
+- **Retting:** «Slett emne» er en rød boks (`bg-error`), og under den står «Endre emnenavn» som brun boks. Den er fortsatt en `<details>` som åpner skjemaet uten JavaScript. For at emne og notat skal ha samme mønster og samme type ord (D5), heter knappen på S7 «Endre notatnavn», med samme brune boks. Dette erstatter ordvalget «Gi nytt navn» fra MAG-03.
+- **Status:** rettet i `0e029e1`, må sjekkes i nettleser
