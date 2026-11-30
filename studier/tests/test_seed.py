@@ -347,7 +347,7 @@ class InnloggingTest(SeedTestCase):
         self.assertIn("Webutvikling", html)
         self.assertRegex(html, r"Dekningsgrad \d+ %")
         self.assertIn("Fortsett der du slapp", html)
-        self.assertIn("spørsmål 4 av 10", html)
+        self.assertIn("spørsmål 5 av 10", html)
 
 
 class S7EtterSeedTest(SeedTestCase):
@@ -369,7 +369,7 @@ class S7EtterSeedTest(SeedTestCase):
         self.assertRegex(nivaer["Middels"], r"^\d+ %$")
         self.assertEqual(nivaer["Vanskelig"], "Ingen quiz")
         self.assertIn("Øv på feil (1)", html)
-        self.assertIn("Påbegynt – spørsmål 4 av 10", html)
+        self.assertIn("Påbegynt – spørsmål 5 av 10", html)
         # Historikken står både som kort og som tabell. Tabellen har én rad per forsøk.
         self.assertEqual(html.count('<th scope="row"'), 2)
 

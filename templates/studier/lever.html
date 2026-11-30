@@ -2,7 +2,8 @@
 {% comment %}
   S10. Lenker til hvert spørsmål og «Lever» i et vanlig POST-skjema (AD-13). Med
   ubesvarte spørsmål er knappen aria-disabled (ikke disabled, så den kan nås med
-  tastatur), og serveren avviser POST uansett.
+  tastatur), og serveren avviser POST uansett. Ubesvarte spørsmål står i en egen
+  ramme med «!», og numrene i meldingen er lenker til dem (D4, MAG-07).
 {% endcomment %}
 
 {% block title %}{% if er_oving %}Øv på feil – {% endif %}Se over og lever – {{ notat.originalnavn }}{% endblock %}
@@ -17,14 +18,18 @@
 
 <ol class="flex flex-col gap-2">
   {% for s in sporsmal_liste %}
-  <li><a href="{{ s.url }}" class="inline-flex min-h-11 items-center font-semibold underline">Spørsmål {{ s.nr }} – {% if s.besvart %}besvart{% else %}ikke besvart{% endif %}</a></li>
+  {% if s.besvart %}
+  <li><a href="{{ s.url }}" class="inline-flex min-h-11 items-center gap-2 font-semibold underline"><span aria-hidden="true">✓</span>Spørsmål {{ s.nr }} – besvart</a></li>
+  {% else %}
+  <li><a href="{{ s.url }}" class="inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-error bg-surface px-3 font-semibold text-error underline"><span aria-hidden="true">!</span>Spørsmål {{ s.nr }} – ikke besvart</a></li>
+  {% endif %}
   {% endfor %}
 </ol>
 
 <form method="post" action="{% url 'studier:lever' okt.pk %}" class="mt-6" novalidate>
   {% csrf_token %}
-  {% if ubesvarte_tekst %}
-  <p id="lever-ubesvarte"{% if som_alert %} role="alert" tabindex="-1" autofocus{% endif %} class="mb-2 font-semibold text-error">{{ ubesvarte_tekst }}</p>
+  {% if ubesvarte %}
+  <p id="lever-ubesvarte"{% if som_alert %} role="alert" tabindex="-1" autofocus{% endif %} class="mb-2 font-semibold text-error">Du har ikke svart på spørsmål {% for u in ubesvarte %}{% if not forloop.first %}{% if forloop.last %} og {% else %}, {% endif %}{% endif %}<a href="{{ u.url }}" class="underline">{{ u.nr }}</a>{% endfor %}.</p>
   <p id="lever-hjelp" class="mb-2 text-sm text-ink-secondary">{{ lever_hjelp }}</p>
   <button type="submit" aria-disabled="true" aria-describedby="lever-ubesvarte lever-hjelp" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface aria-disabled:cursor-not-allowed aria-disabled:opacity-60 md:w-auto">Lever</button>
   {% else %}

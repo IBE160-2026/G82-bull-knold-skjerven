@@ -148,7 +148,7 @@ class OvingResultatTest(OvingResultatTestCase):
         svar = self.client.post(f"/okter/{okt.pk}/lever/")
         self.assertEqual(svar.status_code, 200)
         html = svar.content.decode()
-        self.assertIn(feilmeldinger.ubesvarte_tekst([2, 3]), html)
+        self.assertIn("Du har ikke svart på spørsmål <a href=", html)
         self.assertIn(f'href="/okter/{okt.pk}/sporsmal/2/"', html)
         self.assertIn(f'href="/okter/{okt.pk}/sporsmal/3/"', html)
         okt.refresh_from_db()
@@ -218,6 +218,18 @@ class OvingResultatTest(OvingResultatTestCase):
 
 
 class OvingResultatSideTest(OvingResultatTestCase):
+    def test_knappene_etter_oving_d4(self):
+        """CHR-03/D4: etter øving: «Øv på feil (N)», «Tilbake til notatet» og «Avslutt», ingen «Ta på nytt»."""
+        _, okt = self._levert_oving([0, 0], riktig=False)
+        _, html = self._resultat(okt)
+        self.assertNotIn("Ta på nytt", html)
+        rekkefolge = [
+            html.index("Øv på feil (2)</button>"),
+            html.index(">Tilbake til notatet</a>"),
+            html.index(">Avslutt</a>"),
+        ]
+        self.assertEqual(rekkefolge, sorted(rekkefolge))
+
     def test_tittel_brodsmule_og_ovemodus(self):
         _, okt = self._levert_oving(k=(0,))
         _, html = self._resultat(okt)

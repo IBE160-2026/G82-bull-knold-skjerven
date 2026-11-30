@@ -106,14 +106,15 @@ class StartTest(OktTestCase):
         okt.refresh_from_db()
         self.assertEqual(okt.innhold, innhold)
 
-    def test_alle_besvart_gir_nr_1(self):
+    def test_alle_besvart_gaar_til_s10(self):
+        """D4: er alle besvart, går «Fortsett» til Se over og lever."""
         okt = self._okt()
         for nr in range(1, 6):
             sporsmal, alternativer = self._rad(okt, nr)
             lagre_svar(okt, sporsmal, alternativer[1])
-        self.assertEqual(forste_ubesvarte(okt), 1)
+        self.assertIsNone(forste_ubesvarte(okt))
         svar = self.client.post(f"/quizer/{self.quiz.pk}/start/")
-        self.assertRedirects(svar, self._url(okt, 1))
+        self.assertRedirects(svar, f"/okter/{okt.pk}/lever/")
 
     def test_samtidig_start_gir_den_eksisterende_okten(self):
         forste = self._okt()
@@ -384,8 +385,9 @@ class S9Test(OktTestCase):
         self.assertLess(html.index("Spørsmål 3 av 5</h1>"), html.index("<fieldset"))
         self.assertEqual(html.count('type="radio" name="alternativ"'), 3)
         self.assertIn(
-            '<button type="submit" name="retning" value="lever" class="min-h-11 '
-            'cursor-pointer font-semibold underline">Se over og lever</button>',
+            '<button type="submit" name="retning" value="lever" class="min-h-11 w-full '
+            'rounded-md border border-border-control bg-surface px-4 py-2 font-semibold '
+            'text-ink hover:bg-surface-muted">Se over og lever</button>',
             html,
         )
         # Knappen står i skjemaet, så et valgt svar lagres før S10.
@@ -514,7 +516,8 @@ class S9Test(OktTestCase):
         knapper = re.findall(
             r'<button type="submit" name="retning" value="(\w+)"', skjema
         )
-        self.assertEqual(knapper, ["neste", "lever", "forrige", "neste"])
+        # Skjult Neste først (Enter), så Forrige, Se over og lever og Neste ved siden av hverandre (D4).
+        self.assertEqual(knapper, ["neste", "forrige", "lever", "neste"])
 
     def test_s10_skall_viser_hvert_sporsmal_som_lenke(self):
         sporsmal, alternativer = self._rad(self.okt, 2)
@@ -526,7 +529,8 @@ class S9Test(OktTestCase):
         self.assertIn(">Se over og lever</h1>", html)
         self.assertIn(
             f'href="/okter/{self.okt.pk}/sporsmal/2/" class="inline-flex min-h-11 '
-            'items-center font-semibold underline">Spørsmål 2 – besvart</a>',
+            'items-center gap-2 font-semibold underline"><span aria-hidden="true">✓</span>'
+            "Spørsmål 2 – besvart</a>",
             html,
         )
         for nr in (1, 3, 4, 5):

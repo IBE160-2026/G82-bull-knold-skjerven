@@ -135,13 +135,34 @@ def besvarte(okt):
     return set(okt.svar.values_list("sporsmal_id", flat=True))
 
 
+def forste_ubesvarte_i(innhold, svart):
+    """nr (1-basert) for første spørsmål i `innhold` uten ID i `svart`, eller `None` når alle er besvart.
+
+    Ren funksjon, så lister med mange økter kan bruke den uten én spørring per økt (AD-16).
+    """
+    return next(
+        (nr for nr, rad in enumerate(innhold, start=1) if rad["sporsmal"] not in svart),
+        None,
+    )
+
+
 def forste_ubesvarte(okt):
-    """nr (1-basert) for første spørsmål uten svar. Er alle besvart, gir den 1."""
-    svart = besvarte(okt)
-    for nr, rad in enumerate(okt.innhold, start=1):
-        if rad["sporsmal"] not in svart:
-            return nr
-    return 1
+    """nr (1-basert) for første spørsmål uten svar, eller `None` når alle er besvart (AD-16).
+
+    «Fortsett» går til spørsmålet, eller til Se over og lever (S10) ved `None` (D4).
+    """
+    return forste_ubesvarte_i(okt.innhold, besvarte(okt))
+
+
+def fremdrift_tekst(innhold, svart):
+    """Teksten på kortene for en påbegynt økt: spørsmålet man fortsetter på (D6.4, AD-16).
+
+    «spørsmål 5 av 10» når spørsmål 5 er det første uten svar, ellers «alle 10 besvart».
+    """
+    nr = forste_ubesvarte_i(innhold, svart)
+    if nr is None:
+        return f"alle {len(innhold)} besvart"
+    return f"spørsmål {nr} av {len(innhold)}"
 
 
 def lagre_svar(okt, sporsmal, alternativ):

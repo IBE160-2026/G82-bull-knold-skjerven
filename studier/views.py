@@ -4,7 +4,7 @@ lever (S10), Resultat (S11) og Meld som feil. Oversikt (S3) ligger i farequiz/vi
 
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
-from django.db.models import Count, Exists, OuterRef
+from django.db.models import Count, Exists, OuterRef, Prefetch
 from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -49,6 +49,7 @@ from studier.services.okter import (
     besvarte,
     element,
     forste_ubesvarte,
+    fremdrift_tekst,
     lagre_svar,
     lever_okt,
     start_eller_fortsett_okt,
@@ -223,17 +224,24 @@ def last_opp(request, pk):
     )
 
 
+def _fortsett(okt):
+    """Redirect til første spørsmål uten svar, eller til Se over og lever (S10) når alle er besvart (D4, AD-16)."""
+    nr = forste_ubesvarte(okt)
+    if nr is None:
+        return redirect("studier:lever", pk=okt.pk)
+    return redirect("studier:sporsmal", pk=okt.pk, nr=nr)
+
+
 def _ov_knapp(notat, bruker):
     """Tilstanden til «Øv på feil» for notatet: antall åpne rader og påbegynt øving."""
     n = apne_rader(notat).count()
     pabegynt = (
         egne(Okt, bruker)
         .filter(notat=notat, type=Okttype.OVING, status=Oktstatus.PABEGYNT)
-        .annotate(antall_svar=Count("svar"))
         .first()
     )
     fremdrift = (
-        f"spørsmål {max(pabegynt.antall_svar, 1)} av {len(pabegynt.innhold)}"
+        fremdrift_tekst(pabegynt.innhold, besvarte(pabegynt))
         if pabegynt is not None
         else ""
     )
@@ -252,7 +260,7 @@ def ov_pa_feil(request, pk):
     okt = start_eller_fortsett_okt(notat=objekt)
     if okt is None:
         return redirect("studier:notat", pk=objekt.pk)
-    return redirect("studier:sporsmal", pk=okt.pk, nr=forste_ubesvarte(okt))
+    return _fortsett(okt)
 
 
 def _dekning(notat):
@@ -299,15 +307,17 @@ def notat(request, pk):
         okt.quiz_id: okt
         for okt in egne(Okt, request.user)
         .filter(notat=objekt, type=Okttype.FORSOK, status=Oktstatus.PABEGYNT)
-        .annotate(antall_svar=Count("svar"))
+        .prefetch_related(
+            Prefetch("svar", queryset=Svar.objects.only("okt_id", "sporsmal_id"))
+        )
     }
     for quiz in quizer:
         # Modellen som laget quizen, aldri gjeldende innstilling (AD-11).
         quiz.modellnavn = ki.visningsnavn(quiz.modell)
         pabegynt = pabegynte.get(quiz.pk)
         if pabegynt is not None:
-            quiz.fremdrift = (
-                f"spørsmål {max(pabegynt.antall_svar, 1)} av {len(pabegynt.innhold)}"
+            quiz.fremdrift = fremdrift_tekst(
+                pabegynt.innhold, {svar.sporsmal_id for svar in pabegynt.svar.all()}
             )
         quiz.alle_meldt = not quiz.har_ikke_meldt and pabegynt is None
     # Historikken: bare leverte forsøk, nyeste først. Aldri påbegynte eller øving (FR-26, AD-6).
@@ -459,7 +469,7 @@ def start_quiz(request, pk):
     okt = start_eller_fortsett_okt(quiz)
     if okt is None:
         return redirect("studier:notat", pk=quiz.notat_id)
-    return redirect("studier:sporsmal", pk=okt.pk, nr=forste_ubesvarte(okt))
+    return _fortsett(okt)
 
 
 _NORSK = {"nb", "no", "nn"}
@@ -571,11 +581,16 @@ def _vis_lever(request, okt, ubesvarte_nr=None, alert=False):
         }
         for nr, rad in enumerate(okt.innhold, start=1)
     ]
-    ubesvarte = (
+    ubesvarte_nr = (
         ubesvarte_nr
         if ubesvarte_nr is not None
         else [s["nr"] for s in sporsmal_liste if not s["besvart"]]
     )
+    # Numrene i meldingen er lenker til spørsmålene (D4, MAG-07).
+    ubesvarte = [
+        {"nr": nr, "url": reverse("studier:sporsmal", args=[okt.pk, nr])}
+        for nr in ubesvarte_nr
+    ]
     return render(
         request,
         "studier/lever.html",
@@ -583,9 +598,7 @@ def _vis_lever(request, okt, ubesvarte_nr=None, alert=False):
             "okt": okt,
             "notat": notat,
             "sporsmal_liste": sporsmal_liste,
-            "ubesvarte_tekst": feilmeldinger.ubesvarte_tekst(ubesvarte)
-            if ubesvarte
-            else "",
+            "ubesvarte": ubesvarte,
             "er_oving": okt.type == Okttype.OVING,
             "lever_hjelp": feilmeldinger.LEVER_HJELP,
             "som_alert": alert,

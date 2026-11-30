@@ -75,18 +75,28 @@ class S10Test(LeveringTestCase):
             self._besvar(nr, True)
         html = self.client.get(self._lever_url()).content.decode()
         self.assertIn('aria-disabled="true"', html)
-        self.assertIn("Du har ikke svart på spørsmål 2 og 4.", html)
+        self.assertIn(
+            f'Du har ikke svart på spørsmål <a href="/okter/{self.okt.pk}/sporsmal/2/" '
+            f'class="underline">2</a> og <a href="/okter/{self.okt.pk}/sporsmal/4/" '
+            'class="underline">4</a>.',
+            html,
+        )
         self.assertIn(feilmeldinger.LEVER_HJELP, html)
         self.assertRegex(html, r'aria-describedby="[^"]*lever-hjelp')
         self.assertIn('id="lever-hjelp"', html)
         self.assertNotIn('role="alert"', html)
         self.assertEqual(html.count("ikke besvart</a>"), 2)
 
-    def test_oppramsingen(self):
-        tekst = feilmeldinger.ubesvarte_tekst
-        self.assertEqual(tekst([4]), "Du har ikke svart på spørsmål 4.")
-        self.assertEqual(tekst([4, 7]), "Du har ikke svart på spørsmål 4 og 7.")
-        self.assertEqual(tekst([2, 4, 7]), "Du har ikke svart på spørsmål 2, 4 og 7.")
+    def test_oppramsingen_med_lenker(self):
+        """MAG-07: numrene er lenker, med komma og «og» mellom."""
+        self._besvar(1, True)
+        self._besvar(3, True)
+        html = self.client.get(self._lever_url()).content.decode()
+        tekst = re.search(r'<p id="lever-ubesvarte"[^>]*>(.*?)</p>', html).group(1)
+        self.assertEqual(re.sub(r"<[^>]+>", "", tekst), "Du har ikke svart på spørsmål 2, 4 og 5.")
+        self.assertEqual(tekst.count("<a href="), 3)
+        # De ubesvarte står i en egen ramme med «!» (D4).
+        self.assertEqual(html.count('<span aria-hidden="true">!</span>Spørsmål'), 3)
 
     def test_post_med_ubesvarte_leverer_ikke_og_viser_s10_med_alert(self):
         for nr in (1, 3, 4, 5):
@@ -96,7 +106,8 @@ class S10Test(LeveringTestCase):
         html = svar.content.decode()
         self.assertRegex(
             html,
-            r'<p id="lever-ubesvarte" role="alert"[^>]*>Du har ikke svart på spørsmål 2\.',
+            r'<p id="lever-ubesvarte" role="alert"[^>]*>Du har ikke svart på spørsmål '
+            r'<a href="/okter/\d+/sporsmal/2/" class="underline">2</a>\.',
         )
         self.assertIn("Spørsmål 2 – ikke besvart</a>", html)
         self.okt.refresh_from_db()
@@ -194,6 +205,18 @@ class S11Test(LeveringTestCase):
         svar = self.client.get(self._resultat_url())
         self.assertEqual(svar.status_code, 200)
         return svar.content.decode()
+
+    def test_knappene_i_rekkefolge_d4(self):
+        """CHR-03/D4: «Øv på feil (N)», «Ta på nytt», «Tilbake til notatet» og «Avslutt» til Oversikt."""
+        self._levert({1, 2})
+        html = self._html()
+        rekkefolge = [
+            html.index("Øv på feil (3)</button>"),
+            html.index(">Ta på nytt</button>"),
+            html.index(">Tilbake til notatet</a>"),
+            html.index('href="/" class="inline-flex min-h-11 items-center font-semibold underline">Avslutt</a>'),
+        ]
+        self.assertEqual(rekkefolge, sorted(rekkefolge))
 
     def test_resultat_viser_poeng_feilbank_og_rader(self):
         self._levert({1, 2})

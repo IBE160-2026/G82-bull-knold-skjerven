@@ -4,7 +4,8 @@
   Ingen JavaScript. Alternativene står i rekkefølgen fra Okt.innhold, og malen får
   aldri er_riktig eller begrunnelse (AD-20). Den skjulte Neste-knappen først i
   skjemaet gjør at Enter i radiogruppen går videre, ikke tilbake. «Se over og lever»
-  er en knapp i samme skjema, så et valgt svar lagres før S10.
+  er en synlig knapp mellom Forrige og Neste i samme skjema, så et valgt svar lagres
+  før S10 (D4, MAG-07).
 {% endcomment %}
 
 {% block title %}{% if er_oving %}Øv på feil – {% endif %}{{ posisjon }} – {{ notat.originalnavn }}{% endblock %}
@@ -37,14 +38,13 @@
     </div>
   </fieldset>
 
-  <p class="mx-auto mt-4 max-w-[560px]"><button type="submit" name="retning" value="lever" class="min-h-11 cursor-pointer font-semibold underline">Se over og lever</button></p>
-
   <div class="mx-auto mt-6 max-w-[560px]">
     {% if feilmelding %}
     <p id="feil-svar" role="alert" tabindex="-1" autofocus class="mb-4 rounded-md border border-error px-4 py-2 font-semibold text-error">{{ feilmelding }}</p>
     {% endif %}
-    <div class="grid gap-2 md:grid-cols-2">
+    <div class="grid gap-2 md:grid-cols-3">
       <button type="submit" name="retning" value="forrige" class="min-h-11 w-full rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted">Forrige</button>
+      <button type="submit" name="retning" value="lever" class="min-h-11 w-full rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted">Se over og lever</button>
       <button type="submit" name="retning" value="neste" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover">Neste</button>
     </div>
   </div>

@@ -39,7 +39,7 @@ class QuizkortFremdriftTest(FortsetteTestCase):
         okt = self._okt(quiz)
         self._svar_n(okt, 5)
         html = self.client.get(self.notat_url).content.decode()
-        self.assertIn("Påbegynt – spørsmål 5 av 10", html)
+        self.assertIn("Påbegynt – spørsmål 6 av 10", html)
         self.assertEqual(self._kortknapp(html, quiz), "Fortsett")
 
     def test_paabegynt_uten_svar_gir_spoersmaal_1(self):
@@ -97,8 +97,8 @@ class OversiktBoksTest(FortsetteTestCase):
         )
         emne = self.notat.emne.navn
         navn = self.notat.originalnavn
-        self.assertIn(f"{emne} · {navn} · spørsmål 3 av 10", boks)
-        self.assertIn(f"{emne} · {navn} · spørsmål 1 av 5", boks)
+        self.assertIn(f"{emne} · {navn} · spørsmål 4 av 10", boks)
+        self.assertIn(f"{emne} · {navn} · spørsmål 2 av 5", boks)
         self.assertIn(f'href="/okter/{nyere.pk}/sporsmal/4/"', boks)
         self.assertIn(f'href="/okter/{eldre.pk}/sporsmal/2/"', boks)
         self.assertEqual(boks.count(">Fortsett quizen</a>"), 2)
@@ -124,7 +124,8 @@ class OversiktBoksTest(FortsetteTestCase):
         self._svar_n(okt, 0, nr_liste=[2, 3])
         html = self._oversikt()
         self.assertIn(f'href="/okter/{okt.pk}/sporsmal/1/"', html)
-        self.assertIn("spørsmål 2 av 5", html)
+        # Teksten viser spørsmålet man fortsetter på, ikke antall svar (D6.4).
+        self.assertIn("spørsmål 1 av 5", html)
 
     def test_lenken_aapner_s9_paa_spoersmaal_6_med_lagrede_svar(self):
         quiz = self._quiz(self.notat, antall=10)
@@ -152,12 +153,13 @@ class OversiktBoksTest(FortsetteTestCase):
         self.assertNotIn(f"/okter/{annen_okt.pk}/", boks)
         self.assertNotIn("hemmelig", boks)
 
-    def test_alle_besvart_men_ikke_levert_gir_5_av_5_og_forste_ubesvarte(self):
+    def test_alle_besvart_men_ikke_levert_gaar_til_s10(self):
+        """D4 og D6.4: «alle 5 besvart», og lenken går til Se over og lever."""
         self._svar_n(self.okt, 5)
         boks = self._boks(self._oversikt())
-        self.assertIn("spørsmål 5 av 5", boks)
-        self.assertEqual(forste_ubesvarte(self.okt), 1)
-        self.assertIn(f'href="/okter/{self.okt.pk}/sporsmal/1/"', boks)
+        self.assertIn("alle 5 besvart", boks)
+        self.assertIsNone(forste_ubesvarte(self.okt))
+        self.assertIn(f'href="/okter/{self.okt.pk}/lever/"', boks)
 
     def test_sortert_paa_sist_endret_med_eget_emne_og_notat(self):
         a = self.okt
@@ -191,5 +193,5 @@ class OversiktBoksTest(FortsetteTestCase):
         annen.force_login(self.bruker)
         s3 = annen.get("/").content.decode()
         s7 = annen.get(self.notat_url).content.decode()
-        self.assertIn("spørsmål 4 av 10", s3)
-        self.assertIn("Påbegynt – spørsmål 4 av 10", s7)
+        self.assertIn("spørsmål 5 av 10", s3)
+        self.assertIn("Påbegynt – spørsmål 5 av 10", s7)

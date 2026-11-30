@@ -92,7 +92,7 @@ class Command(BaseCommand):
 
         middels = generer_synkront(notat, "middels", ANTALL)
         forsok = start_eller_fortsett_okt(middels)
-        # Fremdriften på S3 og S7 teller svarene, så fire svar gir «spørsmål 4 av 10».
+        # Fremdriften på S3 og S7 viser spørsmålet man fortsetter på, så fire svar gir «spørsmål 5 av 10» (D6.4).
         _svar(forsok, lambda sporsmal: True, antall=4)
 
     def _docx_notat(self, notat):

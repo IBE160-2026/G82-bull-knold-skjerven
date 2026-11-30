@@ -8,6 +8,7 @@ from django.views.decorators.http import require_http_methods
 
 from studier.models import Emne, Okt, Oktstatus, Okttype, Svar
 from studier.services import dekningsgrad
+from studier.services.okter import forste_ubesvarte_i, fremdrift_tekst
 from studier.tilgang import egne
 
 
@@ -28,16 +29,9 @@ def _fortsett_rader(bruker):
     rader = []
     for okt in okter:
         svart = {svar.sporsmal_id for svar in okt.svar.all()}
-        # Samme regel som `studier.services.okter.forste_ubesvarte` (alle besvart gir 1),
-        # men uten en spørring per økt.
-        forste = next(
-            (
-                nr
-                for nr, rad in enumerate(okt.innhold, start=1)
-                if rad["sporsmal"] not in svart
-            ),
-            1,
-        )
+        # Samme regel som `forste_ubesvarte`, men uten en spørring per økt. Er alle
+        # besvart, går lenken til Se over og lever (D4, AD-16).
+        forste = forste_ubesvarte_i(okt.innhold, svart)
         oving = okt.type == Okttype.OVING
         tittel = (
             f"Øv på feil, {len(okt.innhold)} spørsmål"
@@ -53,9 +47,10 @@ def _fortsett_rader(bruker):
                 "lenketekst": "Fortsett øvingen" if oving else "Fortsett quizen",
                 "emne": okt.notat.emne.navn,
                 "notat": okt.notat.originalnavn,
-                "n": max(len(svart), 1),
-                "m": len(okt.innhold),
-                "url": reverse("studier:sporsmal", args=[okt.pk, forste]),
+                "fremdrift": fremdrift_tekst(okt.innhold, svart),
+                "url": reverse("studier:lever", args=[okt.pk])
+                if forste is None
+                else reverse("studier:sporsmal", args=[okt.pk, forste]),
             }
         )
     return rader

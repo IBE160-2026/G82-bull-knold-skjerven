@@ -278,7 +278,17 @@ class OvingMer(OvingTestCase):
         _, okt = self._start()
         self._svar_alle(okt, 2)
         html = self.client.get(self.notat_url).content.decode()
-        self.assertIn("Påbegynt – spørsmål 2 av 3", html)
+        self.assertIn("Påbegynt – spørsmål 3 av 3", html)
+
+    def test_alle_besvart_gaar_til_s10(self):
+        """D4: «Fortsett» på en øving der alt er besvart, går til Se over og lever."""
+        self._rader(3, 0)
+        _, okt = self._start()
+        self._svar_alle(okt)
+        html = self.client.get(self.notat_url).content.decode()
+        self.assertIn("Påbegynt – alle 3 besvart", html)
+        svar = self.client.post(self.ov_url)
+        self.assertRedirects(svar, f"/okter/{okt.pk}/lever/", fetch_redirect_response=False)
 
     def test_s11_fortsett_uten_apne_rader(self):
         self._rader(2, 0)
