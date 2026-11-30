@@ -28,11 +28,11 @@ Funnene er delt i tre: utseende, informasjonsvisning og funksjonalitet. Utseende
 | MAG-01 | feil | S1 | Det er ikke tydelig hva som er knapper og tekstfelt på innloggingssiden | alvorlig | åpen |
 | MAG-02 | forbedring | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese; mangler en boks bak | mindre | åpen |
 | MAG-03 | forbedring | S4 | «Gi nytt navn» trekker blikket mest; bør være «Rediger» ved siden av «Slett emne», like tydelig | mindre | rettet (`36360cd`) |
-| MAG-04 | forbedring | S5/S6 | Filfeltet viser «Choose File» og «No file chosen» på engelsk | mindre | åpen |
+| MAG-04 | forbedring | S5/S6 | Filfeltet viser «Choose File» og «No file chosen» på engelsk | mindre | rettet (`e5fc0b2`) |
 | MAG-10 | forbedring | S8 | Ventesiden er stygg og gir ikke inntrykk av at noe laster | alvorlig | rettet (`617761e`) |
 | MAG-11 | forbedring | S9 | Man må rulle for å trykke «Neste» på hvert spørsmål; siden må komprimeres | alvorlig | åpen |
 | **Informasjonsvisning** | | | | | |
-| MAG-05 | informasjonsvisning | S5/S6 | «Velg en fil først» blir stående etter at en fil er valgt | mindre | åpen |
+| MAG-05 | informasjonsvisning | S5/S6 | «Velg en fil først» blir stående etter at en fil er valgt | mindre | rettet (`e5fc0b2`) |
 | MAG-06 | informasjonsvisning | S4, S7 | Notatet får filendelsen i navnet («….pdf»), og navnet kan ikke endres | mindre | rettet (`a5d0d70`) |
 | **Funksjonalitet** | | | | | |
 | MAG-07 | forbedring | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem, så man går gjennom resten for å komme tilbake | alvorlig | rettet (`02d9129`) |
@@ -98,7 +98,7 @@ Rettes med den automatiske løkka. Funnene her er eksempler, og det finnes mange
 - **Faktisk:** «Choose File» og «No file chosen». Det er nettleserens standardtekst for filfeltet, og den følger nettleserens språk, ikke `lang="nb"`.
 - **Forslag:** Skjul det innebygde feltet visuelt og bruk en egen `<label>` som knapp med «Velg fil», og vis filnavnet eller «Ingen fil valgt» ved siden av. Feltet må fortsatt kunne nås med tastatur og skjermleser.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet (`e5fc0b2`): filfeltet er skjult visuelt, og «Velg fil» er en brun boks med filnavnet på norsk ved siden av. Uten JavaScript virker feltet, men filnavnet vises ikke
 
 ### MAG-10: Ventesiden ser ikke ut som om noe laster
 
@@ -145,7 +145,7 @@ Rettes med den automatiske løkka. Funnene her er eksempler, og det finnes mange
 - **Faktisk:** Feilmeldingen blir stående.
 - **Forslag:** Fjern meldingen (og `aria-invalid`) i `opplasting.js` når filfeltet endres. Uten JavaScript forsvinner den ved neste innsending.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet (`e5fc0b2`): feilen og `aria-invalid` fjernes når en fil velges
 
 ### MAG-06: Notatet får filendelsen i navnet, og navnet kan ikke endres
 

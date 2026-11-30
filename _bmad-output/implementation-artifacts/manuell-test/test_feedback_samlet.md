@@ -175,8 +175,8 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [MAG-08](test_feedback_magnus.md) | S4, S12 | «Øv på feil» for hele emnet, i tillegg til per notat | forbedring | mindre | rettet i `f028d1e` (story 7.2), må sjekkes i nettleser |
 | [MAG-12](test_feedback_magnus.md) | S3, S4, S7 | Dekningsgraden trekkes ned av nivåer man ikke har gjort | forbedring | alvorlig | rettet i `d01d9c0` (story 7.1), må sjekkes i nettleser |
 | **S5–S8: Opplasting og generering** | | | | | |
-| [MAG-04](test_feedback_magnus.md) | S5/S6 | Filfeltet viser «Choose File» og «No file chosen» på engelsk | forbedring | mindre | åpen |
-| [MAG-05](test_feedback_magnus.md) | S5/S6 | «Velg en fil først» blir stående etter at en fil er valgt | informasjonsvisning | mindre | åpen |
+| [MAG-04](test_feedback_magnus.md) | S5/S6 | Filfeltet viser «Choose File» og «No file chosen» på engelsk | forbedring | mindre | rettet i `e5fc0b2`: brun «Velg fil»-boks og filnavn på norsk |
+| [MAG-05](test_feedback_magnus.md) | S5/S6 | «Velg en fil først» blir stående etter at en fil er valgt | informasjonsvisning | mindre | rettet i `e5fc0b2` |
 | [MAG-06](test_feedback_magnus.md) | S4, S7 | Notatet får filendelsen i navnet («….pdf»), og navnet kan ikke endres. Vis navnet uten endelse, og gi notater «Gi nytt navn» som emner | informasjonsvisning | mindre | rettet i `a5d0d70` (story 7.3), må sjekkes i nettleser |
 | [MAG-10](test_feedback_magnus.md) | S8 | Ventesiden er stygg og ser ikke ut som om noe laster | forbedring | alvorlig | rettet i `617761e`: reiseruten med fåret som svever, og tydelige steg. Må sjekkes med ekte modell eller etter MAR-05 |
 | [MAR-05](test_feedback_martin.md) | S8 | I testmodus går S8 for fort til å følge stegene med VoiceOver | observasjon | mindre | åpen (avgjort i D6: 10 sekunder i testmodus) |
