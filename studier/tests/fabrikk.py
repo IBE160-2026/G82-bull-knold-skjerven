@@ -29,6 +29,7 @@ def lag_kjede(bruker, emnenavn="HTML"):
         emne=emne,
         fil=f"notater/{bruker.pk}/test.pdf",
         originalnavn="forelesning.pdf",
+        navn="forelesning",
         filtype="pdf",
         storrelse=1234,
     )

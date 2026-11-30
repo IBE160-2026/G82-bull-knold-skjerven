@@ -12,7 +12,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 import ki
 from farequiz import feilmeldinger
-from studier.forms import EmneForm, NotatForm, NyQuizForm
+from studier.forms import EmneForm, NotatForm, NotatNavnForm, NyQuizForm
 from studier.models import (
     Alternativ,
     Emne,
@@ -41,6 +41,7 @@ from studier.services.feilbank import (
 )
 from studier.services.generering import aktiv_jobb, kjor_steg, opprett_jobb
 from studier.services.notater import MAKS_STORRELSE
+from studier.services.notater import gi_nytt_navn as gi_notat_nytt_navn
 from studier.services.notater import last_opp as last_opp_tjeneste
 from studier.services.okter import (
     OktErLevert,
@@ -176,10 +177,8 @@ def _emne_kontekst(objekt, siste, notat=None):
     if notat is not None:
         notat_url = reverse("studier:notat", args=[notat.pk])
         kontekst["tilbake_url"] = notat_url
-        kontekst["tilbake_tekst"] = f"Tilbake til {notat.originalnavn}"
-        kontekst["brodsmuler"].insert(
-            -1, {"tekst": notat.originalnavn, "url": notat_url}
-        )
+        kontekst["tilbake_tekst"] = f"Tilbake til {notat.navn}"
+        kontekst["brodsmuler"].insert(-1, {"tekst": notat.navn, "url": notat_url})
     return kontekst
 
 
@@ -294,6 +293,24 @@ def notat(request, pk):
             return redirect("studier:jobb", pk=jobb.pk)
     else:
         form = NyQuizForm()
+    return _vis_notat(request, objekt, form)
+
+
+@require_POST
+def endre_notatnavn(request, pk):
+    """«Gi nytt navn» på S7 (FR-32). Feil vises ved feltet på S7, ellers tilbake til S7."""
+    objekt = hent_egen(Notat, pk, request.user)
+    navn_form = NotatNavnForm(request.POST)
+    if navn_form.is_valid():
+        gi_notat_nytt_navn(objekt, navn_form.cleaned_data["navn"])
+        return redirect("studier:notat", pk=objekt.pk)
+    return _vis_notat(request, objekt, NyQuizForm(), navn_form)
+
+
+def _vis_notat(request, objekt, form, navn_form=None):
+    """S7 med skjemaet for ny quiz og skjemaet for nytt navn (FR-32)."""
+    if navn_form is None:
+        navn_form = NotatNavnForm(initial={"navn": objekt.navn})
     # `har_levert` gir «Ta på nytt» i stedet for «Ta quiz» på kortet (FR-20).
     levert_forsok = Okt.objects.filter(
         quiz=OuterRef("pk"), type=Okttype.FORSOK, status=Oktstatus.LEVERT
@@ -347,7 +364,8 @@ def notat(request, pk):
             "ov": _ov_knapp(objekt, request.user),
             "dekning": _dekning(objekt),
             "historikk": historikk,
-            **_emne_kontekst(objekt.emne, objekt.originalnavn),
+            "navn_form": navn_form,
+            **_emne_kontekst(objekt.emne, objekt.navn),
         },
     )
 

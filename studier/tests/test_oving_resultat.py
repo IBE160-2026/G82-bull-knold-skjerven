@@ -195,7 +195,7 @@ class OvingResultatTest(OvingResultatTestCase):
         self.assertNotIn("Feilbanken er tom", html)
         self.assertFalse(svar.context["feilbank_tom"])
         self.assertIn('<h1 class="mb-4 text-2xl font-semibold">Resultat</h1>', html)
-        self.assertRegex(html, r"<title>Resultat – notat\.txt")
+        self.assertRegex(html, r"<title>Resultat – notat ")
         # Det lærte spørsmålet har fortsatt fasiten inne i raden.
         laert = self.quiz.sporsmal.order_by("id").first()
         self.assertIn(
@@ -233,7 +233,7 @@ class OvingResultatSideTest(OvingResultatTestCase):
     def test_tittel_brodsmule_og_ovemodus(self):
         _, okt = self._levert_oving(k=(0,))
         _, html = self._resultat(okt)
-        self.assertRegex(html, r"<title>Øv på feil – Resultat – notat\.txt")
+        self.assertRegex(html, r"<title>Øv på feil – Resultat – notat ")
         self.assertIn('<div class="ovemodus">', html)
         nav = re.search(r'<nav aria-label="Brødsmuler".*?</nav>', html, re.DOTALL)
         self.assertIn("Øv på feil – Resultat", nav.group())

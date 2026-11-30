@@ -46,7 +46,7 @@ def _fortsett_rader(bruker):
                 "tittel": tittel,
                 "lenketekst": "Fortsett øvingen" if oving else "Fortsett quizen",
                 "emne": okt.notat.emne.navn,
-                "notat": okt.notat.originalnavn,
+                "notat": okt.notat.navn,
                 "fremdrift": fremdrift_tekst(okt.innhold, svart),
                 "url": reverse("studier:lever", args=[okt.pk])
                 if forste is None

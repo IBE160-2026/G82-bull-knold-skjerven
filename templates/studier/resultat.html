@@ -17,7 +17,7 @@
   og «Avslutt» til Oversikt.
 {% endcomment %}
 
-{% block title %}{% if er_oving %}Øv på feil – {% endif %}Resultat – {{ notat.originalnavn }}{% endblock %}
+{% block title %}{% if er_oving %}Øv på feil – {% endif %}Resultat – {{ notat.navn }}{% endblock %}
 
 {% block brodsmuler %}
 {% include "partials/brodsmuler.html" with brodsmuler=brodsmuler %}

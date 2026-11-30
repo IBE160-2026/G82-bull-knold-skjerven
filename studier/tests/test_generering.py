@@ -558,10 +558,10 @@ class SiderTest(GenereringTestCase):
             f'<a href="/emner/{self.emne.pk}/" class="underline">Webutvikling</a>', html
         )
         self.assertIn(
-            f'<a href="{self.notat_url}" class="underline">notat.txt</a>', html
+            f'<a href="{self.notat_url}" class="underline">notat</a>', html
         )
         self.assertIn('<span aria-current="page">Lager quiz</span>', html)
-        self.assertIn('aria-label="Tilbake til notat.txt"', html)
+        self.assertIn('aria-label="Tilbake til notat"', html)
         self.assertIn('<div id="fremdrift" aria-live="polite"', html)
         self.assertRegex(html, r"<ol[^>]*>")
         self.assertIn(

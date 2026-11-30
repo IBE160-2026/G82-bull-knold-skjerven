@@ -38,6 +38,26 @@ class EmneForm(forms.Form):
         return navn
 
 
+class NotatNavnForm(forms.Form):
+    """Nytt navn på et notat (FR-32). Samme felt og feilmeldinger som `EmneForm`, uten unikhetssjekk."""
+
+    navn = forms.CharField(
+        label="Navn på notatet",
+        max_length=100,
+        error_messages={
+            "required": feilmeldinger.NAVN_TOMT,
+            "max_length": feilmeldinger.NAVN_FOR_LANGT,
+        },
+        widget=forms.TextInput(attrs={"autocomplete": "off"}),
+    )
+
+    def clean_navn(self):
+        navn = self.cleaned_data["navn"].strip()
+        if not navn:
+            raise forms.ValidationError(feilmeldinger.NAVN_TOMT)
+        return navn
+
+
 class NotatForm(forms.Form):
     """Ett filfelt. Reglene for filen ligger i `valider_fil`, som også `last_opp` kjører."""
 

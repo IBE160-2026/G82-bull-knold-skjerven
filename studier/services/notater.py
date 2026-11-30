@@ -1,4 +1,4 @@
-"""Notater (FR-7, FR-8). Eneste sted som lager `Notat` (AD-1, AD-14).
+"""Notater (FR-7, FR-8, FR-32). Eneste sted som lager `Notat` eller endrer navnet (AD-1, AD-14).
 
 Originalfilene lagres under `MEDIA_ROOT` og serveres aldri over HTTP (AD-8).
 """
@@ -30,6 +30,31 @@ ENDELSER = {
 def _originalnavn(opplastet_fil):
     """Filnavnet uten sti, også når nettleseren sender en Windows-sti."""
     return PurePosixPath(str(opplastet_fil.name or "").replace("\\", "/")).name
+
+
+def navn_fra_fil(originalnavn):
+    """Visningsnavnet for et nytt notat: filnavnet uten endelse, høyst 100 tegn (FR-32).
+
+    En fil uten stamme (for eksempel «.txt») får hele filnavnet. Migreringen 0002
+    har en kopi av regelen, og en test sjekker at de er like.
+    """
+    stamme = PurePosixPath(originalnavn).stem.strip()
+    return (stamme or originalnavn.strip() or "Notat")[:100]
+
+
+def gi_nytt_navn(notat, navn):
+    """Endrer navnet på `notat` (FR-32). Fil, `originalnavn`, quizer og historikk er uendret.
+
+    Samme rensing og lengde som for emner, men navnet trenger ikke være unikt.
+    """
+    navn = navn.strip()
+    if not navn or len(navn) > 100:
+        raise ValueError("Ugyldig navn for notat.")
+    # Én UPDATE. Hvis notatet er slettet mellom henting og lagring, gir det 404 og ikke 500.
+    if not Notat.objects.filter(pk=notat.pk).update(navn=navn):
+        raise Http404("Fant ikke siden.")
+    notat.navn = navn
+    return notat
 
 
 def _les_bytes(opplastet_fil):
@@ -121,6 +146,7 @@ def last_opp(emne, opplastet_fil, bruker):
             notat = Notat(
                 emne=laast,
                 originalnavn=originalnavn,
+                navn=navn_fra_fil(originalnavn),
                 filtype=filtype,
                 storrelse=opplastet_fil.size,
             )

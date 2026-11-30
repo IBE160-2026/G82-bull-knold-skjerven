@@ -96,7 +96,7 @@ class OversiktBoksTest(FortsetteTestCase):
             boks.index("Middels, 10 spørsmål"), boks.index("Middels, 5 spørsmål")
         )
         emne = self.notat.emne.navn
-        navn = self.notat.originalnavn
+        navn = self.notat.navn
         self.assertIn(f"{emne} · {navn} · spørsmål 4 av 10", boks)
         self.assertIn(f"{emne} · {navn} · spørsmål 2 av 5", boks)
         self.assertIn(f'href="/okter/{nyere.pk}/sporsmal/4/"', boks)
@@ -168,8 +168,8 @@ class OversiktBoksTest(FortsetteTestCase):
         b = self._okt(self._quiz(notat_b))
         self._svar_n(a, 1)  # A endres sist, men er opprettet først.
         boks = self._boks(self._oversikt())
-        tekst_a = f"{self.notat.emne.navn} · {self.notat.originalnavn} · spørsmål"
-        tekst_b = f"Databaser · {notat_b.originalnavn} · spørsmål"
+        tekst_a = f"{self.notat.emne.navn} · {self.notat.navn} · spørsmål"
+        tekst_b = f"Databaser · {notat_b.navn} · spørsmål"
         self.assertIn(tekst_a, boks)
         self.assertIn(tekst_b, boks)
         self.assertLess(boks.index(f"/okter/{a.pk}/"), boks.index(f"/okter/{b.pk}/"))

@@ -279,7 +279,7 @@ class SideTest(MeldeTestCase):
         self.assertEqual(svar.status_code, 200)
         html = svar.content.decode()
         self.assertIn(
-            f"<title>Meld som feil – {self.notat.originalnavn} – FåreQuiz</title>", html
+            f"<title>Meld som feil – {self.notat.navn} – FåreQuiz</title>", html
         )
         self.assertIn(">Melde spørsmålet som feil eller uklart?</h1>", html)
         self.assertIn("2. Spørsmål 2?", html)
@@ -300,11 +300,11 @@ class SideTest(MeldeTestCase):
         for tekst in (
             "Oversikt",
             self.emne.navn,
-            self.notat.originalnavn,
+            self.notat.navn,
             "Meld som feil",
         ):
             self.assertIn(tekst, nav)
-        self.assertLess(nav.index(self.emne.navn), nav.index(self.notat.originalnavn))
+        self.assertLess(nav.index(self.emne.navn), nav.index(self.notat.navn))
         # Fasiten står ikke på bekreftelsessiden.
         s2 = self._sporsmal(okt, 2)
         self.assertNotIn(s2.alternativer.get(er_riktig=True).tekst, html)

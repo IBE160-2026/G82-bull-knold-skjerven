@@ -21,10 +21,11 @@ from studier.tests.test_dekningsgrad import (
 
 
 def _notatkort(html, navn):
-    """Notatkortet på S4 (lenken) med filnavnet `navn`."""
+    """Notatkortet på S4 (lenken) for notatet lastet opp som `navn`. Kortet viser navnet uten endelse (FR-32)."""
+    vist = navn.rsplit(".", 1)[0]
     treff = re.search(
         rf'<a href="/notater/\d+/"[^>]*>\s*<span class="block text-lg font-semibold">'
-        rf"{re.escape(navn)}</span>.*?</a>",
+        rf"{re.escape(vist)}</span>.*?</a>",
         html,
         flags=re.DOTALL,
     )
@@ -332,7 +333,7 @@ class HtmlTest(EmneTestCase):
         self.assertIn("0 spørsmål i feilbanken", kort)
         tekst = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", kort)).strip()
         self.assertRegex(
-            tekst, r"^b\.txt, Lastet opp [^,]+, Dekningsgrad 40 %, 0 spørsmål i feilbanken$"
+            tekst, r"^b, Lastet opp [^,]+, Dekningsgrad 40 %, 0 spørsmål i feilbanken$"
         )
 
     def test_s3_teksten_star_i_lenken(self):

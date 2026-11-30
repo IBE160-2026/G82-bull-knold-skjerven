@@ -161,6 +161,7 @@ class FlereQuizerTest(FlereQuizerTestCase):
                 f"/notater/{self.notat.pk}/ov/",
                 f"/quizer/{quiz.pk}/start/",
                 self.notat_url,
+                f"/notater/{self.notat.pk}/navn/",
             ],
         )
         for metode in (self.client.get, self.client.post):
@@ -182,7 +183,7 @@ class FlereQuizerTest(FlereQuizerTestCase):
             steg[1],
         )
         self.assertIn(
-            f'<span aria-current="page">{self.notat.originalnavn}</span>', steg[2]
+            f'<span aria-current="page">{self.notat.navn}</span>', steg[2]
         )
 
 

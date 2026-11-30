@@ -310,13 +310,13 @@ class NotatsidenTest(OpplastingTestCase):
         self.assertEqual(svar.status_code, 200)
         html = svar.content.decode()
         self.assertIn(
-            '<h1 class="mb-4 text-2xl font-semibold">HTML-forelesning.pdf</h1>', html
+            '<h1 class="mb-4 text-2xl font-semibold">HTML-forelesning</h1>', html
         )
         self.assertIn("Lag en quiz for å komme i gang", html)
         self.assertIn(
             f'<a href="/emner/{self.emne.pk}/" class="underline">Webutvikling</a>', html
         )
-        self.assertIn('<span aria-current="page">HTML-forelesning.pdf</span>', html)
+        self.assertIn('<span aria-current="page">HTML-forelesning</span>', html)
         self.assertIn('aria-label="Tilbake til Webutvikling"', html)
 
     def test_annens_notat_gir_404(self):
@@ -336,7 +336,7 @@ class NotatsidenTest(OpplastingTestCase):
             html.index(f'href="/notater/{nyere.pk}/"'),
             html.index(f'href="/notater/{eldre.pk}/"'),
         )
-        self.assertLess(html.index("nyere.txt"), html.index("eldre.pdf"))
+        self.assertLess(html.index(">nyere</span>"), html.index(">eldre</span>"))
 
 
 class FilenServeresIkkeTest(OpplastingTestCase):

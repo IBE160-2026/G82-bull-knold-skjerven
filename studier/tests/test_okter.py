@@ -371,7 +371,7 @@ class S9Test(OktTestCase):
         self.assertIn(
             "Laget av KI (claude-test). Spørsmålene kan inneholde feil.", html
         )
-        self.assertIn("<title>Spørsmål 3 av 5 – notat.txt – FåreQuiz</title>", html)
+        self.assertIn("<title>Spørsmål 3 av 5 – notat – FåreQuiz</title>", html)
         self.assertIn(">Spørsmål 3 av 5</h1>", html)
         self.assertIn('<div class="reiserute reiserute-faar" aria-hidden="true">', html)
         self.assertIn('<span style="width: 60%"></span>', html)
@@ -525,7 +525,7 @@ class S9Test(OktTestCase):
         svar = self.client.get(f"/okter/{self.okt.pk}/lever/")
         self.assertEqual(svar.status_code, 200)
         html = svar.content.decode()
-        self.assertIn("<title>Se over og lever – notat.txt – FåreQuiz</title>", html)
+        self.assertIn("<title>Se over og lever – notat – FåreQuiz</title>", html)
         self.assertIn(">Se over og lever</h1>", html)
         self.assertIn(
             f'href="/okter/{self.okt.pk}/sporsmal/2/" class="inline-flex min-h-11 '

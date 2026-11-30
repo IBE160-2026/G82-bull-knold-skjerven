@@ -92,6 +92,8 @@ class Notat(models.Model):
     emne = models.ForeignKey(Emne, on_delete=models.CASCADE, related_name="notater")
     fil = models.FileField(upload_to=notatfil_sti, max_length=255)
     originalnavn = models.CharField(max_length=255)
+    # Visningsnavnet (FR-32, AD-14): filnavnet uten endelse ved opplasting, kan endres.
+    navn = models.CharField(max_length=100)
     filtype = models.CharField(max_length=4, choices=Filtype.choices)
     storrelse = models.PositiveIntegerField(help_text="Størrelse i byte.")
     opprettet = models.DateTimeField(auto_now_add=True)
@@ -101,7 +103,7 @@ class Notat(models.Model):
         verbose_name_plural = "notater"
 
     def __str__(self):
-        return self.originalnavn
+        return self.navn
 
 
 class Genereringsjobb(models.Model):

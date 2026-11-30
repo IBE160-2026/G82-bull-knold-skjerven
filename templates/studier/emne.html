@@ -45,7 +45,7 @@
   {% for notat in notater %}
   <li>
     <a href="{% url 'studier:notat' notat.pk %}" class="block rounded-lg border border-border-subtle bg-surface p-4 no-underline text-ink shadow-md hover:shadow-lg">
-      <span class="block text-lg font-semibold">{{ notat.originalnavn }}</span><span class="sr-only">, </span>
+      <span class="block text-lg font-semibold">{{ notat.navn }}</span><span class="sr-only">, </span>
       <span class="block text-sm text-ink-secondary">Lastet opp {{ notat.opprettet|date:"j. F Y" }}</span><span class="sr-only">, </span>
       {% if notat.dekning.total is not None %}
       {% with prosent=notat.dekning.total|hel_prosent %}

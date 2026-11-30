@@ -75,6 +75,9 @@ OPPSETT = {
         lambda kjede: {"vanskelighetsgrad": "lett", "antall": "5"},
     ),
     "studier:ov_pa_feil": Oppsett(_pk(Notat), BARE_POST),
+    "studier:endre_notatnavn": Oppsett(
+        _pk(Notat), BARE_POST, lambda kjede: {"navn": "Kapret"}
+    ),
     "studier:jobb": Oppsett(_pk(Genereringsjobb), BARE_GET),
     "studier:steg": Oppsett(
         _pk(Genereringsjobb), BARE_POST, lambda kjede: {"vist": "leser"}
