@@ -57,7 +57,7 @@ class OpplastingTestCase(MedFilerTestCase):
             + "</p>",
         )
         self.assertIn('aria-invalid="true"', html)
-        self.assertIn('aria-describedby="hjelp-fil feil-fil"', html)
+        self.assertIn('aria-describedby="hjelp-fil valgt-fil feil-fil"', html)
         self.assertEqual(Notat.objects.count(), 0)
         self.assertEqual(self._filer(), [])
 
@@ -269,8 +269,12 @@ class SkjemaTest(OpplastingTestCase):
         self.assertRegex(
             html,
             r'<input id="id_fil" name="fil" type="file" accept="\.pdf,\.docx,\.txt"'
-            r'[^>]*aria-describedby="hjelp-fil"',
+            r'[^>]*class="peer sr-only" aria-describedby="hjelp-fil valgt-fil"',
         )
+        # MAG-04: etiketten er en brun «Velg fil»-boks med fokusmarkering, og filnavnet står ved siden av.
+        self.assertRegex(html, r'<label for="id_fil" class="[^"]*bg-accent-strong[^"]*peer-focus-visible:outline-2[^"]*">Velg fil</label>')
+        self.assertIn('<span id="valgt-fil"', html)
+        self.assertNotIn("Choose", html)
         self.assertIn('id="hjelp-fil"', html)
         self.assertIn("PDF, DOCX eller TXT. Maks 5 MB.", html)
         self.assertIn('enctype="multipart/form-data"', html)

@@ -3,6 +3,9 @@
 {% comment %}
   S6. Et vanlig skjema som virker uten JavaScript (AD-13). static/js/opplasting.js
   legger til sjekk i nettleseren, fremdrift (S6b) og melding om avbrutt opplasting (S6c).
+  Filfeltet er skjult visuelt (sr-only, men kan nås med tastatur). Etiketten er en brun
+  «Velg fil»-boks med fokusmarkering, så nettleserens engelske tekst ikke vises (MAG-04).
+  Skriptet viser filnavnet ved siden av og fjerner feilen når en fil velges (MAG-05).
 {% endcomment %}
 
 {% block title %}Last opp notat – {{ emne.navn }}{% endblock %}
@@ -25,9 +28,12 @@
       data-feil-avbrutt="{{ feil.avbrutt }}">
   {% csrf_token %}
   <div class="mb-4">
-    <label for="{{ form.fil.id_for_label }}" class="mb-1 block font-semibold">Velg fil</label>
     <p id="hjelp-fil" class="mb-2 text-sm text-ink-secondary">PDF, DOCX eller TXT. Maks 5 MB.</p>
-    <input id="{{ form.fil.id_for_label }}" name="{{ form.fil.html_name }}" type="file" accept=".pdf,.docx,.txt" class="rounded-md border border-border-control bg-surface px-3 py-2 min-h-11" aria-describedby="hjelp-fil{% if form.fil.errors %} feil-fil{% endif %}"{% if form.fil.errors %} aria-invalid="true"{% endif %}>
+    <div id="filvelger" class="flex flex-wrap items-center gap-3">
+      <input id="{{ form.fil.id_for_label }}" name="{{ form.fil.html_name }}" type="file" accept=".pdf,.docx,.txt" class="peer sr-only" aria-describedby="hjelp-fil valgt-fil{% if form.fil.errors %} feil-fil{% endif %}"{% if form.fil.errors %} aria-invalid="true"{% endif %}>
+      <label for="{{ form.fil.id_for_label }}" class="inline-flex min-h-11 cursor-pointer items-center rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-strong">Velg fil</label>
+      <span id="valgt-fil" class="text-sm text-ink-secondary"></span>
+    </div>
     {% if form.fil.errors %}
     <p id="feil-fil" role="alert" tabindex="-1" autofocus class="mt-2 font-semibold text-error">{{ form.fil.errors.0 }}</p>
     {% endif %}

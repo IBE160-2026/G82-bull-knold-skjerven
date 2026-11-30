@@ -22,7 +22,7 @@
     var feil = hent("feil-fil");
     if (feil) feil.parentNode.removeChild(feil);
     felt.removeAttribute("aria-invalid");
-    felt.setAttribute("aria-describedby", "hjelp-fil");
+    felt.setAttribute("aria-describedby", "hjelp-fil valgt-fil");
     var avbrutt = hent("opplasting-avbrutt");
     if (avbrutt) {
       avbrutt.hidden = true;
@@ -38,9 +38,11 @@
     feil.setAttribute("tabindex", "-1");
     feil.className = "mt-2 font-semibold text-error";
     feil.textContent = tekst;
-    felt.parentNode.insertBefore(feil, felt.nextSibling);
+    // Feilen står under raden med «Velg fil» og filnavnet, som feilen fra serveren.
+    var rad = hent("filvelger") || felt;
+    rad.parentNode.insertBefore(feil, rad.nextSibling);
     felt.setAttribute("aria-invalid", "true");
-    felt.setAttribute("aria-describedby", "hjelp-fil feil-fil");
+    felt.setAttribute("aria-describedby", "hjelp-fil valgt-fil feil-fil");
     feil.focus();
   }
 
@@ -126,6 +128,13 @@
     return true;
   }
 
+  // MAG-05: når en fil velges, er feilen fra forrige forsøk ikke lenger riktig.
+  document.addEventListener("change", function (hendelse) {
+    var felt = hendelse.target;
+    if (!felt || felt.type !== "file" || !felt.form || felt.form.id !== "opplasting") return;
+    if (!opptatt) fjernFeil(felt.form);
+  });
+
   document.addEventListener("submit", function (hendelse) {
     var skjema = hendelse.target;
     if (!skjema || skjema.id !== "opplasting") return;
@@ -168,4 +177,27 @@
     startOpplasting(skjema, fil.name);
     xhr.send(data);
   });
+})();
+
+// MAG-04: filnavnet ved siden av «Velg fil», på norsk. Uten skriptet står feltet tomt.
+(function () {
+  function visValgt(felt) {
+    var valgt = document.getElementById("valgt-fil");
+    if (!valgt) return;
+    var fil = felt && felt.files && felt.files[0];
+    valgt.textContent = fil ? fil.name : "Ingen fil valgt";
+  }
+  function start() {
+    var skjema = document.getElementById("opplasting");
+    if (skjema) visValgt(skjema.querySelector('input[type="file"]'));
+  }
+  document.addEventListener("change", function (hendelse) {
+    var felt = hendelse.target;
+    if (felt && felt.type === "file" && felt.form && felt.form.id === "opplasting") visValgt(felt);
+  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
 })();
