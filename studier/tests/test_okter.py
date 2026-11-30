@@ -384,15 +384,18 @@ class S9Test(OktTestCase):
         self.assertLess(html.index("Laget av KI ("), html.index("Spørsmål 3 av 5</h1>"))
         self.assertLess(html.index("Spørsmål 3 av 5</h1>"), html.index("<fieldset"))
         self.assertEqual(html.count('type="radio" name="alternativ"'), 3)
+        # SAM-02: «Se over og lever» står bare på siste spørsmål.
+        self.assertNotIn("Se over og lever</button>", html)
+        siste = self._html(5)
         self.assertIn(
             '<button type="submit" name="retning" value="lever" class="min-h-11 w-full '
-            'rounded-md border border-border-control bg-surface px-4 py-2 font-semibold '
-            'text-ink hover:bg-surface-muted">Se over og lever</button>',
-            html,
+            'rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface '
+            'hover:bg-accent-hover">Se over og lever</button>',
+            siste,
         )
         # Knappen står i skjemaet, så et valgt svar lagres før S10.
         skjema = re.search(
-            r"<form method=\"post\" action=\"/okter/.*?</form>", html, re.DOTALL
+            r"<form method=\"post\" action=\"/okter/.*?</form>", siste, re.DOTALL
         ).group()
         self.assertIn('value="lever"', skjema)
         self.assertIn('name="csrfmiddlewaretoken"', skjema)
@@ -516,8 +519,16 @@ class S9Test(OktTestCase):
         knapper = re.findall(
             r'<button type="submit" name="retning" value="(\w+)"', skjema
         )
-        # Skjult Neste først (Enter), så Forrige, Se over og lever og Neste ved siden av hverandre (D4).
-        self.assertEqual(knapper, ["neste", "forrige", "lever", "neste"])
+        # Skjult Neste først (Enter), så Forrige og Neste. På siste spørsmål erstatter
+        # «Se over og lever» Neste (SAM-02).
+        self.assertEqual(knapper, ["neste", "forrige", "neste"])
+        siste = re.search(
+            r"<form method=\"post\" action=\"/okter/.*?</form>", self._html(5), re.DOTALL
+        ).group()
+        self.assertEqual(
+            re.findall(r'<button type="submit" name="retning" value="(\w+)"', siste),
+            ["neste", "forrige", "lever"],
+        )
 
     def test_s10_skall_viser_hvert_sporsmal_som_lenke(self):
         sporsmal, alternativer = self._rad(self.okt, 2)

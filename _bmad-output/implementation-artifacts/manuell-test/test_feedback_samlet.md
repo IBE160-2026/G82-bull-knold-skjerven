@@ -58,7 +58,7 @@ Vektene beholder forholdet mellom seg (2 : 3 : 5), så vanskelige spørsmål tel
 - **A. Tilbake til S10 (A1):**
   - Numrene i meldingen om ubesvarte spørsmål blir lenker til spørsmålene.
   - De ubesvarte skilles tydeligere ut i lista på S10.
-  - «Se over og lever» på S9 blir en synlig knapp ved siden av «Forrige» og «Neste», ikke en liten tekstlenke.
+  - «Se over og lever» på S9 blir en synlig knapp ved siden av «Forrige» og «Neste», ikke en liten tekstlenke. **Endret 30.11 (SAM-02):** knappen står bare på siste spørsmål, der den erstatter «Neste».
   - «Neste» virker som før.
   - Er alle spørsmålene besvart, men økten ikke levert, går «Fortsett» til S10. I dag går den til spørsmål 1.
 - **B. Knappene etter resultatet:** S11 og S12 får de samme valgene, i denne rekkefølgen:
@@ -194,6 +194,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [MAR-09](test_feedback_martin.md), [MAR-10](test_feedback_martin.md) | S16, S12, toppfeltet | Menyen og «Tilbake» kuttes ved 320 px og ved 200 % zoom. Se sammenslåtte funn | UU | alvorlig | åpen |
 | [MAR-03](test_feedback_martin.md) | S3, toppfeltet | VoiceOver leser «brukte link» på besøkte lenker | observasjon | kosmetisk | avvist (nettleserens standard, D6) |
 | SAM-01 | S3, S4, S6b, S7, S8, S9 | Det er ikke konsistent når sauen vises i fremdriftsstolpene | forbedring | mindre | åpen |
+| SAM-02 | S9 | «Se over og lever» trengs ikke på hvert spørsmål. Den bør erstatte «Neste» på siste spørsmål | forbedring | mindre | rettet, må sjekkes i nettleser |
 
 ## Sammenslåtte og nye funn
 
@@ -241,3 +242,14 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
   Det finnes ingen regel for når sauen er med.
 - **Forslag:** Bestem én regel og skriv den inn i DESIGN.md (Komponenter). Den enkleste regelen er at sauen er med når stolpen er hovedsaken på siden: S6b, S7, S8 og S9. Da bruker alle disse `partials/reiserute.html`. Kortlister med mange stolper (S3 og S4) får en enkel stolpe uten sau, så de ikke blir rotete. Vil gruppa ha sauen overalt, bytter S3 og S4 også til partialen. S8 henger sammen med MAG-10.
 - **Status:** åpen
+
+### SAM-02: «Se over og lever» bare på siste spørsmål
+
+- **Type:** forbedring (utseende)
+- **Skjermbilde:** S9 (quiz og øving)
+- **Alvorlighet:** mindre
+- **Dato:** 30.11.2026, Christian, testmodus
+- **Faktisk:** Etter D4 A (`02d9129`) sto «Se over og lever» som en egen knapp mellom «Forrige» og «Neste» på hvert spørsmål. På mobil gir det tre knapper over hverandre, og knappen trengs ikke før man er ferdig.
+- **Forslag:** Vis «Se over og lever» bare på siste spørsmål, der den erstatter «Neste» som hovedknapp. På de andre spørsmålene står bare «Forrige» og «Neste».
+- **Ulempe:** Kommer man fra S10 til et ubesvart spørsmål midt i quizen, må man trykke seg fram til siste spørsmål for å komme tilbake til S10. Lenkene i meldingen på S10 virker som før. Christian valgte å godta dette.
+- **Status:** rettet, må sjekkes i nettleser

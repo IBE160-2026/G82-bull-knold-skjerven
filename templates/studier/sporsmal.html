@@ -3,9 +3,9 @@
   S9. Ett spørsmål om gangen, med vanlige POST-skjemaer for Forrige og Neste (AD-13).
   Ingen JavaScript. Alternativene står i rekkefølgen fra Okt.innhold, og malen får
   aldri er_riktig eller begrunnelse (AD-20). Den skjulte Neste-knappen først i
-  skjemaet gjør at Enter i radiogruppen går videre, ikke tilbake. «Se over og lever»
-  er en synlig knapp mellom Forrige og Neste i samme skjema, så et valgt svar lagres
-  før S10 (D4, MAG-07).
+  skjemaet gjør at Enter i radiogruppen går videre, ikke tilbake. På siste spørsmål
+  erstatter «Se over og lever» Neste (SAM-02). Den står i samme skjema, så et valgt
+  svar lagres før S10.
 {% endcomment %}
 
 {% block title %}{% if er_oving %}Øv på feil – {% endif %}{{ posisjon }} – {{ omfang_navn }}{% endblock %}
@@ -42,10 +42,13 @@
     {% if feilmelding %}
     <p id="feil-svar" role="alert" tabindex="-1" autofocus class="mb-4 rounded-md border border-error px-4 py-2 font-semibold text-error">{{ feilmelding }}</p>
     {% endif %}
-    <div class="grid gap-2 md:grid-cols-3">
+    <div class="grid gap-2 md:grid-cols-2">
       <button type="submit" name="retning" value="forrige" class="min-h-11 w-full rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted">Forrige</button>
-      <button type="submit" name="retning" value="lever" class="min-h-11 w-full rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted">Se over og lever</button>
+      {% if nr == antall %}
+      <button type="submit" name="retning" value="lever" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover">Se over og lever</button>
+      {% else %}
       <button type="submit" name="retning" value="neste" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover">Neste</button>
+      {% endif %}
     </div>
   </div>
 </form>
