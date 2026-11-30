@@ -214,9 +214,15 @@ class S11Test(LeveringTestCase):
             html.index("Øv på feil (3)</button>"),
             html.index(">Ta på nytt</button>"),
             html.index(">Tilbake til notatet</a>"),
-            html.index('href="/" class="inline-flex min-h-11 items-center font-semibold underline">Avslutt</a>'),
+            html.index('href="/" class="inline-flex min-h-11 w-full items-center justify-center'),
         ]
         self.assertEqual(rekkefolge, sorted(rekkefolge))
+        # SAM-03: alle fire er brune bokser i samme rad (to og to på mobil).
+        rad = re.search(r'<div class="mt-8 grid grid-cols-2 items-end gap-3 md:flex">.*?</div>', html, re.DOTALL).group()
+        self.assertEqual(rad.count("bg-accent-strong"), 4)
+        self.assertIn(">Avslutt</a>", rad)
+        # Ingen tekstlenker lenger: bare `no-underline`, aldri klassen `underline`.
+        self.assertNotRegex(rad, r"(?<![-\w])underline")
 
     def test_resultat_viser_poeng_feilbank_og_rader(self):
         self._levert({1, 2})

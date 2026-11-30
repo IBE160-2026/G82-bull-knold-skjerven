@@ -12,9 +12,10 @@
   FR-31: en ✕-rad der spørsmålet ikke er meldt, får lenken «Meld som feil eller uklart» til
   bekreftelsessiden (GET), beskrevet av spørsmålet. En meldt rad viser «Meldt som feil», på S12
   i stedet for prikkene og telleren. Fasiten følger fortsatt bare `fasit_synlig`.
-  Knappene under (D4, CHR-03), likt på S11 og S12: «Øv på feil (N)» som hovedknapp når
-  feilbanken ikke er tom, «Ta på nytt»/«Fortsett» bare etter en quiz, «Tilbake til notatet»
-  og «Avslutt» til Oversikt.
+  Knappene under (D4, CHR-03), likt på S11 og S12: «Øv på feil (N)» når feilbanken ikke er
+  tom, «Ta på nytt»/«Fortsett» bare etter en quiz, «Tilbake til notatet» (eller emnet) og
+  «Avslutt» til Oversikt. Alle er brune bokser like brede ved siden av hverandre, to og to
+  på mobil (SAM-03).
 {% endcomment %}
 
 {% block title %}{% if er_oving %}Øv på feil – {% endif %}Resultat – {{ omfang_navn }}{% endblock %}
@@ -67,24 +68,25 @@
   {% endfor %}
 </ol>
 
-<div class="mt-8 flex flex-wrap items-center gap-3">{% if feilbank_tom %}
-  <p class="w-full font-semibold">Alle spørsmålene er lært. Feilbanken er tom.</p>{% endif %}
+{% if feilbank_tom %}
+<p class="mt-8 font-semibold">Alle spørsmålene er lært. Feilbanken er tom.</p>{% endif %}
+<div class="mt-8 grid grid-cols-2 items-end gap-3 md:flex">
   {% if ov.n or ov.pabegynt %}
   <h2 id="ov-overskrift" class="sr-only">Øv på feil</h2>
-  {% include "studier/_ov_pa_feil.html" with id_prefiks="ov" %}
+  {% include "studier/_ov_pa_feil.html" with id_prefiks="ov" rad=True %}
   {% endif %}
   {% if okt.quiz_id %}
-  <form method="post" action="{% url 'studier:start_quiz' okt.quiz_id %}" class="w-full md:w-auto">
+  <form method="post" action="{% url 'studier:start_quiz' okt.quiz_id %}" class="md:flex-1">
     {% csrf_token %}
-    <button type="submit" class="min-h-11 w-full rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted md:w-auto">{% if har_pabegynt %}Fortsett{% else %}Ta på nytt{% endif %}</button>
+    <button type="submit" class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-accent-strong px-4 py-2 text-center font-semibold text-surface no-underline hover:bg-accent-hover">{% if har_pabegynt %}Fortsett{% else %}Ta på nytt{% endif %}</button>
   </form>
   {% endif %}
   {% if notat %}
-  <a href="{% url 'studier:notat' notat.pk %}" class="inline-flex min-h-11 items-center font-semibold underline">Tilbake til notatet</a>
+  <a href="{% url 'studier:notat' notat.pk %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-accent-strong px-4 py-2 text-center font-semibold text-surface no-underline hover:bg-accent-hover md:flex-1">Tilbake til notatet</a>
   {% else %}
-  <a href="{% url 'studier:emne' emne.pk %}" class="inline-flex min-h-11 items-center font-semibold underline">Tilbake til emnet</a>
+  <a href="{% url 'studier:emne' emne.pk %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-accent-strong px-4 py-2 text-center font-semibold text-surface no-underline hover:bg-accent-hover md:flex-1">Tilbake til emnet</a>
   {% endif %}
-  <a href="{% url 'startside' %}" class="inline-flex min-h-11 items-center font-semibold underline">Avslutt</a>
+  <a href="{% url 'startside' %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-accent-strong px-4 py-2 text-center font-semibold text-surface no-underline hover:bg-accent-hover md:flex-1">Avslutt</a>
 </div>{% if er_oving %}
 </div>{% endif %}
 {% endblock %}

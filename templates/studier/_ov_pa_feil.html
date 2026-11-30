@@ -2,17 +2,18 @@
   «Øv på feil (N)» / «Fortsett» for et notat eller et emne (FR-22, story 7.2). POST til `ov.url`. Påbegynt øving gir
   «Fortsett» også når feilbanken er tom. Tom feilbank uten påbegynt øving gir aria-disabled
   (ikke disabled, så knappen kan nås med tastatur), og serveren sender tilbake til S7.
-  Parametere: ov (med url), id_prefiks.
+  Parametere: ov (med url), id_prefiks, og `rad` for resultatsiden: da fyller skjemaet sin
+  plass i raden av like brede bokser (SAM-03).
 {% endcomment %}
-<form method="post" action="{{ ov.url }}" class="w-full md:w-auto">
+<form method="post" action="{{ ov.url }}" class="{% if rad %}md:flex-1{% else %}w-full md:w-auto{% endif %}">
   {% csrf_token %}
   {% if ov.pabegynt %}
   <p id="{{ id_prefiks }}-fremdrift" class="mb-2 font-semibold">Påbegynt – {{ ov.fremdrift }}</p>
-  <button type="submit" aria-describedby="{{ id_prefiks }}-overskrift {{ id_prefiks }}-fremdrift" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover md:w-auto">Fortsett</button>
+  <button type="submit" aria-describedby="{{ id_prefiks }}-overskrift {{ id_prefiks }}-fremdrift" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover{% if not rad %} md:w-auto{% endif %}">Fortsett</button>
   {% elif ov.last %}
   <p id="{{ id_prefiks }}-tom" class="mb-2 text-sm text-ink-secondary">Ingen spørsmål i feilbanken</p>
-  <button type="submit" aria-disabled="true" aria-describedby="{{ id_prefiks }}-overskrift {{ id_prefiks }}-tom" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface aria-disabled:cursor-not-allowed aria-disabled:opacity-60 md:w-auto">Øv på feil ({{ ov.n }})</button>
+  <button type="submit" aria-disabled="true" aria-describedby="{{ id_prefiks }}-overskrift {{ id_prefiks }}-tom" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface aria-disabled:cursor-not-allowed aria-disabled:opacity-60{% if not rad %} md:w-auto{% endif %}">Øv på feil ({{ ov.n }})</button>
   {% else %}
-  <button type="submit" aria-describedby="{{ id_prefiks }}-overskrift" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover md:w-auto">Øv på feil ({{ ov.n }})</button>
+  <button type="submit" aria-describedby="{{ id_prefiks }}-overskrift" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover{% if not rad %} md:w-auto{% endif %}">Øv på feil ({{ ov.n }})</button>
   {% endif %}
 </form>

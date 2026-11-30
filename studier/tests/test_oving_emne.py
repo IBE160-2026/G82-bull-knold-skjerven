@@ -106,7 +106,7 @@ class EmneovingTest(EmneovingTestCase):
         html = self.client.get(f"/okter/{okt.pk}/resultat/").content.decode()
         self.assertIn(f'action="{self.ov_url}"', html)
         self.assertIn("Øv på feil (3)</button>", html)
-        self.assertIn(f'href="{self.emne_url}" class="inline-flex min-h-11 items-center font-semibold underline">Tilbake til emnet</a>', html)
+        self.assertRegex(html, rf'href="{self.emne_url}" class="[^"]*bg-accent-strong[^"]*">Tilbake til emnet</a>')
         self.assertIn(">Avslutt</a>", html)
         self.assertNotIn("Tilbake til notatet", html)
         self.assertNotIn("Ta på nytt", html)
