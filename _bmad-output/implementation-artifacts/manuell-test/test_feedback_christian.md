@@ -13,11 +13,11 @@ Slik fører du funn: se [README.md](README.md). ID-er: `CHR-01`, `CHR-02` …
 
 | ID | Type | Skjermbilde | Kort beskrivelse | Alvorlighet | Status |
 |---|---|---|---|---|---|
-| CHR-01 | forbedring | S3 | «Fortsett der du slapp» viser alle påbegynte forsøk øverst og blir rotete | mindre | åpen |
-| CHR-02 | forbedring | S4 | «I feilbanken» sier ikke hva tallet teller; bør være «Spørsmål i feilbanken» | kosmetisk | åpen |
+| CHR-01 | forbedring | S3 | «Fortsett der du slapp» viser alle påbegynte forsøk øverst og blir rotete | mindre | rettet (`36360cd`) |
+| CHR-02 | forbedring | S4 | «I feilbanken» sier ikke hva tallet teller; bør være «Spørsmål i feilbanken» | kosmetisk | rettet (`36360cd`) |
 | CHR-03 | forbedring | S12 | Etter «Øv på feil» bør man få tre valg: tilbake til emnet, øv på feil igjen og avslutt | mindre | åpen |
-| CHR-04 | forbedring | S4 | Emnesiden mangler en underoverskrift over notatene/quizene som er lastet opp | mindre | åpen |
-| CHR-05 | forbedring | S4 | «Gi nytt navn» tar for mye plass og er for synlig | kosmetisk | åpen |
+| CHR-04 | forbedring | S4 | Emnesiden mangler en underoverskrift over notatene/quizene som er lastet opp | mindre | rettet (`36360cd`) |
+| CHR-05 | forbedring | S4 | «Gi nytt navn» tar for mye plass og er for synlig | kosmetisk | rettet (`36360cd`) |
 | CHR-06 | observasjon | S7, S12 | «Øv på feil» samler feilene fra alle quizene på notatet; skal det heller være per quiz? | mindre | åpen (må avgjøres i gruppa) |
 
 ## Funn
@@ -36,7 +36,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `CHR-01`, `CHR-02` …
 - **Faktisk:**
 - **Forslag:**
 - **Skjermbilde eller lenke:**
-- **Status:** åpen / rettet (commit) / avvist (begrunnelse) / åpent punkt (begrunnelse)
+- **Status:** rettet (`36360cd`) / rettet (commit) / avvist (begrunnelse) / åpent punkt (begrunnelse)
 
 ### CHR-01: «Fortsett der du slapp» blir rotete med mange påbegynte forsøk
 
@@ -68,7 +68,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `CHR-01`, `CHR-02` …
 - **Faktisk:** Flisen ved siden av «Dekningsgrad» heter bare «I feilbanken», og notatkortene viser «N i feilbanken». Det står ikke at det er spørsmål som telles. Andre steder i appen står ordet: «N spørsmål er lagt i feilbanken.» på resultatsiden (S11) og «Ingen spørsmål i feilbanken» i «Øv på feil».
 - **Forslag:** Endre teksten til «Spørsmål i feilbanken» i `templates/studier/emne.html`, linje 31 (flisen) og linje 67 (notatkortene). Sjekk om testene i `studier/tests/test_dekningsgrad_emne.py` ser etter den gamle teksten.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet (`36360cd`)
 
 ### CHR-03: Tre tydelige valg når «Øv på feil» er ferdig
 
@@ -103,7 +103,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `CHR-01`, `CHR-02` …
 - **Faktisk:** Siden har bare emnenavnet som overskrift (h1). Under følger tallflisene, «Last opp notat», «Gi nytt navn» og notatkortene, uten noen underoverskrift. Det er ikke tydelig hva listen med kort er, eller hvor quizene er.
 - **Forslag:** Legg til en h2, for eksempel «Notater og quizer», rett over notatkortene i `templates/studier/emne.html`. Det hjelper også skjermleserbrukere som hopper mellom overskrifter, for i dag finnes ingen h2 på siden. Notatsiden (S7) har allerede h2-er som «Quizer» og «Historikk».
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet (`36360cd`)
 
 ### CHR-05: «Gi nytt navn» tar for mye plass
 
@@ -118,7 +118,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `CHR-01`, `CHR-02` …
 - **Faktisk:** «Gi nytt navn» står som en egen boks i full bredde med kant og fet skrift, mellom «Last opp notat» og notatkortene. Den tar mye plass og ser like viktig ut som hovedinnholdet.
 - **Forslag:** Gjør den mindre, for eksempel som en vanlig tekstlenke eller en liten knapp ved siden av emnenavnet eller sammen med «Slett emne». Behold `<details>` og målet på minst 44 px, så den fortsatt virker uten JavaScript og er lett å treffe.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet (`36360cd`)
 
 ### CHR-06: Skal «Øv på feil» samle alle feilene eller være per quiz?
 

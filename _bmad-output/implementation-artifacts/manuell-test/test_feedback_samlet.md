@@ -168,10 +168,10 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [MAG-01](test_feedback_magnus.md), [MAR-01](test_feedback_martin.md), [MAR-02](test_feedback_martin.md) | S1 | Skjemaet lå nederst, og felt og knapp var vanskelige å se. Se sammenslåtte funn | feil | alvorlig | rettet i `744667a` (PR #18), må sjekkes i nettleser |
 | [MAR-07](test_feedback_martin.md) | S1 | Feilmeldingen ved feil innlogging leses ikke opp | UU | alvorlig | åpen |
 | **S3 og S4: Oversikt og emne** | | | | | |
-| [CHR-01](test_feedback_christian.md) | S3 | «Fortsett der du slapp» blir rotete og skyver emnene ned. Avgjort: emnene først, «Fortsett der du slapp» under. Sammenslåing med `<details>` står fortsatt som forslag | forbedring | mindre | åpen (rekkefølgen avgjort i D2) |
-| [CHR-02](test_feedback_christian.md) | S4 | «I feilbanken» → «Spørsmål i feilbanken» i flisen og på notatkortene | forbedring | kosmetisk | åpen |
-| [CHR-04](test_feedback_christian.md) | S4 | Mangler h2 over notatene, for eksempel «Notater og quizer» | forbedring | mindre | åpen |
-| [MAG-03](test_feedback_magnus.md), [CHR-05](test_feedback_christian.md) | S4 | «Gi nytt navn» er for synlig og tar for mye plass. Se sammenslåtte funn | forbedring | mindre | åpen (samme mønster for emne og notat, se D5) |
+| [CHR-01](test_feedback_christian.md) | S3 | «Fortsett der du slapp» blir rotete og skyver emnene ned. Avgjort: emnene først, «Fortsett der du slapp» under. Sammenslåing med `<details>` står fortsatt som forslag | forbedring | mindre | rettet i `36360cd`: emnene først, siste forsøk vises, resten i `<details>` |
+| [CHR-02](test_feedback_christian.md) | S4 | «I feilbanken» → «Spørsmål i feilbanken» i flisen og på notatkortene | forbedring | kosmetisk | rettet i `36360cd` |
+| [CHR-04](test_feedback_christian.md) | S4 | Mangler h2 over notatene, for eksempel «Notater og quizer» | forbedring | mindre | rettet i `36360cd` |
+| [MAG-03](test_feedback_magnus.md), [CHR-05](test_feedback_christian.md) | S4 | «Gi nytt navn» er for synlig og tar for mye plass. Se sammenslåtte funn | forbedring | mindre | rettet for emner i `36360cd`. Notater får samme mønster med MAG-06 (D5) |
 | [MAG-08](test_feedback_magnus.md) | S4, S12 | «Øv på feil» for hele emnet, i tillegg til per notat | forbedring | mindre | avgjort i D2, må inn i PRD og arkitektur (`bmad-correct-course`) |
 | [MAG-12](test_feedback_magnus.md) | S3, S4, S7 | Dekningsgraden trekkes ned av nivåer man ikke har gjort | forbedring | alvorlig | avgjort i D3, må inn i PRD og arkitektur |
 | **S5–S8: Opplasting og generering** | | | | | |
@@ -211,7 +211,8 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 - **Alvorlighet:** mindre
 - **Faktisk:** «Gi nytt navn» står som en egen boks i full bredde med kant og fet skrift, mellom «Last opp notat» og notatkortene. Den trekker blikket mer enn notatene.
 - **Forslag:** Gjør den liten og plasser den sammen med «Slett emne», med samme visuelle vekt. Behold `<details>`, så den virker uten JavaScript, og minst 44 px trykkflate. MAG-03 foreslår ordet «Rediger». Notater får samme knapp (D5), så ordet må passe for begge.
-- **Status:** åpen
+- **Retting:** «Gi nytt navn» er nå en liten lenke (`<details>`, minst 44 px) nederst på S4, rett over «Slett emne» og med samme vekt. Ordet «Gi nytt navn» er beholdt, fordi det sier nøyaktig hva knappen gjør, og «Rediger» kan tolkes som å endre innholdet i notatet. Det samme ordet brukes for notater (MAG-06).
+- **Status:** rettet i `36360cd`, må sjekkes i nettleser
 
 ### MAR-09 og MAR-10: Menyen og toppfeltet kuttes på smal skjerm og ved stor zoom
 

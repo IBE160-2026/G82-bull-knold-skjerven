@@ -27,7 +27,7 @@ Funnene er delt i tre: utseende, informasjonsvisning og funksjonalitet. Utseende
 | **Utseende** | | | | | |
 | MAG-01 | feil | S1 | Det er ikke tydelig hva som er knapper og tekstfelt på innloggingssiden | alvorlig | åpen |
 | MAG-02 | forbedring | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese; mangler en boks bak | mindre | åpen |
-| MAG-03 | forbedring | S4 | «Gi nytt navn» trekker blikket mest; bør være «Rediger» ved siden av «Slett emne», like tydelig | mindre | åpen |
+| MAG-03 | forbedring | S4 | «Gi nytt navn» trekker blikket mest; bør være «Rediger» ved siden av «Slett emne», like tydelig | mindre | rettet (`36360cd`) |
 | MAG-04 | forbedring | S5/S6 | Filfeltet viser «Choose File» og «No file chosen» på engelsk | mindre | åpen |
 | MAG-10 | forbedring | S8 | Ventesiden er stygg og gir ikke inntrykk av at noe laster | alvorlig | åpen |
 | MAG-11 | forbedring | S9 | Man må rulle for å trykke «Neste» på hvert spørsmål; siden må komprimeres | alvorlig | åpen |
@@ -84,7 +84,7 @@ Rettes med den automatiske løkka. Funnene her er eksempler, og det finnes mange
 - **Faktisk:** Blikket trekkes mot «Gi nytt navn».
 - **Forslag:** Bytt til en knapp «Rediger» ved siden av «Slett emne», med samme visuelle vekt. Ligner CHR-05.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet (`36360cd`). Ordet «Gi nytt navn» er beholdt, se samlet fil
 
 ### MAG-04: Filfeltet er på engelsk
 
