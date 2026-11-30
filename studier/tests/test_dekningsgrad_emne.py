@@ -325,10 +325,11 @@ class HtmlTest(EmneTestCase):
     def test_s4_notatkortet_har_skjult_stolpe(self):
         self._fr25()
         kort = _notatkort(self._s4(), "b.txt")
-        self.assertIn(
-            '<div class="reiserute" aria-hidden="true"><span style="width: 40%"></span></div>',
-            kort,
-        )
+        # SAM-01: samme stolpe med fåret i ballongen og flagget som på S7 og S9.
+        self.assertIn('<div class="reiserute reiserute-faar" aria-hidden="true">', kort)
+        self.assertIn('<span style="width: 40%"></span>', kort)
+        self.assertIn('<svg class="faar" style="left: 40%"', kort)
+        self.assertIn('<svg class="flagg"', kort)
         self.assertIn("Lastet opp", kort)
         self.assertIn("0 spørsmål i feilbanken", kort)
         tekst = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", kort)).strip()
@@ -340,10 +341,11 @@ class HtmlTest(EmneTestCase):
         self._fr25()
         kort = _emnekort(self._s3(), "Webutvikling")
         self.assertIn("4 notater", kort)
-        self.assertIn(
-            '<div class="reiserute" aria-hidden="true"><span style="width: 60%"></span></div>',
-            kort,
-        )
+        # SAM-01: samme stolpe med fåret i ballongen og flagget som på S7 og S9.
+        self.assertIn('<div class="reiserute reiserute-faar" aria-hidden="true">', kort)
+        self.assertIn('<span style="width: 60%"></span>', kort)
+        self.assertIn('<svg class="faar" style="left: 60%"', kort)
+        self.assertIn('<svg class="flagg"', kort)
         tekst = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", kort)).strip()
         self.assertTrue(
             tekst.startswith("Webutvikling, 4 notater, Dekningsgrad 60 %"), tekst

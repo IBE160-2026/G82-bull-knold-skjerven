@@ -39,7 +39,7 @@
       <span class="mt-2 block text-sm font-semibold">Ingen dekningsgrad</span><span class="sr-only">, </span>
       {% else %}
       {% with prosent=emne.dekning|hel_prosent %}
-      <div class="reiserute" aria-hidden="true"><span style="width: {{ prosent }}%"></span></div>
+      {% include "partials/reiserute.html" with prosent=prosent %}
       <span class="block text-sm font-semibold tabular-nums">Dekningsgrad {{ prosent }} %</span><span class="sr-only">, </span>
       {% endwith %}
       {% endif %}

@@ -39,7 +39,7 @@
 
   <p id="opplasting-status" role="status" class="mt-4 font-semibold"></p>
   <div id="opplasting-fremdrift" hidden>
-    <div class="reiserute" aria-hidden="true"><span></span></div>
+    {% include "partials/reiserute.html" with prosent=0 %}
     <p class="text-sm text-ink-secondary">Ikke lukk fanen før opplastingen er ferdig. Du får beskjed når filen er lagret.</p>
   </div>
 </form>

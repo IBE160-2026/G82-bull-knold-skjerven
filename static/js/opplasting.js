@@ -62,6 +62,9 @@
     var status = hent("opplasting-status");
     var strek = skjema.querySelector(".reiserute span");
     if (strek) strek.style.width = prosent + "%";
+    // Fåret i ballongen følger streken (SAM-01).
+    var faar = skjema.querySelector(".reiserute .faar");
+    if (faar) faar.style.left = prosent + "%";
     // Teksten oppdateres i steg på 10 %, så skjermlesere ikke får en melding per prosent.
     var steg = prosent === 100 ? 100 : Math.floor(prosent / 10) * 10;
     if (status && status.getAttribute("data-steg") !== String(steg)) {
@@ -93,6 +96,8 @@
     }
     var strek = skjema.querySelector(".reiserute span");
     if (strek) strek.style.width = "0";
+    var faar = skjema.querySelector(".reiserute .faar");
+    if (faar) faar.style.left = "0";
   }
 
   function visAvbrutt(skjema) {

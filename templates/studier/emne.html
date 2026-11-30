@@ -59,7 +59,7 @@
       <span class="block text-sm text-ink-secondary">Lastet opp {{ notat.opprettet|date:"j. F Y" }}</span><span class="sr-only">, </span>
       {% if notat.dekning.total is not None %}
       {% with prosent=notat.dekning.total|hel_prosent %}
-      <div class="reiserute" aria-hidden="true"><span style="width: {{ prosent }}%"></span></div>
+      {% include "partials/reiserute.html" with prosent=prosent %}
       <span class="block text-sm font-semibold tabular-nums">Dekningsgrad {{ prosent }} %</span><span class="sr-only">, </span>
       {% endwith %}
       {% elif notat.dekning.har_quiz %}
