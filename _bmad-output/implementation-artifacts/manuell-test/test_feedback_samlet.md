@@ -198,6 +198,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | SAM-03 | S11, S12 | Valgene etter resultatet bør være brune bokser ved siden av hverandre | forbedring | kosmetisk | rettet i `80c60c2`, må sjekkes i nettleser |
 | SAM-04 | S4, S7 | «Slett emne» som rød boks over «Gi nytt navn», og «Gi nytt navn» omdøpt til «Endre emnenavn» som boks | forbedring | kosmetisk | rettet i `0e029e1`, må sjekkes i nettleser |
 | SAM-05 | S5/S6 | «Last opp» hvit og over meldingen om KI-tjenesten | forbedring | kosmetisk | rettet i `84ab622`, må sjekkes i nettleser |
+| SAM-06 | S4 | Sauen mangler i flisen for emnets dekningsgrad | forbedring | kosmetisk | rettet i `67dceee`, må sjekkes i nettleser |
 
 ## Sammenslåtte og nye funn
 
@@ -290,3 +291,13 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 - **Faktisk:** Etter MAG-04 var både «Velg fil» og «Last opp» brune, og meldingen om at innholdet sendes til en ekstern KI-tjeneste sto mellom dem.
 - **Retting:** «Last opp» er en hvit knapp (som «Forrige») rett under filvalget, med statusen og fremdriften under. Meldingen om KI-tjenesten (FR-8) står nederst i skjemaet.
 - **Status:** rettet i `84ab622`, må sjekkes i nettleser
+
+### SAM-06: Sauen i flisen for emnets dekningsgrad
+
+- **Type:** forbedring (utseende)
+- **Skjermbilde:** S4
+- **Alvorlighet:** kosmetisk
+- **Dato:** 30.11.2026, Christian, testmodus
+- **Faktisk:** Dekningsgraden for hele emnet sto bare som et tall i den mørke flisen, uten reiseruten med sauen (jf. SAM-01).
+- **Retting:** Flisen har reiseruten med sauen under prosenten. I den mørke flisen er veien, streken og flagget lyse (`ink-inverse`), og sauen har lys ballong fra før.
+- **Status:** rettet i `67dceee`, må sjekkes i nettleser
