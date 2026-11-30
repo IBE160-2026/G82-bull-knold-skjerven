@@ -15,7 +15,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `CHR-01`, `CHR-02` …
 |---|---|---|---|---|---|
 | CHR-01 | forbedring | S3 | «Fortsett der du slapp» viser alle påbegynte forsøk øverst og blir rotete | mindre | rettet (`36360cd`) |
 | CHR-02 | forbedring | S4 | «I feilbanken» sier ikke hva tallet teller; bør være «Spørsmål i feilbanken» | kosmetisk | rettet (`36360cd`) |
-| CHR-03 | forbedring | S12 | Etter «Øv på feil» bør man få tre valg: tilbake til emnet, øv på feil igjen og avslutt | mindre | delvis rettet (`02d9129`) |
+| CHR-03 | forbedring | S12 | Etter «Øv på feil» bør man få tre valg: tilbake til emnet, øv på feil igjen og avslutt | mindre | rettet (`02d9129`, `f028d1e`) |
 | CHR-04 | forbedring | S4 | Emnesiden mangler en underoverskrift over notatene/quizene som er lastet opp | mindre | rettet (`36360cd`) |
 | CHR-05 | forbedring | S4 | «Gi nytt navn» tar for mye plass og er for synlig | kosmetisk | rettet (`36360cd`) |
 | CHR-06 | observasjon | S7, S12 | «Øv på feil» samler feilene fra alle quizene på notatet; skal det heller være per quiz? | mindre | åpen (må avgjøres i gruppa) |
@@ -88,7 +88,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `CHR-01`, `CHR-02` …
 - **Faktisk:** Under resultatet står «Øv på feil (N)» når det er spørsmål igjen, og lenken «Tilbake til notatet». Man kommer ikke direkte til emnet eller forsiden, og det finnes ikke noe tydelig «Avslutt». Det er ikke klart hva man skal gjøre når man er ferdig med å øve.
 - **Forslag:** Gi resultatsiden for øving (`er_oving` i `templates/studier/resultat.html`, linje 67–80) tre handlinger: «Tilbake til emnet», «Øv på feil (N)» når feilbanken ikke er tom (`_ov_pa_feil.html` finnes allerede) og «Avslutt» som lenke til Oversikt. Avklar i gruppa om «Tilbake til notatet» skal erstattes eller stå i tillegg, siden «Tilbake» i toppfeltet allerede går til notatet. Hvis resultatsiden for vanlig quiz (S11) også skal endres, bør den ha de samme valgene.
 - **Skjermbilde eller lenke:**
-- **Status:** delvis rettet (`02d9129`): S11 og S12 har «Øv på feil (N)», «Tilbake til notatet» og «Avslutt» (D4 B). «Tilbake til emnet» kommer med øving for et emne (story 7.2, D4 C)
+- **Status:** rettet (`02d9129` og `f028d1e`): S11 og S12 har «Øv på feil (N)», «Tilbake til notatet» eller «Tilbake til emnet» (etter øving for et emne) og «Avslutt»
 
 ### CHR-04: Emnesiden mangler en underoverskrift over notatene
 

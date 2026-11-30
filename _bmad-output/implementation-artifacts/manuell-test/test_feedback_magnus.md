@@ -36,7 +36,7 @@ Funnene er delt i tre: utseende, informasjonsvisning og funksjonalitet. Utseende
 | MAG-06 | informasjonsvisning | S4, S7 | Notatet får filendelsen i navnet («….pdf»), og navnet kan ikke endres | mindre | rettet (`a5d0d70`) |
 | **Funksjonalitet** | | | | | |
 | MAG-07 | forbedring | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem, så man går gjennom resten for å komme tilbake | alvorlig | rettet (`02d9129`) |
-| MAG-08 | forbedring | S4, S12 | Man bør kunne øve på feilbanken for hele emnet, ikke bare per notat | mindre | åpen (må avgjøres i gruppa, se også CHR-06) |
+| MAG-08 | forbedring | S4, S12 | Man bør kunne øve på feilbanken for hele emnet, ikke bare per notat | mindre | rettet (`f028d1e`) |
 | MAG-09 | feil | S12 | Etter 2 av 3 riktige står «Øv på feil (1)», men neste økt har alle tre spørsmålene | alvorlig | åpen (må gjenskapes) |
 | MAG-12 | forbedring | S3, S4, S7 | Dekningsgraden må regnes ut på en annen måte | alvorlig | rettet (`d01d9c0`) |
 
@@ -192,7 +192,7 @@ Rettes ett funn om gangen.
 - **Faktisk:** «Øv på feil» finnes bare per notat (S7 og S11).
 - **Forslag:** En knapp «Øv på feil (N)» på emnesiden. Dette endrer AD-6 (`Okt.notat` er alltid satt) og AD-16, så det må avgjøres i gruppa. Henger sammen med CHR-06, som spør om det motsatte (per quiz).
 - **Skjermbilde eller lenke:**
-- **Status:** åpen (må avgjøres i gruppa)
+- **Status:** rettet (`f028d1e`, story 7.2): «Øv på feil (N)» på emnesiden øver på feilene fra alle notatene i emnet
 
 ### MAG-09: «Øv på feil (1)», men neste økt har alle tre spørsmålene
 

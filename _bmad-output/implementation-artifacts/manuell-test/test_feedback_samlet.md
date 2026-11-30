@@ -172,7 +172,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [CHR-02](test_feedback_christian.md) | S4 | «I feilbanken» → «Spørsmål i feilbanken» i flisen og på notatkortene | forbedring | kosmetisk | rettet i `36360cd` |
 | [CHR-04](test_feedback_christian.md) | S4 | Mangler h2 over notatene, for eksempel «Notater og quizer» | forbedring | mindre | rettet i `36360cd` |
 | [MAG-03](test_feedback_magnus.md), [CHR-05](test_feedback_christian.md) | S4 | «Gi nytt navn» er for synlig og tar for mye plass. Se sammenslåtte funn | forbedring | mindre | rettet for emner i `36360cd`. Notater fikk samme mønster i `a5d0d70` (story 7.3) |
-| [MAG-08](test_feedback_magnus.md) | S4, S12 | «Øv på feil» for hele emnet, i tillegg til per notat | forbedring | mindre | avgjort i D2, må inn i PRD og arkitektur (`bmad-correct-course`) |
+| [MAG-08](test_feedback_magnus.md) | S4, S12 | «Øv på feil» for hele emnet, i tillegg til per notat | forbedring | mindre | rettet i `f028d1e` (story 7.2), må sjekkes i nettleser |
 | [MAG-12](test_feedback_magnus.md) | S3, S4, S7 | Dekningsgraden trekkes ned av nivåer man ikke har gjort | forbedring | alvorlig | rettet i `d01d9c0` (story 7.1), må sjekkes i nettleser |
 | **S5–S8: Opplasting og generering** | | | | | |
 | [MAG-04](test_feedback_magnus.md) | S5/S6 | Filfeltet viser «Choose File» og «No file chosen» på engelsk | forbedring | mindre | åpen |
@@ -187,7 +187,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [MAG-07](test_feedback_magnus.md) | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem | forbedring | alvorlig | rettet i `02d9129` (D4 A), må sjekkes i nettleser |
 | [MAR-06](test_feedback_martin.md) | S11 | Poengsummen leses ikke opp når resultatet åpnes | UU | alvorlig | åpen |
 | [MAG-09](test_feedback_magnus.md) | S12 | «Øv på feil (1)», men neste økt har alle tre spørsmålene | feil | alvorlig | kunne ikke gjenskapes 30.11. Telleren og den nye økten gir samme tall i testene (regresjonstest lagt til). Magnus prøver igjen og noterer stegene hvis det skjer |
-| [CHR-03](test_feedback_christian.md) | S12 | Tre tydelige valg når «Øv på feil» er ferdig | forbedring | mindre | B rettet i `02d9129`. C («Tilbake til emnet» og knappen for emnet) kommer med story 7.2 |
+| [CHR-03](test_feedback_christian.md) | S12 | Tre tydelige valg når «Øv på feil» er ferdig | forbedring | mindre | rettet: B i `02d9129`, C i `f028d1e` (story 7.2) |
 | [CHR-06](test_feedback_christian.md) | S7, S12 | Skal «Øv på feil» samle alle feilene i notatet, eller være per quiz? | observasjon | mindre | avvist i D2: øving per notat og per emne, ikke per quiz |
 | **Globalt: Toppfelt, meny, bakgrunn og fremdrift** | | | | | |
 | [MAG-02](test_feedback_magnus.md) | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese | forbedring | mindre | åpen (feilfargen endres i tillegg, D6) |
