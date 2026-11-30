@@ -15,7 +15,7 @@
   --color-accent-hover: #3E2716;
   --color-card-hover: #D5BC96;
   --color-success: #3F624D;
-  --color-error: #A34420;
+  --color-error: #963D1C; /* D6.3: over 4,5:1 også over kartlinjene (var #A34420) */
   --color-surface-inverse: #2B1D14;
   --color-ink-inverse: #FAF7F2;
   --color-ink-inverse-secondary: #D5BC96;
@@ -181,7 +181,7 @@
 
 /* Øv på feil (S12): terrakotta-aksent på seksjonen. Går foran DESIGN.md, som ellers bare bruker terrakotta til feil svar. */
 .ovemodus {
-  --color-accent-strong: #A34420;
+  --color-accent-strong: #963D1C; /* samme terrakotta som error (D6.3) */
   --color-accent-hover: #7A3214;
   --color-card-hover: #F3D9CC;
 }

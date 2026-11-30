@@ -23,7 +23,7 @@ colors:
   accent-hover: '#3E2716'         # 13.04:1 mot surface, hover og trykk på knapper
   card-hover: '#D5BC96'           # latte, bakgrunn på svaralternativ ved hover. 8.90:1 med ink
   success: '#3F624D'              # salvie, 6.41:1 mot surface. Riktig svar, med ✓
-  error: '#A34420'                # terrakotta, 5.77:1 mot surface og 6.17:1 med hvit tekst. Feil svar, med ✕
+  error: '#963D1C'                # terrakotta, 6.59:1 mot surface, 5.70:1 mot page-bg og 7.04:1 med hvit tekst. Feil svar, med ✕. Endret 30.11 fra #A34420 (D6.3)
   surface-inverse: '#2B1D14'      # espressobrun, toppfelt og tallfliser. Ingen mørk modus i v1
   ink-inverse: '#FAF7F2'          # 15.25:1 mot surface-inverse
   ink-inverse-secondary: '#D5BC96' # 8.90:1 mot surface-inverse
@@ -144,7 +144,7 @@ Paletten er varm og holder seg til sand, krem og brunt. Kaffebrun er hovedfargen
 - **Tekst:** Vanlig tekst bruker `{colors.ink}` (espressobrun, 15,25:1). Hjelpetekst og metadata bruker `{colors.ink-secondary}`, med 8,17:1.
 - **Kaffebrun (`{colors.accent-strong}`)** er hovedknapper (med krem tekst), lenker, fokusring, fremdriftslinje og valgt svaralternativ. Hover-tilstand på knapper er `{colors.accent-hover}`.
 - **Latte (`{colors.accent}`)** er dekorativ. Den brukes til hover-bakgrunn på svaralternativ (`{colors.card-hover}`), til ikonet i logoen og til dekor. Latte gir for lav kontrast mot sand (1,48:1) til å være kant, ikon eller fremdrift alene, så den brukes ikke til noe som må synes.
-- **Terrakotta (`{colors.error}`, `#A34420`)** brukes bare til feil svar. Den erstatter den skarpe rødfargen. Vi bruker `#A34420` og ikke `#C85A32`, fordi `#C85A32` bare gir 4,23:1 med hvit tekst, under WCAG-kravet på 4,5:1.
+- **Terrakotta (`{colors.error}`, `#963D1C`)** brukes bare til feil svar og som aksent i «Øv på feil». Den erstatter den skarpe rødfargen. Vi bruker ikke `#C85A32`, fordi den bare gir 4,23:1 med hvit tekst, under WCAG-kravet på 4,5:1. **Endret 30.11 (D6.3):** Fargen var `#A34420`, men feiltekst rett på sidebakgrunnen fikk 4,14:1 der en kartlinje gikk bak bokstavene (sluttkontrollen 6.3). `#963D1C` holder over 4,5:1 også der.
 - **Salvie (`{colors.success}`, `#3F624D`)** brukes bare til riktig svar. Den erstatter den skarpe grønnfargen.
 
 Tilbakemelding om svar skal alltid ha ikon og tekst i tillegg til farge: ✓ og «Riktig» for riktig svar, ✕ og «Feil» for feil svar.
