@@ -200,6 +200,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | SAM-05 | S5/S6 | «Last opp» hvit og over meldingen om KI-tjenesten | forbedring | kosmetisk | rettet i `84ab622`, må sjekkes i nettleser |
 | SAM-06 | S4 | Sauen mangler i flisen for emnets dekningsgrad | forbedring | kosmetisk | rettet i `67dceee`, må sjekkes i nettleser |
 | SAM-07 | toppfeltet | «Logg ut» skal se ut som «Tilbake» og «Meny» | forbedring | kosmetisk | rettet i `115bc7f`, må sjekkes i nettleser |
+| SAM-08 | S4 | «Notater og quizer» skal stå over «Øv på feil» | forbedring | kosmetisk | rettet i `890c74a`, må sjekkes i nettleser |
 
 ## Sammenslåtte og nye funn
 
@@ -312,3 +313,13 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 - **Faktisk:** «Tilbake» og «Meny» hadde ramme, mens «Logg ut» var en understreket tekst i en lysere farge.
 - **Retting:** «Logg ut» har samme ramme, størrelse og farge som «Tilbake» og «Meny». Den er fortsatt en POST-knapp.
 - **Status:** rettet i `115bc7f`, må sjekkes i nettleser. Se også MAR-09/MAR-10 (toppfeltet ved 320 px og 200 %), som ikke er rettet
+
+### SAM-08: «Notater og quizer» over «Øv på feil» på S4
+
+- **Type:** forbedring (utseende)
+- **Skjermbilde:** S4
+- **Alvorlighet:** kosmetisk
+- **Dato:** 30.11.2026, Christian, testmodus
+- **Faktisk:** Etter story 7.2 sto seksjonen «Øv på feil» for hele emnet over «Notater og quizer».
+- **Retting:** Rekkefølgen på S4 er nå: tallflisene, «Notater og quizer» (med «Last opp notat» og notatkortene), «Øv på feil», og nederst «Slett emne» og «Endre emnenavn».
+- **Status:** rettet i `890c74a`, må sjekkes i nettleser
