@@ -7,7 +7,7 @@
   lenken leses som «Webutvikling, 4 notater, Dekningsgrad 62 %, Åpne emnet».
   «Fortsett der du slapp» står under emnene (D2, CHR-01). Det siste forsøket vises
   direkte, og resten ligger i en <details>, så lista ikke skyver emnene ned. Knappen
-  som åpner den, er en hvit boks (SAM-09).
+  som åpner den, er en hvit boks (SAM-09). Alt står i én boks (SAM-10).
 {% endcomment %}
 
 {% block title %}Oversikt{% endblock %}
@@ -32,7 +32,7 @@
   {% for emne in emner %}
   <li>
     <a href="{% url 'studier:emne' emne.pk %}" class="block rounded-lg border border-border-subtle bg-surface p-4 no-underline text-ink shadow-md hover:shadow-lg">
-      <span class="block text-lg font-semibold">{{ emne.navn }}</span><span class="sr-only">, </span>
+      <span class="mb-2 block border-b-2 border-accent pb-1.5 text-lg font-semibold">{{ emne.navn }}</span><span class="sr-only">, </span>
       <span class="block text-sm text-ink-secondary">{{ emne.antall_notater }} {% if emne.antall_notater == 1 %}notat{% else %}notater{% endif %}</span><span class="sr-only">, </span>
       {% if not emne.antall_notater %}
       <span class="mt-2 block text-sm font-semibold">Ingen notater</span><span class="sr-only">, </span>
@@ -54,17 +54,17 @@
 {% endif %}
 
 {% if fortsett_rader %}
-<section aria-labelledby="fortsett-overskrift" class="mt-8">
+<section aria-labelledby="fortsett-overskrift" class="mt-8 rounded-lg border border-accent bg-surface p-4 shadow-md">
   <h2 id="fortsett-overskrift" class="mb-3 text-lg font-semibold">Fortsett der du slapp</h2>
-  <ul class="flex flex-col gap-3">
+  <ul>
     {% include "studier/_fortsett_rad.html" with rad=fortsett_rader.0 %}
   </ul>
   {% if fortsett_rader|length > 1 %}
-  <details class="mt-3">
-    <summary class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted md:w-auto">Vis {{ fortsett_rader|length|add:"-1" }} påbegynte til</summary>
-    <ul class="mt-3 flex flex-col gap-3">
+  <details class="mt-4 border-t border-border-subtle pt-4">
+    <summary class="inline-flex min-h-11 w-56 max-w-full cursor-pointer items-center justify-center rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted">Vis {{ fortsett_rader|length|add:"-1" }} påbegynte til</summary>
+    <ul class="mt-4 flex flex-col gap-4">
       {% for rad in fortsett_rader|slice:"1:" %}
-      {% include "studier/_fortsett_rad.html" %}
+      {% include "studier/_fortsett_rad.html" with skille=True %}
       {% endfor %}
     </ul>
   </details>

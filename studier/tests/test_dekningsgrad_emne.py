@@ -35,7 +35,8 @@ def _notatkort(html, navn):
 def _emnekort(html, navn):
     """Emnekortet på S3 (lenken) for emnet `navn`."""
     treff = re.search(
-        rf'<a href="/emner/\d+/"[^>]*>\s*<span class="block text-lg font-semibold">'
+        # SAM-11: navnet har en strek under (border-b-2 border-accent).
+        rf'<a href="/emner/\d+/"[^>]*>\s*<span class="mb-2 block border-b-2 border-accent pb-1.5 text-lg font-semibold">'
         rf"{re.escape(navn)}</span>.*?</a>",
         html,
         flags=re.DOTALL,

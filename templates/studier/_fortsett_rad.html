@@ -1,8 +1,9 @@
 {% comment %}
-  Én rad i «Fortsett der du slapp» på S3 (FR-18). Lenken beskrives av tittel og fremdrift.
+  Én rad i boksen «Fortsett der du slapp» på S3 (FR-18, SAM-10). Lenken beskrives av tittel
+  og fremdrift. `skille` gir en strek over raden (radene under «Vis N påbegynte til»).
 {% endcomment %}
-<li class="rounded-lg border border-accent bg-surface p-4 shadow-md">
+<li{% if skille %} class="border-t border-border-subtle pt-4"{% endif %}>
   <p id="{{ rad.tittel_id }}" class="text-lg font-semibold">{{ rad.tittel }}</p>
   <p id="{{ rad.fremdrift_id }}" class="text-sm text-ink-secondary">{{ rad.emne }} · {{ rad.notat }} · {{ rad.fremdrift }}</p>
-  <a href="{{ rad.url }}" aria-describedby="{{ rad.tittel_id }} {{ rad.fremdrift_id }}" class="mt-3 inline-flex min-h-11 items-center rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface no-underline hover:bg-accent-hover">{{ rad.lenketekst }}</a>
+  <a href="{{ rad.url }}" aria-describedby="{{ rad.tittel_id }} {{ rad.fremdrift_id }}" class="mt-3 inline-flex min-h-11 w-56 max-w-full items-center justify-center rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface no-underline hover:bg-accent-hover">{{ rad.lenketekst }}</a>
 </li>
