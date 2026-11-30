@@ -181,7 +181,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [MAG-10](test_feedback_magnus.md) | S8 | Ventesiden er stygg og ser ikke ut som om noe laster | forbedring | alvorlig | rettet i `617761e`: reiseruten med fåret som svever, og tydelige steg. Kan nå sjekkes i testmodus (MAR-05, `a9c27bd`) |
 | [MAR-05](test_feedback_martin.md) | S8 | I testmodus går S8 for fort til å følge stegene med VoiceOver | observasjon | mindre | rettet i `a9c27bd`: 10 s i «Lager spørsmål» (`TESTMODUS_FORSINKELSE`), må sjekkes med VoiceOver |
 | **S9–S12: Quiz, levering, resultat og øving** | | | | | |
-| [MAG-11](test_feedback_magnus.md) | S9 | Man må rulle for å trykke «Neste» på hvert spørsmål | forbedring | alvorlig | åpen |
+| [MAG-11](test_feedback_magnus.md) | S9 | Man må rulle for å trykke «Neste» på hvert spørsmål | forbedring | alvorlig | rettet i `89aeef7`: Neste har 75 px klaring på 1366×657 og 150 px på mobil (målt med Playwright) |
 | [MAR-04](test_feedback_martin.md) | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten | UU | alvorlig | rettet i `a04bed1`: radiogroup med spørsmålet som navn, må sjekkes med VoiceOver (Martin) |
 | [MAR-08](test_feedback_martin.md) | S9 | KI-merket «Laget av KI» leses ikke før spørsmålet | UU | alvorlig | rettet i `a04bed1`: KI-merket får fokus først, må sjekkes med VoiceOver (Martin) |
 | [MAG-07](test_feedback_magnus.md) | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem | forbedring | alvorlig | rettet i `02d9129` (D4 A), må sjekkes i nettleser |
@@ -190,7 +190,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [CHR-03](test_feedback_christian.md) | S12 | Tre tydelige valg når «Øv på feil» er ferdig | forbedring | mindre | rettet: B i `02d9129`, C i `f028d1e` (story 7.2) |
 | [CHR-06](test_feedback_christian.md) | S7, S12 | Skal «Øv på feil» samle alle feilene i notatet, eller være per quiz? | observasjon | mindre | avvist i D2: øving per notat og per emne, ikke per quiz |
 | **Globalt: Toppfelt, meny, bakgrunn og fremdrift** | | | | | |
-| [MAG-02](test_feedback_magnus.md) | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese | forbedring | mindre | åpen (feilfargen er endret i `44c560e`, D6.3) |
+| [MAG-02](test_feedback_magnus.md) | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese | forbedring | mindre | rettet i `89aeef7`: halvgjennomsiktig lyst felt bak innholdskolonnen. Feilfargen er endret i `44c560e` (D6.3) |
 | [MAR-09](test_feedback_martin.md), [MAR-10](test_feedback_martin.md) | S16, S12, toppfeltet | Menyen og «Tilbake» kuttes ved 320 px og ved 200 % zoom. Se sammenslåtte funn | UU | alvorlig | rettet i `a04bed1`: sjekket med skjermbilder og nettlesertest ved 320 px og 640 px (200 %) |
 | [MAR-03](test_feedback_martin.md) | S3, toppfeltet | VoiceOver leser «brukte link» på besøkte lenker | observasjon | kosmetisk | avvist (nettleserens standard, D6) |
 | SAM-01 | S3, S4, S6b, S7, S8, S9 | Det er ikke konsistent når sauen vises i fremdriftsstolpene | forbedring | mindre | rettet i `0f59a92`: sauen er med på alle stolper, også på S8 (`617761e`) |
