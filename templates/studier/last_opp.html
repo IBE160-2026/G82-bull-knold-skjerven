@@ -6,6 +6,8 @@
   Filfeltet er skjult visuelt (sr-only, men kan nås med tastatur). Etiketten er en brun
   «Velg fil»-boks med fokusmarkering, så nettleserens engelske tekst ikke vises (MAG-04).
   Skriptet viser filnavnet ved siden av og fjerner feilen når en fil velges (MAG-05).
+  «Last opp» er en hvit knapp rett under filvalget, og meldingen om KI-tjenesten (FR-8)
+  står under knappen (SAM-05).
 {% endcomment %}
 
 {% block title %}Last opp notat – {{ emne.navn }}{% endblock %}
@@ -39,15 +41,15 @@
     {% endif %}
   </div>
 
-  <p class="mb-4 border-l-4 border-ink-secondary bg-surface-sunken px-4 py-3 text-sm">Innholdet i filen sendes til en ekstern KI-tjeneste for å lage quiz.</p>
-
-  <button id="opplasting-knapp" type="submit" class="min-h-11 rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover aria-disabled:cursor-not-allowed aria-disabled:opacity-60">Last opp</button>
+  <button id="opplasting-knapp" type="submit" class="min-h-11 rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted aria-disabled:cursor-not-allowed aria-disabled:opacity-60">Last opp</button>
 
   <p id="opplasting-status" role="status" class="mt-4 font-semibold"></p>
   <div id="opplasting-fremdrift" hidden>
     {% include "partials/reiserute.html" with prosent=0 %}
     <p class="text-sm text-ink-secondary">Ikke lukk fanen før opplastingen er ferdig. Du får beskjed når filen er lagret.</p>
   </div>
+
+  <p class="mt-4 border-l-4 border-ink-secondary bg-surface-sunken px-4 py-3 text-sm">Innholdet i filen sendes til en ekstern KI-tjeneste for å lage quiz.</p>
 </form>
 {% endblock %}
 
