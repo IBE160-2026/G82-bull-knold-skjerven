@@ -35,7 +35,7 @@ Funnene er delt i tre: utseende, informasjonsvisning og funksjonalitet. Utseende
 | MAG-05 | informasjonsvisning | S5/S6 | «Velg en fil først» blir stående etter at en fil er valgt | mindre | åpen |
 | MAG-06 | informasjonsvisning | S4, S7 | Notatet får filendelsen i navnet («….pdf»), og navnet kan ikke endres | mindre | åpen |
 | **Funksjonalitet** | | | | | |
-| MAG-07 | forbedring | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem, så man går gjennom resten for å komme tilbake | alvorlig | åpen |
+| MAG-07 | forbedring | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem, så man går gjennom resten for å komme tilbake | alvorlig | rettet (`02d9129`) |
 | MAG-08 | forbedring | S4, S12 | Man bør kunne øve på feilbanken for hele emnet, ikke bare per notat | mindre | åpen (må avgjøres i gruppa, se også CHR-06) |
 | MAG-09 | feil | S12 | Etter 2 av 3 riktige står «Øv på feil (1)», men neste økt har alle tre spørsmålene | alvorlig | åpen (må gjenskapes) |
 | MAG-12 | forbedring | S3, S4, S7 | Dekningsgraden må regnes ut på en annen måte | alvorlig | åpen (diskuteres i gruppemøtet 29.11 kveld) |
@@ -178,7 +178,7 @@ Rettes ett funn om gangen.
 - **Faktisk:** Meldingen sier for eksempel «Du har ikke svart på spørsmål 6, 7, 8, 9 og 10. Du kan levere når alle spørsmålene er besvart.», og numrene er ikke lenker. Lista over på siden («Spørsmål 3 – ikke besvart») har lenker, men den oppfattes ikke som en vei tilbake. Etter svaret på spørsmål 3 går «Neste» til spørsmål 4, ikke tilbake til S10.
 - **Forslag:** Gjør numrene i meldingen til lenker. Når man kommer fra S10, bør «Neste» eller en egen knapp gå tilbake til S10, eller til neste ubesvarte spørsmål. Skill de ubesvarte tydeligere ut i lista.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet (`02d9129`): numrene er lenker, ubesvarte står i egen ramme, og «Se over og lever» er en synlig knapp på S9
 
 ### MAG-08: Øve på feilbanken for hele emnet
 

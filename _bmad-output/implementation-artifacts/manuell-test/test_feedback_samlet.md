@@ -113,7 +113,7 @@ MAG-06 implementeres før levering. Det er den samme funksjonen som «Gi nytt na
 1. **MAR-03** avvises med begrunnelsen «nettleserens standard».
 2. **MAR-05:** I testmodus tar det 10 sekunder å hente spørsmålene, så testmodus føles «ekte». Pausen ligger i steget «Lager spørsmål», som med ekte modell, og styres av `TESTMODUS_FORSINKELSE` (standard 10). `ki.tving_testmodus()` setter den til 0, så testene, CI og `seed_testdata` ikke venter (AD-12).
 3. **Kontrast:** Feilfargen endres til `#963D1C` (4,73:1 over kartlinjene). Endringen gjøres i DESIGN.md og `static/css/input.css`, og så bygges CSS-en på nytt med `sh scripts/bygg-css.sh`.
-4. **«Påbegynt»:** Teksten viser spørsmålet man fortsetter på. Med 4 svar står det «spørsmål 5 av 10». Tallet hentes fra `forste_ubesvarte`, den samme funksjonen som «Fortsett» bruker, så det stemmer også når man har hoppet over et spørsmål. Er alle besvart, går «Fortsett» til S10 (D4), og teksten sier for eksempel «alle 10 besvart». Teksten endres alle stedene den står: S3, S7 og øving (`_ov_knapp`).
+4. **«Påbegynt»:** Teksten viser spørsmålet man fortsetter på. Med 4 svar står det «spørsmål 5 av 10». Tallet hentes fra `forste_ubesvarte`, den samme funksjonen som «Fortsett» bruker, så det stemmer også når man har hoppet over et spørsmål. Er alle besvart, går «Fortsett» til S10 (D4), og teksten sier for eksempel «alle 10 besvart». Teksten endres alle stedene den står: S3, S7 og øving (`_ov_knapp`). **Rettet i `02d9129`.**
 
 Bakgrunnen for hvert punkt:
 
@@ -184,10 +184,10 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [MAG-11](test_feedback_magnus.md) | S9 | Man må rulle for å trykke «Neste» på hvert spørsmål | forbedring | alvorlig | åpen |
 | [MAR-04](test_feedback_martin.md) | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten | UU | alvorlig | åpen |
 | [MAR-08](test_feedback_martin.md) | S9 | KI-merket «Laget av KI» leses ikke før spørsmålet | UU | alvorlig | åpen |
-| [MAG-07](test_feedback_magnus.md) | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem | forbedring | alvorlig | åpen (løsningen avgjort i D4, A) |
+| [MAG-07](test_feedback_magnus.md) | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem | forbedring | alvorlig | rettet i `02d9129` (D4 A), må sjekkes i nettleser |
 | [MAR-06](test_feedback_martin.md) | S11 | Poengsummen leses ikke opp når resultatet åpnes | UU | alvorlig | åpen |
 | [MAG-09](test_feedback_magnus.md) | S12 | «Øv på feil (1)», men neste økt har alle tre spørsmålene | feil | alvorlig | kunne ikke gjenskapes 30.11. Telleren og den nye økten gir samme tall i testene (regresjonstest lagt til). Magnus prøver igjen og noterer stegene hvis det skjer |
-| [CHR-03](test_feedback_christian.md) | S12 | Tre tydelige valg når «Øv på feil» er ferdig | forbedring | mindre | åpen (løsningen avgjort i D4, B og C) |
+| [CHR-03](test_feedback_christian.md) | S12 | Tre tydelige valg når «Øv på feil» er ferdig | forbedring | mindre | B rettet i `02d9129`. C («Tilbake til emnet» og knappen for emnet) kommer med story 7.2 |
 | [CHR-06](test_feedback_christian.md) | S7, S12 | Skal «Øv på feil» samle alle feilene i notatet, eller være per quiz? | observasjon | mindre | avvist i D2: øving per notat og per emne, ikke per quiz |
 | **Globalt: Toppfelt, meny, bakgrunn og fremdrift** | | | | | |
 | [MAG-02](test_feedback_magnus.md) | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese | forbedring | mindre | åpen (feilfargen endres i tillegg, D6) |
