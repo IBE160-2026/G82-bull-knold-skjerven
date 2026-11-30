@@ -38,7 +38,7 @@ Funnene er delt i tre: utseende, informasjonsvisning og funksjonalitet. Utseende
 | MAG-07 | forbedring | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem, så man går gjennom resten for å komme tilbake | alvorlig | rettet (`02d9129`) |
 | MAG-08 | forbedring | S4, S12 | Man bør kunne øve på feilbanken for hele emnet, ikke bare per notat | mindre | åpen (må avgjøres i gruppa, se også CHR-06) |
 | MAG-09 | feil | S12 | Etter 2 av 3 riktige står «Øv på feil (1)», men neste økt har alle tre spørsmålene | alvorlig | åpen (må gjenskapes) |
-| MAG-12 | forbedring | S3, S4, S7 | Dekningsgraden må regnes ut på en annen måte | alvorlig | åpen (diskuteres i gruppemøtet 29.11 kveld) |
+| MAG-12 | forbedring | S3, S4, S7 | Dekningsgraden må regnes ut på en annen måte | alvorlig | rettet (`d01d9c0`) |
 
 ## Del 1: Utseende
 
@@ -222,4 +222,4 @@ Rettes ett funn om gangen.
 - **Faktisk:** Måten den regnes ut på i dag, gir ikke det bildet. I dag er den 0,2 × lett + 0,3 × middels + 0,5 × vanskelig, der hvert nivå er andelen spørsmål med minst ett riktig svar og ingen åpen rad i feilbanken (FR-24, FR-25, AD-4).
 - **Forslag:** Diskuteres i gruppemøtet 29.11 om kvelden. En ny regel endrer FR-24, FR-25 og AD-4 og må inn i PRD-en og arkitekturen før koden endres. Regelen finnes bare i `studier/services/dekningsgrad.py`, så selve kodeendringen blir liten.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen (diskuteres i gruppemøtet 29.11 kveld)
+- **Status:** rettet (`d01d9c0`, story 7.1): bare nivåer med et levert svar teller, og eksemplet gir nå 12 %
