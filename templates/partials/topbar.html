@@ -19,7 +19,7 @@
     </details>
     <form method="post" action="{% url 'kontoer:logg_ut' %}" class="m-0">
       {% csrf_token %}
-      <button type="submit" class="min-h-11 rounded-md px-2 py-1.5 text-sm font-semibold text-ink-inverse-secondary underline hover:text-ink-inverse">Logg ut</button>
+      <button type="submit" class="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-accent px-3 py-1.5 text-sm font-semibold text-ink-inverse hover:bg-white/10">Logg ut</button>
     </form>
   </div>
   {% endif %}

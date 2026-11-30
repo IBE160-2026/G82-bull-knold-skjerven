@@ -305,6 +305,13 @@ class UtloggingTest(TestCase):
         self.assertEqual(self.client.get("/logg-ut/").status_code, 405)
         self.assertIn("_auth_user_id", self.client.session)
 
+    def test_logg_ut_ser_ut_som_tilbake_og_meny(self):
+        """SAM-07: «Logg ut» har samme ramme og stil som «Tilbake» og «Meny» i toppfeltet."""
+        html = self.client.get("/").content.decode()
+        stil = "inline-flex min-h-11 cursor-pointer items-center rounded-md border border-accent px-3 py-1.5 text-sm font-semibold text-ink-inverse hover:bg-white/10"
+        self.assertIn(f'class="{stil}">Logg ut</button>', html)
+        self.assertIn(f'class="{stil.replace("cursor-pointer ", "cursor-pointer list-none ")}">Meny</summary>', html)
+
 
 @override_settings(ROOT_URLCONF=__name__)
 class OffentligeSiderTest(TestCase):
