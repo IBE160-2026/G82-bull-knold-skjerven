@@ -7,9 +7,9 @@ paradigm: 'Lagdelt Django-monolitt med tjenestelag (views → services → model
 scope: 'Hele FåreQuiz v1: konto, emner, opplasting, generering, quiz, feilbank, progresjon, testmodus og lokal kjøring'
 status: final
 created: '2026-11-15'
-updated: '2026-11-29'
+updated: '2026-11-30'
 author: Christian
-binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9]
+binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9]
 sources:
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/addendum.md
@@ -18,6 +18,7 @@ sources:
   - ../../ux-designs/ux-G82-bull-knold-skjerven-2026-11-11/DESIGN.md
   - ../../sprint-change-proposal-2026-11-23.md
   - ../../sprint-change-proposal-2026-11-25-fr31.md
+  - ../../sprint-change-proposal-2026-11-30-d2-d3-d5.md
   - ../../../implementation-artifacts/manuell-test/test_feedback_samlet.md
 companions: []
 ---
@@ -31,7 +32,7 @@ Christians individuelle versjon, laget med `bmad-architecture` på grunnlag av P
 - **Forsinkelse i testmodus (D6):** AD-12.
 - **«Fortsett» og telleren på «Øv på feil» (D4):** AD-16.
 
-FR-21–FR-25 i PRD-en må oppdateres tilsvarende.
+PRD-en er oppdatert tilsvarende 30.11 (FR-22–FR-25 og den nye FR-32), se [sprint-change-proposal-2026-11-30-d2-d3-d5.md](../../sprint-change-proposal-2026-11-30-d2-d3-d5.md).
 
 ## Designparadigme
 
@@ -206,7 +207,7 @@ stateDiagram-v2
 
 ### AD-14 – Sletting skjer bare via emnet
 
-- **Binds:** FR-6, FR-8, NFR-3
+- **Binds:** FR-6, FR-8, FR-32, NFR-3
 - **Prevents:** Filer som blir liggende igjen på disken, filer som forsvinner mens notatet står igjen, og sletting av enkeltdeler.
 - **Rule:**
   - **Rekkefølge:** `slett_emne(emne)` samler filstiene og sletter emnet med cascade i `transaction.atomic`. Filene slettes i `transaction.on_commit`, og filer som mangler, ignoreres.

@@ -10,7 +10,8 @@ inputDocuments:
   - _bmad-output/planning-artifacts/ux-designs/ux-G82-bull-knold-skjerven-2026-11-11/DESIGN.md
   - _bmad-output/planning-artifacts/ux-designs/ux-G82-bull-knold-skjerven-2026-11-11/EXPERIENCE.md
   - _bmad-output/planning-artifacts/sprint-change-proposal-2026-11-23.md
-updated: 2026-11-23
+  - _bmad-output/planning-artifacts/sprint-change-proposal-2026-11-30-d2-d3-d5.md
+updated: 2026-11-30
 ---
 
 # FåreQuiz (G82-bull-knold-skjerven) – epics og stories (Christians versjon)
@@ -46,16 +47,17 @@ FR-18: Svar lagres underveis, og et påbegynt forsøk kan fortsettes senere, ogs
 FR-19: Etter levering ser brukeren poengsummen og om hvert svar var riktig eller galt. Fasiten vises ikke for feil svar. Forsøket lagres i historikken med dato og poengsum.
 FR-20: En levert quiz kan tas på nytt som et nytt forsøk. Alle leverte forsøk vises i historikken.
 FR-21: Ved levering legges hvert feilbesvarte spørsmål i notatets feilbank, høyst én gang. Feil svar på et spørsmål som alt ligger der, nullstiller telleren.
-FR-22: «Øv på feil» gir spørsmålene i feilbanken med alternativene stokket på nytt for hver økt og uten fasit. Tom feilbank gir låst knapp. Alle spørsmål må besvares før levering, og svar lagres underveis. Økten vises ikke i historikken.
+FR-22: «Øv på feil» for et notat eller et emne (endret 30.11, D2) gir spørsmålene i feilbanken til notatet eller alle notatene i emnet, med alternativene stokket på nytt for hver økt og uten fasit. Tom feilbank gir låst knapp. Alle spørsmål må besvares før levering, og svar lagres underveis. Økten vises ikke i historikken.
 FR-23: Et spørsmål er lært etter to riktige svar på rad etter at det kom i feilbanken. Det tas ut av feilbanken, og fasiten vises. Nytt feilsvar nullstiller. Svar i «Øv på feil» og i nye forsøk teller begge.
-FR-24: Dekningsgrad per notat = 20 % × lett + 30 % × middels + 50 % × vanskelig, der hvert nivå er andelen dekkede spørsmål. Nivå uten quiz = 0 %. Lett 100 %, middels 50 %, vanskelig uten quiz gir 35 %. Spørsmål som ikke er besvart i et levert forsøk, er ikke dekket.
-FR-25: Dekningsgrad per emne = snittet av notatenes dekningsgrad. 80 % og 40 % gir 60 %. Emne uten notater viser ingen dekningsgrad. (Arkitekturen presiserer: bare notater med minst én quiz telles, AD-4.)
+FR-24 (endret 30.11, D3): Dekningsgrad per notat = vektet snitt av nivåene som er gjort (minst ett svar i en levert quiz eller øving), med vektene 20 % lett, 30 % middels og 50 % vanskelig delt på summen av vektene som teller. Nivåer som ikke er gjort, trekker ikke ned. Lett 0 %, middels 20 % og vanskelig ikke gjort gir 12 %. Lett 100 %, middels 50 % og vanskelig ikke gjort gir 70 %. Uten gjorte nivåer har notatet ingen dekningsgrad. Spørsmål som ikke er besvart i et levert forsøk, er ikke dekket.
+FR-25: Dekningsgrad per emne = snittet av notatenes dekningsgrad. 80 % og 40 % gir 60 %. Notater uten dekningsgrad telles ikke (endret 30.11, D3). Et emne uten notater, eller der ingen notater har en dekningsgrad, viser ingen dekningsgrad.
 FR-26: Historikk per notat med alle leverte forsøk, dato, quiz og poengsum, nyeste øverst.
 FR-27: I testmodus brukes mock-svar fra ekte genereringer på testdokumentene. 30 spørsmål per testdokument og nivå, og appen bruker de første N. Ukjent fil gir et standard testdokument med melding om det. Testmodus er på når flagget i `.env` er på, eller når API-nøkkel mangler.
 FR-28: En testbruker med e-post og passord i README-en har et emne med notater, quizer, leverte forsøk og en feilbank.
 FR-29: API-nøkkel, modellnavn og testmodus settes i `.env`. Repoet har `.env.example`. Standardmodell er Claude Sonnet 5.5. `.env` med ekte nøkkel ligger ikke i repoet.
 FR-30: README-en beskriver installasjon, lokal kjøring, innlogging som testbruker og hvordan man legger inn egen nøkkel. En ny klone kjører hele kjerneflyten i testmodus uten nøkkel.
 FR-31 (ny, fra TF-1, besluttet 16.11): En bruker kan melde et spørsmål som feil eller uklart. Spørsmålet tas ut av feilbanken, telles ikke i nevneren i dekningsgraden og kommer ikke med i nye økter. Meldingen lagres med tidspunkt. Krever en tilføyelse til AD-3, AD-4 og AD-16, og en oppdatering av PRD-en.
+FR-32 (ny, 30.11, D5): En bruker kan gi et notat nytt navn. Notatet får filnavnet uten endelse ved opplasting. Navnet kan ikke være tomt, men trenger ikke være unikt. Originalnavnet beholdes.
 
 ### Ikke-funksjonelle krav (NFR)
 
@@ -128,7 +130,7 @@ TF-2 (4.1): Begrunnelse per spørsmål, vist når spørsmålet er lært. **Avkla
 TF-3 (4.2, høy): Spørsmålsidentitet. **Avklart i arkitekturen** (AD-5).
 TF-4 (4.3): Feil for innhold som ikke gir en god quiz, for store filer og API-feil, med melding og «Prøv igjen». **Avklart i arkitekturen** (AD-10). Test med minst én kort fil og én ugyldig nøkkel.
 TF-5 (4.4): Kuttrekkefølge. **Besluttet 16.11:** faglærers forslag, se «Prioritering» under.
-TF-6 (4.5): Dekningsgraden kan gå ned når en ny quiz lages, og kan ikke bli over 50 % uten quiz på vanskelig. Skal stå som akseptansekriterier og forklares i grensesnittet.
+TF-6 (4.5): Dekningsgraden kan gå ned når en ny quiz lages, og kan ikke bli over 50 % uten quiz på vanskelig. Skal stå som akseptansekriterier og forklares i grensesnittet. **Endret 30.11 (D3):** Første del gjelder fortsatt for nivåer som er gjort. Andre del (over 50 % uten vanskelig) gjelder ikke lenger, fordi nivåer som ikke er gjort, ikke trekker ned. Faglæreren godtok begge deler så lenge det er bevisst.
 TF-7 (kap. 5): «Øv på feil» er en øvingsøkt, ikke et forsøk. **Avklart i arkitekturen** (`Okt.type`, AD-6).
 
 ### Prioritering (TF-5)
@@ -138,8 +140,8 @@ Epics og stories ordnes slik at kjerneløpet er ferdig først. Hver story merkes
 | Gruppe | Krav |
 |---|---|
 | **Kjerne** | FR-1, FR-2, FR-3, FR-4, FR-7, FR-8, FR-9, FR-11, FR-12, FR-13, FR-17, FR-19, FR-20, FR-21, FR-23, FR-27, FR-28, FR-29, FR-30 |
-| **Bør** | FR-5, FR-6, FR-14, FR-15, FR-16, FR-18 (lagring underveis og fortsette), FR-22 (øving uten ny stokking), FR-24, FR-26 |
-| **Kan kuttes først** | FR-18 (fortsette fra annen enhet), FR-22 (ny stokking for hver økt), FR-25, FR-31 |
+| **Bør** | FR-5, FR-6, FR-14, FR-15, FR-16, FR-18 (lagring underveis og fortsette), FR-22 (øving uten ny stokking), FR-24, FR-26, FR-32 |
+| **Kan kuttes først** | FR-18 (fortsette fra annen enhet), FR-22 (ny stokking for hver økt), FR-22 (øving for et emne), FR-25, FR-31 |
 
 NFR-ene kuttes ikke. De bygges inn i hver story som akseptansekriterier. Merk at noen «bør»-krav i praksis følger med kjernen på grunn av arkitekturen: genereringskjeden i AD-9 gir fremdrift og timeout (FR-14, FR-15), og vanlige POST-skjemaer i AD-13 lagrer svar underveis (FR-18).
 
@@ -207,22 +209,23 @@ FR-18: Epic 3 – Fortsette et påbegynt forsøk, med «Fortsett der du slapp»
 FR-19: Epic 3 – Se resultat uten fasit
 FR-20: Epic 3 – Ta en quiz på nytt
 FR-21: Epic 3 – Feilsvar havner i feilbanken
-FR-22: Epic 4 – Øv på feil
+FR-22: Epic 4 – Øv på feil for et notat. Epic 7 (story 7.2) – øving for et emne
 FR-23: Epic 3 (regelen for to riktige på rad) og Epic 4 (fasit vises når spørsmålet er lært)
-FR-24: Epic 5 – Dekningsgrad per notat
-FR-25: Epic 5 – Dekningsgrad per emne
+FR-24: Epic 5 – Dekningsgrad per notat. Epic 7 (story 7.1) – nivåer som ikke er gjort
+FR-25: Epic 5 – Dekningsgrad per emne. Epic 7 (story 7.1) – notater uten dekningsgrad
 FR-26: Epic 5 – Historikk
 FR-27: Epic 2 – Testmodus med mock-svar
 FR-28: Epic 6 – Testbruker med eksempeldata
 FR-29: Epic 1 (`.env` med standardverdier) og Epic 2 (API-nøkkel og modell)
 FR-30: Epic 6 – README for lokal kjøring
 FR-31: Epic 4 – Melde spørsmål som feil
+FR-32: Epic 7 (story 7.3) – Gi notat nytt navn
 
 NFR-1 til NFR-9 bygges inn som akseptansekriterier i alle stories med grensesnitt. NFR-5 og NFR-7 hører hjemme i Epic 2, NFR-9 i Epic 2 til 4. Sluttkontrollen av NFR-8 (SM-7) ligger i Epic 6.
 
 ## Epic-liste
 
-**Rekkefølge:** 1 → 2 → 3 → 4 → 5, og 6 til slutt. Etter Epic 3 er kjerneløpet notat → quiz → feilbank → lært ferdig. Når story 1.1 er ferdig, kan resten av Epic 1 og `ki`-modulen i Epic 2 bygges parallelt. Epic 5 kan bygges parallelt med Epic 4.
+**Rekkefølge:** 1 → 2 → 3 → 4 → 5, og 6 til slutt. Epic 7 kom til etter den manuelle testen (30.11) og bygges før seed og sluttkontroll i Epic 6 kjøres på nytt. Etter Epic 3 er kjerneløpet notat → quiz → feilbank → lært ferdig. Når story 1.1 er ferdig, kan resten av Epic 1 og `ki`-modulen i Epic 2 bygges parallelt. Epic 5 kan bygges parallelt med Epic 4.
 
 ### Epic 1: Konto og emner
 Studenten kan registrere seg, logge inn og ut, godta vilkårene ved første innlogging, og opprette, gi nytt navn til og slette emner, og ser bare sine egne data. Første story setter opp prosjektskjelettet med alle modeller og CI. Tailwind-tokens og grunnmalen etter Martins design kommer i story 1.3.
@@ -253,6 +256,11 @@ Studenten ser dekningsgraden per notat med fordeling per nivå, dekningsgraden p
 Sensor kloner repoet, følger README-en, logger inn som testbrukeren med ferdige data og kjører hele kjerneflyten uten nøkkel. Epicen har også sluttkontroll av universell utforming og KI-kvalitet.
 **FR dekket:** FR-28, FR-30
 **Prioritet:** kjerne
+
+### Epic 7: Rettinger etter den manuelle testen
+Studenten får endringene gruppa avgjorde etter den manuelle testen 26.–29.11: en dekningsgrad som bare måler det man har gjort, øving for et helt emne og notater med eget navn. Lagt til 30.11, se [sprint-change-proposal-2026-11-30-d2-d3-d5.md](sprint-change-proposal-2026-11-30-d2-d3-d5.md).
+**FR dekket:** FR-22 (øving for et emne), FR-24, FR-25, FR-32
+**Prioritet:** bør (øving for et emne: kan kuttes først)
 
 ## Epic 1: Konto og emner
 
@@ -1013,6 +1021,8 @@ slik at jeg vet om jeg må øve mer, særlig på de vanskelige spørsmålene.
 
 *Prioritet: bør. FR-24, AD-4, AD-5, UX-DR8, UX-DR23 (dekningskortet), TF-6.*
 
+*Merk (30.11): Regelen for nivåer uten quiz er endret i story 7.1 (D3). Akseptansekriteriene under beskriver det som ble bygget i 5.1.*
+
 **Akseptansekriterier:**
 
 **Gitt** `services.dekningsgrad`
@@ -1047,6 +1057,8 @@ vil jeg se dekningsgraden for hvert emne og hvert notat i emnet,
 slik at jeg ser hva som gjenstår før eksamen.
 
 *Prioritet: kan kuttes. FR-25, AD-4, UX-DR7, UX-DR8.*
+
+*Merk (30.11): Hvilke notater som telles i snittet, er endret i story 7.1 (D3).*
 
 **Akseptansekriterier:**
 
@@ -1226,3 +1238,101 @@ slik at vi finner problemene vi selv er blinde for før leveringen.
 **Gitt** funnene
 **Når** de er samlet
 **Så** er de dokumentert med alvorlighet, og hvert funn er enten rettet eller ført som åpent punkt med begrunnelse
+
+## Epic 7: Rettinger etter den manuelle testen
+
+Studenten får de endringene gruppa avgjorde etter den manuelle testen 26.–29.11: en dekningsgrad som bare måler det man har gjort, øving for et helt emne og notater med eget navn. Resten av funnene i test_feedback_samlet.md rettes som feil eller utseende etter D1 og trenger ingen stories.
+
+### Story 7.1: Dekningsgrad over gjorte nivåer
+
+Som student,
+vil jeg at dekningsgraden bare måler nivåene jeg har gjort,
+slik at den ikke virker lav bare fordi jeg ikke har begynt på vanskelig ennå.
+
+*Prioritet: bør. FR-24, FR-25, AD-4. D3, MAG-12.*
+
+**Akseptansekriterier:**
+
+**Gitt** `services.dekningsgrad`
+**Når** dekningsgraden for et notat regnes ut
+**Så** teller et nivå bare når minst ett spørsmål på nivået, som ikke er meldt, har et `Svar` i en levert `Okt` (forsøk eller øving)
+**Og** dekningsgraden er summen av vekt × andel for nivåene som teller, delt på summen av vektene deres
+**Og** et notat uten gjorte nivåer har ingen dekningsgrad (`None`), også når det har quizer
+
+**Gitt** testene
+**Når** de kjøres
+**Så** gir lett 0 %, middels 20 % og vanskelig ikke gjort nøyaktig 12 %
+**Og** lett 100 %, middels 50 % og vanskelig ikke gjort gir 70 %
+**Og** bare lett med alt riktig gir 100 %
+**Og** en ny quiz på et gjort nivå senker dekningsgraden, mens en ny quiz på et nivå som ikke er gjort, ikke endrer den
+**Og** snittet for emnet hopper over notater uten dekningsgrad
+
+**Gitt** Notatsiden (S7), Emnesiden (S4) og Oversikt (S3)
+**Når** de vises
+**Så** viser et nivå som ikke er gjort, «Ikke tatt ennå» i stedet for 0 %, og notatet viser «Ingen dekningsgrad» når ingen nivåer er gjort
+**Og** hjelpeteksten på S7 sier at bare nivåene du har tatt teller, og at en ny quiz på et nivå du har tatt, kan senke dekningsgraden. Setningen «Uten quiz på vanskelig kommer du ikke over 50 %» fjernes
+
+### Story 7.2: Øve på feil for et helt emne
+
+Som student,
+vil jeg øve på feilene fra alle notatene i et emne i én økt,
+slik at jeg kan repetere hele emnet før eksamen.
+
+*Prioritet: kan kuttes først. FR-22, FR-23, AD-6, AD-8, AD-16. D2, MAG-08, D4 (C).*
+
+**Akseptansekriterier:**
+
+**Gitt** modellen `Okt`
+**Når** migreringen kjøres
+**Så** har `Okt` feltet `emne` (alltid satt, fylt fra `notat.emne` for eksisterende økter), og `notat` kan være tom bare når `type=oving`
+**Og** de betingede `UniqueConstraint`-ene gir høyst én påbegynt øving per notat og høyst én per emne med tom `notat` (AD-6)
+**Og** eierstien for `Okt` er `emne__eier` i `studier/tilgang.py` (AD-8)
+
+**Gitt** Emnesiden (S4) med N spørsmål i feilbankene til notatene
+**Når** siden vises
+**Så** står knappen «Øv på feil (N)» for emnet, låst med «Ingen spørsmål i feilbanken» når N er 0 og ingen øving for emnet er påbegynt, og «Fortsett» når en er påbegynt
+**Og** N er `apne_rader(emne).count()`, den samme kilden som innholdet i en ny økt (AD-16)
+
+**Gitt** «Øv på feil» for emnet (POST til `/emner/<id>/ov/`)
+**Når** økten startes
+**Så** inneholder `Okt.innhold` de åpne feilbankradene fra alle notatene i emnet, uten meldte spørsmål, sortert på når raden ble opprettet
+**Og** brødsmulene, «Tilbake til emnet», sidetittelen og kortet under «Fortsett der du slapp» bruker emnet, ikke notatet
+**Og** en påbegynt øving for et notat påvirker ikke knappen for emnet, og omvendt
+
+**Gitt** resultatsiden etter en øving for emnet
+**Når** den vises
+**Så** gjelder «Øv på feil (N)» emnet, og lenken tilbake går til emnet (D4, C)
+
+**Gitt** et emne som tilhører en annen bruker
+**Når** noen starter eller åpner en øving for det
+**Så** får hen «Fant ikke siden»
+
+### Story 7.3: Gi notat nytt navn
+
+Som student,
+vil jeg at notatet har et ryddig navn som jeg kan endre,
+slik at lista over notater er lett å lese.
+
+*Prioritet: bør. FR-32, AD-1, AD-14. D5, MAG-06, MAG-03, CHR-05.*
+
+**Akseptansekriterier:**
+
+**Gitt** modellen `Notat`
+**Når** migreringen kjøres
+**Så** har `Notat` feltet `navn`, fylt med `originalnavn` uten endelse for eksisterende notater, og `originalnavn` endres aldri
+**Og** `last_opp` setter `navn` til filnavnet uten endelse
+
+**Gitt** Notatsiden (S7)
+**Når** brukeren trykker «Gi nytt navn», som står som en liten lenke nederst på siden med samme mønster som på S4, og lagrer
+**Så** lagrer `services.notater.gi_nytt_navn(notat, navn)` navnet med samme rensing og lengde som for emner, via POST til `/notater/<id>/navn/`
+**Og** et tomt navn gir «Navnet kan ikke være tomt.» ved feltet, med fokus dit
+**Og** to notater kan ha samme navn
+
+**Gitt** alle sider som viser et notat
+**Når** de vises
+**Så** brukes `navn` i notatkort, brødsmuler, sidetitler, «Fortsett der du slapp» og resultatsider, aldri `originalnavn`
+**Og** `seed_testdata` gir notatene navn gjennom `last_opp` (AD-21)
+
+**Gitt** et notat som tilhører en annen bruker
+**Når** noen poster et nytt navn
+**Så** får hen «Fant ikke siden»

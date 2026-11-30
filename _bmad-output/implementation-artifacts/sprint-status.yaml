@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 12:26
-last_updated: 2026-11-26
+last_updated: 2026-11-30
 project: G82-bull-knold-skjerven
 project_key: NOKEY
 tracking_system: file-system
@@ -91,3 +91,10 @@ development_status:
   # 6.5: opplegget står i brukertest-6-5.md. Selve testen med 3–5 medstudenter gjøres av gruppa.
   6-5-brukertest-med-medstudenter: in-progress
   epic-6-retrospective: optional
+  # Epic 7 kom til 30.11 etter den manuelle testen (D2, D3, D5),
+  # se planning-artifacts/sprint-change-proposal-2026-11-30-d2-d3-d5.md. Byggerekkefølge: 7.1, 7.3, 7.2.
+  epic-7: backlog
+  7-1-dekningsgrad-over-gjorte-nivaer: backlog
+  7-2-ove-pa-feil-for-et-helt-emne: backlog
+  7-3-gi-notat-nytt-navn: backlog
+  epic-7-retrospective: optional

@@ -2,7 +2,7 @@
 title: "PRD: Foredragsnotater → Quiz"
 status: final
 created: 2026-11-11
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 # PRD: Foredragsnotater → Quiz
@@ -44,7 +44,7 @@ Appen er laget for studenter generelt, men designes og testes med medstudenter. 
 Tore går 2. år på bachelor og har hørt at det er lurt å teste seg selv før eksamen. Han registrerer seg med e-post og passord og oppretter emnet «Webutvikling». Han laster opp PDF-en fra forelesningen om HTML. Første gang han laster opp, godtar han vilkårene. Han velger middels vanskelighetsgrad og 10 spørsmål og trykker «Lag quiz». Han ser hvilket steg genereringen er på, og knappen er låst så lenge den pågår. Han svarer på alle spørsmålene, leverer og får 7 av 10. Han ser hvilke spørsmål som var feil, men ikke hva som var riktig svar. De tre feilsvarene ligger nå i feilbanken. *(Realiserer FR-1, FR-4, FR-7, FR-8, FR-11 til FR-14, FR-17, FR-19, FR-21.)*
 
 **UJ-2. Tore lager quizer for resten av forelesningene og følger progresjonen.**
-Tore likte det og laster opp notatene fra forelesningene om CSS, JavaScript og UX-design under samme emne. For hvert notat lager han quizer på flere vanskelighetsgrader. På emnesiden ser han dekningsgraden for hvert notat og for hele emnet. Han ser også historikken med alle forsøk, dato og poengsum. Kvelden før eksamen åpner han «Øv på feil» på mobilen og jobber seg gjennom feilbanken. Når han har svart riktig på et spørsmål to ganger på rad, er det lært, og nå får han se fasiten. *(Realiserer FR-16, FR-22 til FR-26.)*
+Tore likte det og laster opp notatene fra forelesningene om CSS, JavaScript og UX-design under samme emne. For hvert notat lager han quizer på flere vanskelighetsgrader. På emnesiden ser han dekningsgraden for hvert notat og for hele emnet. Han ser også historikken med alle forsøk, dato og poengsum. Kvelden før eksamen åpner han «Øv på feil» på mobilen og jobber seg gjennom feilbanken. Når han har svart riktig på et spørsmål to ganger på rad, er det lært, og nå får han se fasiten. *(Realiserer FR-16, FR-22 til FR-26 og FR-32.)*
 
 **UJ-3. Tore blir avbrutt midt i en quiz.**
 Tore har svart på halvparten av spørsmålene da han må gå. Han lukker fanen. Senere åpner han appen på mobilen og ser at quizen står som påbegynt. Han fortsetter fra spørsmålet han kom til, med de første svarene lagret, og leverer. *(Realiserer FR-18.)*
@@ -60,7 +60,7 @@ Sensor kloner repoet og følger README-en. Testmodus er på som standard. Sensor
 
 - **Bruker:** En person med konto (e-post og passord). Ser bare sine egne data. I visjonen og brukerreisene kalles brukeren *studenten*.
 - **Emne:** En samling notater som brukeren har opprettet og navngitt, for eksempel «Webutvikling». En bruker har mange emner.
-- **Notat:** En opplastet fil og alt som hører til den. Hører til ett emne. Har mange quizer og én feilbank.
+- **Notat:** En opplastet fil og alt som hører til den. Har et navn som kan endres (FR-32). Hører til ett emne. Har mange quizer og én feilbank.
 - **Fil:** Originalfilen til et notat (PDF, DOCX eller TXT, maks 5 MB). Lagres slik at nye quizer kan lages uten ny opplasting.
 - **Vilkår:** Teksten brukeren må godta før første opplasting.
 - **Generering:** Kallet til KI-modellen som lager en quiz fra filen.
@@ -70,8 +70,8 @@ Sensor kloner repoet og følger README-en. Testmodus er på som standard. Sensor
 - **Fasit:** Det riktige alternativet for et spørsmål.
 - **Forsøk:** Én gjennomføring av en quiz. Er enten *påbegynt* (svar lagres, ikke levert) eller *levert* (har poengsum). En quiz kan ha mange forsøk.
 - **Poengsum:** Antall riktige svar av antall spørsmål i et levert forsøk.
-- **Feilbank:** Spørsmålene i et notat som brukeren har svart feil på og ennå ikke har lært. Én feilbank per notat.
-- **Øv på feil:** En økt med spørsmålene i feilbanken, med alternativene i ny rekkefølge og uten fasit.
+- **Feilbank:** Spørsmålene i et notat som brukeren har svart feil på og ennå ikke har lært. Én feilbank per notat. «Øv på feil» for et emne bruker feilbankene til alle notatene i emnet.
+- **Øv på feil:** En økt med spørsmålene i feilbanken til et notat eller et emne, med alternativene i ny rekkefølge og uten fasit.
 - **Lært:** Et spørsmål er lært når det er besvart riktig to ganger på rad etter at det kom i feilbanken. Det tas da ut av feilbanken.
 - **Meldt spørsmål:** Et spørsmål brukeren har meldt som feil eller uklart (FR-31). Det er ute av feilbanken, dekningsgraden og nye økter.
 - **Dekket:** Et spørsmål er dekket når det er besvart riktig og ikke ligger i feilbanken.
@@ -122,6 +122,14 @@ En bruker kan slette et emne etter å ha bekreftet det.
 - Alle notater i emnet slettes, med filene, quizene, forsøkene, feilbankene og historikken deres.
 - Andre emner og dekningsgraden deres påvirkes ikke.
 - Sletting av emner er den eneste måten å slette data på i v1. Enkeltnotater og enkeltquizer kan ikke slettes alene.
+
+#### FR-32: Gi notat nytt navn
+En bruker kan gi et notat nytt navn. Realiserer UJ-2.
+- Når notatet lastes opp, får det navnet på filen uten filendelse.
+- Navnet kan ikke være tomt, men det trenger ikke være unikt.
+- Det opprinnelige filnavnet beholdes.
+- Quizer, feilbank og historikk påvirkes ikke.
+- Prioritet: bør. *(Lagt til 30.11.2026, gruppemøtet 29.11, D5.)*
 
 ### 4.3 Opplasting og vilkår
 
@@ -223,17 +231,20 @@ Når et forsøk leveres, legges hvert spørsmål som er besvart feil, i notatets
 - Svarer brukeren feil på et spørsmål som allerede ligger i feilbanken, nullstilles telleren for riktige svar på rad.
 
 #### FR-22: Øv på feil
-En bruker kan starte «Øv på feil» for et notat. Da får hen spørsmålene i feilbanken med alternativene i ny rekkefølge og uten fasit. Realiserer UJ-2.
+En bruker kan starte «Øv på feil» for et notat eller for et emne. For et notat får hen spørsmålene i notatets feilbank. For et emne får hen spørsmålene i feilbankene til alle notatene i emnet. Alternativene står i ny rekkefølge og uten fasit. Realiserer UJ-2.
 - Alternativene stokkes på nytt for hver økt.
-- Er feilbanken tom, er knappen låst og viser at det ikke er noe å øve på.
+- Er feilbanken tom (for et emne: alle notatenes feilbanker), er knappen låst og viser at det ikke er noe å øve på.
+- Tallet på knappen er antall spørsmål økten får.
+- Brukeren kan ha én påbegynt øving per notat og én per emne samtidig.
 - Brukeren svarer på alle spørsmålene i økten og leverer. Svarene lagres underveis på samme måte som i et forsøk (FR-18).
 - Økten vises ikke i historikken.
+- *(Endret 30.11.2026: øving for et emne, gruppemøtet 29.11, D2.)*
 
 #### FR-23: Lært etter to riktige på rad
 Et spørsmål er lært når det er besvart riktig to ganger på rad etter at det kom i feilbanken. Det tas da ut av feilbanken, og fasiten vises. Realiserer UJ-2.
 - Et nytt feilsvar nullstiller telleren.
 - Fasiten vises ikke før spørsmålet er lært.
-- Svar i «Øv på feil» og i nye forsøk på den opprinnelige quizen teller begge.
+- Svar i «Øv på feil», enten den gjelder notatet eller emnet, og i nye forsøk på den opprinnelige quizen teller alle.
 
 #### FR-31: Melde et spørsmål som feil eller uklart
 En bruker kan melde et spørsmål som feil eller uklart fra resultatet av et forsøk eller en øvingsøkt. Meldingen lagres med tidspunkt og kan ikke angres. Realiserer UJ-2.
@@ -250,16 +261,22 @@ En bruker kan melde et spørsmål som feil eller uklart fra resultatet av et for
 #### FR-24: Dekningsgrad per notat
 Appen viser dekningsgraden for hvert notat. Realiserer UJ-2.
 - For hver vanskelighetsgrad regnes andelen dekkede spørsmål av alle spørsmålene på det nivået i notatets quizer.
-- Dekningsgraden er 20 % × lett + 30 % × middels + 50 % × vanskelig.
-- Et nivå uten quiz teller som 0 %.
-- Lett 100 %, middels 50 % og vanskelig uten quiz gir 35 %.
+- Et nivå teller med når brukeren har levert minst én quiz eller øving med svar på nivået. Nivåer som ikke er gjort, trekker ikke ned.
+- Dekningsgraden er det vektede snittet av nivåene som teller, med vektene 20 % for lett, 30 % for middels og 50 % for vanskelig, delt på summen av vektene som teller.
+- Lett 0 %, middels 20 % og vanskelig ikke gjort gir (0,2 × 0 % + 0,3 × 20 %) / 0,5 = 12 %.
+- Lett 100 %, middels 50 % og vanskelig ikke gjort gir (0,2 × 100 % + 0,3 × 50 %) / 0,5 = 70 %.
+- Har brukeren bare gjort lett og har alt riktig, er dekningsgraden 100 %.
+- Lager brukeren en ny quiz på et nivå som allerede er gjort, kan dekningsgraden gå ned, fordi de nye spørsmålene ikke er besvart ennå. En ny quiz på et nivå som ikke er gjort, endrer ingenting før den er levert.
+- Har ingen nivåer blitt gjort, har notatet ingen dekningsgrad.
 - Spørsmål som ennå ikke er besvart i et levert forsøk, er ikke dekket.
 - Meldte spørsmål telles ikke (FR-31).
+- *(Endret 30.11.2026: nivåer som ikke er gjort, trekker ikke ned, gruppemøtet 29.11, D3. Dette erstatter faglærerens forslag om at dekningsgraden ikke kan bli over 50 % uten quiz på vanskelig, § 4.5 i tilbakemeldingen. Faglæreren skrev at det er greit så lenge det er bevisst.)*
 
 #### FR-25: Dekningsgrad per emne
 Appen viser dekningsgraden for hvert emne som snittet av notatenes dekningsgrad, uavhengig av hvor lange notatene er. Realiserer UJ-2.
 - To notater med 80 % og 40 % gir 60 % for emnet.
-- Et emne uten notater viser ingen dekningsgrad.
+- Notater uten dekningsgrad (ingen gjorte nivåer) telles ikke med i snittet.
+- Et emne uten notater, eller der ingen notater har en dekningsgrad, viser ingen dekningsgrad.
 
 #### FR-26: Historikk
 Appen viser historikken for hvert notat, med alle leverte forsøk, dato, quiz og poengsum. Realiserer UJ-2.
@@ -369,7 +386,7 @@ Alt i kap. 4: konto, emner, opplasting med vilkår, quizgenerering med formatsje
 **Hovedmål**
 - **SM-1 Kjørbarhet:** Med en ny klone og README-en kjører hele kjerneflyten i testmodus uten API-nøkkel. Validerer FR-27 til FR-30.
 - **SM-2 KI-kvalitet:** Testdokumentene kjøres med ekte modell. Gruppa vurderer hvert spørsmål manuelt, og minst 90 % av spørsmålene skal være relevante, ha riktig fasit og ikke være tvetydige. Resultatet dokumenteres med modell, dato og prompt-versjon. Validerer FR-9, FR-12 og NFR-7.
-- **SM-3 Læringssløyfen virker:** Alle konsekvensene i FR-17 til FR-25 har automatiske tester som passerer. Det gjelder blant annet feilbank, to riktige på rad, nullstilling og regneeksempelet på 35 %.
+- **SM-3 Læringssløyfen virker:** Alle konsekvensene i FR-17 til FR-25 har automatiske tester som passerer. Det gjelder blant annet feilbank, to riktige på rad, nullstilling og regneeksemplene i FR-24.
 
 **Delmål**
 - **SM-4 Format:** Alle quizer fra testdokumentene har nøyaktig det valgte antallet spørsmål, tre ulike alternativer, ett riktig svar og ingen like spørsmål. Validerer FR-12 og FR-13.
