@@ -41,7 +41,10 @@
 - [ ] 2026-11-25 [story-4-1-ove-pa-feilbanken](984-2026-11-25-18-10-44-story-4-1-ove-pa-feilbanken.md) — Sjekk S7, S9, S10 og S11 i øvemodus i nettleser (360 px, tastatur, skjermleser)
 - [ ] 2026-11-25 [story-4-1-ove-pa-feilbanken](984-2026-11-25-18-10-44-story-4-1-ove-pa-feilbanken.md) — Story 5.3: historikken skal ikke vise øvingsøkter
 - [ ] 2026-11-25 [story-4-1-ove-pa-feilbanken](984-2026-11-25-18-10-44-story-4-1-ove-pa-feilbanken.md) — Story 4.3: apne_rader og innholdet i nye økter må utelate meldte spørsmål (ikke_meldt())
-- [ ] 2026-11-26 [manuell-test-christian](983-2026-11-26-15-21-15-manuell-test-christian.md) — Manuell test: funn CHR-01 til CHR-05 er åpne, avgjør i gruppa hvilke som rettes før levering
-- [ ] 2026-11-26 [manuell-test-christian](983-2026-11-26-15-21-15-manuell-test-christian.md) — CHR-03: avklar om «Tilbake til notatet» erstattes, og om S11 skal få de samme tre valgene
+- [x] 2026-11-26 [manuell-test-christian](983-2026-11-26-15-21-15-manuell-test-christian.md) — Manuell test: funn CHR-01 til CHR-05 er åpne, avgjør i gruppa hvilke som rettes før levering (løst 2026-11-30: avgjort i møtet 29.11, se test_feedback_samlet.md)
+- [x] 2026-11-26 [manuell-test-christian](983-2026-11-26-15-21-15-manuell-test-christian.md) — CHR-03: avklar om «Tilbake til notatet» erstattes, og om S11 skal få de samme tre valgene (løst 2026-11-30: avgjort i D4/D2 i møtet 29.11)
 - [ ] 2026-11-26 [manuell-test-christian](983-2026-11-26-15-21-15-manuell-test-christian.md) — Fyll inn nettleseren i raden for testøkta i test_feedback_christian.md
-- [ ] 2026-11-26 [manuell-test-christian](983-2026-11-26-15-21-15-manuell-test-christian.md) — CHR-06: avgjør om «Øv på feil» skal være per notat (som nå) eller per quiz
+- [x] 2026-11-26 [manuell-test-christian](983-2026-11-26-15-21-15-manuell-test-christian.md) — CHR-06: avgjør om «Øv på feil» skal være per notat (som nå) eller per quiz (løst 2026-11-30: avgjort i D4/D2 i møtet 29.11)
+- [ ] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — Sjekk S3 og S4 visuelt etter 36360cd (360 px, tastatur)
+- [ ] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — Installer Tailwind v4-CLI (TAILWIND_BIN), som trengs for D6 og MAR-09/MAR-10
+- [ ] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — D2 og D3 må inn i PRD og arkitektur med bmad-correct-course før koden endres
