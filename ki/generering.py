@@ -7,6 +7,7 @@ Filinnhold logges aldri, og havner aldri i feilmeldinger.
 import base64
 import json
 import re
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -120,9 +121,13 @@ def generer(innhold, vanskelighetsgrad, antall, timeout):
     """Gir `RaattSvar` for `innhold`. Hever `ValueError` ved ugyldig valg, ellers bare `KIFeil`."""
     _sjekk_valg(vanskelighetsgrad, antall)
     # Lokal import: `er_testmodus` bor i pakken og leser `ki._tvunget` ved hvert kall.
-    from . import er_testmodus
+    from . import er_testmodus, testmodus_forsinkelse
 
     if er_testmodus():
+        # Steget «Lager spørsmål» skal ta tid også i testmodus, så S8 kan følges (MAR-05).
+        forsinkelse = testmodus_forsinkelse()
+        if forsinkelse:
+            time.sleep(forsinkelse)
         return _fra_mock(innhold, vanskelighetsgrad, antall)
     return _fra_modell(innhold, vanskelighetsgrad, antall, timeout)
 

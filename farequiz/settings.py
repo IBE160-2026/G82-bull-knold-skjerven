@@ -50,6 +50,8 @@ ALLOWED_HOSTS = _env_liste("ALLOWED_HOSTS", ["localhost", "127.0.0.1"])
 ANTHROPIC_API_KEY = _env_tekst("ANTHROPIC_API_KEY")
 KI_MODELL = _env_tekst("KI_MODELL", "claude-sonnet-5-5")
 TESTMODUS = _env_tekst("TESTMODUS")
+# Sekunder `ki.generer` venter i testmodus, så S8 oppfører seg som med ekte modell (D6, MAR-05).
+TESTMODUS_FORSINKELSE = _env_tekst("TESTMODUS_FORSINKELSE", "10")
 
 
 # Applikasjoner. Ingen django.contrib.admin (AD-14: sletting bare via slett_emne).

@@ -22,6 +22,7 @@ __all__ = [
     "generer",
     "les_fil",
     "sjekk",
+    "testmodus_forsinkelse",
     "tving_testmodus",
     "visningsnavn",
 ]
@@ -32,7 +33,10 @@ _tvunget = False
 
 
 def tving_testmodus():
-    """Slår testmodus på for resten av prosessen, uansett miljø. Brukes av tester og seed."""
+    """Slår testmodus på for resten av prosessen, uansett miljø. Brukes av tester og seed.
+
+    Da er også forsinkelsen i testmodus 0, så tester, CI og seed ikke venter (AD-12).
+    """
     global _tvunget
     _tvunget = True
 
@@ -46,3 +50,19 @@ def er_testmodus():
         return True
     nokkel = str(getattr(settings, "ANTHROPIC_API_KEY", "") or "").strip()
     return not nokkel
+
+
+def testmodus_forsinkelse():
+    """Sekunder `generer` venter før mock-svaret i testmodus (D6, MAR-05, AD-12).
+
+    `TESTMODUS_FORSINKELSE` (standard 10). Ugyldig verdi gir 10, negativ gir 0,
+    og over 60 gir 60, så genereringen aldri kommer nær fristen på 120 s.
+    Etter `tving_testmodus()` er den alltid 0.
+    """
+    if _tvunget:
+        return 0.0
+    try:
+        sekunder = float(str(getattr(settings, "TESTMODUS_FORSINKELSE", "10") or "10"))
+    except ValueError:
+        return 10.0
+    return min(max(sekunder, 0.0), 60.0)

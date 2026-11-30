@@ -66,6 +66,8 @@ Testmodus er på når `ANTHROPIC_API_KEY` er tom, slik den er uten `.env`, eller
 
 Det betyr at quizene hentes fra forhåndslagrede svar i `ki/mock/`, laget av KI fra de fem filene i `testdokumenter/`. Laster du opp en egen fil som ikke er et testdokument, får du quizen fra et standard testdokument, og quizsiden har en merknad om det.
 
+I testmodus venter steget «Lager spørsmål» i 10 sekunder, så ventesiden oppfører seg som med ekte modell. Sett `TESTMODUS_FORSINKELSE=0` i `.env` for å slå det av. Testene og `seed_testdata` venter aldri.
+
 ## Ekte modell
 
 For å lage quizer med ekte KI trenger du en API-nøkkel fra Anthropic.
