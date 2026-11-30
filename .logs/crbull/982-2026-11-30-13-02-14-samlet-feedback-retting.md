@@ -27,12 +27,15 @@ Begynne å rette funnene i den felles fila [test_feedback_samlet.md](../../_bmad
 - Christian testet Epic 7 i nettleseren, og funnene er rettet og ført som SAM-02 til SAM-08 i den samlede fila: «Se over og lever» bare på siste spørsmål (`4a9e136`), brune bokser for valgene etter resultatet (`80c60c2`), «Slett emne» og «Endre emnenavn»/«Endre notatnavn» som bokser (`0e029e1`), hvit «Last opp» over KI-meldingen (`84ab622`), sauen i flisen for emnets dekningsgrad (`67dceee`), «Logg ut» som «Tilbake» og «Meny» (`115bc7f`), og «Notater og quizer» over «Øv på feil» (`890c74a`).
 - Fra den samlede fila: SAM-01 sauen på alle stolper (`0f59a92`), MAG-10 ventesiden med reiseruten og fåret som svever (`617761e`), og MAG-04/MAG-05 norsk «Velg fil» og feilen som forsvinner (`e5fc0b2`).
 - UU-funnene i `a04bed1`: `static/js/fokus.js` flytter fokus til `[autofocus]` (MAR-07, og MAR-06 der poengsummen får fokus), KI-merket får fokus først og svaralternativene er en radiogroup med spørsmålet som navn (MAR-08, MAR-04), og toppfeltet og menyen holder seg innenfor skjermen ved 320 px og 200 % (MAR-09/10). Chromium for Playwright er installert, og axe-testene er kjørt: 45 OK, med nye sjekker av fokus og menyens plassering. Vanlige tester: 631 OK.
+- Resten av den samlede fila: SAM-09 hvit «Vis N påbegynte til» (`a089578`), D6.3 feilfargen `#963D1C` også for øvemodus, i CSS og DESIGN.md (`44c560e`), MAR-05 10 s i testmodus via `TESTMODUS_FORSINKELSE` (`a9c27bd`), og MAG-11/MAG-02 mindre luft på S9 og et halvgjennomsiktig felt bak innholdskolonnen (`89aeef7`). Målt med Playwright: «Neste» har 75 px klaring på 1366×657 og 150 px på 390×844. 635 tester og 45 axe-tester OK.
+- Alle funnene i test_feedback_samlet.md er nå rettet eller avvist, bortsett fra MAG-09 (kunne ikke gjenskapes).
 
 ### Åpne punkter
 - S3 og S4 må sjekkes visuelt i nettleseren (360 px, tastatur).
 - Epic 7 er bygget (7.1, 7.2 og 7.3 i `review`). Alt må sjekkes i nettleser: dekningsgraden på S3/S4/S7, «Gi nytt navn» på S7 og «Øv på feil» for emnet på S4 og S12.
 - UU-rettingene (MAR-04, MAR-06, MAR-07, MAR-08) må sjekkes med VoiceOver på Mac (Martin). Fokus er sjekket i Chromium, men ikke opplesningen.
-- Gjenstår i den samlede fila: MAG-02 (tekst på stripete bakgrunn), MAG-11 (rulle til «Neste»), MAR-05 (10 s i testmodus) og D6.3 (feilfarge `#963D1C`). Deretter løkka med DESIGN.md og EXPERIENCE.md (D1).
+- Neste etter D1: løkka som forbedrer design og informasjonsvisning innenfor faste rammer for UU og kontrast, og til slutt oppdatering av DESIGN.md og EXPERIENCE.md, så de stemmer med appen (SAM-01–SAM-09, D2–D6, Epic 7).
+- MAR-05 bør sjekkes med VoiceOver (punkt 5 i sluttkontrollen).
 - Alle i gruppa må kjøre `uv run python manage.py migrate` etter pull, fordi 7.3 og 7.2 har nye migreringer (0002 og 0003).
 - Resten av den samlede fila er åpen: UU-funnene (MAR-04, MAR-06, MAR-07, MAR-08, MAR-09/10), MAG-02, MAG-04, MAG-05, MAG-10, MAG-11, MAR-05 (forsinkelse i testmodus), D6.3 (feilfarge) og SAM-01.
 - MAG-09: Magnus prøver å gjenskape og noterer stegene.
