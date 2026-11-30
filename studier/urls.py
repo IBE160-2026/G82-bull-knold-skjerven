@@ -8,6 +8,7 @@ urlpatterns = [
     path("emner/ny/", views.ny_emne, name="ny_emne"),
     path("emner/<int:pk>/", views.emne, name="emne"),
     path("emner/<int:pk>/navn/", views.endre_navn, name="endre_navn"),
+    path("emner/<int:pk>/ov/", views.ov_pa_feil_emne, name="ov_pa_feil_emne"),
     path("notater/<int:pk>/navn/", views.endre_notatnavn, name="endre_notatnavn"),
     path("emner/<int:pk>/slett/", views.slett_emne, name="slett_emne"),
     path("emner/<int:pk>/last-opp/", views.last_opp, name="last_opp"),

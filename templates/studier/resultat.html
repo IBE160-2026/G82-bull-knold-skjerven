@@ -17,7 +17,7 @@
   og «Avslutt» til Oversikt.
 {% endcomment %}
 
-{% block title %}{% if er_oving %}Øv på feil – {% endif %}Resultat – {{ notat.navn }}{% endblock %}
+{% block title %}{% if er_oving %}Øv på feil – {% endif %}Resultat – {{ omfang_navn }}{% endblock %}
 
 {% block brodsmuler %}
 {% include "partials/brodsmuler.html" with brodsmuler=brodsmuler %}
@@ -79,7 +79,11 @@
     <button type="submit" class="min-h-11 w-full rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted md:w-auto">{% if har_pabegynt %}Fortsett{% else %}Ta på nytt{% endif %}</button>
   </form>
   {% endif %}
+  {% if notat %}
   <a href="{% url 'studier:notat' notat.pk %}" class="inline-flex min-h-11 items-center font-semibold underline">Tilbake til notatet</a>
+  {% else %}
+  <a href="{% url 'studier:emne' emne.pk %}" class="inline-flex min-h-11 items-center font-semibold underline">Tilbake til emnet</a>
+  {% endif %}
   <a href="{% url 'startside' %}" class="inline-flex min-h-11 items-center font-semibold underline">Avslutt</a>
 </div>{% if er_oving %}
 </div>{% endif %}

@@ -11,7 +11,7 @@ from django.db import transaction
 from django.db.models import Count
 from django.utils import timezone
 
-from studier.models import Feilbankrad, Hendelse, Sporsmal
+from studier.models import Emne, Feilbankrad, Hendelse, Sporsmal
 
 RIKTIGE_FOR_LAERT = 2
 
@@ -72,12 +72,17 @@ def _apne():
     )
 
 
-def apne_rader(notat):
-    """Feilbankradene for notatets quizer som ikke er lært eller meldt, eldste først. Bare lesing.
+def apne_rader(omfang):
+    """Feilbankradene som ikke er lært eller meldt, eldste først, for et notat eller et emne. Bare lesing.
 
-    `notat` må alt være hentet med `hent_egen`, som sikrer eieren.
+    `omfang` er et `Notat` eller et `Emne` (story 7.2, AD-16), alt hentet med
+    `hent_egen`, som sikrer eieren. For et emne gjelder det alle notatene i emnet.
     """
-    return _apne().filter(sporsmal__quiz__notat=notat).order_by("opprettet", "pk")
+    if isinstance(omfang, Emne):
+        utvalg = _apne().filter(sporsmal__quiz__notat__emne=omfang)
+    else:
+        utvalg = _apne().filter(sporsmal__quiz__notat=omfang)
+    return utvalg.order_by("opprettet", "pk")
 
 
 def antall_apne_per_notat(notater):

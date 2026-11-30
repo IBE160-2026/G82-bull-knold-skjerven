@@ -1,4 +1,4 @@
-"""Økter: forsøk på en quiz og øvingsøkter for et notat (AD-6, AD-16, AD-17). Eneste sted som lager `Okt` og skriver `Svar`.
+"""Økter: forsøk på en quiz og øvingsøkter for et notat eller et emne (AD-6, AD-16, AD-17). Eneste sted som lager `Okt` og skriver `Svar`.
 
 `Okt.innhold` er `[{"sporsmal": id, "alternativer": [id, id, id]}, …]` i
 visningsrekkefølge. Listen lages når økten opprettes og endres aldri etterpå.
@@ -13,7 +13,7 @@ import random
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 
-from studier.models import Okt, Oktstatus, Okttype, Svar
+from studier.models import Emne, Okt, Oktstatus, Okttype, Svar
 from studier.services.feilbank import apne_rader, registrer_svar
 
 logger = logging.getLogger(__name__)
@@ -53,19 +53,31 @@ def _lag_innhold(quiz):
     return innhold
 
 
-def _pabegynt_oving(notat):
+def omfang_filter(omfang):
+    """Filteret for øvingsøkter med samme omfang: notatet, eller emnet med tom `notat` (AD-6)."""
+    if isinstance(omfang, Emne):
+        return {"emne": omfang, "notat__isnull": True}
+    return {"notat": omfang}
+
+
+def okt_omfang(okt):
+    """Det en økt hører til: notatet, eller emnet ved øving for et helt emne (AD-6)."""
+    return okt.notat if okt.notat_id is not None else okt.emne
+
+
+def _pabegynt_oving(omfang):
     return Okt.objects.filter(
-        notat=notat, type=Okttype.OVING, status=Oktstatus.PABEGYNT
+        type=Okttype.OVING, status=Oktstatus.PABEGYNT, **omfang_filter(omfang)
     ).first()
 
 
-def _lag_oving_innhold(notat):
+def _lag_oving_innhold(omfang):
     """Spørsmålene med åpen feilbankrad, eldste rad først, hvert med alternativene stokket.
 
     `apne_rader` utelater alt meldte spørsmål.
     """
     rader = (
-        apne_rader(notat)
+        apne_rader(omfang)
         .select_related("sporsmal")
         .prefetch_related("sporsmal__alternativer")
     )
@@ -77,31 +89,43 @@ def _lag_oving_innhold(notat):
     return innhold
 
 
-def start_eller_fortsett_okt(quiz=None, *, notat=None):
-    """Den påbegynte økten, eller en ny (AD-6, AD-16). Nøyaktig én av `quiz` og `notat`.
+def start_eller_fortsett_okt(quiz=None, *, notat=None, emne=None):
+    """Den påbegynte økten, eller en ny (AD-6, AD-16). Nøyaktig én av `quiz`, `notat` og `emne`.
 
-    Med `quiz`: `forsok` med spørsmålene som ikke er meldt. Med `notat`: `oving`
-    fra de åpne feilbankradene. Gir `None` (og ingenting lages) når den nye økten
+    Med `quiz`: `forsok` med spørsmålene som ikke er meldt. Med `notat` eller
+    `emne`: `oving` fra de åpne feilbankradene i notatet eller i hele emnet
+    (story 7.2). `Okt.emne` settes alltid her. Gir `None` (og ingenting lages) når den nye økten
     ville blitt tom og ingen økt er påbegynt: quizen har bare meldte spørsmål,
     eller feilbanken er tom. Kalles bare fra POST. To samtidige kall gir samme økt: den betingede unike
     begrensningen stopper den andre opprettelsen, og da hentes den første.
     """
-    if (quiz is None) == (notat is None):
-        raise ValueError("Gi nøyaktig én av quiz og notat.")
+    if sum(x is not None for x in (quiz, notat, emne)) != 1:
+        raise ValueError("Gi nøyaktig én av quiz, notat og emne.")
     if quiz is not None:
         hent = lambda: _pabegynt_forsok(quiz)
-        felt = {"notat_id": quiz.notat_id, "quiz": quiz, "type": Okttype.FORSOK}
+        felt = {
+            "emne_id": quiz.notat.emne_id,
+            "notat_id": quiz.notat_id,
+            "quiz": quiz,
+            "type": Okttype.FORSOK,
+        }
+        lag_innhold = lambda: _lag_innhold(quiz)
     else:
-        hent = lambda: _pabegynt_oving(notat)
-        felt = {"notat": notat, "quiz": None, "type": Okttype.OVING}
+        oving_omfang = notat if notat is not None else emne
+        hent = lambda: _pabegynt_oving(oving_omfang)
+        felt = {
+            "emne_id": notat.emne_id if notat is not None else emne.pk,
+            "notat": notat,
+            "quiz": None,
+            "type": Okttype.OVING,
+        }
+        lag_innhold = lambda: _lag_oving_innhold(oving_omfang)
     try:
         with transaction.atomic():
             okt = hent()
             if okt is not None:
                 return okt
-            innhold = (
-                _lag_innhold(quiz) if quiz is not None else _lag_oving_innhold(notat)
-            )
+            innhold = lag_innhold()
             if not innhold:
                 return None
             okt = Okt.objects.create(status=Oktstatus.PABEGYNT, innhold=innhold, **felt)
@@ -113,8 +137,8 @@ def start_eller_fortsett_okt(quiz=None, *, notat=None):
     logger.info(
         "Økt %s startet for %s %s.",
         okt.pk,
-        "quiz" if quiz is not None else "notat",
-        quiz.pk if quiz is not None else notat.pk,
+        "quiz" if quiz is not None else "notat" if notat is not None else "emne",
+        (quiz or notat or emne).pk,
     )
     return okt
 

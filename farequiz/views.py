@@ -20,7 +20,7 @@ def _fortsett_rader(bruker):
     okter = (
         egne(Okt, bruker)
         .filter(status=Oktstatus.PABEGYNT)
-        .select_related("quiz", "notat__emne")
+        .select_related("quiz", "notat", "emne")
         .prefetch_related(
             Prefetch("svar", queryset=Svar.objects.only("okt_id", "sporsmal_id"))
         )
@@ -45,8 +45,9 @@ def _fortsett_rader(bruker):
                 "fremdrift_id": f"fortsett-fremdrift-{okt.pk}",
                 "tittel": tittel,
                 "lenketekst": "Fortsett øvingen" if oving else "Fortsett quizen",
-                "emne": okt.notat.emne.navn,
-                "notat": okt.notat.navn,
+                "emne": okt.emne.navn,
+                # Øving for et helt emne har ikke notat (story 7.2).
+                "notat": okt.notat.navn if okt.notat_id is not None else "alle notater",
                 "fremdrift": fremdrift_tekst(okt.innhold, svart),
                 "url": reverse("studier:lever", args=[okt.pk])
                 if forste is None

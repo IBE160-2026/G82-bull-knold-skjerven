@@ -53,6 +53,8 @@ from studier.services.okter import (
     fremdrift_tekst,
     lagre_svar,
     lever_okt,
+    okt_omfang,
+    omfang_filter,
     start_eller_fortsett_okt,
 )
 from studier.services.sporsmal import meld_sporsmal
@@ -103,6 +105,8 @@ def _vis_emne(request, objekt, form):
             "notater": notater,
             "emne_dekning": dekningsgrad.snitt(dekninger.values()),
             "emne_i_feilbanken": sum(i_feilbanken.values()),
+            # «Øv på feil» for hele emnet (story 7.2, D2).
+            "ov": _ov_knapp(objekt, request.user),
             "navn_form": form,
             "tilbake_url": reverse("startside"),
             "tilbake_tekst": "Tilbake til Oversikt",
@@ -231,12 +235,16 @@ def _fortsett(okt):
     return redirect("studier:sporsmal", pk=okt.pk, nr=nr)
 
 
-def _ov_knapp(notat, bruker):
-    """Tilstanden til «Øv på feil» for notatet: antall åpne rader og påbegynt øving."""
-    n = apne_rader(notat).count()
+def _ov_knapp(omfang, bruker):
+    """Tilstanden til «Øv på feil» for et notat eller et emne: antall åpne rader, påbegynt øving og URL.
+
+    Telleren er `apne_rader(omfang)`, samme kilde som innholdet i en ny økt (AD-16).
+    En påbegynt øving med et annet omfang påvirker ikke knappen.
+    """
+    n = apne_rader(omfang).count()
     pabegynt = (
         egne(Okt, bruker)
-        .filter(notat=notat, type=Okttype.OVING, status=Oktstatus.PABEGYNT)
+        .filter(type=Okttype.OVING, status=Oktstatus.PABEGYNT, **omfang_filter(omfang))
         .first()
     )
     fremdrift = (
@@ -249,6 +257,10 @@ def _ov_knapp(notat, bruker):
         "pabegynt": pabegynt is not None,
         "fremdrift": fremdrift,
         "last": n == 0 and pabegynt is None,
+        "url": reverse(
+            "studier:ov_pa_feil_emne" if isinstance(omfang, Emne) else "studier:ov_pa_feil",
+            args=[omfang.pk],
+        ),
     }
 
 
@@ -260,6 +272,29 @@ def ov_pa_feil(request, pk):
     if okt is None:
         return redirect("studier:notat", pk=objekt.pk)
     return _fortsett(okt)
+
+
+@require_POST
+def ov_pa_feil_emne(request, pk):
+    """«Øv på feil» for et helt emne på S4 og S12: fortsetter emnets øving eller starter en ny (FR-22, story 7.2)."""
+    objekt = hent_egen(Emne, pk, request.user)
+    okt = start_eller_fortsett_okt(emne=objekt)
+    if okt is None:
+        return redirect("studier:emne", pk=objekt.pk)
+    return _fortsett(okt)
+
+
+def _okt_kontekst(okt, siste):
+    """Tittel, Tilbake og brødsmuler for en side i økten, ut fra omfanget (AD-6).
+
+    Med notat: Oversikt › emne › notat › `siste`. Ved øving for et emne:
+    Oversikt › emne › `siste`, og Tilbake går til emnet.
+    """
+    return {
+        "notat": okt.notat,
+        "omfang_navn": okt_omfang(okt).navn,
+        **_emne_kontekst(okt.emne, siste, notat=okt.notat),
+    }
 
 
 def _dekning(notat):
@@ -525,7 +560,6 @@ def _vis_sporsmal(request, okt, nr, feil=False):
         .values_list("alternativ_id", flat=True)
         .first()
     )
-    notat = okt.notat
     antall = len(okt.innhold)
     posisjon = f"Spørsmål {nr} av {antall}"
     er_oving = okt.type == Okttype.OVING
@@ -539,14 +573,13 @@ def _vis_sporsmal(request, okt, nr, feil=False):
             "antall": antall,
             "posisjon": posisjon,
             "er_oving": er_oving,
-            "notat": notat,
             "sporsmalstekst": sporsmal.tekst,
             "alternativer": alternativer,
             "valgt": valgt,
             "lang": _lang(sporsmal.quiz.sprak),
             "modellnavn": ki.visningsnavn(sporsmal.quiz.modell),
             "feilmelding": feilmeldinger.SVAR_IKKE_LAGRET if feil else "",
-            **_emne_kontekst(notat.emne, siste, notat=notat),
+            **_okt_kontekst(okt, siste),
         },
         status=400 if feil else 200,
     )
@@ -594,7 +627,6 @@ def sporsmal(request, pk, nr):
 def _vis_lever(request, okt, ubesvarte_nr=None, alert=False):
     """S10: lenkene, «Lever»-knappen og teksten om ubesvarte spørsmål."""
     svart = besvarte(okt)
-    notat = okt.notat
     sporsmal_liste = [
         {
             "nr": nr,
@@ -618,13 +650,12 @@ def _vis_lever(request, okt, ubesvarte_nr=None, alert=False):
         "studier/lever.html",
         {
             "okt": okt,
-            "notat": notat,
             "sporsmal_liste": sporsmal_liste,
             "ubesvarte": ubesvarte,
             "er_oving": okt.type == Okttype.OVING,
             "lever_hjelp": feilmeldinger.LEVER_HJELP,
             "som_alert": alert,
-            **_emne_kontekst(notat.emne, "Se over og lever", notat=notat),
+            **_okt_kontekst(okt, "Se over og lever"),
         },
     )
 
@@ -723,9 +754,15 @@ def resultat(request, pk):
         else:
             visning["fasit"] = fasit
         rader.append(visning)
-    notat = okt.notat
-    ov = _ov_knapp(notat, request.user)
+    omfang = okt_omfang(okt)
+    # Knappen har samme omfang som økten som ble levert (D4 C, AD-16).
+    ov = _ov_knapp(omfang, request.user)
     siste = "Øv på feil – Resultat" if er_oving else "Resultat"
+    alle_rader = (
+        Feilbankrad.objects.filter(sporsmal__quiz__notat=okt.notat)
+        if okt.notat_id is not None
+        else Feilbankrad.objects.filter(sporsmal__quiz__notat__emne=okt.emne)
+    )
     return render(
         request,
         "studier/resultat.html",
@@ -736,7 +773,6 @@ def resultat(request, pk):
             .exists(),
             "ov": ov,
             "okt": okt,
-            "notat": notat,
             "rader": rader,
             "lagt_i_feilbanken": lagt_i,
             "er_oving": er_oving,
@@ -745,10 +781,8 @@ def resultat(request, pk):
             "riktige_for_laert": RIKTIGE_FOR_LAERT,
             # Også meldte rader som ikke er lært, teller: da er ikke alt lært (FR-31).
             "feilbank_tom": er_oving
-            and not Feilbankrad.objects.filter(
-                sporsmal__quiz__notat=notat, laert_tidspunkt__isnull=True
-            ).exists(),
-            **_emne_kontekst(notat.emne, siste, notat=notat),
+            and not alle_rader.filter(laert_tidspunkt__isnull=True).exists(),
+            **_okt_kontekst(okt, siste),
         },
     )
 
@@ -779,17 +813,15 @@ def meld(request, pk, nr):
         return redirect(resultat_url)
     if not Sporsmal.objects.ikke_meldt().filter(pk=sporsmal_objekt.pk).exists():
         return redirect(resultat_url)
-    notat = okt.notat
     return render(
         request,
         "studier/meld.html",
         {
             "okt": okt,
             "nr": nr,
-            "notat": notat,
             "sporsmalstekst": sporsmal_objekt.tekst,
             "lang": _lang(sporsmal_objekt.quiz.sprak),
             "resultat_url": resultat_url,
-            **_emne_kontekst(notat.emne, "Meld som feil", notat=notat),
+            **_okt_kontekst(okt, "Meld som feil"),
         },
     )

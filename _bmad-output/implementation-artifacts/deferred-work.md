@@ -56,3 +56,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-6-2-readme-og-test-med-ny-klone.md`
   summary: CI-steget «requirements.txt er i takt» kan feile falskt hvis uv-versjonen i CI (siste fra `setup-uv`) formaterer `uv export` annerledes enn den lokale (0.12.21).
   evidence: Review av 6.2 (E2), ikke påvist (maybe-false, medium hvis sant). Avgjøres ved første CI-kjøring av PR-en. Feiler steget uten at avhengighetene er endret, kan versjonen låses med `with: version: "0.12.21"` i `astral-sh/setup-uv`.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-7-2-ove-pa-feil-for-et-helt-emne.md`
+  summary: Kjør axe-testene i nettleseren (`manage.py test --tag nettleser`) etter Epic 7, særlig for den nye seksjonen «Øv på feil» på S4.
+  evidence: Chromium for Playwright er ikke installert på maskinen der 7.1–7.3 ble bygget, så testene er hoppet over.

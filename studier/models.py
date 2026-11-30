@@ -203,9 +203,16 @@ class Alternativ(models.Model):
 
 
 class Okt(models.Model):
-    """Forsøk (`forsok`) eller øvingsøkt (`oving`) (AD-6, AD-16)."""
+    """Forsøk (`forsok`) eller øvingsøkt (`oving`) (AD-6, AD-16).
 
-    notat = models.ForeignKey(Notat, on_delete=models.CASCADE, related_name="okter")
+    `emne` er alltid satt og er eierstien (AD-8). `notat` er tom bare ved øving for
+    et helt emne (story 7.2). Når `notat` er satt, er `emne` lik `notat.emne`.
+    """
+
+    emne = models.ForeignKey(Emne, on_delete=models.CASCADE, related_name="okter")
+    notat = models.ForeignKey(
+        Notat, on_delete=models.CASCADE, null=True, blank=True, related_name="okter"
+    )
     quiz = models.ForeignKey(
         Quiz, on_delete=models.CASCADE, null=True, blank=True, related_name="okter"
     )
@@ -231,6 +238,10 @@ class Okt(models.Model):
                 ),
                 name="okt_quiz_hvis_og_bare_hvis_forsok",
             ),
+            models.CheckConstraint(
+                condition=Q(notat__isnull=False) | Q(type=Okttype.OVING),
+                name="okt_uten_notat_bare_for_oving",
+            ),
             models.UniqueConstraint(
                 fields=["quiz"],
                 condition=Q(type=Okttype.FORSOK, status=Oktstatus.PABEGYNT),
@@ -241,10 +252,26 @@ class Okt(models.Model):
                 condition=Q(type=Okttype.OVING, status=Oktstatus.PABEGYNT),
                 name="okt_en_pabegynt_oving_per_notat",
             ),
+            models.UniqueConstraint(
+                fields=["emne"],
+                condition=Q(
+                    type=Okttype.OVING, status=Oktstatus.PABEGYNT, notat__isnull=True
+                ),
+                name="okt_en_pabegynt_oving_per_emne",
+            ),
         ]
 
     def __str__(self):
         return f"Økt {self.pk} ({self.type}, {self.status})"
+
+    def save(self, *args, **kwargs):
+        # Reserve for kode som lager `Okt` direkte (tester og seed): samme emne som notatet.
+        # `start_eller_fortsett_okt` setter `emne` selv (AD-6).
+        if self.emne_id is None and self.notat_id is not None:
+            self.emne_id = (
+                Notat.objects.filter(pk=self.notat_id).values_list("emne_id", flat=True).get()
+            )
+        super().save(*args, **kwargs)
 
 
 class Svar(models.Model):

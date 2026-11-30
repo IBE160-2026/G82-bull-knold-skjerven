@@ -27,8 +27,8 @@ EIERVEI = {
     Quiz: "notat__emne__eier",
     Sporsmal: "quiz__notat__emne__eier",
     Alternativ: "sporsmal__quiz__notat__emne__eier",
-    Okt: "notat__emne__eier",
-    Svar: "okt__notat__emne__eier",
+    Okt: "emne__eier",
+    Svar: "okt__emne__eier",
     Feilbankrad: "sporsmal__quiz__notat__emne__eier",
 }
 
