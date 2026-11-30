@@ -33,7 +33,7 @@ Funnene er delt i tre: utseende, informasjonsvisning og funksjonalitet. Utseende
 | MAG-11 | forbedring | S9 | Man må rulle for å trykke «Neste» på hvert spørsmål; siden må komprimeres | alvorlig | åpen |
 | **Informasjonsvisning** | | | | | |
 | MAG-05 | informasjonsvisning | S5/S6 | «Velg en fil først» blir stående etter at en fil er valgt | mindre | åpen |
-| MAG-06 | informasjonsvisning | S4, S7 | Notatet får filendelsen i navnet («….pdf»), og navnet kan ikke endres | mindre | åpen |
+| MAG-06 | informasjonsvisning | S4, S7 | Notatet får filendelsen i navnet («….pdf»), og navnet kan ikke endres | mindre | rettet (`a5d0d70`) |
 | **Funksjonalitet** | | | | | |
 | MAG-07 | forbedring | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem, så man går gjennom resten for å komme tilbake | alvorlig | rettet (`02d9129`) |
 | MAG-08 | forbedring | S4, S12 | Man bør kunne øve på feilbanken for hele emnet, ikke bare per notat | mindre | åpen (må avgjøres i gruppa, se også CHR-06) |
@@ -159,7 +159,7 @@ Rettes med den automatiske løkka. Funnene her er eksempler, og det finnes mange
 - **Faktisk:** Notatet heter for eksempel «html-struktur-og-semantikk.pdf» (originalnavnet), og det finnes ingen måte å endre navnet på.
 - **Forslag:** Vis navnet uten endelse som standard, og legg til «Gi nytt navn» eller «Rediger» for notatet, som for emnet. Originalnavnet kan lagres som før.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet (`a5d0d70`, story 7.3): notatet heter filnavnet uten endelse, og «Gi nytt navn» står nederst på notatsiden. Originalnavnet beholdes i databasen
 
 ## Del 3: Funksjonalitet
 

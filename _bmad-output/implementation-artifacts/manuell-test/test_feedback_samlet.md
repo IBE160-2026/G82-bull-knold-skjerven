@@ -171,13 +171,13 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [CHR-01](test_feedback_christian.md) | S3 | «Fortsett der du slapp» blir rotete og skyver emnene ned. Avgjort: emnene først, «Fortsett der du slapp» under. Sammenslåing med `<details>` står fortsatt som forslag | forbedring | mindre | rettet i `36360cd`: emnene først, siste forsøk vises, resten i `<details>` |
 | [CHR-02](test_feedback_christian.md) | S4 | «I feilbanken» → «Spørsmål i feilbanken» i flisen og på notatkortene | forbedring | kosmetisk | rettet i `36360cd` |
 | [CHR-04](test_feedback_christian.md) | S4 | Mangler h2 over notatene, for eksempel «Notater og quizer» | forbedring | mindre | rettet i `36360cd` |
-| [MAG-03](test_feedback_magnus.md), [CHR-05](test_feedback_christian.md) | S4 | «Gi nytt navn» er for synlig og tar for mye plass. Se sammenslåtte funn | forbedring | mindre | rettet for emner i `36360cd`. Notater får samme mønster med MAG-06 (D5) |
+| [MAG-03](test_feedback_magnus.md), [CHR-05](test_feedback_christian.md) | S4 | «Gi nytt navn» er for synlig og tar for mye plass. Se sammenslåtte funn | forbedring | mindre | rettet for emner i `36360cd`. Notater fikk samme mønster i `a5d0d70` (story 7.3) |
 | [MAG-08](test_feedback_magnus.md) | S4, S12 | «Øv på feil» for hele emnet, i tillegg til per notat | forbedring | mindre | avgjort i D2, må inn i PRD og arkitektur (`bmad-correct-course`) |
 | [MAG-12](test_feedback_magnus.md) | S3, S4, S7 | Dekningsgraden trekkes ned av nivåer man ikke har gjort | forbedring | alvorlig | rettet i `d01d9c0` (story 7.1), må sjekkes i nettleser |
 | **S5–S8: Opplasting og generering** | | | | | |
 | [MAG-04](test_feedback_magnus.md) | S5/S6 | Filfeltet viser «Choose File» og «No file chosen» på engelsk | forbedring | mindre | åpen |
 | [MAG-05](test_feedback_magnus.md) | S5/S6 | «Velg en fil først» blir stående etter at en fil er valgt | informasjonsvisning | mindre | åpen |
-| [MAG-06](test_feedback_magnus.md) | S4, S7 | Notatet får filendelsen i navnet («….pdf»), og navnet kan ikke endres. Vis navnet uten endelse, og gi notater «Gi nytt navn» som emner | informasjonsvisning | mindre | åpen (avgjort i D5: implementeres) |
+| [MAG-06](test_feedback_magnus.md) | S4, S7 | Notatet får filendelsen i navnet («….pdf»), og navnet kan ikke endres. Vis navnet uten endelse, og gi notater «Gi nytt navn» som emner | informasjonsvisning | mindre | rettet i `a5d0d70` (story 7.3), må sjekkes i nettleser |
 | [MAG-10](test_feedback_magnus.md) | S8 | Ventesiden er stygg og ser ikke ut som om noe laster | forbedring | alvorlig | åpen (se også SAM-01) |
 | [MAR-05](test_feedback_martin.md) | S8 | I testmodus går S8 for fort til å følge stegene med VoiceOver | observasjon | mindre | åpen (avgjort i D6: 10 sekunder i testmodus) |
 | **S9–S12: Quiz, levering, resultat og øving** | | | | | |
