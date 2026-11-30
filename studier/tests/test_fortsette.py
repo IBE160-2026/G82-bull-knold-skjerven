@@ -84,7 +84,14 @@ class OversiktBoksTest(FortsetteTestCase):
         boks = self._boks(html)
         self.assertIn('<h2 id="fortsett-overskrift"', boks)
         self.assertIn("Fortsett der du slapp</h2>", boks)
-        self.assertLess(html.index("Fortsett der du slapp"), html.index("<h1"))
+        # Emnene står først, og boksen under dem (D2, CHR-01).
+        self.assertLess(html.index("<h1"), html.index("Fortsett der du slapp"))
+        self.assertLess(html.index("Åpne emnet"), html.index("Fortsett der du slapp"))
+        # Det siste forsøket vises direkte, resten ligger i <details>.
+        detaljer = boks.index("<details")
+        self.assertIn("Vis 1 påbegynte til</summary>", boks)
+        self.assertLess(boks.index("Middels, 10 spørsmål"), detaljer)
+        self.assertGreater(boks.index("Middels, 5 spørsmål"), detaljer)
         self.assertLess(
             boks.index("Middels, 10 spørsmål"), boks.index("Middels, 5 spørsmål")
         )
@@ -100,6 +107,11 @@ class OversiktBoksTest(FortsetteTestCase):
             boks,
         )
         self.assertIn(f'id="fortsett-{nyere.pk}"', boks)
+
+    def test_ett_forsok_uten_details(self):
+        boks = self._boks(self._oversikt())
+        self.assertEqual(boks.count(">Fortsett quizen</a>"), 1)
+        self.assertNotIn("<details", boks)
 
     def test_uten_svar_gir_spoersmaal_1_av_m(self):
         okt = self._okt()

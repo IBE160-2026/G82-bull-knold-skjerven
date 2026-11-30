@@ -63,7 +63,7 @@ def _fortsett_rader(bruker):
 
 @require_http_methods(["GET", "HEAD"])
 def startside(request):
-    """Oversikt (S3): boksen «Fortsett der du slapp» og emnene til innlogget bruker, alfabetisk, med dekningsgrad."""
+    """Oversikt (S3): emnene til innlogget bruker, alfabetisk, med dekningsgrad, og under dem «Fortsett der du slapp»."""
     emner = list(
         egne(Emne, request.user)
         .annotate(antall_notater=Count("notater"))

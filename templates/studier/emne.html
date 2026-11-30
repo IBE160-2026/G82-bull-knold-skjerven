@@ -2,10 +2,12 @@
 {% load dekning %}
 {% comment %}
   S4. Med notater: to tallfliser (en <dl>) under h1 med emnets dekningsgrad (snittet av
-  notatene med quiz, FR-25) og antall i feilbanken. Hvert notatkort viser
-  dekningsgraden med en stolpe, eller «Ingen quiz», og antall i feilbanken.
+  notatene med quiz, FR-25) og antall spørsmål i feilbanken. Under h2 «Notater og
+  quizer» (CHR-04) viser hvert notatkort dekningsgraden med en stolpe, eller «Ingen
+  quiz», og antall spørsmål i feilbanken (CHR-02).
   Stolpen er skjult for skjermleser, fordi prosenten står som tekst. Avrundingen
   skjer bare her, med `hel_prosent` (AD-4).
+  «Gi nytt navn» og «Slett emne» står nederst, små og med samme vekt (MAG-03, CHR-05).
 {% endcomment %}
 
 {% block title %}{{ emne.navn }}{% endblock %}
@@ -28,26 +30,15 @@
     {% endif %}
   </div>
   <div class="stat-tile rounded-lg bg-surface-inverse p-4 text-ink-inverse">
-    <dt class="text-sm text-ink-inverse-secondary">I feilbanken</dt>
+    <dt class="text-sm text-ink-inverse-secondary">Spørsmål i feilbanken</dt>
     <dd class="text-3xl font-semibold tabular-nums">{{ emne_i_feilbanken }}</dd>
   </div>
 </dl>
 {% endif %}
 
-<p class="mb-4"><a href="{% url 'studier:last_opp' emne.pk %}" class="inline-flex min-h-11 items-center rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface no-underline hover:bg-accent-hover">Last opp notat</a></p>
+<h2 class="mb-3 text-lg font-semibold">Notater og quizer</h2>
 
-<details class="mb-6 rounded-lg border border-border-subtle bg-surface p-4"{% if navn_form.navn.errors %} open{% endif %}>
-  <summary class="cursor-pointer min-h-11 font-semibold">Gi nytt navn</summary>
-  <form method="post" action="{% url 'studier:endre_navn' emne.pk %}" novalidate class="mt-3">
-    {% csrf_token %}
-    <label for="{{ navn_form.navn.id_for_label }}" class="mb-1 block font-semibold">Navn på emnet</label>
-    <input id="{{ navn_form.navn.id_for_label }}" name="{{ navn_form.navn.html_name }}" type="text" maxlength="100" autocomplete="off" class="rounded-md border border-border-control bg-surface px-3 py-2 min-h-11"{% if navn_form.navn.errors %} aria-invalid="true" aria-describedby="feil-endre-navn"{% endif %} value="{{ navn_form.navn.value|default_if_none:'' }}">
-    {% if navn_form.navn.errors %}
-    <p id="feil-endre-navn" role="alert" tabindex="-1" autofocus class="mt-2 font-semibold text-error">{{ navn_form.navn.errors.0 }}</p>
-    {% endif %}
-    <button type="submit" class="mt-3 min-h-11 rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink">Lagre navn</button>
-  </form>
-</details>
+<p class="mb-4"><a href="{% url 'studier:last_opp' emne.pk %}" class="inline-flex min-h-11 items-center rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface no-underline hover:bg-accent-hover">Last opp notat</a></p>
 
 {% if notater %}
 <ul class="flex flex-col gap-3">
@@ -64,7 +55,7 @@
       {% else %}
       <span class="mt-2 block text-sm font-semibold">Ingen quiz</span><span class="sr-only">, </span>
       {% endif %}
-      <span class="block text-sm tabular-nums">{{ notat.i_feilbanken }} i feilbanken</span>
+      <span class="block text-sm tabular-nums">{{ notat.i_feilbanken }} spørsmål i feilbanken</span>
     </a>
   </li>
   {% endfor %}
@@ -73,5 +64,19 @@
 <p>Ingen notater ennå. Last opp det første.</p>
 {% endif %}
 
-<p class="mt-8"><a href="{% url 'studier:slett_emne' emne.pk %}" class="inline-flex min-h-11 items-center font-semibold text-error underline">Slett emne</a></p>
+<div class="mt-8 flex flex-col gap-2">
+<details{% if navn_form.navn.errors %} open{% endif %}>
+  <summary class="cursor-pointer min-h-11 py-2 font-semibold underline">Gi nytt navn</summary>
+  <form method="post" action="{% url 'studier:endre_navn' emne.pk %}" novalidate class="mt-3 rounded-lg border border-border-subtle bg-surface p-4">
+    {% csrf_token %}
+    <label for="{{ navn_form.navn.id_for_label }}" class="mb-1 block font-semibold">Navn på emnet</label>
+    <input id="{{ navn_form.navn.id_for_label }}" name="{{ navn_form.navn.html_name }}" type="text" maxlength="100" autocomplete="off" class="rounded-md border border-border-control bg-surface px-3 py-2 min-h-11"{% if navn_form.navn.errors %} aria-invalid="true" aria-describedby="feil-endre-navn"{% endif %} value="{{ navn_form.navn.value|default_if_none:'' }}">
+    {% if navn_form.navn.errors %}
+    <p id="feil-endre-navn" role="alert" tabindex="-1" autofocus class="mt-2 font-semibold text-error">{{ navn_form.navn.errors.0 }}</p>
+    {% endif %}
+    <button type="submit" class="mt-3 min-h-11 rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink">Lagre navn</button>
+  </form>
+</details>
+<p><a href="{% url 'studier:slett_emne' emne.pk %}" class="inline-flex min-h-11 items-center font-semibold text-error underline">Slett emne</a></p>
+</div>
 {% endblock %}

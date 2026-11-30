@@ -5,6 +5,8 @@
   notater» / «Ingen dekningsgrad». Teksten står i lenken, og stolpen er skjult
   for skjermleser, fordi prosenten står som tekst. Usynlige komma gjør at
   lenken leses som «Webutvikling, 4 notater, Dekningsgrad 62 %, Åpne emnet».
+  «Fortsett der du slapp» står under emnene (D2, CHR-01). Det siste forsøket vises
+  direkte, og resten ligger i en <details>, så lista ikke skyver emnene ned.
 {% endcomment %}
 
 {% block title %}Oversikt{% endblock %}
@@ -14,21 +16,6 @@
 {% endblock %}
 
 {% block innhold %}
-{% if fortsett_rader %}
-<section aria-labelledby="fortsett-overskrift" class="mb-6">
-  <h2 id="fortsett-overskrift" class="mb-3 text-lg font-semibold">Fortsett der du slapp</h2>
-  <ul class="flex flex-col gap-3">
-    {% for rad in fortsett_rader %}
-    <li class="rounded-lg border border-accent bg-surface p-4 shadow-md">
-      <p id="{{ rad.tittel_id }}" class="text-lg font-semibold">{{ rad.tittel }}</p>
-      <p id="{{ rad.fremdrift_id }}" class="text-sm text-ink-secondary">{{ rad.emne }} · {{ rad.notat }} · spørsmål {{ rad.n }} av {{ rad.m }}</p>
-      <a href="{{ rad.url }}" aria-describedby="{{ rad.tittel_id }} {{ rad.fremdrift_id }}" class="mt-3 inline-flex min-h-11 items-center rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface no-underline hover:bg-accent-hover">{{ rad.lenketekst }}</a>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-{% endif %}
-
 <h1 class="mb-4 text-2xl font-semibold">Oversikt</h1>
 
 <a href="{% url 'studier:ny_emne' %}" class="mb-3 flex items-center gap-4 rounded-lg border border-dashed border-border-control bg-surface p-4 no-underline text-ink shadow-md hover:shadow-lg">
@@ -63,5 +50,24 @@
 </ul>
 {% else %}
 <p class="mt-6">Ingen emner ennå. Opprett ditt første emne.</p>
+{% endif %}
+
+{% if fortsett_rader %}
+<section aria-labelledby="fortsett-overskrift" class="mt-8">
+  <h2 id="fortsett-overskrift" class="mb-3 text-lg font-semibold">Fortsett der du slapp</h2>
+  <ul class="flex flex-col gap-3">
+    {% include "studier/_fortsett_rad.html" with rad=fortsett_rader.0 %}
+  </ul>
+  {% if fortsett_rader|length > 1 %}
+  <details class="mt-3">
+    <summary class="cursor-pointer min-h-11 py-2 font-semibold">Vis {{ fortsett_rader|length|add:"-1" }} påbegynte til</summary>
+    <ul class="mt-3 flex flex-col gap-3">
+      {% for rad in fortsett_rader|slice:"1:" %}
+      {% include "studier/_fortsett_rad.html" %}
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</section>
 {% endif %}
 {% endblock %}

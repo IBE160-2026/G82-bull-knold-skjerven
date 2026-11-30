@@ -116,7 +116,7 @@ class MatriseTest(EmneTestCase):
         self.assertNotIn("reiserute", kort)
         html = self.client.get(f"/emner/{tomt.pk}/").content.decode()
         self.assertNotIn("stat-tile", html)
-        self.assertNotIn("I feilbanken", html)
+        self.assertNotIn("Spørsmål i feilbanken", html)
         self.assertIn("Ingen notater ennå. Last opp det første.", html)
 
     def test_ingen_quiz(self):
@@ -166,10 +166,10 @@ class MatriseTest(EmneTestCase):
             self.assertEqual(antall[notat.pk], apne_rader(notat).count())
 
         html = self._s4()
-        self.assertIn("2 i feilbanken", _notatkort(html, "a.txt"))
-        self.assertIn("1 i feilbanken", _notatkort(html, "b.txt"))
-        self.assertIn("0 i feilbanken", _notatkort(html, "notat.txt"))
-        self.assertEqual(_flis(html, "I feilbanken"), "3")
+        self.assertIn("2 spørsmål i feilbanken", _notatkort(html, "a.txt"))
+        self.assertIn("1 spørsmål i feilbanken", _notatkort(html, "b.txt"))
+        self.assertIn("0 spørsmål i feilbanken", _notatkort(html, "notat.txt"))
+        self.assertEqual(_flis(html, "Spørsmål i feilbanken"), "3")
 
     def test_samme_som_s7(self):
         a, b, c = self._fr25()
@@ -227,7 +227,7 @@ class MatriseTest(EmneTestCase):
         s4 = self._s4()
         self.assertNotIn(andres_notat.originalnavn, s4)
         self.assertEqual(_flis(s4, "Dekningsgrad"), "10 %")
-        self.assertEqual(_flis(s4, "I feilbanken"), "0")
+        self.assertEqual(_flis(s4, "Spørsmål i feilbanken"), "0")
         self.assertEqual(self.client.get(f"/emner/{kjede[Emne].pk}/").status_code, 404)
 
     def test_antall_sporringer_pa_s3_og_s4(self):
@@ -296,7 +296,7 @@ class HtmlTest(EmneTestCase):
             html,
         )
         self.assertEqual(html.count('<div class="stat-tile'), 2)
-        self.assertEqual(_flis(html, "I feilbanken"), "0")
+        self.assertEqual(_flis(html, "Spørsmål i feilbanken"), "0")
 
     def test_s4_ingen_dekningsgrad_i_flisen(self):
         html = self._s4()
@@ -312,10 +312,10 @@ class HtmlTest(EmneTestCase):
             kort,
         )
         self.assertIn("Lastet opp", kort)
-        self.assertIn("0 i feilbanken", kort)
+        self.assertIn("0 spørsmål i feilbanken", kort)
         tekst = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", kort)).strip()
         self.assertRegex(
-            tekst, r"^b\.txt, Lastet opp [^,]+, Dekningsgrad 40 %, 0 i feilbanken$"
+            tekst, r"^b\.txt, Lastet opp [^,]+, Dekningsgrad 40 %, 0 spørsmål i feilbanken$"
         )
 
     def test_s3_teksten_star_i_lenken(self):
