@@ -56,7 +56,9 @@ class EmneovingTest(EmneovingTestCase):
         self.assertIn("Øv på feilene fra alle notatene i emnet.", html)
         self.assertIn(f'action="{self.ov_url}"', html)
         self.assertIn("Øv på feil (3)</button>", html)
-        self.assertLess(html.index('id="ov-overskrift"'), html.index("Notater og quizer"))
+        # SAM-08: notatene og quizene står over «Øv på feil», og boksene for slett og navn nederst.
+        self.assertLess(html.index("Notater og quizer"), html.index('id="ov-overskrift"'))
+        self.assertLess(html.index('id="ov-overskrift"'), html.index(">Slett emne</a>"))
 
     def test_start_for_emnet(self):
         svar, okt = self._start()

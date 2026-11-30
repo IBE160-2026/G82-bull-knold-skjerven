@@ -9,7 +9,7 @@
   skjer bare her, med `hel_prosent` (AD-4).
   Nederst står «Slett emne» som rød boks og under den «Endre emnenavn» som brun boks som
   åpner skjemaet (<details>) (SAM-04, MAG-03, CHR-05).
-  «Øv på feil» for hele emnet står over notatene når emnet har notater (story 7.2).
+  «Øv på feil» for hele emnet står under notatene når emnet har notater (story 7.2, SAM-08).
   Flisen for emnets dekningsgrad har reiseruten med fåret i lyse farger (SAM-06).
 {% endcomment %}
 
@@ -41,14 +41,6 @@
 </dl>
 {% endif %}
 
-{% if notater %}
-<section aria-labelledby="ov-overskrift" class="mb-6 rounded-lg border border-border-subtle bg-surface p-4 shadow-md">
-  <h2 id="ov-overskrift" class="mb-1 text-lg font-semibold">Øv på feil</h2>
-  <p class="mb-3 text-sm text-ink-secondary">Øv på feilene fra alle notatene i emnet.</p>
-  {% include "studier/_ov_pa_feil.html" with id_prefiks="ov" %}
-</section>
-{% endif %}
-
 <h2 class="mb-3 text-lg font-semibold">Notater og quizer</h2>
 
 <p class="mb-4"><a href="{% url 'studier:last_opp' emne.pk %}" class="inline-flex min-h-11 items-center rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface no-underline hover:bg-accent-hover">Last opp notat</a></p>
@@ -77,6 +69,14 @@
 </ul>
 {% else %}
 <p>Ingen notater ennå. Last opp det første.</p>
+{% endif %}
+
+{% if notater %}
+<section aria-labelledby="ov-overskrift" class="mt-6 rounded-lg border border-border-subtle bg-surface p-4 shadow-md">
+  <h2 id="ov-overskrift" class="mb-1 text-lg font-semibold">Øv på feil</h2>
+  <p class="mb-3 text-sm text-ink-secondary">Øv på feilene fra alle notatene i emnet.</p>
+  {% include "studier/_ov_pa_feil.html" with id_prefiks="ov" %}
+</section>
 {% endif %}
 
 <div class="mt-8 flex flex-col gap-3">
