@@ -17,8 +17,13 @@ Begynne å rette funnene i den felles fila [test_feedback_samlet.md](../../_bmad
   - Testene er oppdatert, med nye tester for rekkefølgen på S3 og S4. Hele suiten: 593 tester OK.
 - Commit `d2a8a13`: status satt til rettet i den samlede fila, i Christians fil og for MAG-03 i Magnus' fil.
 - Begge commitene er pushet til `main`.
+- Tailwind v4.3.5 CLI lastet ned til `C:/Users/chbul/tools/tailwind/tailwindcss.exe` (sjekksum kontrollert). Bygget gir samme `app.css` som i repoet. `TAILWIND_BIN` er ikke satt permanent, så stien må gis med i kommandoen.
+- `bmad-correct-course` for D2, D3 og D5: [sprint-change-proposal-2026-11-30-d2-d3-d5.md](../../_bmad-output/planning-artifacts/sprint-change-proposal-2026-11-30-d2-d3-d5.md), godkjent av Christian. PRD-en (FR-22–FR-25, ny FR-32), epics (ny Epic 7 med 7.1–7.3) og sprint-status er oppdatert i `0fd762d`. Arkitekturen var oppdatert 29.11.
+- MAG-09 kunne ikke gjenskapes. Regresjonstest i `5837c0c`, status «åpent punkt».
+- D4 A og B og D6.4 i `02d9129`: «Se over og lever» som knapp på S9, lenker og ramme for ubesvarte på S10, «Fortsett» til S10 når alt er besvart (`forste_ubesvarte` gir `None`), «spørsmål N av M» viser spørsmålet man fortsetter på, og knappene på S11/S12 i rekkefølgen fra D4 med ny «Avslutt». 597 tester OK. Statusene er oppdatert i `a1fdfcb`.
 
 ### Åpne punkter
 - S3 og S4 må sjekkes visuelt i nettleseren (360 px, tastatur).
-- D6 (feilfarge `#963D1C`), og trolig MAR-09/MAR-10 (toppfeltet), krever at CSS-en bygges på nytt. Tailwind v4-CLI-en må installeres (`TAILWIND_BIN`).
-- Resten av funnene i den samlede fila er åpne. D2 og D3 må gjennom `bmad-correct-course` først.
+- Epic 7 (7.1 dekningsgrad, 7.3 notatnavn, 7.2 øving for et emne) skal bygges med `bmad-build`. D4 C følger med 7.2.
+- Resten av den samlede fila er åpen: UU-funnene (MAR-04, MAR-06, MAR-07, MAR-08, MAR-09/10), MAG-02, MAG-04, MAG-05, MAG-10, MAG-11, MAR-05 (forsinkelse i testmodus), D6.3 (feilfarge) og SAM-01.
+- MAG-09: Magnus prøver å gjenskape og noterer stegene.
