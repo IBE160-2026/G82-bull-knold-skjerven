@@ -112,7 +112,7 @@ MAG-06 implementeres før levering. Det er den samme funksjonen som «Gi nytt na
 **Beslutninger:**
 1. **MAR-03** avvises med begrunnelsen «nettleserens standard».
 2. **MAR-05:** I testmodus tar det 10 sekunder å hente spørsmålene, så testmodus føles «ekte». Pausen ligger i steget «Lager spørsmål», som med ekte modell, og styres av `TESTMODUS_FORSINKELSE` (standard 10). `ki.tving_testmodus()` setter den til 0, så testene, CI og `seed_testdata` ikke venter (AD-12).
-3. **Kontrast:** Feilfargen endres til `#963D1C` (4,73:1 over kartlinjene). Endringen gjøres i DESIGN.md og `static/css/input.css`, og så bygges CSS-en på nytt med `sh scripts/bygg-css.sh`.
+3. **Kontrast:** Feilfargen endres til `#963D1C` (4,73:1 over kartlinjene). Endringen gjøres i DESIGN.md og `static/css/input.css`, og så bygges CSS-en på nytt med `sh scripts/bygg-css.sh`. **Rettet i `44c560e`.** Terrakotta-aksenten i «Øv på feil» bruker samme farge.
 4. **«Påbegynt»:** Teksten viser spørsmålet man fortsetter på. Med 4 svar står det «spørsmål 5 av 10». Tallet hentes fra `forste_ubesvarte`, den samme funksjonen som «Fortsett» bruker, så det stemmer også når man har hoppet over et spørsmål. Er alle besvart, går «Fortsett» til S10 (D4), og teksten sier for eksempel «alle 10 besvart». Teksten endres alle stedene den står: S3, S7 og øving (`_ov_knapp`). **Rettet i `02d9129`.**
 
 Bakgrunnen for hvert punkt:
@@ -190,7 +190,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [CHR-03](test_feedback_christian.md) | S12 | Tre tydelige valg når «Øv på feil» er ferdig | forbedring | mindre | rettet: B i `02d9129`, C i `f028d1e` (story 7.2) |
 | [CHR-06](test_feedback_christian.md) | S7, S12 | Skal «Øv på feil» samle alle feilene i notatet, eller være per quiz? | observasjon | mindre | avvist i D2: øving per notat og per emne, ikke per quiz |
 | **Globalt: Toppfelt, meny, bakgrunn og fremdrift** | | | | | |
-| [MAG-02](test_feedback_magnus.md) | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese | forbedring | mindre | åpen (feilfargen endres i tillegg, D6) |
+| [MAG-02](test_feedback_magnus.md) | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese | forbedring | mindre | åpen (feilfargen er endret i `44c560e`, D6.3) |
 | [MAR-09](test_feedback_martin.md), [MAR-10](test_feedback_martin.md) | S16, S12, toppfeltet | Menyen og «Tilbake» kuttes ved 320 px og ved 200 % zoom. Se sammenslåtte funn | UU | alvorlig | rettet i `a04bed1`: sjekket med skjermbilder og nettlesertest ved 320 px og 640 px (200 %) |
 | [MAR-03](test_feedback_martin.md) | S3, toppfeltet | VoiceOver leser «brukte link» på besøkte lenker | observasjon | kosmetisk | avvist (nettleserens standard, D6) |
 | SAM-01 | S3, S4, S6b, S7, S8, S9 | Det er ikke konsistent når sauen vises i fremdriftsstolpene | forbedring | mindre | rettet i `0f59a92`: sauen er med på alle stolper, også på S8 (`617761e`) |
