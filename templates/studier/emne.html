@@ -10,6 +10,7 @@
   Nederst står «Slett emne» som rød boks og under den «Endre emnenavn» som brun boks som
   åpner skjemaet (<details>) (SAM-04, MAG-03, CHR-05).
   «Øv på feil» for hele emnet står over notatene når emnet har notater (story 7.2).
+  Flisen for emnets dekningsgrad har reiseruten med fåret i lyse farger (SAM-06).
 {% endcomment %}
 
 {% block title %}{{ emne.navn }}{% endblock %}
@@ -28,7 +29,9 @@
     {% if emne_dekning is None %}
     <dd class="text-lg font-semibold">Ingen dekningsgrad</dd>
     {% else %}
-    <dd class="text-3xl font-semibold tabular-nums">{{ emne_dekning|hel_prosent }} %</dd>
+    {% with prosent=emne_dekning|hel_prosent %}
+    <dd class="text-3xl font-semibold tabular-nums">{{ prosent }} %{% include "partials/reiserute.html" with prosent=prosent %}</dd>
+    {% endwith %}
     {% endif %}
   </div>
   <div class="stat-tile rounded-lg bg-surface-inverse p-4 text-ink-inverse">

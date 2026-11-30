@@ -95,6 +95,18 @@
   transform: translateX(-50%);
   transition: left 300ms ease-out;
 }
+/* Reiseruten i en mørk tallflis på S4 (SAM-06): lys vei, strek og flagg. */
+.stat-tile .reiserute {
+  background-image: radial-gradient(circle, var(--color-ink-inverse-secondary) 1.3px, transparent 1.8px);
+}
+.stat-tile .reiserute span {
+  background: var(--color-ink-inverse);
+}
+.stat-tile .reiserute .flagg path {
+  fill: var(--color-ink-inverse);
+  stroke: var(--color-ink-inverse);
+}
+
 /* S8: fåret svever mens quizen lages (MAG-10). */
 @keyframes faar-svev {
   0%, 100% { transform: translate(-50%, 0); }

@@ -46,7 +46,8 @@ def _emnekort(html, navn):
 def _flis(html, tekst):
     """Verdien (`<dd>`) i flisen med `<dt>tekst</dt>`."""
     treff = re.search(
-        rf'<div class="stat-tile[^"]*">\s*<dt[^>]*>{tekst}</dt>\s*<dd[^>]*>([^<]*)</dd>',
+        # Teksten i `<dd>` fram til første tagg: flisen for dekningsgraden har reiseruten etter tallet (SAM-06).
+        rf'<div class="stat-tile[^"]*">\s*<dt[^>]*>{tekst}</dt>\s*<dd[^>]*>([^<]*)<',
         html,
     )
     return treff.group(1) if treff else None
@@ -315,6 +316,14 @@ class HtmlTest(EmneTestCase):
         )
         self.assertEqual(html.count('<div class="stat-tile'), 2)
         self.assertEqual(_flis(html, "Spørsmål i feilbanken"), "0")
+
+    def test_s4_flisen_for_dekningsgraden_har_faaret(self):
+        """SAM-06: flisen for emnets dekningsgrad har reiseruten med fåret."""
+        self._fr25()
+        html = self._s4()
+        flis = html[html.index('<div class="stat-tile') : html.index("Spørsmål i feilbanken")]
+        self.assertIn('<div class="reiserute reiserute-faar" aria-hidden="true">', flis)
+        self.assertIn('<span style="width: 60%"></span>', flis)
 
     def test_s4_ingen_dekningsgrad_i_flisen(self):
         html = self._s4()
