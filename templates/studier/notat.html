@@ -3,6 +3,8 @@
 {% comment %}
   S7. Dekningsgraden øverst (FR-24, UX-DR23), avrundet med `hel_prosent` (AD-4).
   Reiseruten er skjult for skjermleser, fordi prosenten står som tekst.
+  Bare gjorte nivåer teller (story 7.1): et nivå med quiz uten levert svar viser «Ikke tatt ennå»,
+  og uten gjorte nivåer står «Ingen dekningsgrad» uten reiserute.
   Quizkortene, nyeste først, og skjemaet for ny quiz. Uten quiz står skjemaet
   øverst, ellers under kortene. «Ta quiz» på hvert kort er et POST-skjema som
   starter eller fortsetter forsøket og åpner S9. Har quizen et levert forsøk, heter
@@ -30,18 +32,22 @@
 
 <section aria-labelledby="dekning-overskrift" class="mb-6 rounded-lg border border-border-subtle bg-surface p-4 shadow-md">
   <h2 id="dekning-overskrift" class="mb-3 text-lg font-semibold">Dekningsgrad</h2>
+  {% if dekning.total is None %}
+  <p class="text-2xl font-semibold">Ingen dekningsgrad</p>
+  {% else %}
   <p class="text-2xl font-semibold tabular-nums">{{ dekning.total|hel_prosent }} %</p>
   {% include "partials/reiserute.html" with prosent=dekning.total|hel_prosent %}
+  {% endif %}
   <dl class="flex flex-wrap gap-4">
     {% for nivaa in dekning.nivaer %}
     <div>
       <dt class="text-sm text-ink-secondary">{{ nivaa.navn }}</dt>
-      <dd class="font-semibold tabular-nums">{% if nivaa.andel is None %}Ingen quiz{% else %}{{ nivaa.andel|hel_prosent }} %{% endif %}</dd>
+      <dd class="font-semibold tabular-nums">{% if nivaa.andel is None %}Ingen quiz{% elif not nivaa.gjort %}Ikke tatt ennå{% else %}{{ nivaa.andel|hel_prosent }} %{% endif %}</dd>
     </div>
     {% endfor %}
   </dl>
   <p class="mt-3">Vanskelige spørsmål teller mest (50 %).</p>
-  <p class="mt-2 text-sm text-ink-secondary">Dekningsgraden kan gå ned når du lager en ny quiz, fordi de nye spørsmålene ikke er besvart ennå. Uten quiz på vanskelig kommer du ikke over 50 %.</p>
+  <p class="mt-2 text-sm text-ink-secondary">Bare nivåene du har tatt, teller med. Lager du en ny quiz på et nivå du har tatt, kan dekningsgraden gå ned til du har svart på de nye spørsmålene.</p>
 </section>
 
 <section aria-labelledby="ov-overskrift" class="mb-6 rounded-lg border border-border-subtle bg-surface p-4 shadow-md">

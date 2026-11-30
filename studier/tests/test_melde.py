@@ -234,7 +234,8 @@ class DekningMeldtTest(DekningTestCase):
         meld_sporsmal(forste)
         dekning = self._dekning()
         self.assertEqual(dekning.nivaer[Vanskelighetsgrad.MIDDELS], 1.0)
-        self.assertEqual(dekning.total, 0.3)
+        # Bare middels er gjort, så totalen er 100 % (story 7.1).
+        self.assertEqual(dekning.total, 1.0)
         self.assertEqual(_nivaa_html(self._s7(), "Middels"), "100 %")
 
     def test_niva_alle_meldt(self):
@@ -245,7 +246,9 @@ class DekningMeldtTest(DekningTestCase):
             meld_sporsmal(s)
         dekning = self._dekning()
         self.assertIsNone(dekning.nivaer[Vanskelighetsgrad.LETT])
-        self.assertEqual(dekning.total, 0.5)
+        # Lett teller ikke lenger, og vanskelig er 100 % (story 7.1).
+        self.assertEqual(dekning.total, 1.0)
+        self.assertNotIn(Vanskelighetsgrad.LETT, dekning.gjorte)
         self.assertEqual(_nivaa_html(self._s7(), "Lett"), "Ingen quiz")
 
 

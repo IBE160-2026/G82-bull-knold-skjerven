@@ -70,13 +70,19 @@ class EmneTestCase(DekningTestCase):
         return self.client.get("/").content.decode()
 
     def _fr25(self):
-        """Notat A med 80 %, B med 40 % og C uten quiz, i tillegg til `self.notat` uten quiz."""
+        """Notat A med 80 %, B med 40 % og C uten quiz, i tillegg til `self.notat` uten quiz.
+
+        Alle nivåene i A og B er gjort, så vektene er de samme som før story 7.1.
+        """
         a = self._notat("a.txt")
         self._forsok(self._quiz(LETT, 2, notat=a), riktige=2)
         self._forsok(self._quiz(MIDDELS, 2, notat=a), riktige=2)
         self._forsok(self._quiz(VANSKELIG, 5, notat=a), riktige=3)
         b = self._notat("b.txt")
-        self._forsok(self._quiz(VANSKELIG, 5, notat=b), riktige=4)
+        # (0,2 × 1 + 0,3 × 0 + 0,5 × 0,4) / 1 = 0,4.
+        self._forsok(self._quiz(LETT, 2, notat=b), riktige=2)
+        self._alle_feil(self._quiz(MIDDELS, 2, notat=b))
+        self._forsok(self._quiz(VANSKELIG, 5, notat=b), riktige=2)
         c = self._notat("c.txt")
         return a, b, c
 
@@ -139,8 +145,7 @@ class MatriseTest(EmneTestCase):
         self.assertIn("Ingen quiz", _notatkort(self._s4(), "notat.txt"))
         # Med et annet notat på 50 % er snittet 50 %, ikke 25 %.
         annet = self._notat("annet.txt")
-        self._forsok(self._quiz(LETT, 2, notat=annet), riktige=2)
-        self._forsok(self._quiz(MIDDELS, 2, notat=annet), riktige=2)
+        self._forsok(self._quiz(LETT, 2, notat=annet), riktige=1)
         self.assertAlmostEqual(dekningsgrad.for_emner([self.emne])[self.emne.pk], 0.5)
         self.assertEqual(_flis(self._s4(), "Dekningsgrad"), "50 %")
 
@@ -191,27 +196,39 @@ class MatriseTest(EmneTestCase):
                 self.assertEqual(dekninger[notat.pk], dekningsgrad.for_notat(notat))
         self.assertAlmostEqual(dekninger[self.notat.pk].nivaer[MIDDELS], 1 / 3)
         # Faste tall, så testen ikke bare sammenligner `for_notat` med seg selv.
-        self.assertAlmostEqual(dekninger[self.notat.pk].total, 0.1)
+        # Bare middels er gjort, så totalen er andelen der (story 7.1).
+        self.assertAlmostEqual(dekninger[self.notat.pk].total, 1 / 3)
         self.assertAlmostEqual(dekninger[a.pk].total, 0.8)
         self.assertAlmostEqual(dekninger[b.pk].total, 0.4)
         self.assertFalse(dekninger[c.pk].har_quiz)
-        self.assertEqual(dekninger[c.pk].total, 0.0)
+        self.assertIsNone(dekninger[c.pk].total)
 
-    def test_notat_med_quiz_pa_0_prosent_teller_i_snittet(self):
-        self._quiz(LETT, 2)
+    def test_notat_med_quiz_som_ikke_er_tatt_teller_ikke_i_snittet(self):
+        """Story 7.1: et notat med quiz uten levert svar har ingen dekningsgrad og hoppes over."""
+        quiz = self._quiz(LETT, 2)
         annet = self._notat("annet.txt")
         self._forsok(self._quiz(LETT, 2, notat=annet), riktige=2)
         self._forsok(self._quiz(MIDDELS, 2, notat=annet), riktige=2)
         dekning = dekningsgrad.for_notater([self.notat])[self.notat.pk]
         self.assertTrue(dekning.har_quiz)
-        self.assertEqual(dekning.total, 0.0)
-        self.assertAlmostEqual(dekningsgrad.for_emner([self.emne])[self.emne.pk], 0.25)
+        self.assertIsNone(dekning.total)
+        self.assertAlmostEqual(dekningsgrad.for_emner([self.emne])[self.emne.pk], 1.0)
         html = self._s4()
-        self.assertEqual(_flis(html, "Dekningsgrad"), "25 %")
+        self.assertEqual(_flis(html, "Dekningsgrad"), "100 %")
         kort = _notatkort(html, "notat.txt")
+        self.assertIn("Ingen dekningsgrad", kort)
+        self.assertNotIn("reiserute", kort)
+        self.assertNotIn("Ingen quiz", kort)
+
+    def test_notat_pa_0_prosent_som_er_tatt_teller_i_snittet(self):
+        self._alle_feil(self._quiz(LETT, 2))
+        annet = self._notat("annet.txt")
+        self._forsok(self._quiz(LETT, 2, notat=annet), riktige=2)
+        self.assertEqual(dekningsgrad.for_notat(self.notat).total, 0.0)
+        self.assertAlmostEqual(dekningsgrad.for_emner([self.emne])[self.emne.pk], 0.5)
+        kort = _notatkort(self._s4(), "notat.txt")
         self.assertIn("Dekningsgrad 0 %", kort)
         self.assertIn('<span style="width: 0%"></span>', kort)
-        self.assertNotIn("Ingen quiz", kort)
 
     def test_andre_brukere(self):
         annen = lag_bruker("annen@eks.no")
@@ -223,10 +240,10 @@ class MatriseTest(EmneTestCase):
 
         s3 = self._s3()
         self.assertNotIn("Hemmelig emne", s3)
-        self.assertIn("Dekningsgrad 10 %", _emnekort(s3, "Webutvikling"))
+        self.assertIn("Dekningsgrad 50 %", _emnekort(s3, "Webutvikling"))
         s4 = self._s4()
         self.assertNotIn(andres_notat.originalnavn, s4)
-        self.assertEqual(_flis(s4, "Dekningsgrad"), "10 %")
+        self.assertEqual(_flis(s4, "Dekningsgrad"), "50 %")
         self.assertEqual(_flis(s4, "Spørsmål i feilbanken"), "0")
         self.assertEqual(self.client.get(f"/emner/{kjede[Emne].pk}/").status_code, 404)
 
@@ -271,7 +288,7 @@ class TjenesteTest(EmneTestCase):
             dekninger = dekningsgrad.for_emner([self.emne, annet, tomt])
         self.assertEqual(len(sporringer), 3)
         self.assertAlmostEqual(dekninger[self.emne.pk], 0.6)
-        self.assertEqual(dekninger[annet.pk], 0.5)
+        self.assertEqual(dekninger[annet.pk], 1.0)
         self.assertIsNone(dekninger[tomt.pk])
 
     def test_antall_apne_per_notat_er_en_sporring(self):

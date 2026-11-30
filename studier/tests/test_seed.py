@@ -366,7 +366,8 @@ class S7EtterSeedTest(SeedTestCase):
         html = self._s7("html-struktur-og-semantikk.pdf")
         nivaer = dict(re.findall(r"<dt[^>]*>(\w+)</dt>\s*<dd[^>]*>([^<]+)</dd>", html))
         self.assertRegex(nivaer["Lett"], r"^\d+ %$")
-        self.assertRegex(nivaer["Middels"], r"^\d+ %$")
+        # Middels har bare et påbegynt forsøk, så nivået er ikke gjort (story 7.1).
+        self.assertEqual(nivaer["Middels"], "Ikke tatt ennå")
         self.assertEqual(nivaer["Vanskelig"], "Ingen quiz")
         self.assertIn("Øv på feil (1)", html)
         self.assertIn("Påbegynt – spørsmål 5 av 10", html)

@@ -269,7 +269,11 @@ def _dekning(notat):
     return {
         "total": dekning.total,
         "nivaer": [
-            {"navn": nivaa.label, "andel": dekning.nivaer[nivaa]}
+            {
+                "navn": nivaa.label,
+                "andel": dekning.nivaer[nivaa],
+                "gjort": nivaa in dekning.gjorte,
+            }
             for nivaa in Vanskelighetsgrad
         ],
     }

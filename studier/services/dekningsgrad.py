@@ -4,8 +4,14 @@ Et spørsmål er dekket når det har minst ett riktig svar i en levert økt (for
 eller øving) og ingen åpen feilbankrad (`laert_tidspunkt` er tom, som
 `apne_rader`). Meldte spørsmål (FR-31) telles verken som dekket eller i
 nevneren, og et nivå der alle spørsmålene er meldt, teller som et nivå uten
-quiz. Tallene er mellom 0 og 1 uten avrunding. Avrundingen skjer bare i malen
-(`hel_prosent`). Et emnes dekningsgrad er snittet av notatene som har quiz.
+quiz.
+
+Et nivå er **gjort** når minst ett ikke-meldt spørsmål på nivået har et svar i en
+levert økt (D3, story 7.1). Bare gjorte nivåer teller: totalen er det vektede
+snittet av dem, og `None` når ingen er gjort. Innenfor et gjort nivå er nevneren
+fortsatt alle ikke-meldte spørsmål, så en ny quiz på nivået kan senke tallet.
+Tallene er mellom 0 og 1 uten avrunding. Avrundingen skjer bare i malen
+(`hel_prosent`). Et emnes dekningsgrad er snittet av notatene som har en dekningsgrad.
 """
 
 from typing import NamedTuple
@@ -30,9 +36,12 @@ VEKTER = {
 
 
 class Dekning(NamedTuple):
-    total: float
+    # Vektet snitt av de gjorte nivåene, eller `None` når ingen nivåer er gjort.
+    total: float | None
     # Andelen per nivå i `Vanskelighetsgrad`, eller `None` når nivået ikke har quiz.
     nivaer: dict
+    # Nivåene som er gjort: minst ett svar i en levert økt (D3).
+    gjorte: frozenset = frozenset()
 
     @property
     def har_quiz(self) -> bool:
@@ -45,8 +54,8 @@ def for_notater(notater) -> dict:
 
     To spørringer uansett antall notater og spørsmål. `notater` må alt være
     hentet med `hent_egen` eller `egne`, som sikrer eieren. Totalen er vektet
-    med `VEKTER`, og et nivå uten quiz teller 0. Bare spørsmål som ikke er
-    meldt, telles.
+    med `VEKTER` over de gjorte nivåene, og `None` når ingen er gjort. Bare
+    spørsmål som ikke er meldt, telles.
     """
     notater = list(notater)
     riktig = Svar.objects.filter(
@@ -57,14 +66,17 @@ def for_notater(notater) -> dict:
     apen = Feilbankrad.objects.filter(
         sporsmal=OuterRef("pk"), laert_tidspunkt__isnull=True
     )
+    besvart = Svar.objects.filter(sporsmal=OuterRef("pk"), okt__status=Oktstatus.LEVERT)
     tall = {
         (rad["quiz__notat"], rad["quiz__vanskelighetsgrad"]): rad
         for rad in Sporsmal.objects.ikke_meldt()
         .filter(quiz__notat__in=notater)
-        .alias(riktig=Exists(riktig), apen=Exists(apen))
+        .alias(riktig=Exists(riktig), apen=Exists(apen), besvart=Exists(besvart))
         .values("quiz__notat", "quiz__vanskelighetsgrad")
         .annotate(
-            antall=Count("pk"), dekket=Count("pk", filter=Q(riktig=True, apen=False))
+            antall=Count("pk"),
+            dekket=Count("pk", filter=Q(riktig=True, apen=False)),
+            besvart=Count("pk", filter=Q(besvart=True)),
         )
         .order_by()
     }
@@ -79,6 +91,7 @@ def for_notater(notater) -> dict:
     dekninger = {}
     for notat in notater:
         nivaer = {}
+        gjorte = set()
         for nivaa in Vanskelighetsgrad:
             if (notat.pk, nivaa) not in med_quiz:
                 nivaer[nivaa] = None
@@ -86,10 +99,17 @@ def for_notater(notater) -> dict:
             rad = tall.get((notat.pk, nivaa))
             # En quiz har alltid spørsmål (2.1). Grenen hindrer bare deling med 0.
             nivaer[nivaa] = rad["dekket"] / rad["antall"] if rad else 0.0
-        total = sum(
-            (VEKTER[nivaa] * (andel or 0.0) for nivaa, andel in nivaer.items()), 0.0
+            if rad and rad["besvart"]:
+                gjorte.add(nivaa)
+        vekt = sum(VEKTER[nivaa] for nivaa in gjorte)
+        total = (
+            sum(VEKTER[nivaa] * nivaer[nivaa] for nivaa in gjorte) / vekt
+            if gjorte
+            else None
         )
-        dekninger[notat.pk] = Dekning(total=total, nivaer=nivaer)
+        dekninger[notat.pk] = Dekning(
+            total=total, nivaer=nivaer, gjorte=frozenset(gjorte)
+        )
     return dekninger
 
 
@@ -104,10 +124,11 @@ def for_notat(notat) -> Dekning:
 def snitt(dekninger) -> float | None:
     """Emnets dekningsgrad fra notatenes `Dekning` (FR-25). Ingen spørringer.
 
-    Snittet av `total` for notatene som har quiz, uavhengig av lengden på
-    notatene. `None` når ingen av dem har quiz, eller det ikke er noen.
+    Snittet av `total` for notatene som har en dekningsgrad (minst ett gjort
+    nivå), uavhengig av lengden på notatene. `None` når ingen av dem har det,
+    eller det ikke er noen.
     """
-    totaler = [dekning.total for dekning in dekninger if dekning.har_quiz]
+    totaler = [dekning.total for dekning in dekninger if dekning.total is not None]
     return sum(totaler) / len(totaler) if totaler else None
 
 
@@ -115,7 +136,7 @@ def for_emner(emner) -> dict:
     """Dekningsgraden for hvert av `emner`, som `{emne_id: float | None}` (FR-25).
 
     Regnes med `snitt`, så `None` når emnet ikke har notater, eller ingen av
-    dem har quiz. Tre spørringer uansett antall emner, notater og spørsmål. `emner` må alt
+    dem har en dekningsgrad. Tre spørringer uansett antall emner, notater og spørsmål. `emner` må alt
     være hentet med `hent_egen` eller `egne`, som sikrer eieren.
     """
     emner = list(emner)
