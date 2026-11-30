@@ -199,6 +199,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | SAM-04 | S4, S7 | «Slett emne» som rød boks over «Gi nytt navn», og «Gi nytt navn» omdøpt til «Endre emnenavn» som boks | forbedring | kosmetisk | rettet i `0e029e1`, må sjekkes i nettleser |
 | SAM-05 | S5/S6 | «Last opp» hvit og over meldingen om KI-tjenesten | forbedring | kosmetisk | rettet i `84ab622`, må sjekkes i nettleser |
 | SAM-06 | S4 | Sauen mangler i flisen for emnets dekningsgrad | forbedring | kosmetisk | rettet i `67dceee`, må sjekkes i nettleser |
+| SAM-07 | toppfeltet | «Logg ut» skal se ut som «Tilbake» og «Meny» | forbedring | kosmetisk | rettet i `115bc7f`, må sjekkes i nettleser |
 
 ## Sammenslåtte og nye funn
 
@@ -301,3 +302,13 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 - **Faktisk:** Dekningsgraden for hele emnet sto bare som et tall i den mørke flisen, uten reiseruten med sauen (jf. SAM-01).
 - **Retting:** Flisen har reiseruten med sauen under prosenten. I den mørke flisen er veien, streken og flagget lyse (`ink-inverse`), og sauen har lys ballong fra før.
 - **Status:** rettet i `67dceee`, må sjekkes i nettleser
+
+### SAM-07: «Logg ut» som «Tilbake» og «Meny»
+
+- **Type:** forbedring (utseende)
+- **Skjermbilde:** toppfeltet (alle sider etter innlogging)
+- **Alvorlighet:** kosmetisk
+- **Dato:** 30.11.2026, Christian, testmodus
+- **Faktisk:** «Tilbake» og «Meny» hadde ramme, mens «Logg ut» var en understreket tekst i en lysere farge.
+- **Retting:** «Logg ut» har samme ramme, størrelse og farge som «Tilbake» og «Meny». Den er fortsatt en POST-knapp.
+- **Status:** rettet i `115bc7f`, må sjekkes i nettleser. Se også MAR-09/MAR-10 (toppfeltet ved 320 px og 200 %), som ikke er rettet
