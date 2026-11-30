@@ -208,7 +208,7 @@ Rettes ett funn om gangen.
 - **Faktisk:** Den nye økten har alle tre spørsmålene.
 - **Forslag:** Gjenskap med testbrukeren. Telleren og innholdet i økten skal komme fra de samme åpne radene (`apne_rader`), så sjekk om en påbegynt øvingsøkt ble fortsatt i stedet for at en ny ble laget, eller om knappen viser feil tall.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen (må gjenskapes)
+- **Status:** åpent punkt (kunne ikke gjenskapes 30.11). I testene gir telleren og den neste økten samme tall både når ingen og når to spørsmål blir lært (`TellerMotNyOktTest`). Merk at ett riktig svar ikke er nok: to riktige på rad trengs, så med ferske rader blir alle tre igjen. Prøv igjen og noter tallet på knappen og i økten hvis det skjer.
 
 ### MAG-12: Dekningsgraden må regnes ut på en annen måte
 

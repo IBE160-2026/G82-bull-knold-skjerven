@@ -296,3 +296,29 @@ class OvingResultatSideTest(OvingResultatTestCase):
         lever_okt(okt4)
         with self.assertNumQueries(antall_for_to + 2):
             self._resultat(okt4)
+
+
+class TellerMotNyOktTest(OvingResultatTestCase):
+    """MAG-09: tallet på «Øv på feil (N)» etter levering er antall spørsmål i den neste økten (AD-16)."""
+
+    def _ov_igjen(self, riktige_pa_rad_for):
+        aapne = self._rader(3, 0)
+        to_forste = {s.pk for s in aapne[:2]}
+        for s in aapne[:2]:
+            self._sett_k(s, riktige_pa_rad_for)
+        _, okt = self._start()
+        self._svar_med(okt, lambda s: s.pk in to_forste)
+        self.client.post(f"/okter/{okt.pk}/lever/")
+        _, html = self._resultat(okt)
+        teller = re.findall(r"Øv på feil \((\d+)\)</button>", html)
+        self.client.post(self.ov_url)
+        ny = Okt.objects.get(type=Okttype.OVING, status=Oktstatus.PABEGYNT)
+        self.assertNotEqual(ny.pk, okt.pk)
+        return teller, len(ny.innhold)
+
+    def test_to_riktige_forste_gang_gir_tre_og_tre(self):
+        # Ett riktig svar er ikke nok til å bli lært, så alle tre er igjen.
+        self.assertEqual(self._ov_igjen(0), (["3"], 3))
+
+    def test_to_laert_gir_en_og_en(self):
+        self.assertEqual(self._ov_igjen(1), (["1"], 1))

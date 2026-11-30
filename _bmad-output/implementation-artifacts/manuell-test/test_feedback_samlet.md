@@ -186,7 +186,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [MAR-08](test_feedback_martin.md) | S9 | KI-merket «Laget av KI» leses ikke før spørsmålet | UU | alvorlig | åpen |
 | [MAG-07](test_feedback_magnus.md) | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem | forbedring | alvorlig | åpen (løsningen avgjort i D4, A) |
 | [MAR-06](test_feedback_martin.md) | S11 | Poengsummen leses ikke opp når resultatet åpnes | UU | alvorlig | åpen |
-| [MAG-09](test_feedback_magnus.md) | S12 | «Øv på feil (1)», men neste økt har alle tre spørsmålene | feil | alvorlig | åpen (må gjenskapes) |
+| [MAG-09](test_feedback_magnus.md) | S12 | «Øv på feil (1)», men neste økt har alle tre spørsmålene | feil | alvorlig | kunne ikke gjenskapes 30.11. Telleren og den nye økten gir samme tall i testene (regresjonstest lagt til). Magnus prøver igjen og noterer stegene hvis det skjer |
 | [CHR-03](test_feedback_christian.md) | S12 | Tre tydelige valg når «Øv på feil» er ferdig | forbedring | mindre | åpen (løsningen avgjort i D4, B og C) |
 | [CHR-06](test_feedback_christian.md) | S7, S12 | Skal «Øv på feil» samle alle feilene i notatet, eller være per quiz? | observasjon | mindre | avvist i D2: øving per notat og per emne, ikke per quiz |
 | **Globalt: Toppfelt, meny, bakgrunn og fremdrift** | | | | | |
