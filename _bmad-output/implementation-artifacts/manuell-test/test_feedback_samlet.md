@@ -195,6 +195,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [MAR-03](test_feedback_martin.md) | S3, toppfeltet | VoiceOver leser «brukte link» på besøkte lenker | observasjon | kosmetisk | avvist (nettleserens standard, D6) |
 | SAM-01 | S3, S4, S6b, S7, S8, S9 | Det er ikke konsistent når sauen vises i fremdriftsstolpene | forbedring | mindre | åpen |
 | SAM-02 | S9 | «Se over og lever» trengs ikke på hvert spørsmål. Den bør erstatte «Neste» på siste spørsmål | forbedring | mindre | rettet i `4a9e136`, må sjekkes i nettleser |
+| SAM-03 | S11, S12 | Valgene etter resultatet bør være brune bokser ved siden av hverandre | forbedring | kosmetisk | rettet i `80c60c2`, må sjekkes i nettleser |
 
 ## Sammenslåtte og nye funn
 
@@ -253,3 +254,14 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 - **Forslag:** Vis «Se over og lever» bare på siste spørsmål, der den erstatter «Neste» som hovedknapp. På de andre spørsmålene står bare «Forrige» og «Neste».
 - **Ulempe:** Kommer man fra S10 til et ubesvart spørsmål midt i quizen, må man trykke seg fram til siste spørsmål for å komme tilbake til S10. Lenkene i meldingen på S10 virker som før. Christian valgte å godta dette.
 - **Status:** rettet i `4a9e136`, må sjekkes i nettleser
+
+### SAM-03: Valgene etter resultatet som brune bokser i én rad
+
+- **Type:** forbedring (utseende)
+- **Skjermbilde:** S11 og S12
+- **Alvorlighet:** kosmetisk
+- **Dato:** 30.11.2026, Christian, testmodus
+- **Faktisk:** Etter D4 B sto «Øv på feil (N)» som en brun knapp, «Ta på nytt» som en lys knapp under, og «Tilbake til notatet» og «Avslutt» som små tekstlenker.
+- **Forslag:** Alle valgene som brune bokser ved siden av hverandre.
+- **Retting:** Like brede brune bokser i én rad fra `md`. På mobil står de to og to, fordi fire bokser på én rad ikke får plass ved 360 px. Rekkefølgen fra D4 er beholdt.
+- **Status:** rettet i `80c60c2`, må sjekkes i nettleser
