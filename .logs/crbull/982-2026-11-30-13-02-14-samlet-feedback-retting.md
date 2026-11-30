@@ -21,9 +21,10 @@ Begynne å rette funnene i den felles fila [test_feedback_samlet.md](../../_bmad
 - `bmad-correct-course` for D2, D3 og D5: [sprint-change-proposal-2026-11-30-d2-d3-d5.md](../../_bmad-output/planning-artifacts/sprint-change-proposal-2026-11-30-d2-d3-d5.md), godkjent av Christian. PRD-en (FR-22–FR-25, ny FR-32), epics (ny Epic 7 med 7.1–7.3) og sprint-status er oppdatert i `0fd762d`. Arkitekturen var oppdatert 29.11.
 - MAG-09 kunne ikke gjenskapes. Regresjonstest i `5837c0c`, status «åpent punkt».
 - D4 A og B og D6.4 i `02d9129`: «Se over og lever» som knapp på S9, lenker og ramme for ubesvarte på S10, «Fortsett» til S10 når alt er besvart (`forste_ubesvarte` gir `None`), «spørsmål N av M» viser spørsmålet man fortsetter på, og knappene på S11/S12 i rekkefølgen fra D4 med ny «Avslutt». 597 tester OK. Statusene er oppdatert i `a1fdfcb`.
+- Story 7.1 (dekningsgrad over gjorte nivåer) med `bmad-build`, rute oneshot: [spec-7-1](../../_bmad-output/implementation-artifacts/spec-7-1-dekningsgrad-over-gjorte-nivaer.md) og ny `epic-7-context.md`. Commit `d01d9c0`, 602 tester OK. Sprint-status: 7.1 i `review`. Review gjort her i økta, ikke med Blind Hunter-underagent.
 
 ### Åpne punkter
 - S3 og S4 må sjekkes visuelt i nettleseren (360 px, tastatur).
-- Epic 7 (7.1 dekningsgrad, 7.3 notatnavn, 7.2 øving for et emne) skal bygges med `bmad-build`. D4 C følger med 7.2.
+- Epic 7: 7.3 (notatnavn) og 7.2 (øving for et emne, med D4 C) gjenstår. 7.1 må sjekkes i nettleser (S3, S4, S7).
 - Resten av den samlede fila er åpen: UU-funnene (MAR-04, MAR-06, MAR-07, MAR-08, MAR-09/10), MAG-02, MAG-04, MAG-05, MAG-10, MAG-11, MAR-05 (forsinkelse i testmodus), D6.3 (feilfarge) og SAM-01.
 - MAG-09: Magnus prøver å gjenskape og noterer stegene.
