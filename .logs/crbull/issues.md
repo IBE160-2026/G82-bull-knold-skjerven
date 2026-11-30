@@ -48,6 +48,7 @@
 - [ ] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — Sjekk S3 og S4 visuelt etter 36360cd (360 px, tastatur)
 - [x] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — Installer Tailwind v4-CLI (TAILWIND_BIN), som trengs for D6 og MAR-09/MAR-10 (løst 2026-11-30: lastet ned til C:/Users/chbul/tools/tailwind)
 - [x] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — D2 og D3 må inn i PRD og arkitektur med bmad-correct-course før koden endres (løst 2026-11-30: sprint-change-proposal-2026-11-30-d2-d3-d5.md, 0fd762d)
-- [ ] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — Bygg Epic 7 med bmad-build: 7.1 dekningsgrad (ferdig d01d9c0), 7.3 notatnavn (ferdig a5d0d70), 7.2 øving for et emne (med D4 C)
+- [x] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — Bygg Epic 7 med bmad-build: 7.1 dekningsgrad (ferdig d01d9c0), 7.3 notatnavn (ferdig a5d0d70), 7.2 øving for et emne (med D4 C) (løst 2026-11-30: 7.2 i f028d1e)
 - [ ] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — Sjekk S9, S10 og S11/S12 i nettleser etter 02d9129 (knappene, lenkene, 360 px)
 - [ ] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — Rett resten av test_feedback_samlet.md: UU (MAR-04/06/07/08/09/10), MAG-02/04/05/10/11, MAR-05, D6.3 og SAM-01
+- [ ] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — Sjekk Epic 7 i nettleser og kjør axe-testene (`--tag nettleser`) etter `uv run playwright install chromium`

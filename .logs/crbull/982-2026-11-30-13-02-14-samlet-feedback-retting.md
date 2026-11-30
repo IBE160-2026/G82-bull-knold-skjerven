@@ -23,10 +23,12 @@ Begynne å rette funnene i den felles fila [test_feedback_samlet.md](../../_bmad
 - D4 A og B og D6.4 i `02d9129`: «Se over og lever» som knapp på S9, lenker og ramme for ubesvarte på S10, «Fortsett» til S10 når alt er besvart (`forste_ubesvarte` gir `None`), «spørsmål N av M» viser spørsmålet man fortsetter på, og knappene på S11/S12 i rekkefølgen fra D4 med ny «Avslutt». 597 tester OK. Statusene er oppdatert i `a1fdfcb`.
 - Story 7.1 (dekningsgrad over gjorte nivåer) med `bmad-build`, rute oneshot: [spec-7-1](../../_bmad-output/implementation-artifacts/spec-7-1-dekningsgrad-over-gjorte-nivaer.md) og ny `epic-7-context.md`. Commit `d01d9c0`, 602 tester OK. Sprint-status: 7.1 i `review`. Review gjort her i økta, ikke med Blind Hunter-underagent.
 - Story 7.3 (gi notat nytt navn) med `bmad-build`, rute dispatch, spec godkjent av Christian: [spec-7-3](../../_bmad-output/implementation-artifacts/spec-7-3-gi-notat-nytt-navn.md). `Notat.navn` og migreringen `0002_notat_navn` (med datamigrering), `gi_nytt_navn`, `/notater/<id>/navn/` og «Gi nytt navn» nederst på S7. Commit `a5d0d70`, 615 tester OK. Migreringen og `seed_testdata` er kjørt lokalt. Sprint-status: 7.3 i `review`.
+- Story 7.2 (øve på feil for et helt emne) med `bmad-build`, rute dispatch, spec godkjent av Christian: [spec-7-2](../../_bmad-output/implementation-artifacts/spec-7-2-ove-pa-feil-for-et-helt-emne.md). `Okt.emne` og nullbar `notat` (migrering `0003_okt_emne`), omfang i `apne_rader` og `start_eller_fortsett_okt`, `/emner/<id>/ov/`, knappen på S4 og «Tilbake til emnet» på S12 (D4 C). Commit `f028d1e`, 629 tester OK. Migreringen og seed er kjørt lokalt. Sprint-status: 7.2 i `review`. Axe-testene i nettleseren er ført i `deferred-work.md`.
 
 ### Åpne punkter
 - S3 og S4 må sjekkes visuelt i nettleseren (360 px, tastatur).
-- Epic 7: 7.2 (øving for et emne, med D4 C) gjenstår. 7.1 og 7.3 må sjekkes i nettleser (S3, S4, S7 og «Gi nytt navn»).
-- Alle i gruppa må kjøre `uv run python manage.py migrate` etter pull, fordi 7.3 har en ny migrering.
+- Epic 7 er bygget (7.1, 7.2 og 7.3 i `review`). Alt må sjekkes i nettleser: dekningsgraden på S3/S4/S7, «Gi nytt navn» på S7 og «Øv på feil» for emnet på S4 og S12.
+- Axe-testene i nettleseren (`--tag nettleser`) må kjøres etter Epic 7. Chromium for Playwright er ikke installert her.
+- Alle i gruppa må kjøre `uv run python manage.py migrate` etter pull, fordi 7.3 og 7.2 har nye migreringer (0002 og 0003).
 - Resten av den samlede fila er åpen: UU-funnene (MAR-04, MAR-06, MAR-07, MAR-08, MAR-09/10), MAG-02, MAG-04, MAG-05, MAG-10, MAG-11, MAR-05 (forsinkelse i testmodus), D6.3 (feilfarge) og SAM-01.
 - MAG-09: Magnus prøver å gjenskape og noterer stegene.
