@@ -51,10 +51,10 @@ class EndreNotatnavnTest(GenereringTestCase):
 
     def test_s7_viser_skjemaet_nederst_med_dagens_navn(self):
         html = self.client.get(self.notat_url).content.decode()
-        self.assertIn(">Gi nytt navn</summary>", html)
+        self.assertIn(">Endre notatnavn</summary>", html)
         self.assertIn('value="notat"', html)
         self.assertIn("Navn på notatet", html)
-        self.assertLess(html.index('id="historikk-overskrift"'), html.index(">Gi nytt navn</summary>"))
+        self.assertLess(html.index('id="historikk-overskrift"'), html.index(">Endre notatnavn</summary>"))
         self.assertIn("<title>notat – FåreQuiz</title>", html)
         self.assertNotIn("notat.txt", html)
 

@@ -5,7 +5,7 @@
   Reiseruten er skjult for skjermleser, fordi prosenten står som tekst.
   Bare gjorte nivåer teller (story 7.1): et nivå med quiz uten levert svar viser «Ikke tatt ennå»,
   og uten gjorte nivåer står «Ingen dekningsgrad» uten reiserute.
-  Nederst: «Gi nytt navn» for notatet (FR-32, story 7.3), samme mønster som for emnet på S4.
+  Nederst: «Endre notatnavn» for notatet som brun boks (FR-32, story 7.3, SAM-04), samme mønster som på S4.
   Quizkortene, nyeste først, og skjemaet for ny quiz. Uten quiz står skjemaet
   øverst, ellers under kortene. «Ta quiz» på hvert kort er et POST-skjema som
   starter eller fortsetter forsøket og åpner S9. Har quizen et levert forsøk, heter
@@ -150,7 +150,7 @@
 </section>
 
 <details class="mt-8"{% if navn_form.navn.errors %} open{% endif %}>
-  <summary class="cursor-pointer min-h-11 py-2 font-semibold underline">Gi nytt navn</summary>
+  <summary class="inline-flex min-h-11 w-full items-center justify-center rounded-md px-4 py-2 text-center font-semibold text-surface no-underline md:w-64 cursor-pointer bg-accent-strong hover:bg-accent-hover">Endre notatnavn</summary>
   <form method="post" action="{% url 'studier:endre_notatnavn' notat.pk %}" novalidate class="mt-3 rounded-lg border border-border-subtle bg-surface p-4">
     {% csrf_token %}
     <label for="{{ navn_form.navn.id_for_label }}" class="mb-1 block font-semibold">Navn på notatet</label>

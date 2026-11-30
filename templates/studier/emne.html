@@ -7,7 +7,8 @@
   dekningsgrad» (quiz, men ingen gjorte nivåer) eller «Ingen quiz», og antall spørsmål i feilbanken (CHR-02).
   Stolpen er skjult for skjermleser, fordi prosenten står som tekst. Avrundingen
   skjer bare her, med `hel_prosent` (AD-4).
-  «Gi nytt navn» og «Slett emne» står nederst, små og med samme vekt (MAG-03, CHR-05).
+  Nederst står «Slett emne» som rød boks og under den «Endre emnenavn» som brun boks som
+  åpner skjemaet (<details>) (SAM-04, MAG-03, CHR-05).
   «Øv på feil» for hele emnet står over notatene når emnet har notater (story 7.2).
 {% endcomment %}
 
@@ -75,9 +76,10 @@
 <p>Ingen notater ennå. Last opp det første.</p>
 {% endif %}
 
-<div class="mt-8 flex flex-col gap-2">
+<div class="mt-8 flex flex-col gap-3">
+<p><a href="{% url 'studier:slett_emne' emne.pk %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md px-4 py-2 text-center font-semibold text-surface no-underline md:w-64 bg-error hover:opacity-90">Slett emne</a></p>
 <details{% if navn_form.navn.errors %} open{% endif %}>
-  <summary class="cursor-pointer min-h-11 py-2 font-semibold underline">Gi nytt navn</summary>
+  <summary class="inline-flex min-h-11 w-full items-center justify-center rounded-md px-4 py-2 text-center font-semibold text-surface no-underline md:w-64 cursor-pointer bg-accent-strong hover:bg-accent-hover">Endre emnenavn</summary>
   <form method="post" action="{% url 'studier:endre_navn' emne.pk %}" novalidate class="mt-3 rounded-lg border border-border-subtle bg-surface p-4">
     {% csrf_token %}
     <label for="{{ navn_form.navn.id_for_label }}" class="mb-1 block font-semibold">Navn på emnet</label>
@@ -88,6 +90,5 @@
     <button type="submit" class="mt-3 min-h-11 rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink">Lagre navn</button>
   </form>
 </details>
-<p><a href="{% url 'studier:slett_emne' emne.pk %}" class="inline-flex min-h-11 items-center font-semibold text-error underline">Slett emne</a></p>
 </div>
 {% endblock %}

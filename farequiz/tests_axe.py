@@ -264,7 +264,7 @@ class AxeTest(StaticLiveServerTestCase):
     def test_s4_feil_navn(self):
         emne = self.emne_uten_notater()
         self.gaa_til(f"/emner/{emne.pk}/")
-        self.side.locator("details summary").filter(has_text="Gi nytt navn").click()
+        self.side.locator("details summary").filter(has_text="Endre emnenavn").click()
         self.side.fill("#id_navn", "")
         self.side.get_by_role("button", name="Lagre navn").click()
         self.side.wait_for_selector("#feil-endre-navn")
