@@ -16,6 +16,7 @@
   tom, «Ta på nytt»/«Fortsett» bare etter en quiz, «Tilbake til notatet» (eller emnet) og
   «Avslutt» til Oversikt. Alle er brune bokser like brede ved siden av hverandre, to og to
   på mobil (SAM-03).
+  Poengsummen får fokus når siden åpnes, så skjermlesere leser den opp (MAR-06).
 {% endcomment %}
 
 {% block title %}{% if er_oving %}Øv på feil – {% endif %}Resultat – {{ omfang_navn }}{% endblock %}
@@ -28,7 +29,7 @@
 {% if er_oving %}<div class="ovemodus">
 <h1 class="mb-4 text-2xl font-semibold">Øv på feil</h1>{% else %}<h1 class="mb-4 text-2xl font-semibold">Resultat</h1>{% endif %}
 
-<p role="status" class="text-3xl font-semibold tabular-nums">{{ okt.poengsum }} av {{ okt.antall }} riktige</p>
+<p role="status" tabindex="-1" autofocus class="text-3xl font-semibold tabular-nums">{{ okt.poengsum }} av {{ okt.antall }} riktige</p>
 {% if lagt_i_feilbanken %}
 <p class="mt-2 text-ink-secondary">{{ lagt_i_feilbanken }} spørsmål er lagt i feilbanken.</p>
 {% endif %}{% if antall_laert %}

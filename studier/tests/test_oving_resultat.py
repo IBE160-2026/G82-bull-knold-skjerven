@@ -59,7 +59,7 @@ class OvingResultatTest(OvingResultatTestCase):
         aapne, okt = self._levert_oving(k=(1, 1, 0))
         svar, html = self._resultat(okt)
         self.assertIn(
-            '<p role="status" class="text-3xl font-semibold tabular-nums">'
+            '<p role="status" tabindex="-1" autofocus class="text-3xl font-semibold tabular-nums">'
             "3 av 3 riktige</p>",
             html,
         )

@@ -214,6 +214,8 @@ class AxeTest(StaticLiveServerTestCase):
         self.side.locator("main form button[type=submit]").click()
         self.side.wait_for_selector("#feil-innlogging")
         self.sjekk("S1 feil innlogging")
+        # MAR-07: feilmeldingen får fokus, så skjermlesere leser den opp.
+        self.assertEqual(self.side.evaluate("document.activeElement.id"), "feil-innlogging")
 
     def test_s1_okt_utlopt(self):
         self.gaa_til("/logg-inn/?next=/emner/1/")
@@ -380,6 +382,8 @@ class AxeTest(StaticLiveServerTestCase):
         okt = self.pabegynt_forsok()
         self.gaa_til(f"/okter/{okt.pk}/sporsmal/5/")
         self.sjekk("S9 spørsmål")
+        # MAR-08: KI-merket får fokus først, så det leses før spørsmålet.
+        self.assertEqual(self.side.evaluate("document.activeElement.id"), "ki-merke")
 
     def test_s9_sporsmal_pa_engelsk(self):
         """Quiz fra javascript-og-dom.txt, som er på engelsk, så `lang="en"` er med."""
@@ -445,6 +449,8 @@ class AxeTest(StaticLiveServerTestCase):
         okt, _ = self._levert_med_feil()
         self.gaa_til(f"/okter/{okt.pk}/resultat/")
         self.sjekk("S11 resultat")
+        # MAR-06: poengsummen får fokus, så den leses opp når siden åpnes.
+        self.assertEqual(self.side.evaluate("document.activeElement.getAttribute('role')"), "status")
 
     def test_meld_som_feil(self):
         self.seed()
@@ -526,6 +532,11 @@ class AxeTest(StaticLiveServerTestCase):
         self.side.locator("details.meny summary").click()
         self.side.wait_for_selector("nav[aria-label=Hovedmeny]", state="visible")
         self.sjekk("S3 testbrukeren med menyen åpen på 320 px")
+        # MAR-09: menyen står innenfor skjermen, og siden ruller ikke sidelengs.
+        boks = self.side.locator("nav[aria-label=Hovedmeny]").bounding_box()
+        self.assertGreaterEqual(boks["x"], 0)
+        self.assertLessEqual(boks["x"] + boks["width"], 320)
+        self.assertFalse(self.side.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"))
 
     def test_mobil_s7_med_quizer(self):
         self.seed()

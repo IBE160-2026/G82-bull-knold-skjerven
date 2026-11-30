@@ -234,8 +234,9 @@ class SvareTest(OktTestCase):
             f"{feilmeldinger.SVAR_IKKE_LAGRET}</p>",
             html,
         )
-        # Bare meldingen får fokus, ikke spørsmålet.
+        # Bare meldingen får fokus, ikke KI-merket eller spørsmålet.
         self.assertEqual(html.count("autofocus"), 1)
+        self.assertNotIn('id="ki-merke" tabindex="-1" autofocus', html)
         legend = re.search(r"<legend[^>]*>", html).group()
         self.assertNotIn("autofocus", legend)
         # Meldingen står ved knappene.
@@ -377,10 +378,13 @@ class S9Test(OktTestCase):
         self.assertIn('<span style="width: 60%"></span>', html)
         self.assertIn('<svg class="faar" style="left: 60%"', html)
         self.assertIn(
-            f'<legend id="sporsmal" class="flashcard" tabindex="-1" autofocus>'
-            f"{sporsmal.tekst}</legend>",
-            html,
+            f'<legend id="sporsmal" class="flashcard">{sporsmal.tekst}</legend>', html
         )
+        # MAR-08: KI-merket får fokus først, så det leses før spørsmålet.
+        self.assertIn('<p id="ki-merke" tabindex="-1" autofocus class=', html)
+        self.assertEqual(html.count("autofocus"), 1)
+        # MAR-04: gruppen er en radiogroup med spørsmålet som navn.
+        self.assertIn('<fieldset role="radiogroup" aria-labelledby="sporsmal"', html)
         self.assertLess(html.index("Laget av KI ("), html.index("Spørsmål 3 av 5</h1>"))
         self.assertLess(html.index("Spørsmål 3 av 5</h1>"), html.index("<fieldset"))
         self.assertEqual(html.count('type="radio" name="alternativ"'), 3)
@@ -482,7 +486,7 @@ class S9Test(OktTestCase):
         self.assertEqual(quiz.sprak, "en")
         okt = self._okt(quiz)
         html = self.client.get(self._url(okt, 1)).content.decode()
-        self.assertIn('class="flashcard" tabindex="-1" autofocus lang="en">', html)
+        self.assertIn('class="flashcard" lang="en">', html)
         self.assertEqual(html.count('<span lang="en">'), 3)
 
     def test_spraak_nb_gir_ingen_lang(self):
@@ -505,7 +509,7 @@ class S9Test(OktTestCase):
                     self.assertNotIn("lang=", main)
                 else:
                     self.assertIn(
-                        f'class="flashcard" tabindex="-1" autofocus lang="{forventet}">',
+                        f'class="flashcard" lang="{forventet}">',
                         main,
                     )
                     self.assertEqual(main.count(f'<span lang="{forventet}">'), 3)
