@@ -30,8 +30,18 @@
 
 /* Kartbakgrunnen fra prototypen. Egen klasse, så malene ikke trenger arbitrære verdier. */
 .kart-bakgrunn {
-  background-image: url("/static/img/kart.svg");
-  background-size: 360px 360px;
+  /* MAG-02: et halvgjennomsiktig lyst felt bak innholdskolonnen (max-w-3xl, 768 px), så
+     tekst rett på bakgrunnen er lett å lese. Kartet synes på sidene og svakt gjennom feltet.
+     Under 768 px dekker feltet hele bredden. */
+  background-image:
+    linear-gradient(90deg,
+      transparent calc(50% - 440px),
+      rgb(239 230 216 / 0.85) calc(50% - 384px),
+      rgb(239 230 216 / 0.85) calc(50% + 384px),
+      transparent calc(50% + 440px)),
+    url("/static/img/kart.svg");
+  background-size: 100% 100%, 360px 360px;
+  background-repeat: no-repeat, repeat;
 }
 
 /* Skjemafelt skal aldri være bredere enn containeren, også på 320 px og 200 % tekst */
@@ -62,6 +72,12 @@
   outline-color: var(--color-focus-inverse);
 }
 
+/* Elementer som bare får fokus fra skriptet (fokus.js, tabindex="-1"), for eksempel
+   KI-merket, feilmeldinger og poengsummen, kan ikke brukes med tastatur og får ingen ring. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
 /* Fremdrift som reiserute (S6b): prikket vei, og en fylt strek som vokser */
 .reiserute {
   position: relative;
@@ -85,7 +101,7 @@
    (S3, S4, S6b, S7, S9, SAM-01). Ruten har innrykk, så fåret og flagget aldri
    gir vannrett rulling. */
 .reiserute-faar {
-  margin: 36px 18px 24px;
+  margin: 32px 18px 16px;
 }
 .reiserute-faar .faar {
   position: absolute;
@@ -131,7 +147,7 @@
 .flashcard {
   display: block;
   width: 100%;
-  padding: 28px 24px;
+  padding: 20px 20px; /* MAG-11: mindre luft, så Neste får plass uten rulling */
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: 0 12px 32px rgba(62, 39, 35, 0.18), 0 2px 6px rgba(62, 39, 35, 0.10);
