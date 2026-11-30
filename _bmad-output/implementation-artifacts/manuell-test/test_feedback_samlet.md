@@ -111,7 +111,7 @@ MAG-06 implementeres før levering. Det er den samme funksjonen som «Gi nytt na
 
 **Beslutninger:**
 1. **MAR-03** avvises med begrunnelsen «nettleserens standard».
-2. **MAR-05:** I testmodus tar det 10 sekunder å hente spørsmålene, så testmodus føles «ekte». Pausen ligger i steget «Lager spørsmål», som med ekte modell, og styres av `TESTMODUS_FORSINKELSE` (standard 10). `ki.tving_testmodus()` setter den til 0, så testene, CI og `seed_testdata` ikke venter (AD-12).
+2. **MAR-05:** I testmodus tar det 10 sekunder å hente spørsmålene, så testmodus føles «ekte». Pausen ligger i steget «Lager spørsmål», som med ekte modell, og styres av `TESTMODUS_FORSINKELSE` (standard 10). `ki.tving_testmodus()` setter den til 0, så testene, CI og `seed_testdata` ikke venter (AD-12). **Rettet i `a9c27bd`.**
 3. **Kontrast:** Feilfargen endres til `#963D1C` (4,73:1 over kartlinjene). Endringen gjøres i DESIGN.md og `static/css/input.css`, og så bygges CSS-en på nytt med `sh scripts/bygg-css.sh`. **Rettet i `44c560e`.** Terrakotta-aksenten i «Øv på feil» bruker samme farge.
 4. **«Påbegynt»:** Teksten viser spørsmålet man fortsetter på. Med 4 svar står det «spørsmål 5 av 10». Tallet hentes fra `forste_ubesvarte`, den samme funksjonen som «Fortsett» bruker, så det stemmer også når man har hoppet over et spørsmål. Er alle besvart, går «Fortsett» til S10 (D4), og teksten sier for eksempel «alle 10 besvart». Teksten endres alle stedene den står: S3, S7 og øving (`_ov_knapp`). **Rettet i `02d9129`.**
 
@@ -178,8 +178,8 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [MAG-04](test_feedback_magnus.md) | S5/S6 | Filfeltet viser «Choose File» og «No file chosen» på engelsk | forbedring | mindre | rettet i `e5fc0b2`: brun «Velg fil»-boks og filnavn på norsk |
 | [MAG-05](test_feedback_magnus.md) | S5/S6 | «Velg en fil først» blir stående etter at en fil er valgt | informasjonsvisning | mindre | rettet i `e5fc0b2` |
 | [MAG-06](test_feedback_magnus.md) | S4, S7 | Notatet får filendelsen i navnet («….pdf»), og navnet kan ikke endres. Vis navnet uten endelse, og gi notater «Gi nytt navn» som emner | informasjonsvisning | mindre | rettet i `a5d0d70` (story 7.3), må sjekkes i nettleser |
-| [MAG-10](test_feedback_magnus.md) | S8 | Ventesiden er stygg og ser ikke ut som om noe laster | forbedring | alvorlig | rettet i `617761e`: reiseruten med fåret som svever, og tydelige steg. Må sjekkes med ekte modell eller etter MAR-05 |
-| [MAR-05](test_feedback_martin.md) | S8 | I testmodus går S8 for fort til å følge stegene med VoiceOver | observasjon | mindre | åpen (avgjort i D6: 10 sekunder i testmodus) |
+| [MAG-10](test_feedback_magnus.md) | S8 | Ventesiden er stygg og ser ikke ut som om noe laster | forbedring | alvorlig | rettet i `617761e`: reiseruten med fåret som svever, og tydelige steg. Kan nå sjekkes i testmodus (MAR-05, `a9c27bd`) |
+| [MAR-05](test_feedback_martin.md) | S8 | I testmodus går S8 for fort til å følge stegene med VoiceOver | observasjon | mindre | rettet i `a9c27bd`: 10 s i «Lager spørsmål» (`TESTMODUS_FORSINKELSE`), må sjekkes med VoiceOver |
 | **S9–S12: Quiz, levering, resultat og øving** | | | | | |
 | [MAG-11](test_feedback_magnus.md) | S9 | Man må rulle for å trykke «Neste» på hvert spørsmål | forbedring | alvorlig | åpen |
 | [MAR-04](test_feedback_martin.md) | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten | UU | alvorlig | rettet i `a04bed1`: radiogroup med spørsmålet som navn, må sjekkes med VoiceOver (Martin) |

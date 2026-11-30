@@ -16,7 +16,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 | MAR-02 | feil | S1 | På `main` har feltene for e-post og passord ingen ramme eller bakgrunn, så de er nesten usynlige | alvorlig | åpen (rettes med PR #18) |
 | MAR-03 | observasjon | S3, toppfeltet | VoiceOver leser «brukte link» på «Tilbake», «Oversikt» og «FåreQuiz», fordi nettleseren har besøkt lenkene | kosmetisk | åpent punkt (nettleserens standard; gruppa velger om det skal endres) |
 | MAR-04 | feil | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten. Svaralternativene leses opp | alvorlig | rettet (`a04bed1`) |
-| MAR-05 | observasjon | S8 | I testmodus går S8 så fort at det er vanskelig å følge stegene med VoiceOver | mindre | åpent punkt (genereringen i testmodus er for rask) |
+| MAR-05 | observasjon | S8 | I testmodus går S8 så fort at det er vanskelig å følge stegene med VoiceOver | mindre | rettet (`a9c27bd`) |
 | MAR-06 | feil | S11 | Poengsummen («6 av 10 riktige») leses ikke opp når siden åpnes, bare når man markerer den | alvorlig | rettet (`a04bed1`) |
 | MAR-07 | feil | S1 | Feilmeldingen «Feil e-post eller passord» leses ikke opp med VoiceOver ved feil innlogging | alvorlig | rettet (`a04bed1`) |
 | MAR-08 | feil | S9 | KI-merket «Laget av KI» leses ikke før spørsmålet. Man må trykke på det for å høre det | alvorlig | rettet (`a04bed1`) |
@@ -104,7 +104,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Faktisk:** VoiceOver leste opp stegene, men det gikk så fort fra opplasting til ferdig quiz at det var vanskelig å følge med.
 - **Forslag:** Test punkt 5 med ekte modell, der genereringen tar lenger tid, eller lag en kontrollert forsinkelse i testmodus for å kunne teste statusmeldingene.
 - **Skjermbilde eller lenke:**
-- **Status:** åpent punkt (genereringen i testmodus er for rask)
+- **Status:** rettet (`a9c27bd`): steget «Lager spørsmål» venter 10 sekunder i testmodus (`TESTMODUS_FORSINKELSE`). Sjekk punkt 5 i sluttkontrollen med VoiceOver
 
 ### MAR-06: poengsummen leses ikke opp når resultatet åpnes
 
