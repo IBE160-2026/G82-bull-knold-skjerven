@@ -60,3 +60,4 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-7-2-ove-pa-feil-for-et-helt-emne.md`
   summary: Kjør axe-testene i nettleseren (`manage.py test --tag nettleser`) etter Epic 7, særlig for den nye seksjonen «Øv på feil» på S4.
   evidence: Chromium for Playwright er ikke installert på maskinen der 7.1–7.3 ble bygget, så testene er hoppet over.
+  resolved: kjørt 30.11 etter UU-rettingene (`a04bed1`), 45 tester OK.

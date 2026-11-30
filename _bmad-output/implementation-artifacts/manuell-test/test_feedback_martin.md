@@ -15,13 +15,13 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 | MAR-01 | forbedring | S1 | Innloggingsskjemaet ligger nederst på siden og er vanskelig å finne | alvorlig | åpen (PR #18 venter på merge) |
 | MAR-02 | feil | S1 | På `main` har feltene for e-post og passord ingen ramme eller bakgrunn, så de er nesten usynlige | alvorlig | åpen (rettes med PR #18) |
 | MAR-03 | observasjon | S3, toppfeltet | VoiceOver leser «brukte link» på «Tilbake», «Oversikt» og «FåreQuiz», fordi nettleseren har besøkt lenkene | kosmetisk | åpent punkt (nettleserens standard; gruppa velger om det skal endres) |
-| MAR-04 | feil | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten. Svaralternativene leses opp | alvorlig | åpen (ikke testet i kode ennå) |
+| MAR-04 | feil | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten. Svaralternativene leses opp | alvorlig | rettet (`a04bed1`) |
 | MAR-05 | observasjon | S8 | I testmodus går S8 så fort at det er vanskelig å følge stegene med VoiceOver | mindre | åpent punkt (genereringen i testmodus er for rask) |
-| MAR-06 | feil | S11 | Poengsummen («6 av 10 riktige») leses ikke opp når siden åpnes, bare når man markerer den | alvorlig | åpen |
-| MAR-07 | feil | S1 | Feilmeldingen «Feil e-post eller passord» leses ikke opp med VoiceOver ved feil innlogging | alvorlig | åpen |
-| MAR-08 | feil | S9 | KI-merket «Laget av KI» leses ikke før spørsmålet. Man må trykke på det for å høre det | alvorlig | åpen |
-| MAR-09 | feil | S16 | Menyen er kuttet til venstre på 320 px når «Tilbake» står ved siden av «Meny» | alvorlig | åpen |
-| MAR-10 | feil | S12 | Ved 200 % zoom går «Tilbake» utenfor høyre kant, og Meny-listen kuttes | alvorlig | åpen |
+| MAR-06 | feil | S11 | Poengsummen («6 av 10 riktige») leses ikke opp når siden åpnes, bare når man markerer den | alvorlig | rettet (`a04bed1`) |
+| MAR-07 | feil | S1 | Feilmeldingen «Feil e-post eller passord» leses ikke opp med VoiceOver ved feil innlogging | alvorlig | rettet (`a04bed1`) |
+| MAR-08 | feil | S9 | KI-merket «Laget av KI» leses ikke før spørsmålet. Man må trykke på det for å høre det | alvorlig | rettet (`a04bed1`) |
+| MAR-09 | feil | S16 | Menyen er kuttet til venstre på 320 px når «Tilbake» står ved siden av «Meny» | alvorlig | rettet (`a04bed1`) |
+| MAR-10 | feil | S12 | Ved 200 % zoom går «Tilbake» utenfor høyre kant, og Meny-listen kuttes | alvorlig | rettet (`a04bed1`) |
 
 ## Funn
 
@@ -88,7 +88,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Faktisk:** VoiceOver leser quizens navn, men ikke spørsmålet. Svaralternativene leses opp og fungerer.
 - **Forslag:** Sjekk om spørsmålet leses når man går inn i gruppen av svaralternativer, og om `legend` må flyttes eller suppleres med `aria-labelledby` på gruppen. Dette er ikke testet i kode ennå.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen (ikke testet i kode ennå)
+- **Status:** rettet i `a04bed1`: `<fieldset role="radiogroup" aria-labelledby="sporsmal">`, så spørsmålet er navnet på gruppen. Sjekk med VoiceOver
 
 ### MAR-05: S8 går for fort i testmodus til å høre stegene
 
@@ -120,7 +120,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Faktisk:** Poengsummen leses ikke opp. Den blir bare lest når man markerer den.
 - **Forslag:** Sett poengsummen i en element med `role="status"`, slik at den leses opp når siden vises.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet i `a04bed1`: poengsummen hadde alt `role="status"`, men en statusregion leses ikke ved sidelasting. Nå får den fokus (`tabindex="-1" autofocus` og `fokus.js`). Sjekk med VoiceOver
 
 ### MAR-07: feilmeldingen ved innlogging leses ikke opp
 
@@ -136,7 +136,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Faktisk:** VoiceOver sier ikke feilmeldingen. Den vises på skjermen, men blir ikke lest opp.
 - **Forslag:** Feilmeldingen har `autofocus` på en `div`, og det flytter ikke fokus. Sett `tabindex="-1"` og flytt fokus med JavaScript, eller bruk `role="alert"` slik at den leses opp uten å flytte fokus.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet i `a04bed1`: meldingen hadde `role="alert"` og `autofocus`, men Safari flytter ikke fokus til en `div` med `autofocus`. `static/js/fokus.js` flytter nå fokus til `[autofocus]` på alle sider. Sjekk med VoiceOver
 
 ### MAR-08: KI-merket leses ikke før spørsmålet
 
@@ -152,7 +152,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Faktisk:** KI-merket leses ikke før spørsmålet. For å høre det må man trykke på teksten, eller vente til hele siden er lest opp.
 - **Forslag:** Plasser KI-merket først i skjemaet, og gjør det tilgjengelig for skjermleser uten at brukeren må navigere dit.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet i `a04bed1`: KI-merket får fokus når S9 åpnes, så det leses før spørsmålet. Sjekk med VoiceOver
 
 ### MAR-09: menyen er kuttet til venstre på smal skjerm
 
@@ -168,7 +168,7 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Faktisk:** Menyen går ut til venstre, og teksten blir kuttet («versikt», «ytt emne», «ersonvernerklæring»). Det er ingen vannrett rulling, men lenkene er ikke leselige.
 - **Forslag:** Plasser menyen slik at den ikke går utenfor skjermen, for eksempel full bredde under toppfeltet på smale skjermer.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet i `a04bed1`: menyen åpnes i full bredde under toppfeltet på smal skjerm
 
 ### MAR-10: toppfeltet og menyen kuttes ved 200 % zoom
 
@@ -184,4 +184,4 @@ Slik fører du funn: se [README.md](README.md). ID-er: `MAR-01`, `MAR-02` …
 - **Faktisk:** «‹ Tilbake» går utenfor høyre kant. Meny-listen er kuttet, og teksten («Oversikt», «Nytt emne», «Personvernerklæring») forsvinner ut av skjermen.
 - **Forslag:** La toppfeltet bryte linje ved stor zoom, og la menyen være full bredde under toppfeltet på smale skjermer.
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet i `a04bed1`: samme oppsett ved 200 % zoom, knappene bryter linje

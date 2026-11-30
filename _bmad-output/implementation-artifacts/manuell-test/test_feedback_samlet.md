@@ -166,7 +166,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 |---|---|---|---|---|---|
 | **S1: Innlogging** | | | | | |
 | [MAG-01](test_feedback_magnus.md), [MAR-01](test_feedback_martin.md), [MAR-02](test_feedback_martin.md) | S1 | Skjemaet lå nederst, og felt og knapp var vanskelige å se. Se sammenslåtte funn | feil | alvorlig | rettet i `744667a` (PR #18), må sjekkes i nettleser |
-| [MAR-07](test_feedback_martin.md) | S1 | Feilmeldingen ved feil innlogging leses ikke opp | UU | alvorlig | åpen |
+| [MAR-07](test_feedback_martin.md) | S1 | Feilmeldingen ved feil innlogging leses ikke opp | UU | alvorlig | rettet i `a04bed1`: fokus flyttes til meldingen med fokus.js, må sjekkes med VoiceOver (Martin) |
 | **S3 og S4: Oversikt og emne** | | | | | |
 | [CHR-01](test_feedback_christian.md) | S3 | «Fortsett der du slapp» blir rotete og skyver emnene ned. Avgjort: emnene først, «Fortsett der du slapp» under. Sammenslåing med `<details>` står fortsatt som forslag | forbedring | mindre | rettet i `36360cd`: emnene først, siste forsøk vises, resten i `<details>` |
 | [CHR-02](test_feedback_christian.md) | S4 | «I feilbanken» → «Spørsmål i feilbanken» i flisen og på notatkortene | forbedring | kosmetisk | rettet i `36360cd` |
@@ -182,16 +182,16 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [MAR-05](test_feedback_martin.md) | S8 | I testmodus går S8 for fort til å følge stegene med VoiceOver | observasjon | mindre | åpen (avgjort i D6: 10 sekunder i testmodus) |
 | **S9–S12: Quiz, levering, resultat og øving** | | | | | |
 | [MAG-11](test_feedback_magnus.md) | S9 | Man må rulle for å trykke «Neste» på hvert spørsmål | forbedring | alvorlig | åpen |
-| [MAR-04](test_feedback_martin.md) | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten | UU | alvorlig | åpen |
-| [MAR-08](test_feedback_martin.md) | S9 | KI-merket «Laget av KI» leses ikke før spørsmålet | UU | alvorlig | åpen |
+| [MAR-04](test_feedback_martin.md) | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten | UU | alvorlig | rettet i `a04bed1`: radiogroup med spørsmålet som navn, må sjekkes med VoiceOver (Martin) |
+| [MAR-08](test_feedback_martin.md) | S9 | KI-merket «Laget av KI» leses ikke før spørsmålet | UU | alvorlig | rettet i `a04bed1`: KI-merket får fokus først, må sjekkes med VoiceOver (Martin) |
 | [MAG-07](test_feedback_magnus.md) | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem | forbedring | alvorlig | rettet i `02d9129` (D4 A), må sjekkes i nettleser |
-| [MAR-06](test_feedback_martin.md) | S11 | Poengsummen leses ikke opp når resultatet åpnes | UU | alvorlig | åpen |
+| [MAR-06](test_feedback_martin.md) | S11 | Poengsummen leses ikke opp når resultatet åpnes | UU | alvorlig | rettet i `a04bed1`: poengsummen får fokus, må sjekkes med VoiceOver (Martin) |
 | [MAG-09](test_feedback_magnus.md) | S12 | «Øv på feil (1)», men neste økt har alle tre spørsmålene | feil | alvorlig | kunne ikke gjenskapes 30.11. Telleren og den nye økten gir samme tall i testene (regresjonstest lagt til). Magnus prøver igjen og noterer stegene hvis det skjer |
 | [CHR-03](test_feedback_christian.md) | S12 | Tre tydelige valg når «Øv på feil» er ferdig | forbedring | mindre | rettet: B i `02d9129`, C i `f028d1e` (story 7.2) |
 | [CHR-06](test_feedback_christian.md) | S7, S12 | Skal «Øv på feil» samle alle feilene i notatet, eller være per quiz? | observasjon | mindre | avvist i D2: øving per notat og per emne, ikke per quiz |
 | **Globalt: Toppfelt, meny, bakgrunn og fremdrift** | | | | | |
 | [MAG-02](test_feedback_magnus.md) | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese | forbedring | mindre | åpen (feilfargen endres i tillegg, D6) |
-| [MAR-09](test_feedback_martin.md), [MAR-10](test_feedback_martin.md) | S16, S12, toppfeltet | Menyen og «Tilbake» kuttes ved 320 px og ved 200 % zoom. Se sammenslåtte funn | UU | alvorlig | åpen |
+| [MAR-09](test_feedback_martin.md), [MAR-10](test_feedback_martin.md) | S16, S12, toppfeltet | Menyen og «Tilbake» kuttes ved 320 px og ved 200 % zoom. Se sammenslåtte funn | UU | alvorlig | rettet i `a04bed1`: sjekket med skjermbilder og nettlesertest ved 320 px og 640 px (200 %) |
 | [MAR-03](test_feedback_martin.md) | S3, toppfeltet | VoiceOver leser «brukte link» på besøkte lenker | observasjon | kosmetisk | avvist (nettleserens standard, D6) |
 | SAM-01 | S3, S4, S6b, S7, S8, S9 | Det er ikke konsistent når sauen vises i fremdriftsstolpene | forbedring | mindre | rettet i `0f59a92`: sauen er med på alle stolper, også på S8 (`617761e`) |
 | SAM-02 | S9 | «Se over og lever» trengs ikke på hvert spørsmål. Den bør erstatte «Neste» på siste spørsmål | forbedring | mindre | rettet i `4a9e136`, må sjekkes i nettleser |
@@ -227,7 +227,8 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 - **Alvorlighet:** alvorlig
 - **Faktisk:** Ved 320 px går menyen ut til venstre, og lenkene blir kuttet («versikt», «ytt emne»). Ved 200 % zoom går «‹ Tilbake» utenfor høyre kant, og menylisten kuttes.
 - **Forslag:** La toppfeltet bryte linje ved stor zoom, og vis menyen i full bredde under toppfeltet på smale skjermer. Det retter begge funnene.
-- **Status:** åpen
+- **Retting:** Under `sm` står knappene på egen linje under logoen, og under `md` åpnes menyen i full bredde rett under toppfeltet (`details` er ikke `relative` der, så menyen plasseres mot toppfeltet). 200 % zoom på en vanlig skjerm gir samme oppsett. Sjekket med skjermbilder ved 320 px og 640 px uten kutt eller vannrett rulling, og i `test_mobil_s3_testbrukeren_meny_apen`.
+- **Status:** rettet i `a04bed1`
 
 ### SAM-01: Det er ikke konsistent når sauen vises i fremdriftsstolpene
 
