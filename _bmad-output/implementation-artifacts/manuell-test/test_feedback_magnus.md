@@ -29,7 +29,7 @@ Funnene er delt i tre: utseende, informasjonsvisning og funksjonalitet. Utseende
 | MAG-02 | forbedring | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese; mangler en boks bak | mindre | åpen |
 | MAG-03 | forbedring | S4 | «Gi nytt navn» trekker blikket mest; bør være «Rediger» ved siden av «Slett emne», like tydelig | mindre | rettet (`36360cd`) |
 | MAG-04 | forbedring | S5/S6 | Filfeltet viser «Choose File» og «No file chosen» på engelsk | mindre | åpen |
-| MAG-10 | forbedring | S8 | Ventesiden er stygg og gir ikke inntrykk av at noe laster | alvorlig | åpen |
+| MAG-10 | forbedring | S8 | Ventesiden er stygg og gir ikke inntrykk av at noe laster | alvorlig | rettet (`617761e`) |
 | MAG-11 | forbedring | S9 | Man må rulle for å trykke «Neste» på hvert spørsmål; siden må komprimeres | alvorlig | åpen |
 | **Informasjonsvisning** | | | | | |
 | MAG-05 | informasjonsvisning | S5/S6 | «Velg en fil først» blir stående etter at en fil er valgt | mindre | åpen |
@@ -112,7 +112,7 @@ Rettes med den automatiske løkka. Funnene her er eksempler, og det finnes mange
 - **Faktisk:** Siden er stygg, og man får ikke inntrykk av at noe laster.
 - **Forslag:** Rettes i den automatiske løkka. Bruk reiseruten med fåret, som på S9, og la det aktive steget være tydelig markert. Respekter `prefers-reduced-motion`, og la statusmeldingene fortsatt leses opp (NFR-8).
 - **Skjermbilde eller lenke:**
-- **Status:** åpen
+- **Status:** rettet (`617761e`): stegene står i et kort med reiseruten og fåret over. Fåret flytter seg per steg og svever mens quizen lages (av ved prefers-reduced-motion). Ferdige steg er grønne, og steget som pågår, er uthevet. Stegene leses fortsatt opp
 
 ### MAG-11: Man må rulle for å trykke «Neste» på hvert spørsmål
 
