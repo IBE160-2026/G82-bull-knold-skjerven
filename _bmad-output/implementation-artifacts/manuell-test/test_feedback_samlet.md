@@ -193,7 +193,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [MAG-02](test_feedback_magnus.md) | alle | Tekst rett på den stripete bakgrunnen er vanskelig å lese | forbedring | mindre | åpen (feilfargen endres i tillegg, D6) |
 | [MAR-09](test_feedback_martin.md), [MAR-10](test_feedback_martin.md) | S16, S12, toppfeltet | Menyen og «Tilbake» kuttes ved 320 px og ved 200 % zoom. Se sammenslåtte funn | UU | alvorlig | åpen |
 | [MAR-03](test_feedback_martin.md) | S3, toppfeltet | VoiceOver leser «brukte link» på besøkte lenker | observasjon | kosmetisk | avvist (nettleserens standard, D6) |
-| SAM-01 | S3, S4, S6b, S7, S8, S9 | Det er ikke konsistent når sauen vises i fremdriftsstolpene | forbedring | mindre | åpen |
+| SAM-01 | S3, S4, S6b, S7, S8, S9 | Det er ikke konsistent når sauen vises i fremdriftsstolpene | forbedring | mindre | rettet i `0f59a92`: sauen er med på alle stolper. S8 har fortsatt ingen stolpe (MAG-10) |
 | SAM-02 | S9 | «Se over og lever» trengs ikke på hvert spørsmål. Den bør erstatte «Neste» på siste spørsmål | forbedring | mindre | rettet i `4a9e136`, må sjekkes i nettleser |
 | SAM-03 | S11, S12 | Valgene etter resultatet bør være brune bokser ved siden av hverandre | forbedring | kosmetisk | rettet i `80c60c2`, må sjekkes i nettleser |
 | SAM-04 | S4, S7 | «Slett emne» som rød boks over «Gi nytt navn», og «Gi nytt navn» omdøpt til «Endre emnenavn» som boks | forbedring | kosmetisk | rettet i `0e029e1`, må sjekkes i nettleser |
@@ -243,7 +243,9 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 
   Det finnes ingen regel for når sauen er med.
 - **Forslag:** Bestem én regel og skriv den inn i DESIGN.md (Komponenter). Den enkleste regelen er at sauen er med når stolpen er hovedsaken på siden: S6b, S7, S8 og S9. Da bruker alle disse `partials/reiserute.html`. Kortlister med mange stolper (S3 og S4) får en enkel stolpe uten sau, så de ikke blir rotete. Vil gruppa ha sauen overalt, bytter S3 og S4 også til partialen. S8 henger sammen med MAG-10.
-- **Status:** åpen
+- **Avgjort 30.11 (Christian):** sauen i luftballongen skal være med hver gang en fremdriftsstolpe vises.
+- **Retting:** S3, S4 og S6b bruker nå `partials/reiserute.html`, som S7 og S9. `opplasting.js` flytter sauen sammen med streken på S6b. S8 har fortsatt ingen stolpe, og det henger sammen med MAG-10. DESIGN.md (Komponenter) oppdateres i løkka til slutt (D1).
+- **Status:** rettet i `0f59a92`, må sjekkes i nettleser
 
 ### SAM-02: «Se over og lever» bare på siste spørsmål
 
