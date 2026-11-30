@@ -90,6 +90,8 @@ class OversiktBoksTest(FortsetteTestCase):
         # Det siste forsøket vises direkte, resten ligger i <details>.
         detaljer = boks.index("<details")
         self.assertIn("Vis 1 påbegynte til</summary>", boks)
+        # SAM-09: knappen som åpner resten, er en hvit boks.
+        self.assertRegex(boks, r'<summary class="[^"]*border-border-control bg-surface[^"]*">Vis 1 påbegynte til</summary>')
         self.assertLess(boks.index("Middels, 10 spørsmål"), detaljer)
         self.assertGreater(boks.index("Middels, 5 spørsmål"), detaljer)
         self.assertLess(

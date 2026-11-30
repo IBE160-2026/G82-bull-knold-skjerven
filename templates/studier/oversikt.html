@@ -6,7 +6,8 @@
   for skjermleser, fordi prosenten står som tekst. Usynlige komma gjør at
   lenken leses som «Webutvikling, 4 notater, Dekningsgrad 62 %, Åpne emnet».
   «Fortsett der du slapp» står under emnene (D2, CHR-01). Det siste forsøket vises
-  direkte, og resten ligger i en <details>, så lista ikke skyver emnene ned.
+  direkte, og resten ligger i en <details>, så lista ikke skyver emnene ned. Knappen
+  som åpner den, er en hvit boks (SAM-09).
 {% endcomment %}
 
 {% block title %}Oversikt{% endblock %}
@@ -60,7 +61,7 @@
   </ul>
   {% if fortsett_rader|length > 1 %}
   <details class="mt-3">
-    <summary class="cursor-pointer min-h-11 py-2 font-semibold">Vis {{ fortsett_rader|length|add:"-1" }} påbegynte til</summary>
+    <summary class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted md:w-auto">Vis {{ fortsett_rader|length|add:"-1" }} påbegynte til</summary>
     <ul class="mt-3 flex flex-col gap-3">
       {% for rad in fortsett_rader|slice:"1:" %}
       {% include "studier/_fortsett_rad.html" %}
