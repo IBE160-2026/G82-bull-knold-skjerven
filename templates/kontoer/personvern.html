@@ -3,7 +3,12 @@
 {% block title %}Personvernerklæring{% endblock %}
 
 {% block innhold %}
-<h1>Personvernerklæring for FåreQuiz</h1>
+{% comment %}
+  S15. Teksten står i et kort, og `.tekst` gir overskrifter, avsnitt, lister og lenker stil
+  (designløkka, gruppe 1). Teksten er uendret.
+{% endcomment %}
+<article aria-labelledby="personvern-tittel" class="tekst rounded-lg border border-border-control bg-surface p-5 shadow-md md:p-8">
+<h1 id="personvern-tittel">Personvernerklæring for FåreQuiz</h1>
 <p>Sist oppdatert: 23.11.2026</p>
 <p>Denne personvernerklæringen beskriver hvordan FåreQuiz («vi», «oss» eller «behandlingsansvarlig») behandler personopplysninger når du bruker tjenesten <strong>FåreQuiz</strong>. Behandlingen skjer i samsvar med personopplysningsloven og EUs personvernforordning (GDPR).</p>
 
@@ -78,9 +83,10 @@
 <h2>10. Opphavsrett og bruk av innhold</h2>
 <p>FåreQuiz er laget for egen læring av pensum og forelesninger, ikke for undervisning eller vurdering. Opphavsretten til koden, designet og teksten i tjenesten tilhører rettighetshaverne Christian Rogne Bull, Magnus Gjerstad og Martin Gomnæs Skjerven. Det er kun det vi selv har produsert i tjenesten vi har opphavsrett til. Quizer som lages for en bruker, er bare tilgjengelige for den brukeren, og vi gjør ikke krav på opphavsrett til dem. Alle som får tilgang til tjenesten, kan bruke den til det den er laget for. De har ikke rett til å ta ut, kopiere, publisere, distribuere eller bruke deler av innholdet, herunder denne personvernerklæringen, utenfor tjenesten uten skriftlig avtale med rettighetshaverne. Notater og andre dokumenter som brukere laster opp, tilhører brukeren eller den som har rettighetene til dokumentet, ikke FåreQuiz.</p>
 
+</article>
 {% if user.is_authenticated %}
-<p><a href="/">Tilbake til startsiden</a></p>
+<p class="mt-6"><a href="/" class="inline-flex min-h-11 items-center rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink no-underline hover:bg-surface-muted">Tilbake til startsiden</a></p>
 {% else %}
-<p><a href="{% url 'kontoer:logg_inn' %}">Tilbake til innlogging</a></p>
+<p class="mt-6"><a href="{% url 'kontoer:logg_inn' %}" class="inline-flex min-h-11 items-center rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink no-underline hover:bg-surface-muted">Tilbake til innlogging</a></p>
 {% endif %}
 {% endblock %}

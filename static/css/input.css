@@ -62,6 +62,17 @@
   outline-color: var(--color-focus-inverse);
 }
 
+/* Lengre tekst (S1b, S15): overskrifter, avsnitt, lister og lenker får stil uten klasser
+   på hvert element (designløkka, gruppe 1). */
+.tekst h1 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; margin-bottom: 1rem; }
+.tekst h2 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; }
+.tekst h3 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+.tekst p { margin-bottom: 0.75rem; line-height: 1.6; }
+.tekst ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+.tekst li { margin-bottom: 0.5rem; line-height: 1.6; }
+.tekst strong { font-weight: 600; }
+.tekst a { color: var(--color-accent-strong); font-weight: 600; text-decoration: underline; }
+
 /* SAM-11: en strek under overskriftene i innholdet. Ikke under «Spørsmål N av M» på S9
    (tabular-nums) eller skjulte overskrifter. Streken er pynt og trenger ikke kontrastkrav. */
 main h1:not(.sr-only):not(.tabular-nums),
