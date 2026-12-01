@@ -1,158 +1,176 @@
 {
   "sprak": "nb",
-  "modell": "claude-opus-5-5",
-  "prompt_versjon": "1",
+  "modell": "claude-sonnet-5-5",
+  "prompt_versjon": "2",
   "sporsmal": [
     {
-      "tekst": "Hvorfor er manuell testing nødvendig selv om du kjører verktøy som axe og Lighthouse?",
-      "begrunnelse": "Notatet sier at automatiske verktøy bare finner anslagsvis 30 til 40 prosent av feilene, og at manuell testing derfor er nødvendig.",
+      "tekst": "Hva betyr universell utforming ifølge notatet?",
+      "begrunnelse": "Notatet definerer det som at en løsning kan brukes av så mange som mulig uten at den må tilpasses den enkelte.",
       "alternativer": [
         {
-          "tekst": "Fordi automatiske verktøy bare kan teste sider som allerede er publisert",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Fordi resultatene fra automatiske verktøy ikke godtas av Digdir",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Fordi automatiske verktøy bare finner en del av feilene, anslagsvis 30 til 40 prosent",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "Hvorfor sier notatet at mange har nytte av universell utforming, ikke bare personer med varig nedsatt funksjonsevne?",
-      "begrunnelse": "Notatet bruker eksempler som mobil i sterkt sollys, brukket arm og å lese på et annet språk enn morsmålet. Slike midlertidige eller situasjonsbestemte begrensninger gjør det også vanskeligere å bruke en side.",
-      "alternativer": [
-        {
-          "tekst": "Fordi også midlertidige eller situasjonsbestemte begrensninger, som sterkt sollys eller en brukket arm, gjør en side vanskeligere å bruke",
+          "tekst": "At en løsning kan brukes av så mange som mulig uten individuell tilpasning",
           "er_riktig": true
         },
         {
-          "tekst": "Fordi universelt utformede sider alltid laster raskere for alle brukere",
+          "tekst": "At det lages en egen spesialversjon av siden for hver brukergruppe",
           "er_riktig": false
         },
         {
-          "tekst": "Fordi lovverket krever at alle nettsider oppfyller nivå AAA",
+          "tekst": "At siden bare er tilpasset personer med nedsatt syn",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hva betyr kravet om at farge ikke skal være eneste måte å vise informasjon på (1.4.1)?",
-      "begrunnelse": "Kravet betyr at informasjon som vises med farge, også må komme fram på en annen måte. Notatet bruker en feil i et skjema som eksempel: den må ikke bare vises med farge.",
+      "tekst": "Hvorfor har også personer uten funksjonsnedsettelse nytte av universell utforming?",
+      "begrunnelse": "Notatet nevner mobilbruk i sterkt sollys, brukket arm og lesing på et annet språk enn morsmålet som eksempler på situasjoner der alle kan ha nytte av det.",
       "alternativer": [
         {
-          "tekst": "At sider ikke skal bruke farger for å markere feil",
+          "tekst": "Fordi nettsider da alltid lastes raskere",
           "er_riktig": false
         },
         {
-          "tekst": "At informasjon som vises med farge, også må vises på en annen måte, for eksempel med tekst",
+          "tekst": "Fordi alle brukere uansett må bruke skjermleser",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Fordi situasjoner som sterkt sollys eller brukket arm gir lignende behov",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Gjennom hvilket lovverk er universell utforming av IKT lovpålagt i Norge, ifølge notatet?",
+      "begrunnelse": "Notatet sier at kravet følger av likestillings- og diskrimineringsloven og forskriften om universell utforming av IKT-løsninger.",
+      "alternativer": [
+        {
+          "tekst": "Personopplysningsloven og markedsføringsloven",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Likestillings- og diskrimineringsloven og forskriften om universell utforming av IKT-løsninger",
           "er_riktig": true
         },
         {
-          "tekst": "At alle farger på siden må ha en kontrast på minst 4,5:1 mot hverandre",
+          "tekst": "Opphavsrettsloven og åndsverkloven",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hva bruker en skjermleser for å gjøre innholdet på en side forståelig for brukeren?",
-      "begrunnelse": "Notatet sier at skjermleseren bruker strukturen i HTML-en: overskrifter, landemerker, lister og etiketter.",
+      "tekst": "Hvem har tilsyn med forskriften om universell utforming av IKT?",
+      "begrunnelse": "Notatet oppgir at tilsynet ligger hos Digitaliseringsdirektoratet (Digdir).",
       "alternativer": [
         {
-          "tekst": "Den visuelle plasseringen av elementene, slik CSS-en tegner dem",
+          "tekst": "W3C",
           "er_riktig": false
         },
         {
-          "tekst": "Strukturen i HTML-en, som overskrifter, landemerker, lister og etiketter",
+          "tekst": "Datatilsynet",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Digitaliseringsdirektoratet (Digdir)",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hvem står bak WCAG, som de norske kravene bygger på?",
+      "begrunnelse": "Notatet sier at WCAG, Web Content Accessibility Guidelines, kommer fra W3C.",
+      "alternativer": [
+        {
+          "tekst": "W3C",
           "er_riktig": true
         },
         {
-          "tekst": "Fargene og skriftstørrelsene på siden",
+          "tekst": "Digdir",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Den europeiske union alene",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hvilken påstand om ARIA stemmer med notatet?",
-      "begrunnelse": "ARIA er attributter som gir ekstra informasjon til hjelpemidler, men den første regelen er å la være å bruke det når et vanlig HTML-element gjør jobben.",
+      "tekst": "Hvilken versjon av WCAG kom i 2023?",
+      "begrunnelse": "Notatet sier at WCAG 2.2 kom i 2023.",
       "alternativer": [
         {
-          "tekst": "ARIA gir hjelpemidler ekstra informasjon, men skal ikke brukes når et vanlig HTML-element gjør jobben",
-          "er_riktig": true
-        },
-        {
-          "tekst": "ARIA gjør semantiske HTML-elementer overflødige, så lenge alle elementer får en rolle",
+          "tekst": "WCAG 3.0",
           "er_riktig": false
         },
         {
-          "tekst": "ARIA er en skjermleser som følger med Windows",
+          "tekst": "WCAG 2.2",
+          "er_riktig": true
+        },
+        {
+          "tekst": "WCAG 1.0",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hvordan henger WCAG sammen med kravene i Norge?",
-      "begrunnelse": "Notatet sier at kravene bygger på WCAG fra W3C, og at AA er nivået lovverket i Norge og EU viser til.",
+      "tekst": "Hvilket WCAG-nivå viser lovverket i Norge og EU til?",
+      "begrunnelse": "A er minimumskravene, men notatet sier at AA er nivået lovverket i Norge og EU viser til.",
       "alternativer": [
         {
-          "tekst": "WCAG er en norsk forskrift som Digdir har skrevet",
+          "tekst": "Nivå AAA",
           "er_riktig": false
         },
         {
-          "tekst": "Norge krever at alle nettsteder oppfyller WCAG på nivå AAA",
+          "tekst": "Nivå A",
           "er_riktig": false
         },
         {
-          "tekst": "Kravene bygger på WCAG fra W3C, og lovverket viser til nivå AA",
+          "tekst": "Nivå AA",
           "er_riktig": true
         }
       ]
     },
     {
       "tekst": "Hvorfor kreves nivå AAA sjelden for hele nettsteder?",
-      "begrunnelse": "Notatet sier at AAA er det strengeste nivået og sjelden kreves for hele nettsteder, mens lovverket viser til AA.",
+      "begrunnelse": "Notatet beskriver AAA som det strengeste nivået, og at det sjelden kreves for hele nettsteder.",
       "alternativer": [
         {
-          "tekst": "Fordi AAA bare gjelder for mobilapper",
+          "tekst": "Fordi det er det strengeste nivået",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Fordi det bare gjelder videoinnhold",
           "er_riktig": false
         },
         {
-          "tekst": "Fordi AAA ble fjernet i WCAG 2.2",
+          "tekst": "Fordi det er det minst omfattende nivået",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva står forkortelsen POUR for i WCAG?",
+      "begrunnelse": "POUR viser til de fire prinsippene: mulig å oppfatte, mulig å betjene, forståelig og robust.",
+      "alternativer": [
+        {
+          "tekst": "Fire testmetoder for universell utforming",
           "er_riktig": false
         },
         {
-          "tekst": "Fordi AAA er det strengeste nivået, og lovverket viser til AA",
+          "tekst": "De fire nivåene i WCAG",
+          "er_riktig": false
+        },
+        {
+          "tekst": "De fire prinsippene WCAG er bygget på",
           "er_riktig": true
         }
       ]
     },
     {
-      "tekst": "En side kan bare brukes med mus. Hvilket prinsipp bryter den først og fremst?",
-      "begrunnelse": "Prinsippet «Mulig å betjene» sier at alt skal kunne brukes med tastatur. En side som krever mus, bryter dette.",
+      "tekst": "Hvilket prinsipp dekker tekstalternativ til bilder og teksting av video?",
+      "begrunnelse": "Notatet bruker disse som eksempler på at informasjon skal kunne oppfattes med minst én sans, altså «mulig å oppfatte».",
       "alternativer": [
-        {
-          "tekst": "Mulig å betjene",
-          "er_riktig": true
-        },
         {
           "tekst": "Robust",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Forståelig",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "En video på en side har tale, men ingen teksting. Hvilket prinsipp bryter dette først og fremst?",
-      "begrunnelse": "«Mulig å oppfatte» sier at informasjon skal kunne oppfattes med minst én sans, og notatet nevner teksting av video som eksempel. Uten teksting når talen ikke fram til den som ikke hører.",
-      "alternativer": [
-        {
-          "tekst": "Mulig å betjene",
           "er_riktig": false
         },
         {
@@ -160,212 +178,50 @@
           "er_riktig": true
         },
         {
-          "tekst": "Robust",
+          "tekst": "Forståelig",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hvilket av kravene i notatet er nytt i WCAG 2.2?",
-      "begrunnelse": "Notatet merker suksesskriterium 2.5.8, klikkflater på minst 24 x 24 CSS-piksler, som nytt i WCAG 2.2.",
+      "tekst": "Hva ligger i prinsippet «mulig å betjene»?",
+      "begrunnelse": "Notatet sier at alt skal kunne brukes med tastatur og at brukeren skal ha nok tid.",
       "alternativer": [
         {
-          "tekst": "Klikkflater på minst 24 x 24 CSS-piksler (2.5.8)",
-          "er_riktig": true
-        },
-        {
-          "tekst": "Synlig fokus (2.4.7)",
+          "tekst": "At siden skal fungere i alle nettlesere",
           "er_riktig": false
         },
         {
-          "tekst": "Alt-tekst på bilder (1.1.1)",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hva er hensikten med kravet om synlig fokus (2.4.7)?",
-      "begrunnelse": "Kravet står sammen med kravet om tastaturbetjening. Den som bruker tastaturet, må kunne se hvilket element som har fokus for å vite hvor på siden hun er.",
-      "alternativer": [
-        {
-          "tekst": "At musepekeren alltid skal være godt synlig",
+          "tekst": "At teksten skal være lett å forstå",
           "er_riktig": false
         },
         {
-          "tekst": "At tastaturbrukere skal kunne se hvilket element som har fokus",
-          "er_riktig": true
-        },
-        {
-          "tekst": "At det viktigste innholdet skal stå øverst på siden",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hva er en leselist?",
-      "begrunnelse": "Notatet sier at en skjermleser kan vise innholdet på en leselist i punktskrift, som et alternativ til syntetisk tale.",
-      "alternativer": [
-        {
-          "tekst": "En liste over alle lenkene på en side",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Et program som leser opp teksten med syntetisk tale",
-          "er_riktig": false
-        },
-        {
-          "tekst": "En enhet som viser innholdet fra skjermleseren i punktskrift",
+          "tekst": "At alt kan brukes med tastatur og at brukeren har nok tid",
           "er_riktig": true
         }
       ]
     },
     {
-      "tekst": "Hva betyr det at informasjon skal kunne oppfattes «med minst én sans»?",
-      "begrunnelse": "Informasjonen må ikke være avhengig av én bestemt sans. Notatet nevner tekstalternativ til bilder og teksting av video, slik at innholdet også når dem som ikke ser eller hører.",
-      "alternativer": [
-        {
-          "tekst": "At informasjonen ikke må være avhengig av én bestemt sans, for eksempel synet",
-          "er_riktig": true
-        },
-        {
-          "tekst": "At all informasjon skal gis både som tekst, lyd og video",
-          "er_riktig": false
-        },
-        {
-          "tekst": "At informasjonen skal kunne oppfattes uten noen form for hjelpemidler",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvorfor er det viktig at siden har riktig språk i lang-attributtet?",
-      "begrunnelse": "Skjermlesere leser opp innholdet med syntetisk tale. Språket i lang-attributtet forteller hvilket språk teksten skal leses med, slik at uttalen blir riktig.",
-      "alternativer": [
-        {
-          "tekst": "Slik at nettleseren velger riktig tegnsett for æ, ø og å",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Slik at søkemotorer automatisk oversetter siden",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Slik at skjermleseren leser teksten med riktig språk og uttale",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "Hvorfor anbefaler notatet å prøve å bruke siden bare med tastaturet?",
-      "begrunnelse": "Automatiske verktøy finner bare en del av feilene. Ved å bruke tastaturet selv ser du om alt kan brukes uten mus og om fokus er synlig, slik kravene 2.1.1 og 2.4.7 sier.",
-      "alternativer": [
-        {
-          "tekst": "For å måle hvor raskt siden laster",
-          "er_riktig": false
-        },
-        {
-          "tekst": "For å avdekke om alt kan brukes uten mus og om fokus er synlig",
-          "er_riktig": true
-        },
-        {
-          "tekst": "For å sjekke at kontrasten mellom tekst og bakgrunn er høy nok",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvilke grupper nevner notatet at universell utforming på nett særlig skal hjelpe?",
-      "begrunnelse": "Notatet nevner personer med nedsatt syn, hørsel, motorikk eller kognisjon.",
-      "alternativer": [
-        {
-          "tekst": "Bare personer med nedsatt syn",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Personer med nedsatt syn, hørsel, motorikk eller kognisjon",
-          "er_riktig": true
-        },
-        {
-          "tekst": "Personer med nedsatt syn og hørsel, men ikke kognisjon",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvilken påstand om skjermlesere stemmer med notatet?",
-      "begrunnelse": "Notatet nevner NVDA og JAWS på Windows og VoiceOver på Mac og iPhone.",
-      "alternativer": [
-        {
-          "tekst": "NVDA og JAWS brukes på Windows, mens VoiceOver brukes på Mac og iPhone",
-          "er_riktig": true
-        },
-        {
-          "tekst": "VoiceOver brukes på Windows, mens NVDA brukes på Mac",
-          "er_riktig": false
-        },
-        {
-          "tekst": "JAWS er et automatisk testverktøy på linje med axe",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvorfor skal bilder som formidler noe, ha en alt-tekst?",
-      "begrunnelse": "Alt-teksten er et tekstalternativ som gjør at informasjonen kan oppfattes også av dem som ikke ser bildet, for eksempel når en skjermleser leser den opp.",
-      "alternativer": [
-        {
-          "tekst": "For at bildet skal laste raskere",
-          "er_riktig": false
-        },
-        {
-          "tekst": "For at bildet skal vises med høyere kontrast",
-          "er_riktig": false
-        },
-        {
-          "tekst": "For at informasjonen skal nå dem som ikke ser bildet, for eksempel via skjermleser",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "Hvilket prinsipp hjelper mest en som leser på et annet språk enn morsmålet?",
-      "begrunnelse": "«Forståelig» handler om at tekst og betjening skal være forutsigbar og lett å forstå, noe som særlig hjelper den som leser på et annet språk enn morsmålet.",
+      "tekst": "Hvilket prinsipp handler om at tekst og betjening skal være forutsigbar og lett å forstå?",
+      "begrunnelse": "Dette er beskrivelsen av prinsippet «forståelig» i notatet.",
       "alternativer": [
         {
           "tekst": "Forståelig",
           "er_riktig": true
         },
         {
+          "tekst": "Mulig å betjene",
+          "er_riktig": false
+        },
+        {
           "tekst": "Robust",
           "er_riktig": false
-        },
-        {
-          "tekst": "Mulig å betjene",
-          "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Kravet om at brukeren skal ha nok tid, hører til hvilket prinsipp?",
-      "begrunnelse": "Notatet plasserer «brukeren skal ha nok tid» under prinsippet «Mulig å betjene».",
-      "alternativer": [
-        {
-          "tekst": "Forståelig",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Mulig å betjene",
-          "er_riktig": true
-        },
-        {
-          "tekst": "Mulig å oppfatte",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvilket prinsipp handler mest direkte om at innholdet skal fungere sammen med skjermlesere?",
-      "begrunnelse": "Notatet sier at «Robust» betyr at innholdet skal fungere med ulike nettlesere og hjelpemidler, som skjermlesere.",
+      "tekst": "Hvilket prinsipp handler om at innholdet skal fungere med ulike nettlesere og hjelpemidler som skjermlesere?",
+      "begrunnelse": "Notatet beskriver dette som prinsippet «robust».",
       "alternativer": [
         {
           "tekst": "Mulig å oppfatte",
@@ -382,164 +238,308 @@
       ]
     },
     {
-      "tekst": "Hvilket krav hjelper særlig personer med nedsatt motorikk som har vanskelig for å treffe små knapper?",
-      "begrunnelse": "Kravet om at klikkflater skal være minst 24 x 24 CSS-piksler (2.5.8) gjør knapper lettere å treffe for den som har nedsatt motorikk.",
+      "tekst": "Hvilke bilder skal ha alt-tekst ifølge suksesskriterium 1.1.1?",
+      "begrunnelse": "Notatet sier at bilder som formidler noe, skal ha alt-tekst.",
       "alternativer": [
         {
-          "tekst": "Kontrast på minst 4,5:1 for vanlig tekst (1.4.3)",
+          "tekst": "Bare bilder som er større enn 24 x 24 piksler",
           "er_riktig": false
         },
         {
-          "tekst": "Riktig språk i lang-attributtet (3.1.1)",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Klikkflater på minst 24 x 24 CSS-piksler (2.5.8)",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "Hvilket krav handler om at hver side skal ha en tittel som forteller hva siden handler om?",
-      "begrunnelse": "Notatet sier at siden skal ha en beskrivende tittel (2.4.2).",
-      "alternativer": [
-        {
-          "tekst": "Ledetekster på skjemafelt (3.3.2)",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Beskrivende tittel (2.4.2)",
+          "tekst": "Bilder som formidler noe",
           "er_riktig": true
         },
         {
-          "tekst": "Riktig språk i lang-attributtet (3.1.1)",
+          "tekst": "Bare bilder som er lenker",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hvordan skiller kontrastkravet for stor tekst seg fra kravet for vanlig tekst?",
-      "begrunnelse": "Stor tekst er lettere å lese, så kravet er lavere: 3:1 for stor tekst mot 4,5:1 for vanlig tekst (1.4.3).",
+      "tekst": "Hva er minstekravet til kontrast for vanlig tekst mot bakgrunn (1.4.3)?",
+      "begrunnelse": "Notatet krever minst 4,5:1 for vanlig tekst.",
       "alternativer": [
         {
-          "tekst": "Stor tekst har et lavere krav, 3:1 mot 4,5:1 for vanlig tekst",
-          "er_riktig": true
-        },
-        {
-          "tekst": "Stor tekst har et strengere krav enn vanlig tekst",
+          "tekst": "3:1",
           "er_riktig": false
         },
         {
-          "tekst": "Begge har samme krav, 4,5:1",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvilket av eksemplene i notatet har særlig nytte av god kontrast mellom tekst og bakgrunn?",
-      "begrunnelse": "Notatet nevner en som bruker mobil i sterkt sollys. I sterkt lys blir tekst med lav kontrast vanskelig å lese, så kontrastkravet (1.4.3) hjelper.",
-      "alternativer": [
-        {
-          "tekst": "En med brukket arm som bare bruker tastaturet",
+          "tekst": "7:1",
           "er_riktig": false
         },
         {
-          "tekst": "En som bruker mobil i sterkt sollys",
-          "er_riktig": true
-        },
-        {
-          "tekst": "En som lytter til siden med en skjermleser",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hva er hensikten med ledetekster på skjemafelt (3.3.2)?",
-      "begrunnelse": "Ledetekster forteller hva som skal fylles inn i feltet. Skjermleseren bruker etiketter i HTML-en, så også den som ikke ser skjemaet, får vite hva feltet er til.",
-      "alternativer": [
-        {
-          "tekst": "At feltene skal ha høy nok kontrast mot bakgrunnen",
-          "er_riktig": false
-        },
-        {
-          "tekst": "At feil i feltet skal vises med rød farge",
-          "er_riktig": false
-        },
-        {
-          "tekst": "At brukeren, også med skjermleser, skal vite hva som skal fylles inn i feltet",
+          "tekst": "4,5:1",
           "er_riktig": true
         }
       ]
     },
     {
-      "tekst": "Hva er forskjellen på verktøy som axe og skjermlesere som NVDA?",
-      "begrunnelse": "Notatet beskriver axe som et automatisk verktøy som finner en del av feilene, mens en skjermleser er et hjelpemiddel som leser opp innholdet for brukeren.",
+      "tekst": "Hvordan skiller kontraktkravet for stor tekst seg fra vanlig tekst?",
+      "begrunnelse": "Stor tekst kan ha lavere kontrast, minst 3:1, mot 4,5:1 for vanlig tekst.",
       "alternativer": [
         {
-          "tekst": "axe finner tilgjengelighetsfeil automatisk, mens NVDA er et hjelpemiddel som leser opp innholdet",
-          "er_riktig": true
-        },
-        {
-          "tekst": "axe leser opp innholdet på Mac, mens NVDA gjør det samme på Windows",
+          "tekst": "Stor tekst krever høyere kontrast, 7:1",
           "er_riktig": false
         },
         {
-          "tekst": "Begge er automatiske verktøy, men NVDA finner flere feil enn axe",
+          "tekst": "Stor tekst kan ha lavere kontrast, minst 3:1",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Det er ingen forskjell i kravene",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hva innebærer kravet om at all funksjonalitet skal kunne brukes med tastaturet (2.1.1)?",
-      "begrunnelse": "Kravet betyr at alt brukeren kan gjøre med mus, også skal kunne gjøres med tastaturet alene.",
+      "tekst": "Hvorfor bør en feil i et skjema ikke bare markeres med rød farge (1.4.1)?",
+      "begrunnelse": "Kriteriet sier at farge ikke skal være eneste måte å vise informasjon på.",
       "alternativer": [
         {
-          "tekst": "At alt som kan gjøres med mus, også skal kunne gjøres med tastaturet alene",
-          "er_riktig": true
-        },
-        {
-          "tekst": "At siden skal ha egne tastatursnarveier for hver funksjon",
+          "tekst": "Fordi rød farge ikke kan brukes på nett",
           "er_riktig": false
         },
         {
-          "tekst": "At siden skal vise et skjermtastatur på mobil",
+          "tekst": "Fordi farge ikke skal være eneste måte å vise informasjon på",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Fordi feil bare skal vises etter at skjemaet er sendt",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hvilken påstand om det norske regelverket stemmer med notatet?",
-      "begrunnelse": "Notatet sier at universell utforming av IKT er lovpålagt gjennom likestillings- og diskrimineringsloven og forskriften om universell utforming av IKT-løsninger, med Digdir som tilsyn.",
+      "tekst": "Hvilke to krav i notatet handler direkte om tastaturbruk?",
+      "begrunnelse": "All funksjonalitet skal kunne brukes med tastaturet (2.1.1), og fokus skal være synlig (2.4.7).",
       "alternativer": [
         {
-          "tekst": "Universell utforming er en frivillig anbefaling fra W3C uten lovkrav i Norge",
+          "tekst": "1.1.1 om alt-tekst og 1.4.3 om kontrast",
           "er_riktig": false
         },
         {
-          "tekst": "Det er lovpålagt gjennom likestillings- og diskrimineringsloven og en egen forskrift, med Digdir som tilsyn",
+          "tekst": "3.1.1 om språk og 2.4.2 om sidetittel",
+          "er_riktig": false
+        },
+        {
+          "tekst": "2.1.1 om tastaturbruk og 2.4.7 om synlig fokus",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hva sier kriteriene 3.3.2 og 3.3.1 om skjemaer?",
+      "begrunnelse": "Skjemafelt skal ha ledetekster (3.3.2), og feil skal beskrives i tekst (3.3.1).",
+      "alternativer": [
+        {
+          "tekst": "Felt skal ha ledetekster, og feil skal beskrives i tekst",
           "er_riktig": true
         },
         {
-          "tekst": "Det er bare lovpålagt for sider som behandler personopplysninger",
+          "tekst": "Felt skal være røde, og feil skal vises med et ikon",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Felt skal ha plassholder, og feil skal bare vises etter innsending",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hvilken feil vil en skjermleserbruker sannsynligvis merke, men ikke en seende musbruker?",
-      "begrunnelse": "Et bilde uten alt-tekst ser helt normalt ut for den som ser, men skjermleseren har ingen tekst å lese opp, så informasjonen i bildet går tapt.",
+      "tekst": "Hva kreves av sidens tittel i henhold til 2.4.2?",
+      "begrunnelse": "Notatet sier at siden skal ha en beskrivende tittel.",
       "alternativer": [
         {
-          "tekst": "Lav kontrast mellom tekst og bakgrunn",
+          "tekst": "At tittelen er identisk på alle sider",
           "er_riktig": false
         },
         {
-          "tekst": "Klikkflater som er mindre enn 24 x 24 CSS-piksler",
+          "tekst": "At tittelen er skrevet med store bokstaver",
           "er_riktig": false
         },
         {
-          "tekst": "Et bilde som formidler noe, men mangler alt-tekst",
+          "tekst": "At tittelen er beskrivende",
           "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hva er hensikten med riktig språk i lang-attributtet (3.1.1)?",
+      "begrunnelse": "Notatet krever riktig språk i lang-attributtet; dette hører til kravene i praksis for at siden skal kunne forstås og leses riktig av hjelpemidler som skjermlesere.",
+      "alternativer": [
+        {
+          "tekst": "Å gjøre siden raskere å laste",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Å angi sidens språk riktig, slik at hjelpemidler kan tolke innholdet",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Å automatisk oversette siden til brukerens språk",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva er minstestørrelsen for klikkflater i WCAG 2.2 (2.5.8)?",
+      "begrunnelse": "Notatet sier at klikkflater skal være minst 24 x 24 CSS-piksler.",
+      "alternativer": [
+        {
+          "tekst": "44 x 44 CSS-piksler",
+          "er_riktig": false
+        },
+        {
+          "tekst": "12 x 12 CSS-piksler",
+          "er_riktig": false
+        },
+        {
+          "tekst": "24 x 24 CSS-piksler",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hvilket krav i notatet ble nytt i WCAG 2.2?",
+      "begrunnelse": "Notatet markerer kravet om klikkflater på minst 24 x 24 piksler (2.5.8) som nytt i WCAG 2.2.",
+      "alternativer": [
+        {
+          "tekst": "Kravet om alt-tekst til bilder",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Kravet om minimumsstørrelse på klikkflater",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Kravet om kontrast 4,5:1",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hvordan kan en skjermleser presentere innholdet?",
+      "begrunnelse": "Notatet sier at den leser opp med syntetisk tale eller viser innholdet på en leselist i punktskrift.",
+      "alternativer": [
+        {
+          "tekst": "Ved å forstørre teksten og endre fargene",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Ved å vise innholdet som tegnspråk i video",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Med syntetisk tale eller på en leselist i punktskrift",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hvilket av disse er et eksempel på en skjermleser nevnt i notatet?",
+      "begrunnelse": "NVDA og JAWS på Windows og VoiceOver på Mac og iPhone er nevnt. Lighthouse er et automatisk testverktøy.",
+      "alternativer": [
+        {
+          "tekst": "Lighthouse",
+          "er_riktig": false
+        },
+        {
+          "tekst": "VoiceOver",
+          "er_riktig": true
+        },
+        {
+          "tekst": "WAVE",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva bruker en skjermleser av struktur i HTML-en?",
+      "begrunnelse": "Notatet sier at skjermleseren bruker overskrifter, landemerker, lister og etiketter.",
+      "alternativer": [
+        {
+          "tekst": "Overskrifter, landemerker, lister og etiketter",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Bare fargene og layouten på siden",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Kun CSS-klasser og JavaScript-variabler",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva er ARIA ifølge notatet?",
+      "begrunnelse": "ARIA er attributter som gir ekstra informasjon til hjelpemidler, for eksempel aria-label og aria-live.",
+      "alternativer": [
+        {
+          "tekst": "Et automatisk testverktøy",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Et nivå i WCAG",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Attributter som gir ekstra informasjon til hjelpemidler",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hva er den første regelen for ARIA?",
+      "begrunnelse": "Notatet sier at man skal la være å bruke ARIA når et vanlig HTML-element gjør jobben.",
+      "alternativer": [
+        {
+          "tekst": "Alle elementer skal ha aria-label",
+          "er_riktig": false
+        },
+        {
+          "tekst": "La være å bruke ARIA når et vanlig HTML-element gjør jobben",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Bruk alltid role-attributt på interaktive elementer",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hvorfor er en <button> bedre enn en <div> med role=\"button\"?",
+      "begrunnelse": "Notatet sier at et vanlig HTML-element er å foretrekke når det gjør jobben, i tråd med første regel for ARIA.",
+      "alternativer": [
+        {
+          "tekst": "Fordi div-elementer ikke kan stilsettes",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Fordi button er et vanlig HTML-element som gjør jobben, slik at ARIA ikke trengs",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Fordi role-attributtet er forbudt i WCAG",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hvor stor andel av feilene finner automatiske verktøy som WAVE, axe og Lighthouse, ifølge notatet?",
+      "begrunnelse": "Notatet anslår at de bare finner 30 til 40 prosent av feilene.",
+      "alternativer": [
+        {
+          "tekst": "Nesten alle, over 90 prosent",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Omtrent 30 til 40 prosent",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Omtrent halvparten, 50 til 60 prosent",
+          "er_riktig": false
         }
       ]
     }

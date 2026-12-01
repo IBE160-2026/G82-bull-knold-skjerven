@@ -1,276 +1,546 @@
 {
   "sprak": "nb",
-  "modell": "claude-opus-5-5",
-  "prompt_versjon": "1",
+  "modell": "claude-sonnet-5-5",
+  "prompt_versjon": "2",
   "sporsmal": [
     {
-      "tekst": "Hva står forkortelsen HTML for?",
-      "begrunnelse": "Notatet sier at HTML står for HyperText Markup Language, språket som beskriver strukturen i en nettside.",
+      "tekst": "Hva står HTML for?",
+      "begrunnelse": "Notatet sier at HTML står for HyperText Markup Language.",
       "alternativer": [
-        {"tekst": "HyperText Modeling Language", "er_riktig": false},
-        {"tekst": "HyperText Markup Language", "er_riktig": true},
-        {"tekst": "High Transfer Markup Language", "er_riktig": false}
+        {
+          "tekst": "HyperText Markup Language",
+          "er_riktig": true
+        },
+        {
+          "tekst": "High Transfer Machine Language",
+          "er_riktig": false
+        },
+        {
+          "tekst": "HyperTool Multi Language",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva slags språk er HTML ifølge notatet?",
-      "begrunnelse": "HTML er ikke et programmeringsspråk, men et markeringsspråk. Det sier hva innholdet er, ikke hvordan det skal se ut eller oppføre seg.",
+      "tekst": "Hva beskriver HTML ved en nettside?",
+      "begrunnelse": "HTML beskriver strukturen, altså hva innholdet er, ikke utseende eller oppførsel.",
       "alternativer": [
-        {"tekst": "Et markeringsspråk", "er_riktig": true},
-        {"tekst": "Et programmeringsspråk", "er_riktig": false},
-        {"tekst": "Et spørrespråk for databaser", "er_riktig": false}
+        {
+          "tekst": "Utseendet",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Strukturen",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Oppførselen",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvilke tre lag består en nettside vanligvis av?",
-      "begrunnelse": "Notatet beskriver tre lag: HTML for struktur, CSS for presentasjon og JavaScript for oppførsel.",
+      "tekst": "Hva slags type språk er HTML ifølge notatet?",
+      "begrunnelse": "Notatet sier at HTML ikke er et programmeringsspråk, men et markeringsspråk.",
       "alternativer": [
-        {"tekst": "HTML for oppførsel, CSS for struktur og JavaScript for presentasjon", "er_riktig": false},
-        {"tekst": "HTML, HTTP og URL", "er_riktig": false},
-        {"tekst": "HTML for struktur, CSS for presentasjon og JavaScript for oppførsel", "er_riktig": true}
-      ]
-    },
-    {
-      "tekst": "Hva skal stå på den første linjen i et HTML-dokument?",
-      "begrunnelse": "Den første linjen er dokumenttypen, <!DOCTYPE html>, som forteller nettleseren at siden skal tolkes etter moderne standard.",
-      "alternativer": [
-        {"tekst": "<html lang=\"nb\">", "er_riktig": false},
-        {"tekst": "<head>", "er_riktig": false},
-        {"tekst": "<!DOCTYPE html>", "er_riktig": true}
-      ]
-    },
-    {
-      "tekst": "Hvilket element inneholder alt som vises på siden?",
-      "begrunnelse": "Elementet <body> inneholder alt som vises på siden, som overskrifter, tekst, bilder, lenker og skjemaer.",
-      "alternativer": [
-        {"tekst": "<head>", "er_riktig": false},
-        {"tekst": "<body>", "er_riktig": true},
-        {"tekst": "<title>", "er_riktig": false}
-      ]
-    },
-    {
-      "tekst": "Hvilket attributt på <img> gir en tekstlig erstatning for bildet?",
-      "begrunnelse": "Attributtet alt gir en tekstlig erstatning som leses opp av skjermlesere og vises hvis bildet ikke kan lastes.",
-      "alternativer": [
-        {"tekst": "alt", "er_riktig": true},
-        {"tekst": "src", "er_riktig": false},
-        {"tekst": "width", "er_riktig": false}
-      ]
-    },
-    {
-      "tekst": "Hvor mange nivåer av overskrifter har HTML?",
-      "begrunnelse": "HTML har seks nivåer av overskrifter, fra <h1> til <h6>.",
-      "alternativer": [
-        {"tekst": "Fire", "er_riktig": false},
-        {"tekst": "Seks", "er_riktig": true},
-        {"tekst": "Åtte", "er_riktig": false}
-      ]
-    },
-    {
-      "tekst": "Hvilket element brukes for å lage en lenke?",
-      "begrunnelse": "Lenker lages med elementet <a>, som står for anchor.",
-      "alternativer": [
-        {"tekst": "<link>", "er_riktig": false},
-        {"tekst": "<href>", "er_riktig": false},
-        {"tekst": "<a>", "er_riktig": true}
-      ]
-    },
-    {
-      "tekst": "Hvilket tegnsett bør en nettside alltid bruke ifølge notatet?",
-      "begrunnelse": "Notatet sier at tegnsettet alltid bør være UTF-8, slik at siden kan vise æ, ø og å og tegn fra andre språk.",
-      "alternativer": [
-        {"tekst": "UTF-8", "er_riktig": true},
-        {"tekst": "ASCII", "er_riktig": false},
-        {"tekst": "Base64", "er_riktig": false}
-      ]
-    },
-    {
-      "tekst": "Hvilket attributt på <html> angir hvilket språk siden er skrevet på?",
-      "begrunnelse": "Rotelementet <html> bør ha attributtet lang, for eksempel lang=\"nb\" for norsk bokmål.",
-      "alternativer": [
-        {"tekst": "lang", "er_riktig": true},
-        {"tekst": "charset", "er_riktig": false},
-        {"tekst": "country", "er_riktig": false}
+        {
+          "tekst": "Et programmeringsspråk",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Et databasespråk",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Et markeringsspråk",
+          "er_riktig": true
+        }
       ]
     },
     {
       "tekst": "Hvem laget den første versjonen av HTML?",
-      "begrunnelse": "Tim Berners-Lee laget den første versjonen av HTML ved CERN rundt 1991, sammen med HTTP og den første nettleseren.",
+      "begrunnelse": "Notatet sier at Tim Berners-Lee laget den første versjonen ved CERN.",
       "alternativer": [
-        {"tekst": "Bill Gates ved Microsoft", "er_riktig": false},
-        {"tekst": "Steve Jobs ved Apple", "er_riktig": false},
-        {"tekst": "Tim Berners-Lee ved CERN", "er_riktig": true}
+        {
+          "tekst": "Tim Berners-Lee",
+          "er_riktig": true
+        },
+        {
+          "tekst": "WHATWG",
+          "er_riktig": false
+        },
+        {
+          "tekst": "W3C",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvilket element lager en punktliste der rekkefølgen ikke betyr noe?",
-      "begrunnelse": "En punktliste lages med <ul>, unordered list, og brukes når rekkefølgen ikke betyr noe.",
+      "tekst": "Hvilken organisasjon vedlikeholder HTML Living Standard?",
+      "begrunnelse": "Notatet sier at standarden vedlikeholdes av WHATWG.",
       "alternativer": [
-        {"tekst": "<ol>", "er_riktig": false},
-        {"tekst": "<ul>", "er_riktig": true},
-        {"tekst": "<pl>", "er_riktig": false}
+        {
+          "tekst": "CERN",
+          "er_riktig": false
+        },
+        {
+          "tekst": "WHATWG",
+          "er_riktig": true
+        },
+        {
+          "tekst": "HTTP",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvilket element brukes for hvert punkt i en <ul> eller <ol>?",
-      "begrunnelse": "Hvert punkt i begge listetypene er et <li>-element.",
+      "tekst": "Hvilke tre lag består en nettside vanligvis av?",
+      "begrunnelse": "HTML for struktur, CSS for presentasjon og JavaScript for oppførsel.",
       "alternativer": [
-        {"tekst": "<td>", "er_riktig": false},
-        {"tekst": "<li>", "er_riktig": true},
-        {"tekst": "<p>", "er_riktig": false}
+        {
+          "tekst": "HTML, XML og SQL",
+          "er_riktig": false
+        },
+        {
+          "tekst": "HTML, HTTP og CERN",
+          "er_riktig": false
+        },
+        {
+          "tekst": "HTML, CSS og JavaScript",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hva gjør attributtet href på en lenke?",
+      "tekst": "Hva er den første linjen i et HTML-dokument?",
+      "begrunnelse": "Den første linjen er dokumenttypen <!DOCTYPE html>.",
+      "alternativer": [
+        {
+          "tekst": "<head>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<!DOCTYPE html>",
+          "er_riktig": true
+        },
+        {
+          "tekst": "<body>",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva brukes attributtet lang på <html> blant annet til?",
+      "begrunnelse": "Språket brukes av skjermlesere til å velge uttale og av nettleseren til orddeling og stavekontroll.",
+      "alternativer": [
+        {
+          "tekst": "Å velge farger på siden",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Å lage lenker",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Å la skjermlesere velge riktig uttale",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hva inneholder <head>?",
+      "begrunnelse": "<head> inneholder informasjon om dokumentet som ikke vises direkte på siden.",
+      "alternativer": [
+        {
+          "tekst": "Alt som vises på siden",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Informasjon om dokumentet som ikke vises direkte",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Bare bilder",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hvilket tegnsett bør alltid brukes?",
+      "begrunnelse": "Notatet sier at tegnsettet alltid bør være UTF-8.",
+      "alternativer": [
+        {
+          "tekst": "UTF-8",
+          "er_riktig": true
+        },
+        {
+          "tekst": "ASCII",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Latin-1",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hvor vises innholdet i <title>?",
+      "begrunnelse": "Tittelen vises i fanen i nettleseren og i søkeresultater.",
+      "alternativer": [
+        {
+          "tekst": "Som overskrift i body",
+          "er_riktig": false
+        },
+        {
+          "tekst": "I fanen i nettleseren og i søkeresultater",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Nederst på siden",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva kalles </p> i <p>Hei</p>?",
+      "begrunnelse": "Sluttaggen har en skråstrek foran navnet.",
+      "alternativer": [
+        {
+          "tekst": "Starttagg",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Attributt",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Sluttagg",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hvilket av disse er et tomt element uten sluttagg?",
+      "begrunnelse": "<img> er et tomt element; <p> og <h1> kan ha innhold.",
+      "alternativer": [
+        {
+          "tekst": "<p>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<img>",
+          "er_riktig": true
+        },
+        {
+          "tekst": "<h1>",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva er riktig nøsting?",
+      "begrunnelse": "Elementer må lukkes i motsatt rekkefølge av den de ble åpnet i.",
+      "alternativer": [
+        {
+          "tekst": "<p><strong>Viktig</p></strong>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<p><strong>Viktig</strong></p>",
+          "er_riktig": true
+        },
+        {
+          "tekst": "<strong><p>Viktig</strong></p>",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva gjelder for attributtet id?",
+      "begrunnelse": "id gir elementet et unikt navn, og samme id skal bare brukes én gang.",
+      "alternativer": [
+        {
+          "tekst": "Samme id skal bare brukes én gang",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Det kan brukes på mange elementer samtidig med samme verdi",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Det brukes bare på bilder",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hvor mange nivåer av overskrifter har HTML?",
+      "begrunnelse": "HTML har seks nivåer, fra <h1> til <h6>.",
+      "alternativer": [
+        {
+          "tekst": "Fire",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Seks",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Ti",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hvordan bør størrelsen på overskrifter styres?",
+      "begrunnelse": "Overskriftsnivå skal ikke velges ut fra størrelse; størrelsen styres med CSS.",
+      "alternativer": [
+        {
+          "tekst": "Med valg av overskriftsnivå",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Med <b>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Med CSS",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hva betyr <strong>?",
+      "begrunnelse": "<strong> betyr at teksten er spesielt viktig, og vises vanligvis i fet skrift.",
+      "alternativer": [
+        {
+          "tekst": "At teksten er spesielt viktig",
+          "er_riktig": true
+        },
+        {
+          "tekst": "At teksten er en forkortelse",
+          "er_riktig": false
+        },
+        {
+          "tekst": "At teksten er kode",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hvilket element brukes for forhåndsformatert tekst der mellomrom beholdes?",
+      "begrunnelse": "<pre> brukes for forhåndsformatert tekst.",
+      "alternativer": [
+        {
+          "tekst": "<abbr>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<blockquote>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<pre>",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hvilket attributt sier hvor en lenke går?",
       "begrunnelse": "Attributtet href sier hvor lenken går.",
       "alternativer": [
-        {"tekst": "Det sier hvor lenken går", "er_riktig": true},
-        {"tekst": "Det bestemmer fargen på lenken", "er_riktig": false},
-        {"tekst": "Det gir lenken en tooltip-tekst", "er_riktig": false}
+        {
+          "tekst": "src",
+          "er_riktig": false
+        },
+        {
+          "tekst": "href",
+          "er_riktig": true
+        },
+        {
+          "tekst": "alt",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvilket element gir et skjemafelt en ledetekst?",
-      "begrunnelse": "Hvert felt skal ha en ledetekst med <label>, som kobles til feltet med attributtet for.",
+      "tekst": "Hva slags sti er ../index.html?",
+      "begrunnelse": "Stien ../index.html går én mappe opp.",
       "alternativer": [
-        {"tekst": "<title>", "er_riktig": false},
-        {"tekst": "<caption>", "er_riktig": false},
-        {"tekst": "<label>", "er_riktig": true}
+        {
+          "tekst": "En sti til samme mappe",
+          "er_riktig": false
+        },
+        {
+          "tekst": "En sti én mappe opp",
+          "er_riktig": true
+        },
+        {
+          "tekst": "En absolutt URL",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvordan skrives en kommentar i HTML?",
-      "begrunnelse": "Kommentarer skrives mellom <!-- og -->.",
+      "tekst": "Hva åpner en lenke med mailto:?",
+      "begrunnelse": "mailto: åpner e-postprogrammet.",
       "alternativer": [
-        {"tekst": "// kommentar", "er_riktig": false},
-        {"tekst": "<!-- kommentar -->", "er_riktig": true},
-        {"tekst": "# kommentar", "er_riktig": false}
+        {
+          "tekst": "Telefonen for å ringe",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Et nytt vindu med video",
+          "er_riktig": false
+        },
+        {
+          "tekst": "E-postprogrammet",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hvilket semantisk element er sidens hovedinnhold og skal bare finnes én gang per side?",
-      "begrunnelse": "<main> er hovedinnholdet og skal bare finnes én gang per side.",
+      "tekst": "Hva gjør target=\"_blank\"?",
+      "begrunnelse": "Attributtet åpner lenken i en ny fane.",
       "alternativer": [
-        {"tekst": "<nav>", "er_riktig": false},
-        {"tekst": "<footer>", "er_riktig": false},
-        {"tekst": "<main>", "er_riktig": true}
+        {
+          "tekst": "Åpner lenken i en ny fane",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Skjuler lenken",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Laster ned filen",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvilket element gir siden tittelen som vises i fanen i nettleseren?",
-      "begrunnelse": "Tittelen settes med <title> i <head>, og den vises i fanen i nettleseren og i søkeresultater.",
+      "tekst": "Hvilket attributt gir et bilde en tekstlig erstatning?",
+      "begrunnelse": "Attributtet alt gir en tekstlig erstatning for bildet.",
       "alternativer": [
-        {"tekst": "<title>", "er_riktig": true},
-        {"tekst": "<h1>", "er_riktig": false},
-        {"tekst": "<header>", "er_riktig": false}
+        {
+          "tekst": "src",
+          "er_riktig": false
+        },
+        {
+          "tekst": "width",
+          "er_riktig": false
+        },
+        {
+          "tekst": "alt",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hva skal tabeller brukes til ifølge notatet?",
-      "begrunnelse": "Tabeller skal bare brukes til data i rader og kolonner, ikke til å lage sideoppsett.",
+      "tekst": "Hva skal et rent dekorativt bilde ha?",
+      "begrunnelse": "Dekorative bilder skal ha tom alt-tekst, alt=\"\", slik at skjermlesere hopper over det.",
       "alternativer": [
-        {"tekst": "Data i rader og kolonner", "er_riktig": true},
-        {"tekst": "Sideoppsett med flere kolonner", "er_riktig": false},
-        {"tekst": "Navigasjonsmenyer øverst på siden", "er_riktig": false}
+        {
+          "tekst": "Tom alt-tekst",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Ingen alt-attributt",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Filnavnet som alt-tekst",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvilket element lager en vanlig celle i en tabell?",
-      "begrunnelse": "En rad er <tr>, og en celle er <td>.",
+      "tekst": "Hvorfor er det lurt å sette width og height på bilder?",
+      "begrunnelse": "Nettleseren kan sette av plass, så siden hopper ikke når bildet lastes.",
       "alternativer": [
-        {"tekst": "<tr>", "er_riktig": false},
-        {"tekst": "<td>", "er_riktig": true},
-        {"tekst": "<tc>", "er_riktig": false}
+        {
+          "tekst": "For at bildet får ramme",
+          "er_riktig": false
+        },
+        {
+          "tekst": "For at siden ikke hopper når bildet dukker opp",
+          "er_riktig": true
+        },
+        {
+          "tekst": "For at bildet får alt-tekst",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvilket element brukes til lengre tekst i et skjema?",
-      "begrunnelse": "Lengre tekst skrives i <textarea>.",
+      "tekst": "Hvilket element legger til teksting i en video?",
+      "begrunnelse": "Teksting legges til med elementet <track>.",
       "alternativer": [
-        {"tekst": "<select>", "er_riktig": false},
-        {"tekst": "<option>", "er_riktig": false},
-        {"tekst": "<textarea>", "er_riktig": true}
+        {
+          "tekst": "<source>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<figcaption>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<track>",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hvilket element brukes for å sette inn video?",
-      "begrunnelse": "Video og lyd settes inn med <video> og <audio>.",
+      "tekst": "Hvilken liste brukes når rekkefølgen betyr noe?",
+      "begrunnelse": "En nummerert liste med <ol> brukes når rekkefølgen betyr noe.",
       "alternativer": [
-        {"tekst": "<movie>", "er_riktig": false},
-        {"tekst": "<media>", "er_riktig": false},
-        {"tekst": "<video>", "er_riktig": true}
+        {
+          "tekst": "<ol>",
+          "er_riktig": true
+        },
+        {
+          "tekst": "<ul>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<dl>",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva betyr det at et element som <img> eller <br> er tomt?",
-      "begrunnelse": "Tomme elementer har ingen sluttagg, fordi de ikke kan ha innhold.",
+      "tekst": "Hva brukes <th> til?",
+      "begrunnelse": "Overskriftsceller i tabeller lages med <th>.",
       "alternativer": [
-        {"tekst": "Det har ingen sluttagg fordi det ikke kan ha innhold", "er_riktig": true},
-        {"tekst": "Det vises ikke på siden", "er_riktig": false},
-        {"tekst": "Det kan ikke ha attributter", "er_riktig": false}
+        {
+          "tekst": "Vanlige celler",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Overskriftsceller",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Tabelltittel",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva skjer med flere mellomrom og linjeskift i kildekoden til et vanlig avsnitt når siden vises?",
-      "begrunnelse": "Flere mellomrom og linjeskift i kildekoden slås sammen til ett mellomrom når siden vises.",
+      "tekst": "Hva bør tabeller bare brukes til?",
+      "begrunnelse": "Tabeller skal bare brukes til data i rader og kolonner, ikke sideoppsett.",
       "alternativer": [
-        {"tekst": "De vises nøyaktig slik de står", "er_riktig": false},
-        {"tekst": "De slås sammen til ett mellomrom", "er_riktig": true},
-        {"tekst": "De gir en feilmelding i nettleseren", "er_riktig": false}
-      ]
-    },
-    {
-      "tekst": "Hvem vedlikeholder HTML Living Standard?",
-      "begrunnelse": "HTML utvikles i dag som HTML Living Standard, som vedlikeholdes av WHATWG.",
-      "alternativer": [
-        {"tekst": "WHATWG", "er_riktig": true},
-        {"tekst": "CERN", "er_riktig": false},
-        {"tekst": "Hver nettleserprodusent for seg", "er_riktig": false}
-      ]
-    },
-    {
-      "tekst": "Hvilket attributt på <form> sier hvor dataene sendes?",
-      "begrunnelse": "Attributtet action sier hvor dataene sendes, mens method sier om det skjer med GET eller POST.",
-      "alternativer": [
-        {"tekst": "method", "er_riktig": false},
-        {"tekst": "target", "er_riktig": false},
-        {"tekst": "action", "er_riktig": true}
-      ]
-    },
-    {
-      "tekst": "Hvilket attributt gjør et skjemafelt påkrevd?",
-      "begrunnelse": "Attributtet required gjør feltet påkrevd, og nettleseren sjekker det før skjemaet sendes.",
-      "alternativer": [
-        {"tekst": "disabled", "er_riktig": false},
-        {"tekst": "required", "er_riktig": true},
-        {"tekst": "mandatory", "er_riktig": false}
-      ]
-    },
-    {
-      "tekst": "Hvordan ser sluttaggen til et avsnitt ut?",
-      "begrunnelse": "Sluttaggen har en skråstrek foran navnet, så avsnittet <p> lukkes med </p>.",
-      "alternativer": [
-        {"tekst": "</p>", "er_riktig": true},
-        {"tekst": "<p/>", "er_riktig": false},
-        {"tekst": "<end p>", "er_riktig": false}
-      ]
-    },
-    {
-      "tekst": "Hvilket verktøy nevner notatet for å validere HTML-kode?",
-      "begrunnelse": "Notatet anbefaler å validere koden, for eksempel med W3Cs validator på validator.w3.org.",
-      "alternativer": [
-        {"tekst": "Nettleserens bokmerkeliste", "er_riktig": false},
-        {"tekst": "Stavekontrollen i tekstbehandleren", "er_riktig": false},
-        {"tekst": "W3Cs validator på validator.w3.org", "er_riktig": true}
-      ]
-    },
-    {
-      "tekst": "Hvilket element gir en <figure> en bildetekst?",
-      "begrunnelse": "Med <figcaption> får figuren en bildetekst.",
-      "alternativer": [
-        {"tekst": "<alt>", "er_riktig": false},
-        {"tekst": "<figcaption>", "er_riktig": true},
-        {"tekst": "<subtitle>", "er_riktig": false}
+        {
+          "tekst": "Sideoppsett",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Menyer",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Data i rader og kolonner",
+          "er_riktig": true
+        }
       ]
     }
   ]

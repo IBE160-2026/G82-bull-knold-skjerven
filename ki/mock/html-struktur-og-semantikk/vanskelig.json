@@ -1,276 +1,546 @@
 {
   "sprak": "nb",
-  "modell": "claude-opus-5-5",
-  "prompt_versjon": "1",
+  "modell": "claude-sonnet-5-5",
+  "prompt_versjon": "2",
   "sporsmal": [
     {
-      "tekst": "Hvilken av disse kodebitene er riktig nøstet?",
-      "begrunnelse": "Elementer må lukkes i motsatt rekkefølge av den de ble åpnet i. <em> åpnes sist og må derfor lukkes først.",
+      "tekst": "Hvorfor regnes HTML som et markeringsspråk og ikke et programmeringsspråk, ifølge notatet?",
+      "begrunnelse": "Notatet sier at HTML sier hva innholdet er, ikke hvordan det skal se ut eller hvordan siden skal oppføre seg.",
       "alternativer": [
-        {"tekst": "<p><em>Viktig</em></p>", "er_riktig": true},
-        {"tekst": "<p><em>Viktig</p></em>", "er_riktig": false},
-        {"tekst": "<em><p>Viktig</em></p>", "er_riktig": false}
+        {
+          "tekst": "Fordi HTML beskriver hva innholdet er, ikke utseende eller oppførsel",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Fordi HTML bare kan brukes til å styre utseendet på siden",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Fordi HTML kjører på tjeneren og ikke i nettleseren",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "En side har <h1>Nettbutikk</h1>, deretter <h2>Tilbud</h2> og så <h4>Sko</h4> fordi <h4> har passe størrelse. Hva er problemet?",
-      "begrunnelse": "Man skal ikke hoppe over nivåer og aldri velge nivå ut fra tekststørrelse. «Sko» er en underoverskrift til «Tilbud» og bør være <h3>, mens størrelsen styres med CSS.",
+      "tekst": "Hva betyr det at HTML er en «levende standard»?",
+      "begrunnelse": "Standarden oppdateres fortløpende når nettleserne blir enige om nye funksjoner, og det kommer ikke lenger store versjonsnummer.",
       "alternativer": [
-        {"tekst": "Ingenting, overskriftsnivå kan velges fritt etter ønsket størrelse", "er_riktig": false},
-        {"tekst": "Siden burde hatt en ny <h1> for hver kategori i butikken", "er_riktig": false},
-        {"tekst": "Nivå <h3> er hoppet over; «Sko» bør være <h3>, og størrelsen styres med CSS", "er_riktig": true}
+        {
+          "tekst": "Den utgis i nye store versjoner hvert år av WHATWG",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Den oppdateres fortløpende uten store versjonsnummer",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Den kan endres av hver enkelt nettleser uavhengig av de andre",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "En side ligger på /kurs/html/oppgaver.html. Hvilken fil peker den relative stien ../index.html til?",
-      "begrunnelse": "../ går én mappe opp fra mappen siden ligger i. Fra /kurs/html/ kommer man til /kurs/, så stien peker til /kurs/index.html.",
+      "tekst": "Hvilken fordel gir det å holde HTML, CSS og JavaScript adskilt?",
+      "begrunnelse": "Notatet sier at adskilte lag gjør koden enklere å vedlikeholde og gjør det lettere å endre utseendet uten å røre innholdet.",
       "alternativer": [
-        {"tekst": "/index.html", "er_riktig": false},
-        {"tekst": "/kurs/index.html", "er_riktig": true},
-        {"tekst": "/kurs/html/index.html", "er_riktig": false}
+        {
+          "tekst": "Nettsiden laster alltid raskere i alle nettlesere",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Man slipper å validere HTML-koden",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Man kan endre utseendet uten å røre innholdet",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Fra samme side, /kurs/html/oppgaver.html, lenker du til /kontakt/. Hvor havner brukeren?",
-      "begrunnelse": "En sti som begynner med skråstrek er relativ til roten av nettstedet, uansett hvilken mappe siden ligger i.",
+      "tekst": "Hvem laget den første versjonen av HTML, og sammen med hva?",
+      "begrunnelse": "Tim Berners-Lee laget første versjon ved CERN rundt 1991, sammen med HTTP og den første nettleseren.",
       "alternativer": [
-        {"tekst": "/kurs/html/kontakt/", "er_riktig": false},
-        {"tekst": "/kurs/kontakt/", "er_riktig": false},
-        {"tekst": "/kontakt/ rett under roten av nettstedet", "er_riktig": true}
+        {
+          "tekst": "WHATWG, sammen med CSS og JavaScript",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Tim Berners-Lee, sammen med HTTP og den første nettleseren",
+          "er_riktig": true
+        },
+        {
+          "tekst": "W3C, sammen med HTTP og XHTML",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Et lite ikon er bare pynt ved siden av firmanavnet, som allerede står som tekst. Hvordan bør alt-attributtet settes?",
-      "begrunnelse": "Et rent dekorativt bilde skal ha tom alt-tekst, alt=\"\", slik at skjermlesere hopper over det. Mangler alt helt, leser mange skjermlesere opp filnavnet.",
+      "tekst": "Hva er hovedoppgaven til <!DOCTYPE html>?",
+      "begrunnelse": "Den forteller nettleseren at siden skal tolkes etter moderne standard og ikke i «quirks mode».",
       "alternativer": [
-        {"tekst": "alt=\"\"", "er_riktig": true},
-        {"tekst": "Utelate alt-attributtet helt", "er_riktig": false},
-        {"tekst": "alt=\"ikon.png\"", "er_riktig": false}
+        {
+          "tekst": "Å angi hvilket språk siden er skrevet på",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Å angi tegnsettet for dokumentet",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Å få nettleseren til å tolke siden etter moderne standard",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "I en rapport står et diagram som viser at salget doblet seg i løpet av året. Hvilken alt-tekst er best?",
-      "begrunnelse": "Alt-teksten skal beskrive hva bildet formidler i sammenhengen, ikke bare hva det er.",
+      "tekst": "Hvorfor bør <html> ha attributtet lang?",
+      "begrunnelse": "Språket brukes av skjermlesere til å velge riktig uttale og av nettleseren til orddeling og stavekontroll.",
       "alternativer": [
-        {"tekst": "alt=\"Diagram\"", "er_riktig": false},
-        {"tekst": "alt=\"Diagram: salget doblet seg i løpet av året\"", "er_riktig": true},
-        {"tekst": "alt=\"salgsdiagram.png\"", "er_riktig": false}
+        {
+          "tekst": "For at skjermlesere kan velge riktig uttale og nettleseren kan orddele og stavekontrollere",
+          "er_riktig": true
+        },
+        {
+          "tekst": "For at nettleseren skal vite hvilket tegnsett som skal brukes",
+          "er_riktig": false
+        },
+        {
+          "tekst": "For at søkemotorer skal oversette siden automatisk",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Du lager et søkefelt for en nettbutikk. Hvilken method passer best, og hvorfor?",
-      "begrunnelse": "Med GET legges dataene i adressen som en spørrestreng, og det passer for søk.",
+      "tekst": "Hva av følgende hører hjemme i <head>?",
+      "begrunnelse": "<head> inneholder info som ikke vises direkte, som tegnsett, viewport, tittel og lenker til stilark.",
       "alternativer": [
-        {"tekst": "POST, fordi søkeord alltid må sendes i selve forespørselen", "er_riktig": false},
-        {"tekst": "GET, fordi søket legges i adressen som en spørrestreng", "er_riktig": true},
-        {"tekst": "POST, fordi GET bare kan brukes på vanlige lenker", "er_riktig": false}
+        {
+          "tekst": "Overskrifter og avsnitt som vises på siden",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Tittelen i <title> og lenker til stilark med <link>",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Skjemaer og bilder",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Et registreringsskjema skal opprette en ny bruker i databasen. Hvilken method passer?",
-      "begrunnelse": "POST sender dataene i selve forespørselen og brukes når noe skal lagres eller endres.",
+      "tekst": "Hvorfor bør meta-elementet for tegnsett stå tidlig i <head>?",
+      "begrunnelse": "Nettleseren må vite tegnsettet før den leser resten av dokumentet.",
       "alternativer": [
-        {"tekst": "GET, fordi brukeren da kan bokmerke registreringen", "er_riktig": false},
-        {"tekst": "GET, fordi det er standardvalget for alle skjemaer", "er_riktig": false},
-        {"tekst": "POST, fordi noe skal lagres", "er_riktig": true}
+        {
+          "tekst": "Fordi <title> ikke vises før tegnsettet er satt",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Fordi nettleseren må vite tegnsettet før den leser resten",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Fordi <head> bare kan inneholde ett meta-element",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Et felt er skrevet som <input type=\"email\" required>. En student mener derfor at tjeneren ikke trenger å sjekke e-postadressen. Stemmer det?",
-      "begrunnelse": "Riktig type og required gir innebygd sjekk i nettleseren, men den sjekken er bare en hjelp. Tjeneren må alltid sjekke dataene på nytt.",
+      "tekst": "Hva er en fordel med UTF-8 ifølge notatet?",
+      "begrunnelse": "Med UTF-8 kan siden vise æ, ø og å og tegn fra andre språk uten problemer.",
       "alternativer": [
-        {"tekst": "Nei, sjekken i nettleseren er bare en hjelp, og tjeneren må alltid sjekke på nytt", "er_riktig": true},
-        {"tekst": "Ja, type=\"email\" sammen med required garanterer en gyldig adresse", "er_riktig": false},
-        {"tekst": "Ja, så lenge skjemaet bruker method=\"post\"", "er_riktig": false}
+        {
+          "tekst": "Siden får automatisk mobiltilpasset visning",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Siden kan vise æ, ø, å og tegn fra andre språk uten problemer",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Skjermlesere velger riktig uttale",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Et blogginnlegg skal vises i sin helhet på forsiden og gi mening alene. Hvilket element passer best rundt innlegget?",
-      "begrunnelse": "<article> brukes for innhold som gir mening alene, som et blogginnlegg eller en nyhetssak.",
+      "tekst": "Hvilket av disse elementene har ingen sluttagg?",
+      "begrunnelse": "Tomme elementer som <img>, <br>, <hr>, <input> og <meta> kan ikke ha innhold og har ingen sluttagg. <p> og <strong> kan ha innhold.",
       "alternativer": [
-        {"tekst": "<section>", "er_riktig": false},
-        {"tekst": "<article>", "er_riktig": true},
-        {"tekst": "<div>", "er_riktig": false}
+        {
+          "tekst": "<strong>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<input>",
+          "er_riktig": true
+        },
+        {
+          "tekst": "<p>",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Ved siden av en nyhetssak står en faktaboks som bare er løst knyttet til saken. Hvilket element passer best?",
-      "begrunnelse": "<aside> er innhold som bare er løst knyttet til resten, som en faktaboks.",
+      "tekst": "Hvilken nøsting er riktig?",
+      "begrunnelse": "Elementer må lukkes i motsatt rekkefølge av åpningen, slik <p><strong>Viktig</strong></p> viser.",
       "alternativer": [
-        {"tekst": "<section>", "er_riktig": false},
-        {"tekst": "<article>", "er_riktig": false},
-        {"tekst": "<aside>", "er_riktig": true}
+        {
+          "tekst": "<p><strong>Viktig</p></strong>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<strong><p>Viktig</strong></p>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<p><strong>Viktig</strong></p>",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hva er galt med koden <label>E-post</label><input id=\"epost\" type=\"email\">?",
-      "begrunnelse": "Etiketten kobles til feltet ved at attributtet for på <label> peker til feltets id. Her mangler for=\"epost\", så etiketten er ikke koblet til feltet.",
+      "tekst": "Hva gjelder for attributtet id?",
+      "begrunnelse": "id gir elementet et unikt navn, og samme id skal bare brukes én gang. class kan brukes på mange elementer.",
       "alternativer": [
-        {"tekst": "<label> mangler for=\"epost\", så etiketten er ikke koblet til feltet", "er_riktig": true},
-        {"tekst": "<input> mangler en sluttagg", "er_riktig": false},
-        {"tekst": "<label> må stå etter <input> for å virke", "er_riktig": false}
+        {
+          "tekst": "Samme id skal bare brukes én gang på siden",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Samme id kan gjenbrukes på mange elementer, slik som class",
+          "er_riktig": false
+        },
+        {
+          "tekst": "id brukes bare til å velge elementer i JavaScript",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "En utvikler har laget <div class=\"knapp\" onclick=\"send()\">Send</div>. Tastaturbrukere får ikke trykket på den. Hva er den beste løsningen?",
-      "begrunnelse": "En knapp skal være en <button> og ikke en <div> med klikkhendelse, fordi <button> kan nås med tastaturet og annonseres riktig.",
+      "tekst": "Hvilket utsagn om boolske attributter stemmer?",
+      "begrunnelse": "For boolske attributter som required og disabled er det nok at attributtet står der.",
       "alternativer": [
-        {"tekst": "Gi elementet class=\"button\" i stedet for class=\"knapp\"", "er_riktig": false},
-        {"tekst": "Bytte <div> ut med <span>", "er_riktig": false},
-        {"tekst": "Bruke <button>, som kan nås med tastaturet og annonseres riktig", "er_riktig": true}
+        {
+          "tekst": "De må alltid ha verdien \"true\"",
+          "er_riktig": false
+        },
+        {
+          "tekst": "De kan bare brukes på <input>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Det er nok at attributtet står der",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Du vil lenke til en seksjon på samme side som har id=\"skjemaer\". Hvilken href er riktig?",
-      "begrunnelse": "En lenke til et sted på samme side bruker et fragment med emneknagg, for eksempel href=\"#skjemaer\", og målet er elementet med den id-en.",
+      "tekst": "Hvilket overskriftsnivå bør følge etter <h2> uten å hoppe over nivå?",
+      "begrunnelse": "Man bør ikke hoppe over nivåer; underoverskrifter til <h2> er <h3>.",
       "alternativer": [
-        {"tekst": "href=\"skjemaer\"", "er_riktig": false},
-        {"tekst": "href=\"#skjemaer\"", "er_riktig": true},
-        {"tekst": "href=\".skjemaer\"", "er_riktig": false}
+        {
+          "tekst": "<h4>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<h1>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<h3>",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "I en setning skal ett ord ha trykk når det leses, og et latinsk fremmedord skal stå i kursiv. Hvilke elementer passer?",
-      "begrunnelse": "<em> betyr trykk eller betoning. <i> gir kursiv uten den betydningen og brukes for eksempel til fremmedord.",
+      "tekst": "Hvorfor skal man ikke velge overskriftsnivå ut fra hvor stor teksten blir?",
+      "begrunnelse": "Overskriftene danner en innholdsfortegnelse som skjermleserbrukere bruker til å hoppe; størrelsen styres med CSS.",
       "alternativer": [
-        {"tekst": "<em> for ordet med trykk og <i> for fremmedordet", "er_riktig": true},
-        {"tekst": "<i> for ordet med trykk og <em> for fremmedordet", "er_riktig": false},
-        {"tekst": "<em> for begge, siden begge vises i kursiv", "er_riktig": false}
+        {
+          "tekst": "Fordi <h1> til <h6> har lik størrelse i alle nettlesere",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Fordi overskriftene danner en innholdsfortegnelse som skjermleserbrukere navigerer etter, og størrelse styres med CSS",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Fordi det kan bare være én overskrift av hvert nivå",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvor skal <caption> stå i en tabell?",
-      "begrunnelse": "Elementet <caption> gir tabellen en tittel og skal stå rett etter starttaggen til <table>.",
+      "tekst": "Hva skjer med flere mellomrom og linjeskift i kildekoden når siden vises?",
+      "begrunnelse": "De slås sammen til ett mellomrom, med mindre <pre> brukes.",
       "alternativer": [
-        {"tekst": "Rett etter starttaggen til <table>", "er_riktig": true},
-        {"tekst": "Inne i <thead>, før første rad", "er_riktig": false},
-        {"tekst": "Rett etter </table>, under tabellen", "er_riktig": false}
+        {
+          "tekst": "De slås sammen til ett mellomrom",
+          "er_riktig": true
+        },
+        {
+          "tekst": "De vises nøyaktig slik de står",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Hvert linjeskift blir til et nytt avsnitt",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "En timeplan har ukedagene som overskrifter øverst i hver kolonne. Hvilken scope bør <th>-cellene med ukedagene ha?",
-      "begrunnelse": "scope=\"col\" sier at overskriften gjelder en kolonne, slik at skjermlesere leser opp riktig ukedag sammen med hver celle.",
+      "tekst": "Hva er forskjellen mellom <strong> og <b>?",
+      "begrunnelse": "<strong> betyr at teksten er spesielt viktig, mens <b> gir fet skrift uten denne betydningen.",
       "alternativer": [
-        {"tekst": "scope=\"row\", fordi ukedagene står på samme rad", "er_riktig": false},
-        {"tekst": "Ingen scope, fordi <th> alltid gjelder en kolonne", "er_riktig": false},
-        {"tekst": "scope=\"col\", fordi hver ukedag er overskrift for en kolonne", "er_riktig": true}
+        {
+          "tekst": "<b> betyr viktig, mens <strong> bare gir fet skrift",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<strong> er for overskrifter, <b> for brødtekst",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<strong> betyr at teksten er viktig, <b> gir bare fet skrift",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hvilket utsagn om HTML5 stemmer med notatet?",
-      "begrunnelse": "HTML utvikles som en levende standard uten store versjonsnummer. Når folk sier HTML5, mener de som regel denne moderne HTML-en.",
+      "tekst": "Hvilket element passer for tekst der mellomrom skal beholdes?",
+      "begrunnelse": "<pre> brukes for forhåndsformatert tekst der mellomrom beholdes.",
       "alternativer": [
-        {"tekst": "HTML5 er den siste store versjonen, og HTML6 er neste", "er_riktig": false},
-        {"tekst": "HTML5 brukes som regel om moderne HTML, som nå er en levende standard uten store versjonsnummer", "er_riktig": true},
-        {"tekst": "HTML5 er en egen standard ved siden av HTML Living Standard, og nettleserne velger én av dem", "er_riktig": false}
+        {
+          "tekst": "<code>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<blockquote>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<pre>",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "En instruksjonsvideo med tale skal settes inn. Hvilken oppbygging følger rådene i notatet?",
-      "begrunnelse": "controls gir avspillingsknapper, <source> tilbyr flere filformater, og video med tale bør ha teksting, som legges til med <track>.",
+      "tekst": "Hva er den beste lenketeksten ifølge notatet, og hvorfor?",
+      "begrunnelse": "«Les mer om skjemaer» gir mening også når den leses alene, slik skjermlesere ofte gjør.",
       "alternativer": [
-        {"tekst": "<video controls> med et <audio>-element inni for talen", "er_riktig": false},
-        {"tekst": "<video controls> med <source> for flere formater og <track> for teksting", "er_riktig": true},
-        {"tekst": "<video> i en <figure>, der <figcaption> fungerer som teksting", "er_riktig": false}
+        {
+          "tekst": "«Klikk her», fordi den er kort",
+          "er_riktig": false
+        },
+        {
+          "tekst": "«Les mer om skjemaer», fordi den gir mening også alene",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Selve URL-en, fordi den er mest presis",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "En side har ett <main> rundt artikkelen og et nytt <main> rundt sidekolonnen. Hva er riktig vurdering?",
-      "begrunnelse": "<main> er hovedinnholdet og skal bare finnes én gang per side. Sidekolonnen passer heller i et <aside>.",
+      "tekst": "Hva peker stien ../index.html til?",
+      "begrunnelse": "../ går én mappe opp fra siden lenken står på.",
       "alternativer": [
-        {"tekst": "Det er greit, så lenge begge har en overskrift", "er_riktig": false},
-        {"tekst": "Det er greit, så lenge begge ligger inne i <body>", "er_riktig": false},
-        {"tekst": "Det er feil, fordi <main> bare skal finnes én gang per side", "er_riktig": true}
+        {
+          "tekst": "En fil i samme mappe",
+          "er_riktig": false
+        },
+        {
+          "tekst": "En fil i roten av nettstedet",
+          "er_riktig": false
+        },
+        {
+          "tekst": "En fil én mappe opp fra gjeldende side",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "En utvikler bruker en tabell for å plassere menyen til venstre og innholdet til høyre. Hva er riktig vurdering?",
-      "begrunnelse": "Tabeller skal bare brukes til data i rader og kolonner, ikke til å lage sideoppsett. Utseende og plassering styres med CSS.",
+      "tekst": "Hva er /kontakt/ relativ til?",
+      "begrunnelse": "En sti som begynner med skråstrek er relativ til roten av nettstedet.",
       "alternativer": [
-        {"tekst": "Feil, tabeller er for data i rader og kolonner, og oppsett lages med CSS", "er_riktig": true},
-        {"tekst": "Greit, så lenge tabellen har en <caption>", "er_riktig": false},
-        {"tekst": "Greit, så lenge menyen står i <th>-celler", "er_riktig": false}
+        {
+          "tekst": "Mappen siden ligger i",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Roten av nettstedet",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Mappen over gjeldende mappe",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvilken skrivemåte for linjeskift er gyldig i HTML?",
-      "begrunnelse": "<br> er et tomt element uten sluttagg. I eldre XHTML skrev man <br />, men i HTML er skråstreken valgfri, så begge er gyldige.",
+      "tekst": "Hvordan lager man en lenke til elementet med id=\"skjemaer\" på samme side?",
+      "begrunnelse": "Man bruker et fragment med emneknagg: href=\"#skjemaer\".",
       "alternativer": [
-        {"tekst": "Bare <br />, slik som i XHTML", "er_riktig": false},
-        {"tekst": "Både <br> og <br />, fordi skråstreken er valgfri", "er_riktig": true},
-        {"tekst": "Bare <br></br>, fordi alle elementer må lukkes", "er_riktig": false}
+        {
+          "tekst": "href=\"skjemaer\"",
+          "er_riktig": false
+        },
+        {
+          "tekst": "href=\"#skjemaer\"",
+          "er_riktig": true
+        },
+        {
+          "tekst": "href=\"/skjemaer/\"",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "En utvikler skriver <P>Hei</P> med store bokstaver. Hva gjelder?",
-      "begrunnelse": "Tagg-navn er ikke følsomme for store og små bokstaver, så koden virker. Det er likevel vanlig og anbefalt å skrive dem med små bokstaver.",
+      "tekst": "Hvorfor bør target=\"_blank\" brukes sparsomt?",
+      "begrunnelse": "Det kan forvirre brukeren og tar fra brukeren valget; om det brukes bør lenketeksten si at den åpnes i ny fane.",
       "alternativer": [
-        {"tekst": "Nettleseren tolker <P> som et ukjent element, fordi tagg-navn skiller mellom store og små bokstaver", "er_riktig": false},
-        {"tekst": "Det virker bare hvis siden tolkes i quirks mode", "er_riktig": false},
-        {"tekst": "Det virker, fordi tagg-navn ikke skiller mellom store og små bokstaver, men små bokstaver er vanlig praksis", "er_riktig": true}
+        {
+          "tekst": "Fordi det kan forvirre brukeren og tar fra brukeren valget",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Fordi det ikke virker i moderne nettlesere",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Fordi det hindrer skjermlesere i å lese lenken",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "En side mangler <!DOCTYPE html> øverst. Hva kan følgen bli?",
-      "begrunnelse": "Dokumenttypen forteller nettleseren at siden skal tolkes etter moderne standard. Uten den kan nettleseren falle tilbake til den gamle quirks mode.",
+      "tekst": "Hva skal alt-attributtet være for et rent dekorativt bilde?",
+      "begrunnelse": "Dekorative bilder skal ha tom alt-tekst, alt=\"\", slik at skjermlesere hopper over det.",
       "alternativer": [
-        {"tekst": "Nettleseren kan tolke siden i quirks mode i stedet for etter moderne standard", "er_riktig": true},
-        {"tekst": "Nettleseren nekter å vise siden", "er_riktig": false},
-        {"tekst": "Tegnsettet faller tilbake fra UTF-8 til ASCII", "er_riktig": false}
+        {
+          "tekst": "Filnavnet til bildet",
+          "er_riktig": false
+        },
+        {
+          "tekst": "alt utelates helt",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Tom alt-tekst, alt=\"\"",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Et skjema skal la brukeren laste opp et profilbilde og skrive et passord. Hvilke verdier for type passer?",
-      "begrunnelse": "Notatet nevner file og password blant verdiene for type på <input>. Riktig type gir riktig felt og innebygd hjelp i nettleseren.",
+      "tekst": "Hva skjer ofte hvis alt mangler helt på et bilde?",
+      "begrunnelse": "Mange skjermlesere leser da opp filnavnet i stedet.",
       "alternativer": [
-        {"tekst": "type=\"image\" og type=\"text\"", "er_riktig": false},
-        {"tekst": "type=\"upload\" og type=\"secret\"", "er_riktig": false},
-        {"tekst": "type=\"file\" og type=\"password\"", "er_riktig": true}
+        {
+          "tekst": "Skjermleseren hopper over bildet",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Nettleseren lager en alt-tekst automatisk",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Mange skjermlesere leser opp filnavnet",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hvorfor er <input type=\"email\"> bedre enn type=\"text\" for et e-postfelt?",
-      "begrunnelse": "Riktig type gir bedre tastatur på mobil og innebygd sjekk i nettleseren. Tjeneren må likevel sjekke dataene selv.",
+      "tekst": "Hvorfor er det lurt å sette width og height på bilder?",
+      "begrunnelse": "Nettleseren kan sette av riktig plass før bildet er lastet, så siden ikke hopper.",
       "alternativer": [
-        {"tekst": "Adressen krypteres før den sendes", "er_riktig": false},
-        {"tekst": "Det gir bedre tastatur på mobil og innebygd sjekk i nettleseren", "er_riktig": true},
-        {"tekst": "Tjeneren slipper å sjekke adressen selv", "er_riktig": false}
+        {
+          "tekst": "Det gjør at bildet lastes raskere ned",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Nettleseren setter av plass, så siden ikke hopper når bildet kommer",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Det gjør at alt-teksten ikke trengs",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "En lenke må åpnes i en ny fane med target=\"_blank\". Hva anbefaler notatet i tillegg?",
-      "begrunnelse": "Hvis target=\"_blank\" brukes, bør det stå i lenketeksten at lenken åpnes i en ny fane.",
+      "tekst": "Hvilket element brukes for å tilby teksting til en video med tale?",
+      "begrunnelse": "Teksting legges til med elementet <track>; <source> er for flere filformater.",
       "alternativer": [
-        {"tekst": "At det står i lenketeksten at lenken åpnes i en ny fane", "er_riktig": true},
-        {"tekst": "Ingenting, fordi nettleseren alltid varsler brukeren om nye faner", "er_riktig": false},
-        {"tekst": "At target=\"_blank\" erstattes med en mailto:-lenke", "er_riktig": false}
+        {
+          "tekst": "<source>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<figcaption>",
+          "er_riktig": false
+        },
+        {
+          "tekst": "<track>",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hvilket utsagn om <head> og <body> stemmer?",
-      "begrunnelse": "Et dokument har nøyaktig ett <head> og ett <body>. <title> hører hjemme i <head>, selv om tittelen vises i fanen.",
+      "tekst": "Når bør man velge <ol> framfor <ul>?",
+      "begrunnelse": "<ol> brukes når rekkefølgen betyr noe, som i en oppskrift.",
       "alternativer": [
-        {"tekst": "Et dokument kan ha flere <body> når innholdet er delt i seksjoner", "er_riktig": false},
-        {"tekst": "<title> skal stå i <body>, fordi tittelen vises for brukeren", "er_riktig": false},
-        {"tekst": "Et dokument har nøyaktig ett <head> og ett <body>, og <title> står i <head>", "er_riktig": true}
+        {
+          "tekst": "Når rekkefølgen betyr noe, som i en oppskrift",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Når listen er nøstet inni en annen liste",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Når listen skal ha begrep og beskrivelse",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvilken av disse er en absolutt URL?",
-      "begrunnelse": "En absolutt URL inneholder hele adressen med protokoll og domene. /om.html er relativ til roten av nettstedet, og ../om.html er relativ til siden.",
+      "tekst": "Hva er hensikten med scope=\"col\" eller scope=\"row\" på <th>?",
+      "begrunnelse": "Det sier om overskriften gjelder kolonne eller rad, slik at skjermlesere leser opp riktig overskrift med hver celle.",
       "alternativer": [
-        {"tekst": "/om.html", "er_riktig": false},
-        {"tekst": "https://www.example.com/om.html", "er_riktig": true},
-        {"tekst": "../om.html", "er_riktig": false}
+        {
+          "tekst": "Det slår sammen celler over flere kolonner eller rader",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Det gjør at skjermlesere kan lese opp riktig overskrift sammen med hver celle",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Det gir tabellen en tittel",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Notatet anbefaler å teste siden med tastaturet alene. Hva er det viktigst å sjekke?",
-      "begrunnelse": "Du bør kunne nå alle lenker og knapper med Tab og se hvor fokuset er.",
+      "tekst": "Hvilken metode passer for et søkeskjema, og hvorfor?",
+      "begrunnelse": "Med GET legges dataene i adressen som spørrestreng, og det passer for søk. POST brukes når noe skal lagres eller endres.",
       "alternativer": [
-        {"tekst": "At alle lenker og knapper kan nås med Tab, og at man ser hvor fokuset er", "er_riktig": true},
-        {"tekst": "At siden kan rulles med piltastene", "er_riktig": false},
-        {"tekst": "At hvert skjemafelt har en plassholdertekst som forklarer feltet", "er_riktig": false}
+        {
+          "tekst": "POST, fordi dataene sendes i selve forespørselen",
+          "er_riktig": false
+        },
+        {
+          "tekst": "GET, fordi dataene legges i adressen som spørrestreng",
+          "er_riktig": true
+        },
+        {
+          "tekst": "POST, fordi søk alltid endrer data på tjeneren",
+          "er_riktig": false
+        }
       ]
     }
   ]

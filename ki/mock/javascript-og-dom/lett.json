@@ -1,173 +1,173 @@
 {
   "sprak": "en",
-  "modell": "claude-opus-5-5",
-  "prompt_versjon": "1",
+  "modell": "claude-sonnet-5-5",
+  "prompt_versjon": "2",
   "sporsmal": [
     {
-      "tekst": "What is the DOM?",
-      "begrunnelse": "The notes define the Document Object Model as the browser's representation of an HTML page as a tree of objects.",
+      "tekst": "What is the Document Object Model (DOM)?",
+      "begrunnelse": "The notes say the DOM is the browser's representation of an HTML page as a tree of objects.",
       "alternativer": [
-        {
-          "tekst": "A JavaScript library for building web pages",
-          "er_riktig": false
-        },
         {
           "tekst": "The browser's representation of an HTML page as a tree of objects",
           "er_riktig": true
         },
         {
-          "tekst": "The HTML source file stored on the server",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Which method returns all elements that match a CSS selector?",
-      "begrunnelse": "document.querySelectorAll returns all matches as a static NodeList, while querySelector returns only the first.",
-      "alternativer": [
-        {
-          "tekst": "document.querySelectorAll",
-          "er_riktig": true
-        },
-        {
-          "tekst": "document.getElementById",
+          "tekst": "A CSS file that styles the page",
           "er_riktig": false
         },
         {
-          "tekst": "document.createElement",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "What is the main risk of using innerHTML with user input?",
-      "begrunnelse": "If a user can put <script> or <img onerror=...> into the string, the code may run. The notes call this cross-site scripting (XSS).",
-      "alternativer": [
-        {
-          "tekst": "It removes all classes from the element",
-          "er_riktig": false
-        },
-        {
-          "tekst": "It makes the page load more slowly",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Code in the input may run, which is called cross-site scripting (XSS)",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "What does event.preventDefault() do?",
-      "begrunnelse": "The notes say event.preventDefault() stops the browser's default action, such as following a link or submitting a form.",
-      "alternativer": [
-        {
-          "tekst": "It removes the event listener from the element",
-          "er_riktig": false
-        },
-        {
-          "tekst": "It deletes the element that fired the event",
-          "er_riktig": false
-        },
-        {
-          "tekst": "It stops the browser's default action, such as following a link",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "What does the defer attribute on a <script> element do?",
-      "begrunnelse": "defer tells the browser to download the script in parallel and run it after the whole document has been parsed.",
-      "alternativer": [
-        {
-          "tekst": "It downloads the script in parallel and runs it after the whole document has been parsed",
-          "er_riktig": true
-        },
-        {
-          "tekst": "It waits to run the script until the user clicks on the page",
-          "er_riktig": false
-        },
-        {
-          "tekst": "It stops the script from running at all",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Which property should you use to put text from users into an element?",
-      "begrunnelse": "The notes say to use textContent for text from users, because innerHTML can run code (XSS).",
-      "alternativer": [
-        {
-          "tekst": "innerHTML",
-          "er_riktig": false
-        },
-        {
-          "tekst": "textContent",
-          "er_riktig": true
-        },
-        {
-          "tekst": "style",
+          "tekst": "A server that stores HTML files",
           "er_riktig": false
         }
       ]
     },
     {
       "tekst": "Which object is the root of the DOM tree?",
-      "begrunnelse": "The notes state that the document object is the root of the tree.",
+      "begrunnelse": "The notes state that the document object is the root.",
       "alternativer": [
         {
-          "tekst": "The document object",
+          "tekst": "event",
+          "er_riktig": false
+        },
+        {
+          "tekst": "document",
           "er_riktig": true
         },
+        {
+          "tekst": "classList",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "What does document.documentElement refer to?",
+      "begrunnelse": "The notes say document.documentElement is the <html> element.",
+      "alternativer": [
         {
           "tekst": "The <body> element",
           "er_riktig": false
         },
         {
-          "tekst": "The first <script> element",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "What does it mean that events bubble?",
-      "begrunnelse": "After an event fires on an element, it travels up through the parents to the document.",
-      "alternativer": [
-        {
-          "tekst": "The event is fired twice on the same element",
+          "tekst": "The <head> element",
           "er_riktig": false
         },
         {
-          "tekst": "The event is sent to the server before the handler runs",
-          "er_riktig": false
-        },
-        {
-          "tekst": "After the event fires on an element, it travels up through the parents to the document",
+          "tekst": "The <html> element",
           "er_riktig": true
         }
       ]
     },
     {
-      "tekst": "What is the recommended way to add and remove CSS classes on an element?",
-      "begrunnelse": "The notes say classes are best handled with classList: add, remove, toggle and contains.",
+      "tekst": "What does the browser do if the HTML source contains errors?",
+      "begrunnelse": "The notes say the browser fixes errors when it builds the tree, so the DOM is not the same as the source.",
       "alternativer": [
         {
-          "tekst": "getElementById",
-          "er_riktig": false
-        },
-        {
-          "tekst": "classList",
+          "tekst": "It fixes them when it builds the tree",
           "er_riktig": true
         },
         {
-          "tekst": "textContent",
+          "tekst": "It refuses to show the page",
+          "er_riktig": false
+        },
+        {
+          "tekst": "It rewrites the source file",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "What does document.getElementById(\"menu\") return if no element has the id menu?",
-      "begrunnelse": "getElementById returns the element with that id, or null if there is none.",
+      "tekst": "Where can you see the current DOM?",
+      "begrunnelse": "The notes say to open the Elements panel in the browser's developer tools.",
+      "alternativer": [
+        {
+          "tekst": "In the HTML source file",
+          "er_riktig": false
+        },
+        {
+          "tekst": "In the Elements panel of the developer tools",
+          "er_riktig": true
+        },
+        {
+          "tekst": "In the address bar",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Why can a script placed in <head> fail to find elements?",
+      "begrunnelse": "A script in <head> runs before the body has been parsed, so the elements do not exist yet.",
+      "alternativer": [
+        {
+          "tekst": "Scripts in <head> are never executed",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Scripts in <head> can only use getElementById",
+          "er_riktig": false
+        },
+        {
+          "tekst": "It runs before the body has been parsed",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "What does the defer attribute do?",
+      "begrunnelse": "defer downloads the script in parallel and runs it after the whole document is parsed, in order.",
+      "alternativer": [
+        {
+          "tekst": "It runs the script as soon as it is ready, in any order",
+          "er_riktig": false
+        },
+        {
+          "tekst": "It prevents the script from running at all",
+          "er_riktig": false
+        },
+        {
+          "tekst": "It runs the script after the document is parsed, in the order the scripts appear",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "What does the async attribute do?",
+      "begrunnelse": "async downloads in parallel but runs the script as soon as it is ready, in any order.",
+      "alternativer": [
+        {
+          "tekst": "It runs the script as soon as it is ready, in any order",
+          "er_riktig": true
+        },
+        {
+          "tekst": "It runs scripts only after the page is parsed, in order",
+          "er_riktig": false
+        },
+        {
+          "tekst": "It makes the script load before the HTML",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "How are scripts with type=\"module\" loaded by default?",
+      "begrunnelse": "The notes say module scripts are deferred by default.",
+      "alternativer": [
+        {
+          "tekst": "They are blocked",
+          "er_riktig": false
+        },
+        {
+          "tekst": "They are async",
+          "er_riktig": false
+        },
+        {
+          "tekst": "They are deferred",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "What does document.getElementById(\"menu\") return if no element has that id?",
+      "begrunnelse": "The notes say it returns the element or null.",
       "alternativer": [
         {
           "tekst": "null",
@@ -178,39 +178,237 @@
           "er_riktig": false
         },
         {
-          "tekst": "The <html> element",
+          "tekst": "The document object",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "What does document.createElement(\"li\") do?",
-      "begrunnelse": "createElement creates a new element that is not yet part of the page. It must be added with for example append.",
+      "tekst": "What does document.querySelector(\".card\") return?",
+      "begrunnelse": "It returns the first element that matches the CSS selector.",
       "alternativer": [
         {
-          "tekst": "It finds the first <li> element on the page",
+          "tekst": "All matching elements",
           "er_riktig": false
         },
         {
-          "tekst": "It creates a new <li> element that is not yet part of the page",
+          "tekst": "The first matching element",
           "er_riktig": true
         },
         {
-          "tekst": "It removes all <li> elements from the page",
+          "tekst": "The last matching element",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Which method takes an element out of the DOM tree?",
-      "begrunnelse": "The notes say element.remove() takes an element out of the tree.",
+      "tekst": "What type of collection does querySelectorAll return?",
+      "begrunnelse": "The notes say it returns all matches as a static NodeList.",
+      "alternativer": [
+        {
+          "tekst": "A live HTMLCollection",
+          "er_riktig": false
+        },
+        {
+          "tekst": "A single element",
+          "er_riktig": false
+        },
+        {
+          "tekst": "A static NodeList",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "What does getElementsByClassName return?",
+      "begrunnelse": "The notes say it returns a live HTMLCollection that updates when the document changes.",
+      "alternativer": [
+        {
+          "tekst": "A live HTMLCollection",
+          "er_riktig": true
+        },
+        {
+          "tekst": "A static NodeList",
+          "er_riktig": false
+        },
+        {
+          "tekst": "A string",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Why are querySelector and querySelectorAll the most flexible?",
+      "begrunnelse": "They accept any CSS selector.",
+      "alternativer": [
+        {
+          "tekst": "They only work with ids",
+          "er_riktig": false
+        },
+        {
+          "tekst": "They accept any CSS selector",
+          "er_riktig": true
+        },
+        {
+          "tekst": "They return live collections",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "What does textContent do?",
+      "begrunnelse": "textContent gets or sets the text of an element.",
+      "alternativer": [
+        {
+          "tekst": "It gets or sets the HTML inside an element",
+          "er_riktig": false
+        },
+        {
+          "tekst": "It removes the element",
+          "er_riktig": false
+        },
+        {
+          "tekst": "It gets or sets the text of an element",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Why is innerHTML risky with user input?",
+      "begrunnelse": "If a user can insert <script> or <img onerror=...>, the code may run.",
+      "alternativer": [
+        {
+          "tekst": "It is much slower than all other methods",
+          "er_riktig": false
+        },
+        {
+          "tekst": "It can make injected code run",
+          "er_riktig": true
+        },
+        {
+          "tekst": "It deletes the whole document",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "What does XSS stand for in the notes?",
+      "begrunnelse": "The notes call it cross-site scripting (XSS).",
+      "alternativer": [
+        {
+          "tekst": "Extra style sheet syntax",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Cross-site scripting",
+          "er_riktig": true
+        },
+        {
+          "tekst": "XML server side",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Which property should you use for text from users?",
+      "begrunnelse": "The notes say to use textContent for text from users.",
+      "alternativer": [
+        {
+          "tekst": "innerHTML",
+          "er_riktig": false
+        },
+        {
+          "tekst": "outerHTML",
+          "er_riktig": false
+        },
+        {
+          "tekst": "textContent",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Which method reads an attribute value?",
+      "begrunnelse": "Attributes are read with getAttribute.",
+      "alternativer": [
+        {
+          "tekst": "getAttribute",
+          "er_riktig": true
+        },
+        {
+          "tekst": "setAttribute",
+          "er_riktig": false
+        },
+        {
+          "tekst": "classList.contains",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Which classList method adds the class if it is missing and removes it if present?",
+      "begrunnelse": "classList.toggle switches a class on and off; the notes list it among the classList methods.",
+      "alternativer": [
+        {
+          "tekst": "classList.add",
+          "er_riktig": false
+        },
+        {
+          "tekst": "classList.contains",
+          "er_riktig": false
+        },
+        {
+          "tekst": "classList.toggle",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "What is usually cleaner than setting inline styles with the style property?",
+      "begrunnelse": "The notes say it is usually cleaner to toggle a class and keep the styling in CSS.",
+      "alternativer": [
+        {
+          "tekst": "Toggling a class and keeping styling in CSS",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Using innerHTML to write style tags",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Using async scripts",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "What is true of an element just created with document.createElement(\"li\")?",
+      "begrunnelse": "It is not yet part of the page until it is added.",
+      "alternativer": [
+        {
+          "tekst": "It is automatically added to the end of the body",
+          "er_riktig": false
+        },
+        {
+          "tekst": "It is not yet part of the page",
+          "er_riktig": true
+        },
+        {
+          "tekst": "It replaces the document root",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Which method takes an element out of the tree?",
+      "begrunnelse": "element.remove() takes an element out of the tree.",
       "alternativer": [
         {
           "tekst": "element.append()",
           "er_riktig": false
         },
         {
-          "tekst": "document.createElement()",
+          "tekst": "element.prepend()",
           "er_riktig": false
         },
         {
@@ -220,326 +418,128 @@
       ]
     },
     {
-      "tekst": "On which element does the submit event fire?",
-      "begrunnelse": "The notes state that the submit event fires on the <form>, not on the button.",
+      "tekst": "Why use a DocumentFragment when adding many elements?",
+      "begrunnelse": "Each DOM change can trigger a layout recalculation, so inserting the fragment once is faster.",
       "alternativer": [
         {
-          "tekst": "On the <form> element",
+          "tekst": "It is faster, because the fragment is inserted once",
           "er_riktig": true
         },
         {
-          "tekst": "On the submit button",
+          "tekst": "It protects against XSS",
           "er_riktig": false
         },
         {
-          "tekst": "On the <head> element",
+          "tekst": "It makes elements live",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Which fields does new FormData(form) collect?",
-      "begrunnelse": "new FormData(form) collects all fields that have a name attribute.",
+      "tekst": "How often does a handler added with addEventListener(\"click\", handler) run?",
+      "begrunnelse": "It runs every time the event happens.",
       "alternativer": [
         {
-          "tekst": "Only the field that has focus",
+          "tekst": "Only the first time the event happens",
           "er_riktig": false
         },
         {
-          "tekst": "All buttons in the form",
+          "tekst": "Only when the page loads",
           "er_riktig": false
         },
         {
-          "tekst": "All fields that have a name attribute",
+          "tekst": "Every time the event happens",
           "er_riktig": true
         }
       ]
     },
     {
-      "tekst": "When does the input event fire on a text field?",
-      "begrunnelse": "The notes say the input event fires on every keystroke.",
+      "tekst": "What is event.target?",
+      "begrunnelse": "event.target is the element where the event started.",
       "alternativer": [
-        {
-          "tekst": "Only when the form is submitted",
-          "er_riktig": false
-        },
-        {
-          "tekst": "On every keystroke",
-          "er_riktig": true
-        },
-        {
-          "tekst": "Only when the page has finished loading",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Where can you see the current DOM of a page?",
-      "begrunnelse": "The notes say to open the Elements panel in the browser's developer tools to see the current DOM.",
-      "alternativer": [
-        {
-          "tekst": "By opening the HTML file in a text editor",
-          "er_riktig": false
-        },
-        {
-          "tekst": "In the browser's address bar",
-          "er_riktig": false
-        },
-        {
-          "tekst": "In the Elements panel in the browser's developer tools",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "What does document.querySelector(\".card\") return?",
-      "begrunnelse": "querySelector returns the first element that matches the CSS selector.",
-      "alternativer": [
-        {
-          "tekst": "The first element that matches the selector .card",
-          "er_riktig": true
-        },
-        {
-          "tekst": "All elements with the class card as a live HTMLCollection",
-          "er_riktig": false
-        },
-        {
-          "tekst": "The element with the id card",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "What happens to the HTML source file when a script changes the DOM?",
-      "begrunnelse": "The notes say that when a script changes the DOM, the source file stays the same.",
-      "alternativer": [
-        {
-          "tekst": "The file is rewritten automatically",
-          "er_riktig": false
-        },
-        {
-          "tekst": "The file stays the same",
-          "er_riktig": true
-        },
-        {
-          "tekst": "The file is deleted and replaced by the DOM",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Which attribute makes a screen reader announce changes in a region when the user is idle?",
-      "begrunnelse": "A region with aria-live=\"polite\" makes the screen reader announce the change when the user is idle.",
-      "alternativer": [
-        {
-          "tekst": "defer",
-          "er_riktig": false
-        },
-        {
-          "tekst": "type=\"module\"",
-          "er_riktig": false
-        },
-        {
-          "tekst": "aria-live=\"polite\"",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "Why should you use real <button> elements for things that can be clicked?",
-      "begrunnelse": "Real buttons can be reached with the Tab key and activated with Enter and Space without extra code.",
-      "alternativer": [
-        {
-          "tekst": "They can be reached with Tab and activated with Enter and Space without extra code",
-          "er_riktig": true
-        },
-        {
-          "tekst": "They load faster than other elements",
-          "er_riktig": false
-        },
-        {
-          "tekst": "They send form data with fetch automatically",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "What does element.addEventListener(\"click\", handler) do?",
-      "begrunnelse": "addEventListener runs the handler function every time the event happens.",
-      "alternativer": [
-        {
-          "tekst": "It runs the handler only the first time the element is clicked",
-          "er_riktig": false
-        },
-        {
-          "tekst": "It runs the handler every time the element is clicked",
-          "er_riktig": true
-        },
-        {
-          "tekst": "It clicks the element automatically",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "How do scripts with type=\"module\" behave by default?",
-      "begrunnelse": "The notes say scripts with type=\"module\" are deferred by default.",
-      "alternativer": [
-        {
-          "tekst": "They are deferred",
-          "er_riktig": true
-        },
-        {
-          "tekst": "They run before the <head> is parsed",
-          "er_riktig": false
-        },
-        {
-          "tekst": "They are never run",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Which method changes the value of an attribute on an element?",
-      "begrunnelse": "Attributes are changed with setAttribute and read with getAttribute.",
-      "alternativer": [
-        {
-          "tekst": "getAttribute",
-          "er_riktig": false
-        },
-        {
-          "tekst": "classList.contains",
-          "er_riktig": false
-        },
-        {
-          "tekst": "setAttribute",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "What is event.target in an event handler?",
-      "begrunnelse": "The notes say event.target is the element where the event started.",
-      "alternativer": [
-        {
-          "tekst": "The handler function that runs",
-          "er_riktig": false
-        },
         {
           "tekst": "The element where the event started",
           "er_riktig": true
         },
         {
-          "tekst": "The last element in the document",
+          "tekst": "The element the listener is attached to",
+          "er_riktig": false
+        },
+        {
+          "tekst": "The document root",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "What does the browser do if the HTML contains errors?",
-      "begrunnelse": "The notes say the browser fixes errors in the HTML when it builds the tree.",
+      "tekst": "What is event.currentTarget?",
+      "begrunnelse": "It is the element the listener is attached to.",
       "alternativer": [
         {
-          "tekst": "It fixes them when it builds the DOM tree",
-          "er_riktig": true
-        },
-        {
-          "tekst": "It refuses to show the page",
+          "tekst": "The element where the event started",
           "er_riktig": false
         },
         {
-          "tekst": "It shows the errors as text on the page",
+          "tekst": "The element the listener is attached to",
+          "er_riktig": true
+        },
+        {
+          "tekst": "The browser window",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "What is a faster way to add many new elements to the page?",
-      "begrunnelse": "The notes say it is faster to build many elements in a DocumentFragment and insert the fragment once.",
+      "tekst": "What does event.preventDefault() do?",
+      "begrunnelse": "It stops the browser's default action, such as following a link or submitting a form.",
       "alternativer": [
         {
-          "tekst": "Reload the page after adding each element",
+          "tekst": "It stops the event from bubbling",
           "er_riktig": false
         },
         {
-          "tekst": "Use getElementsByClassName for each new element",
+          "tekst": "It removes the listener",
           "er_riktig": false
         },
         {
-          "tekst": "Build them in a DocumentFragment and insert the fragment once",
+          "tekst": "It stops the browser's default action",
           "er_riktig": true
         }
       ]
     },
     {
-      "tekst": "What does getElementsByClassName return?",
-      "begrunnelse": "The notes say getElementsByClassName returns a live HTMLCollection that updates when the document changes.",
+      "tekst": "What does it mean that events bubble?",
+      "begrunnelse": "After an event fires on an element, it travels up through the parents to the document.",
       "alternativer": [
         {
-          "tekst": "A single element or null",
-          "er_riktig": false
-        },
-        {
-          "tekst": "A live HTMLCollection",
+          "tekst": "The event travels up through the parents to the document",
           "er_riktig": true
         },
         {
-          "tekst": "A string of HTML",
+          "tekst": "The event fires only once per page",
+          "er_riktig": false
+        },
+        {
+          "tekst": "The event travels down to the children only",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "What does the async attribute on a <script> element do?",
-      "begrunnelse": "async downloads the script in parallel and runs it as soon as it is ready, in any order.",
+      "tekst": "What is event delegation?",
+      "begrunnelse": "Instead of a listener on every item, one listener is added to the list and event.target is checked; it also works for later items.",
       "alternativer": [
         {
-          "tekst": "It downloads the script in parallel and runs it as soon as it is ready",
+          "tekst": "Adding a listener to every list item",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Using stopPropagation on all events",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Adding one listener to the list and checking event.target",
           "er_riktig": true
-        },
-        {
-          "tekst": "It waits to run the script until the user scrolls",
-          "er_riktig": false
-        },
-        {
-          "tekst": "It runs the script on the server instead of in the browser",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "What does event.stopPropagation() do?",
-      "begrunnelse": "The notes say event.stopPropagation() stops the bubbling, and that it should be used with care.",
-      "alternativer": [
-        {
-          "tekst": "It stops the page from loading",
-          "er_riktig": false
-        },
-        {
-          "tekst": "It removes the element from the DOM",
-          "er_riktig": false
-        },
-        {
-          "tekst": "It stops the event from bubbling up to the parents",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "Which element is document.documentElement?",
-      "begrunnelse": "The notes say document.documentElement is the <html> element.",
-      "alternativer": [
-        {
-          "tekst": "The <head> element",
-          "er_riktig": false
-        },
-        {
-          "tekst": "The <html> element",
-          "er_riktig": true
-        },
-        {
-          "tekst": "The element that has focus",
-          "er_riktig": false
         }
       ]
     }

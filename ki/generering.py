@@ -17,7 +17,8 @@ from django.conf import settings
 from .feil import KIFeil
 
 # Økes ved hver endring av prompten eller skjemaet (AD-11).
-PROMPT_VERSJON = "1"
+# 2: modellen bes om noen ekstra spørsmål, og svaret kuttes til valgt antall (story 6.4).
+PROMPT_VERSJON = "2"
 
 VANSKELIGHETSGRADER = ("lett", "middels", "vanskelig")
 MIN_ANTALL = 1
@@ -132,6 +133,16 @@ def generer(innhold, vanskelighetsgrad, antall, timeout):
     return _fra_modell(innhold, vanskelighetsgrad, antall, timeout)
 
 
+def ekstra(antall):
+    """Antall ekstra spørsmål modellen bes om.
+
+    Målingen i story 6.4 viste at modellen lager ett eller to for lite når antallet er
+    stort (19 av 20, 28 og 29 av 30), mens 10 alltid ga 10. Modellen bes derfor om
+    noen flere, og svaret kuttes til valgt antall før `sjekk`.
+    """
+    return 2 + antall // 15
+
+
 def visningsnavn(modell):
     """`claude-sonnet-5-5` gir «Claude Sonnet 5.5». Ukjent form gir strengen uendret."""
     treff = re.fullmatch(r"claude-([a-z]+)-(\d{1,2})(?:-(\d{1,2}))?", modell or "")
@@ -209,7 +220,9 @@ def _fra_modell(innhold, vanskelighetsgrad, antall, timeout):
             messages=[
                 {
                     "role": "user",
-                    "content": _innhold_blokker(innhold, vanskelighetsgrad, antall),
+                    "content": _innhold_blokker(
+                        innhold, vanskelighetsgrad, antall + ekstra(antall)
+                    ),
                 }
             ],
             output_config={
@@ -242,7 +255,7 @@ def _fra_modell(innhold, vanskelighetsgrad, antall, timeout):
 
     tekst = "".join(blokk.text for blokk in svar.content if blokk.type == "text")
     return RaattSvar(
-        tekst=_med_metadata(tekst, svar.model),
+        tekst=_med_metadata(tekst, svar.model, antall),
         forhandslagret=False,
         modell=svar.model,
         prompt_versjon=PROMPT_VERSJON,
@@ -269,14 +282,20 @@ def _innhold_blokker(innhold, vanskelighetsgrad, antall):
     return [{"type": "text", "text": notat}, {"type": "text", "text": oppgave}]
 
 
-def _med_metadata(tekst, modell):
-    """Legger `modell`, `prompt_versjon` og `forhandslagret` inn i et gyldig JSON-objekt."""
+def _med_metadata(tekst, modell, antall):
+    """Legger `modell`, `prompt_versjon` og `forhandslagret` inn i et gyldig JSON-objekt.
+
+    Kutter `sporsmal` til `antall`, fordi modellen ble bedt om noen ekstra (`ekstra`).
+    Færre enn `antall` står som de er, så `sjekk` avviser dem med `format`.
+    """
     try:
         data = json.loads(tekst)
     except ValueError, RecursionError:
         return tekst
     if not isinstance(data, dict):
         return tekst
+    if isinstance(data.get("sporsmal"), list):
+        data["sporsmal"] = data["sporsmal"][:antall]
     data["modell"] = modell
     data["prompt_versjon"] = PROMPT_VERSJON
     data["forhandslagret"] = False

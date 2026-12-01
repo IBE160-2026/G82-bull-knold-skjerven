@@ -268,8 +268,37 @@ class ModellGenereringTest(SimpleTestCase):
         self.assertEqual(
             blokker[0], {"type": "text", "text": "<notat>\nEt notat.\n</notat>"}
         )
-        self.assertIn("nøyaktig 7 spørsmål", blokker[-1]["text"])
+        # Modellen bes om to ekstra, og svaret kuttes til 7 (story 6.4).
+        self.assertIn("nøyaktig 9 spørsmål", blokker[-1]["text"])
         self.assertIn("vanskelig", blokker[-1]["text"])
+
+    def test_ekstra_sporsmal_etter_antall(self):
+        self.assertEqual(
+            [generering.ekstra(n) for n in (1, 5, 10, 14, 15, 20, 29, 30)],
+            [2, 2, 2, 2, 3, 3, 3, 4],
+        )
+
+    def test_ber_om_ekstra_og_kutter_til_valgt_antall(self):
+        for antall, bedt in ((10, 12), (20, 23), (30, 34)):
+            with self.subTest(antall=antall):
+                klient = FalskKlient(svar=modellsvar(json.dumps(lag_quiz(bedt))))
+                raatt = self.kjor(klient, antall=antall)
+                self.assertIn(
+                    f"nøyaktig {bedt} spørsmål",
+                    klient.kall["messages"][0]["content"][-1]["text"],
+                )
+                utkast = sjekk(raatt.tekst, antall)
+                self.assertEqual(len(utkast.sporsmal), antall)
+                self.assertEqual(utkast.sporsmal[-1].tekst, f"Spørsmål {antall}?")
+
+    def test_ett_ekstra_er_nok_og_for_fa_gir_format(self):
+        """Målingen i 6.4: 29 av 30 og 19 av 20. Med ekstra holder ett for mye, men for få feiler fortsatt."""
+        raatt = self.kjor(FalskKlient(svar=modellsvar(json.dumps(lag_quiz(31)))), antall=30)
+        self.assertEqual(len(sjekk(raatt.tekst, 30).sporsmal), 30)
+        raatt = self.kjor(FalskKlient(svar=modellsvar(json.dumps(lag_quiz(29)))), antall=30)
+        with self.assertRaises(KIFeil) as fanget:
+            sjekk(raatt.tekst, 30)
+        self.assertEqual(fanget.exception.kode, "format")
 
     def test_pdf_sendes_som_dokumentblokk(self):
         klient = FalskKlient(svar=modellsvar(json.dumps(lag_quiz(10))))
@@ -381,6 +410,9 @@ class VisningsnavnTest(SimpleTestCase):
 # skjemaet, nivåene, effort eller brukerturen, feiler testen til versjonen er økt.
 LASTE_FINGERAVTRYKK = {
     "1": "d38d7dc049742498d319ed4175b84817947f5cc7feb3b1e4738dc82777d6f3d2",
+    # 2: samme tekst, men modellen bes om noen ekstra spørsmål (`ekstra`, story 6.4).
+    # Fingeravtrykket tar nå også med regelen for ekstra spørsmål.
+    "2": "42ea3dde37bf9cbccb0337799d1748920e914291d2e3bab6ea27fac76ae36af0",
 }
 
 
@@ -390,6 +422,8 @@ def prompt_fingeravtrykk():
         json.dumps(generering.SKJEMA, sort_keys=True),
         json.dumps(generering._NIVAER, sort_keys=True),
         generering.EFFORT,
+        # Regelen for ekstra spørsmål (story 6.4).
+        json.dumps([generering.ekstra(n) for n in range(1, generering.MAKS_ANTALL + 1)]),
         # Brukerturen: oppgaveteksten og `<notat>`-rammen rundt teksten.
         json.dumps(
             generering._innhold_blokker(Innhold("", "txt", "X"), "lett", 1),

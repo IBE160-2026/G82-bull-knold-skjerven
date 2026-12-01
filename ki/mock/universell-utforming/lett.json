@@ -1,221 +1,95 @@
 {
   "sprak": "nb",
-  "modell": "claude-opus-5-5",
-  "prompt_versjon": "1",
+  "modell": "claude-sonnet-5-5",
+  "prompt_versjon": "2",
   "sporsmal": [
     {
-      "tekst": "Hva betyr universell utforming ifølge notatet?",
-      "begrunnelse": "Notatet definerer universell utforming som at en løsning kan brukes av så mange som mulig, uten at den må tilpasses den enkelte.",
+      "tekst": "Hva betyr universell utforming?",
+      "begrunnelse": "Notatet sier at en løsning kan brukes av så mange som mulig uten at den må tilpasses den enkelte.",
       "alternativer": [
         {
-          "tekst": "At en nettside ser lik ut i alle nettlesere",
-          "er_riktig": false
-        },
-        {
-          "tekst": "At en løsning kan brukes av så mange som mulig, uten at den må tilpasses den enkelte",
+          "tekst": "At en løsning kan brukes av så mange som mulig uten individuell tilpasning",
           "er_riktig": true
         },
         {
-          "tekst": "At en nettside er oversatt til flere språk",
+          "tekst": "At siden bare lages for personer med nedsatt syn",
+          "er_riktig": false
+        },
+        {
+          "tekst": "At siden finnes på alle språk i verden",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hvem står bak WCAG?",
-      "begrunnelse": "Notatet sier at WCAG, Web Content Accessibility Guidelines, kommer fra W3C.",
+      "tekst": "Hvem har tilsyn med forskriften om universell utforming av IKT-løsninger?",
+      "begrunnelse": "Notatet sier at tilsynet ligger hos Digitaliseringsdirektoratet (Digdir).",
       "alternativer": [
         {
           "tekst": "W3C",
-          "er_riktig": true
+          "er_riktig": false
         },
         {
           "tekst": "Digitaliseringsdirektoratet (Digdir)",
-          "er_riktig": false
+          "er_riktig": true
         },
         {
-          "tekst": "EU-kommisjonen",
+          "tekst": "Lighthouse",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hvilket WCAG-nivå viser lovverket i Norge og EU til?",
-      "begrunnelse": "Ifølge notatet er AA nivået lovverket i Norge og EU viser til. A er minimumskravene, og AAA er det strengeste.",
+      "tekst": "Hvilken lov er universell utforming av IKT lovpålagt gjennom i Norge?",
+      "begrunnelse": "Notatet nevner likestillings- og diskrimineringsloven og tilhørende forskrift.",
       "alternativer": [
         {
-          "tekst": "A",
+          "tekst": "Åndsverkloven",
           "er_riktig": false
         },
         {
-          "tekst": "AAA",
+          "tekst": "Straffeloven",
           "er_riktig": false
         },
         {
-          "tekst": "AA",
+          "tekst": "Likestillings- og diskrimineringsloven",
           "er_riktig": true
         }
       ]
     },
     {
-      "tekst": "Hva står forkortelsen WCAG for?",
-      "begrunnelse": "Notatet skriver det ut: WCAG står for Web Content Accessibility Guidelines.",
+      "tekst": "Hva står WCAG for?",
+      "begrunnelse": "Notatet oppgir at WCAG er Web Content Accessibility Guidelines.",
       "alternativer": [
-        {
-          "tekst": "Web Compliance and Access Guidelines",
-          "er_riktig": false
-        },
-        {
-          "tekst": "World Content Accessibility Group",
-          "er_riktig": false
-        },
         {
           "tekst": "Web Content Accessibility Guidelines",
           "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "Hvem fører tilsyn med forskriften om universell utforming av IKT-løsninger?",
-      "begrunnelse": "Notatet sier at tilsynet med forskriften ligger hos Digitaliseringsdirektoratet (Digdir).",
-      "alternativer": [
+        },
         {
-          "tekst": "Datatilsynet",
+          "tekst": "Web Coding And Graphics",
           "er_riktig": false
         },
         {
-          "tekst": "Digitaliseringsdirektoratet (Digdir)",
-          "er_riktig": true
-        },
-        {
-          "tekst": "Forbrukertilsynet",
+          "tekst": "Wide Contrast And Gamma",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hvor stor må kontrasten mellom tekst og bakgrunn minst være for vanlig tekst?",
-      "begrunnelse": "Suksesskriterium 1.4.3 krever minst 4,5:1 for vanlig tekst. Kravet 3:1 gjelder stor tekst.",
+      "tekst": "Hvilken organisasjon står bak WCAG?",
+      "begrunnelse": "Notatet sier at WCAG kommer fra W3C.",
       "alternativer": [
         {
-          "tekst": "4,5:1",
+          "tekst": "Digdir",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Apple",
+          "er_riktig": false
+        },
+        {
+          "tekst": "W3C",
           "er_riktig": true
-        },
-        {
-          "tekst": "3:1",
-          "er_riktig": false
-        },
-        {
-          "tekst": "10:1",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvor stor må kontrasten minst være for stor tekst?",
-      "begrunnelse": "Notatet sier at kontrasten skal være minst 3:1 for stor tekst (1.4.3).",
-      "alternativer": [
-        {
-          "tekst": "2:1",
-          "er_riktig": false
-        },
-        {
-          "tekst": "3:1",
-          "er_riktig": true
-        },
-        {
-          "tekst": "4,5:1",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvilken forkortelse brukes ofte om de fire prinsippene i WCAG?",
-      "begrunnelse": "Notatet sier at de fire prinsippene ofte forkortes POUR.",
-      "alternativer": [
-        {
-          "tekst": "ARIA",
-          "er_riktig": false
-        },
-        {
-          "tekst": "IKT",
-          "er_riktig": false
-        },
-        {
-          "tekst": "POUR",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "Hvilket prinsipp sier at alt skal kunne brukes med tastatur?",
-      "begrunnelse": "Under «Mulig å betjene» står det at alt skal kunne brukes med tastatur, og at brukeren skal ha nok tid.",
-      "alternativer": [
-        {
-          "tekst": "Mulig å betjene",
-          "er_riktig": true
-        },
-        {
-          "tekst": "Mulig å oppfatte",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Robust",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvilket WCAG-nivå inneholder minimumskravene?",
-      "begrunnelse": "Notatet sier at A er minimumskravene. AA er nivået lovverket viser til, og AAA er det strengeste.",
-      "alternativer": [
-        {
-          "tekst": "A",
-          "er_riktig": true
-        },
-        {
-          "tekst": "AA",
-          "er_riktig": false
-        },
-        {
-          "tekst": "AAA",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hva skal bilder som formidler noe, ha ifølge suksesskriterium 1.1.1?",
-      "begrunnelse": "Notatet sier at bilder som formidler noe, skal ha en alt-tekst (1.1.1).",
-      "alternativer": [
-        {
-          "tekst": "En tykk ramme",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Høy oppløsning",
-          "er_riktig": false
-        },
-        {
-          "tekst": "En alt-tekst",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "Hvor store skal klikkflater minst være etter WCAG 2.2?",
-      "begrunnelse": "Suksesskriterium 2.5.8, som er nytt i WCAG 2.2, krever klikkflater på minst 24 x 24 CSS-piksler.",
-      "alternativer": [
-        {
-          "tekst": "10 x 10 CSS-piksler",
-          "er_riktig": false
-        },
-        {
-          "tekst": "24 x 24 CSS-piksler",
-          "er_riktig": true
-        },
-        {
-          "tekst": "100 x 100 CSS-piksler",
-          "er_riktig": false
         }
       ]
     },
@@ -224,165 +98,75 @@
       "begrunnelse": "Notatet sier at WCAG 2.2 kom i 2023.",
       "alternativer": [
         {
-          "tekst": "2008",
-          "er_riktig": false
-        },
-        {
           "tekst": "2023",
           "er_riktig": true
         },
         {
-          "tekst": "2018",
+          "tekst": "2008",
+          "er_riktig": false
+        },
+        {
+          "tekst": "2015",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hva er den første regelen for ARIA?",
-      "begrunnelse": "Notatet sier at den første regelen for ARIA er å la være å bruke det når et vanlig HTML-element gjør jobben.",
+      "tekst": "Hvor mange nivåer har WCAG-retningslinjene?",
+      "begrunnelse": "Notatet nevner tre nivåer: A, AA og AAA.",
       "alternativer": [
         {
-          "tekst": "Å la være å bruke ARIA når et vanlig HTML-element gjør jobben",
-          "er_riktig": true
-        },
-        {
-          "tekst": "Å bruke ARIA på alle elementer på siden",
+          "tekst": "Fire",
           "er_riktig": false
         },
         {
-          "tekst": "Å bruke ARIA i stedet for alt-tekst på bilder",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvor stor del av feilene finner automatiske verktøy, ifølge notatet?",
-      "begrunnelse": "Notatet anslår at automatiske verktøy som WAVE, axe og Lighthouse bare finner 30 til 40 prosent av feilene.",
-      "alternativer": [
-        {
-          "tekst": "Nesten alle feilene",
+          "tekst": "To",
           "er_riktig": false
         },
         {
-          "tekst": "Omtrent 5 prosent",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Anslagsvis 30 til 40 prosent",
+          "tekst": "Tre",
           "er_riktig": true
         }
       ]
     },
     {
-      "tekst": "Hvilken lov gjør universell utforming av IKT lovpålagt i Norge?",
-      "begrunnelse": "Notatet sier at universell utforming av IKT er lovpålagt gjennom likestillings- og diskrimineringsloven og en egen forskrift.",
+      "tekst": "Hvilket WCAG-nivå viser lovverket i Norge og EU til?",
+      "begrunnelse": "Notatet sier at AA er nivået lovverket viser til.",
       "alternativer": [
         {
-          "tekst": "Personopplysningsloven",
+          "tekst": "AAA",
           "er_riktig": false
         },
         {
-          "tekst": "Likestillings- og diskrimineringsloven",
+          "tekst": "AA",
           "er_riktig": true
         },
         {
-          "tekst": "Markedsføringsloven",
+          "tekst": "A",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hvilket av disse er en skjermleser?",
-      "begrunnelse": "Notatet nevner NVDA, JAWS og VoiceOver som skjermlesere. WAVE og Lighthouse er automatiske testverktøy.",
+      "tekst": "Hvilket nivå utgjør minimumskravene i WCAG?",
+      "begrunnelse": "Ifølge notatet er A minimumskravene.",
       "alternativer": [
         {
-          "tekst": "WAVE",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Lighthouse",
-          "er_riktig": false
-        },
-        {
-          "tekst": "NVDA",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "Hva gjør en skjermleser?",
-      "begrunnelse": "Notatet sier at en skjermleser leser opp innholdet med syntetisk tale eller viser det på en leselist i punktskrift.",
-      "alternativer": [
-        {
-          "tekst": "Leser opp innholdet med syntetisk tale eller viser det i punktskrift",
+          "tekst": "A",
           "er_riktig": true
         },
         {
-          "tekst": "Finner tilgjengelighetsfeil automatisk i koden",
+          "tekst": "AA",
           "er_riktig": false
         },
         {
-          "tekst": "Øker kontrasten på skjermen",
+          "tekst": "AAA",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hva står forkortelsen ARIA for?",
-      "begrunnelse": "Notatet skriver at ARIA står for Accessible Rich Internet Applications.",
-      "alternativer": [
-        {
-          "tekst": "Accessible Rich Internet Applications",
-          "er_riktig": true
-        },
-        {
-          "tekst": "Automatic Review of Internet Accessibility",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Advanced Reading Interface for Assistive tools",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvilket prinsipp sier at innholdet skal fungere med ulike nettlesere og hjelpemidler?",
-      "begrunnelse": "Ifølge notatet betyr «Robust» at innholdet skal fungere med ulike nettlesere og hjelpemidler, som skjermlesere.",
-      "alternativer": [
-        {
-          "tekst": "Forståelig",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Robust",
-          "er_riktig": true
-        },
-        {
-          "tekst": "Mulig å betjene",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvilket attributt skal angi riktig språk på siden (3.1.1)?",
-      "begrunnelse": "Notatet sier at siden skal ha riktig språk i lang-attributtet (3.1.1).",
-      "alternativer": [
-        {
-          "tekst": "alt",
-          "er_riktig": false
-        },
-        {
-          "tekst": "title",
-          "er_riktig": false
-        },
-        {
-          "tekst": "lang",
-          "er_riktig": true
-        }
-      ]
-    },
-    {
-      "tekst": "Hvilket er det strengeste nivået i WCAG?",
+      "tekst": "Hvilket WCAG-nivå er det strengeste?",
       "begrunnelse": "Notatet sier at AAA er det strengeste nivået og sjelden kreves for hele nettsteder.",
       "alternativer": [
         {
@@ -400,116 +184,332 @@
       ]
     },
     {
-      "tekst": "Hva er ifølge notatet alltid bedre enn en <div> med role=\"button\"?",
-      "begrunnelse": "Notatet sier at en <button> alltid er bedre enn en <div> med role=\"button\", fordi et vanlig HTML-element gjør jobben.",
+      "tekst": "Hvor mange prinsipper bygger WCAG på (POUR)?",
+      "begrunnelse": "Notatet sier at WCAG er bygget på fire prinsipper.",
       "alternativer": [
         {
-          "tekst": "En <button>",
+          "tekst": "Fire",
           "er_riktig": true
         },
         {
-          "tekst": "En <span> med role=\"button\"",
+          "tekst": "Tre",
           "er_riktig": false
         },
         {
-          "tekst": "Et bilde med alt-tekst",
+          "tekst": "Seks",
           "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hvilken skjermleser brukes på Mac og iPhone?",
-      "begrunnelse": "Notatet nevner VoiceOver på Mac og iPhone, mens NVDA og JAWS brukes på Windows.",
-      "alternativer": [
-        {
-          "tekst": "NVDA",
-          "er_riktig": false
-        },
-        {
-          "tekst": "VoiceOver",
-          "er_riktig": true
-        },
-        {
-          "tekst": "JAWS",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvor mye bør du zoome inn når du tester siden manuelt?",
-      "begrunnelse": "Notatet anbefaler å zoome til 200 prosent som en del av den manuelle testingen.",
-      "alternativer": [
-        {
-          "tekst": "110 prosent",
-          "er_riktig": false
-        },
-        {
-          "tekst": "200 prosent",
-          "er_riktig": true
-        },
-        {
-          "tekst": "1000 prosent",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hva er det beste når du skal teste tilgjengeligheten til en side, ifølge notatet?",
-      "begrunnelse": "Notatet avslutter med at det beste er å teste med ekte brukere.",
-      "alternativer": [
-        {
-          "tekst": "Å teste med ekte brukere",
-          "er_riktig": true
-        },
-        {
-          "tekst": "Å bare kjøre Lighthouse",
-          "er_riktig": false
-        },
-        {
-          "tekst": "Å bare lese gjennom koden",
-          "er_riktig": false
-        }
-      ]
-    },
-    {
-      "tekst": "Hvilket prinsipp nevner tekstalternativ til bilder og teksting av video som eksempler?",
-      "begrunnelse": "Under «Mulig å oppfatte» står det at informasjon skal kunne oppfattes med minst én sans, for eksempel med tekstalternativ til bilder og teksting av video.",
+      "tekst": "Hvilket prinsipp hører tekstalternativ til bilder og teksting av video til?",
+      "begrunnelse": "Notatet gir disse som eksempler på prinsippet mulig å oppfatte.",
       "alternativer": [
         {
           "tekst": "Robust",
           "er_riktig": false
         },
         {
+          "tekst": "Mulig å oppfatte",
+          "er_riktig": true
+        },
+        {
           "tekst": "Forståelig",
           "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hvilket prinsipp sier at alt skal kunne brukes med tastatur?",
+      "begrunnelse": "Notatet knytter tastaturbruk og nok tid til mulig å betjene.",
+      "alternativer": [
+        {
+          "tekst": "Mulig å betjene",
+          "er_riktig": true
         },
         {
           "tekst": "Mulig å oppfatte",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Robust",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva kreves ifølge prinsippet «forståelig»?",
+      "begrunnelse": "Notatet sier at tekst og betjening skal være forutsigbar og lett å forstå.",
+      "alternativer": [
+        {
+          "tekst": "At siden bruker mange animasjoner",
+          "er_riktig": false
+        },
+        {
+          "tekst": "At siden bare virker i én nettleser",
+          "er_riktig": false
+        },
+        {
+          "tekst": "At tekst og betjening er forutsigbar og lett å forstå",
           "er_riktig": true
         }
       ]
     },
     {
-      "tekst": "Hva skal skjemafelt ha ifølge suksesskriterium 3.3.2?",
-      "begrunnelse": "Notatet sier at skjemafelt skal ha ledetekster (3.3.2).",
+      "tekst": "Hva innebærer prinsippet «robust»?",
+      "begrunnelse": "Notatet sier at innholdet skal fungere med ulike nettlesere og hjelpemidler som skjermlesere.",
       "alternativer": [
         {
-          "tekst": "Rød bakgrunnsfarge",
+          "tekst": "At siden har mye grafikk",
           "er_riktig": false
         },
         {
-          "tekst": "Automatisk utfylling",
+          "tekst": "At innholdet fungerer med ulike nettlesere og hjelpemidler",
+          "er_riktig": true
+        },
+        {
+          "tekst": "At brukeren får ubegrenset tid",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva skal bilder som formidler noe ha, ifølge suksesskriterium 1.1.1?",
+      "begrunnelse": "Notatet sier at slike bilder skal ha en alt-tekst.",
+      "alternativer": [
+        {
+          "tekst": "En ramme",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Lydfil",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Alt-tekst",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hva er minimumskontrasten for vanlig tekst mot bakgrunn?",
+      "begrunnelse": "Notatet oppgir minst 4,5:1 for vanlig tekst (1.4.3).",
+      "alternativer": [
+        {
+          "tekst": "4,5:1",
+          "er_riktig": true
+        },
+        {
+          "tekst": "3:1",
+          "er_riktig": false
+        },
+        {
+          "tekst": "2:1",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva er minimumskontrasten for stor tekst?",
+      "begrunnelse": "Notatet sier 3:1 for stor tekst.",
+      "alternativer": [
+        {
+          "tekst": "7:1",
+          "er_riktig": false
+        },
+        {
+          "tekst": "4,5:1",
+          "er_riktig": false
+        },
+        {
+          "tekst": "3:1",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hva sier kriterium 1.4.1 om farge?",
+      "begrunnelse": "Notatet sier at farge ikke skal være eneste måte å vise informasjon på, for eksempel en feil i et skjema.",
+      "alternativer": [
+        {
+          "tekst": "Farge skal ikke være eneste måte å vise informasjon på",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Alle sider skal ha hvit bakgrunn",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Rød farge skal alltid brukes på feil",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hvilket suksesskriterium gjelder at all funksjonalitet skal kunne brukes med tastaturet?",
+      "begrunnelse": "Notatet oppgir 2.1.1 for tastaturbruk.",
+      "alternativer": [
+        {
+          "tekst": "1.4.3",
+          "er_riktig": false
+        },
+        {
+          "tekst": "3.1.1",
+          "er_riktig": false
+        },
+        {
+          "tekst": "2.1.1",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hva skal være synlig ifølge kriterium 2.4.7?",
+      "begrunnelse": "Notatet sier at fokus skal være synlig.",
+      "alternativer": [
+        {
+          "tekst": "Fokus",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Kildekoden",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Logoen",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva skal skjemafelt ha ifølge kriterium 3.3.2?",
+      "begrunnelse": "Notatet sier at skjemafelt skal ha ledetekster.",
+      "alternativer": [
+        {
+          "tekst": "Animasjon",
           "er_riktig": false
         },
         {
           "tekst": "Ledetekster",
           "er_riktig": true
+        },
+        {
+          "tekst": "Bakgrunnsbilde",
+          "er_riktig": false
         }
       ]
     },
     {
-      "tekst": "Hvilket av disse er et automatisk testverktøy for tilgjengelighet?",
-      "begrunnelse": "Notatet nevner WAVE, axe og Lighthouse som automatiske verktøy. JAWS og VoiceOver er skjermlesere.",
+      "tekst": "Hvordan skal feil beskrives ifølge kriterium 3.3.1?",
+      "begrunnelse": "Notatet sier at feil skal beskrives i tekst.",
+      "alternativer": [
+        {
+          "tekst": "Bare med en lyd",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Bare med rød farge",
+          "er_riktig": false
+        },
+        {
+          "tekst": "I tekst",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hva skal en side ha ifølge kriterium 2.4.2?",
+      "begrunnelse": "Notatet sier at siden skal ha en beskrivende tittel.",
+      "alternativer": [
+        {
+          "tekst": "En beskrivende tittel",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Et søkefelt",
+          "er_riktig": false
+        },
+        {
+          "tekst": "En videopresentasjon",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva brukes lang-attributtet til i forbindelse med kriterium 3.1.1?",
+      "begrunnelse": "Notatet sier at siden skal ha riktig språk i lang-attributtet.",
+      "alternativer": [
+        {
+          "tekst": "Å angi hvor lang siden er",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Å angi riktig språk for siden",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Å styre fargene",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hvor store skal klikkflater minst være ifølge kriterium 2.5.8?",
+      "begrunnelse": "Notatet sier minst 24 x 24 CSS-piksler, nytt i WCAG 2.2.",
+      "alternativer": [
+        {
+          "tekst": "10 x 10 CSS-piksler",
+          "er_riktig": false
+        },
+        {
+          "tekst": "48 x 48 CSS-piksler",
+          "er_riktig": false
+        },
+        {
+          "tekst": "24 x 24 CSS-piksler",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hva gjør en skjermleser?",
+      "begrunnelse": "Notatet sier at den leser opp innholdet med syntetisk tale eller viser det på en leselist i punktskrift.",
+      "alternativer": [
+        {
+          "tekst": "Leser opp innholdet med syntetisk tale eller viser det på leselist",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Forstørrer bare teksten på skjermen",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Retter feil i HTML-koden automatisk",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hvilken skjermleser nevnes som et eksempel på Windows?",
+      "begrunnelse": "Notatet nevner NVDA og JAWS på Windows.",
+      "alternativer": [
+        {
+          "tekst": "VoiceOver",
+          "er_riktig": false
+        },
+        {
+          "tekst": "NVDA",
+          "er_riktig": true
+        },
+        {
+          "tekst": "WAVE",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hvilken skjermleser finnes på Mac og iPhone?",
+      "begrunnelse": "Notatet sier at VoiceOver brukes på Mac og iPhone.",
       "alternativer": [
         {
           "tekst": "JAWS",
@@ -517,28 +517,28 @@
         },
         {
           "tekst": "axe",
-          "er_riktig": true
+          "er_riktig": false
         },
         {
           "tekst": "VoiceOver",
-          "er_riktig": false
+          "er_riktig": true
         }
       ]
     },
     {
-      "tekst": "Hvilket prinsipp sier at tekst og betjening skal være forutsigbar og lett å forstå?",
-      "begrunnelse": "Notatet beskriver prinsippet «Forståelig» som at tekst og betjening skal være forutsigbar og lett å forstå.",
+      "tekst": "Hva står ARIA for?",
+      "begrunnelse": "Notatet oppgir Accessible Rich Internet Applications.",
       "alternativer": [
         {
-          "tekst": "Forståelig",
+          "tekst": "Accessible Rich Internet Applications",
           "er_riktig": true
         },
         {
-          "tekst": "Robust",
+          "tekst": "Automatic Reading Interface Analysis",
           "er_riktig": false
         },
         {
-          "tekst": "Mulig å oppfatte",
+          "tekst": "Advanced Responsive Image Attributes",
           "er_riktig": false
         }
       ]

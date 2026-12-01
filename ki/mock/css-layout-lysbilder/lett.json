@@ -1,276 +1,546 @@
 {
   "sprak": "nb",
-  "modell": "claude-opus-5-5",
-  "prompt_versjon": "1",
+  "modell": "claude-sonnet-5-5",
+  "prompt_versjon": "2",
   "sporsmal": [
     {
+      "tekst": "Hva er padding i boksmodellen?",
+      "begrunnelse": "Notatet sier at padding er luft innenfor kanten, mens margin er luft utenfor.",
+      "alternativer": [
+        {
+          "tekst": "Luft innenfor kanten",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Luft utenfor kanten",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Selve kantlinjen rundt elementet",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva er margin i boksmodellen?",
+      "begrunnelse": "Notatet sier at margin er luft utenfor kanten.",
+      "alternativer": [
+        {
+          "tekst": "Luft innenfor kanten",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Luft utenfor kanten",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Innholdet i boksen",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva består hver boks av ifølge boksmodellen?",
+      "begrunnelse": "Notatet sier at hvert element er en boks med innhold, padding, border og margin.",
+      "alternativer": [
+        {
+          "tekst": "Bare innhold og margin",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Innhold, padding, border og margin",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Rader, kolonner og områder",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva gjelder width for som standard?",
+      "begrunnelse": "Notatet sier at width som standard bare gjelder innholdet.",
+      "alternativer": [
+        {
+          "tekst": "Innhold, padding og border",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Bare marginen",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Bare innholdet",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
       "tekst": "Hva gjør box-sizing: border-box?",
-      "begrunnelse": "Lysbildet om boksmodellen sier at box-sizing: border-box tar med padding og border i width. Som standard gjelder width bare innholdet.",
+      "begrunnelse": "Notatet sier at border-box tar med padding og border i width.",
       "alternativer": [
-        {"tekst": "Den fjerner kanten rundt elementet", "er_riktig": false},
-        {"tekst": "Den tar med padding og border i width", "er_riktig": true},
-        {"tekst": "Den legger margin til i width", "er_riktig": false}
+        {
+          "tekst": "Fjerner margin rundt elementet",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Tar med padding og border i width",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Skjuler kantlinjen",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva er forskjellen på padding og margin?",
-      "begrunnelse": "Ifølge lysbildet er padding luft innenfor kanten (border), mens margin er luft utenfor.",
+      "tekst": "Hvordan oppfører display: block seg?",
+      "begrunnelse": "Notatet sier at block gir ny linje og tar hele bredden.",
       "alternativer": [
-        {"tekst": "Padding er luft innenfor kanten, margin er luft utenfor", "er_riktig": true},
-        {"tekst": "Padding er luft utenfor kanten, margin er luft innenfor", "er_riktig": false},
-        {"tekst": "Begge er navn på tykkelsen til selve kanten", "er_riktig": false}
+        {
+          "tekst": "Elementet vises ikke",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Flyter i teksten uten width",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Ny linje og hele bredden",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hvor setter du display: flex?",
-      "begrunnelse": "display: flex settes på forelderen, som da blir flex-beholderen. Barna blir flex-elementer.",
+      "tekst": "Hvilket av disse elementene er et eksempel på block?",
+      "begrunnelse": "Notatet nevner div, p og h1 som block-elementer.",
       "alternativer": [
-        {"tekst": "På hvert av barna som skal plasseres", "er_riktig": false},
-        {"tekst": "Alltid på body, uansett hvor elementene står", "er_riktig": false},
-        {"tekst": "På forelderen, som da blir flex-beholderen", "er_riktig": true}
+        {
+          "tekst": "span",
+          "er_riktig": false
+        },
+        {
+          "tekst": "div",
+          "er_riktig": true
+        },
+        {
+          "tekst": "em",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva er hovedforskjellen på flexbox og grid ifølge forelesningen?",
-      "begrunnelse": "Lysbildet «Flexbox eller grid?» sier at flexbox arbeider i én dimensjon (en rad eller en kolonne), mens grid arbeider i to dimensjoner, rader og kolonner samtidig.",
+      "tekst": "Hva gjelder for display: inline?",
+      "begrunnelse": "Notatet sier at inline flyter i teksten og at width ikke virker.",
       "alternativer": [
-        {"tekst": "Flexbox er bare for tekst, grid er bare for bilder", "er_riktig": false},
-        {"tekst": "Flexbox og grid er to navn på samme teknikk", "er_riktig": false},
-        {"tekst": "Flexbox arbeider i én dimensjon, grid i to", "er_riktig": true}
+        {
+          "tekst": "Elementet flyter i teksten og width virker ikke",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Elementet tar hele bredden",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Elementet vises ikke",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva betyr enheten fr i grid?",
-      "begrunnelse": "Lysbildet om grid sier at fr er en brøkdel av den ledige plassen.",
+      "tekst": "Hva kjennetegner inline-block?",
+      "begrunnelse": "Notatet sier at inline-block er i teksten, men med width og height.",
       "alternativer": [
-        {"tekst": "En fast bredde målt i piksler", "er_riktig": false},
-        {"tekst": "En brøkdel av den ledige plassen", "er_riktig": true},
-        {"tekst": "Én rad i rutenettet", "er_riktig": false}
+        {
+          "tekst": "Tar ingen plass",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Ny linje og full bredde uten height",
+          "er_riktig": false
+        },
+        {
+          "tekst": "I teksten, men med width og height",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hva gjør justify-content i en flex-beholder?",
-      "begrunnelse": "justify-content fordeler elementene langs hovedaksen, med verdier som flex-start, center, space-between og space-around.",
+      "tekst": "Hva gjør display: none?",
+      "begrunnelse": "Notatet sier at elementet vises ikke og tar ingen plass.",
       "alternativer": [
-        {"tekst": "Den fordeler elementene langs hovedaksen", "er_riktig": true},
-        {"tekst": "Den bestemmer skrifttypen i elementene", "er_riktig": false},
-        {"tekst": "Den gir navn til områder i beholderen", "er_riktig": false}
+        {
+          "tekst": "Elementet vises, men er gjennomsiktig og tar plass",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Elementet vises ikke og tar ingen plass",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Elementet blir et flex-element",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva skjer med et element som får display: none?",
-      "begrunnelse": "Ifølge lysbildet om display vises ikke elementet, og det tar heller ingen plass.",
+      "tekst": "På hvilket element settes display: flex?",
+      "begrunnelse": "Notatet sier at det settes på forelderen, flex-beholderen.",
       "alternativer": [
-        {"tekst": "Det havner på en ny linje og tar hele bredden", "er_riktig": false},
-        {"tekst": "Det vises ikke og tar ingen plass", "er_riktig": true},
-        {"tekst": "Det blir usynlig, men beholder plassen sin", "er_riktig": false}
+        {
+          "tekst": "På barna",
+          "er_riktig": false
+        },
+        {
+          "tekst": "På forelderen, flex-beholderen",
+          "er_riktig": true
+        },
+        {
+          "tekst": "På body alene",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva betyr «mobil først» i responsiv design?",
-      "begrunnelse": "Lysbildet om responsiv design sier: lag for liten skjerm, og utvid for stor.",
+      "tekst": "Hva blir barna i en flex-beholder kalt?",
+      "begrunnelse": "Notatet sier at barna blir flex-elementer.",
       "alternativer": [
-        {"tekst": "Å lage en egen app for mobil før nettsiden", "er_riktig": false},
-        {"tekst": "Å bare teste siden på mobil", "er_riktig": false},
-        {"tekst": "Å lage for liten skjerm først og utvide for stor", "er_riktig": true}
-      ]
-    },
-    {
-      "tekst": "Hva betyr det når alle flex-elementene har flex: 1?",
-      "begrunnelse": "Lysbildet om størrelse i flexbox sier at flex: 1 betyr at alle deler den ledige plassen likt.",
-      "alternativer": [
-        {"tekst": "Alle deler den ledige plassen likt", "er_riktig": true},
-        {"tekst": "Bare det første elementet vokser", "er_riktig": false},
-        {"tekst": "Alle elementene blir 1 piksel brede", "er_riktig": false}
-      ]
-    },
-    {
-      "tekst": "Hva gjør grid-column: 1 / 3 med et element?",
-      "begrunnelse": "Lysbildet om plassering i grid sier at grid-column: 1 / 3 strekker et element over to kolonner.",
-      "alternativer": [
-        {"tekst": "Det strekker elementet over to kolonner", "er_riktig": true},
-        {"tekst": "Det gjør elementet en tredjedel så bredt", "er_riktig": false},
-        {"tekst": "Det skjuler elementet i kolonne 1 til 3", "er_riktig": false}
-      ]
-    },
-    {
-      "tekst": "Hvilken display-verdi gir et element som starter på ny linje og tar hele bredden?",
-      "begrunnelse": "display: block gir ny linje og tar hele bredden, som div, p og h1.",
-      "alternativer": [
-        {"tekst": "inline", "er_riktig": false},
-        {"tekst": "none", "er_riktig": false},
-        {"tekst": "block", "er_riktig": true}
-      ]
-    },
-    {
-      "tekst": "Hva gjør align-items i en flex-beholder?",
-      "begrunnelse": "Ifølge lysbildet om justering plasserer align-items elementene langs kryssaksen.",
-      "alternativer": [
-        {"tekst": "Den bestemmer hvor mange kolonner det blir", "er_riktig": false},
-        {"tekst": "Den plasserer elementene langs kryssaksen", "er_riktig": true},
-        {"tekst": "Den lar elementene gå over flere linjer", "er_riktig": false}
+        {
+          "tekst": "Flex-elementer",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Grid-ruter",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Inline-blokker",
+          "er_riktig": false
+        }
       ]
     },
     {
       "tekst": "Hva er standardverdien for flex-direction?",
-      "begrunnelse": "Lysbildet sier at flex-direction kan være row, som er standard, eller column.",
+      "begrunnelse": "Notatet oppgir row som standard.",
       "alternativer": [
-        {"tekst": "row", "er_riktig": true},
-        {"tekst": "column", "er_riktig": false},
-        {"tekst": "wrap", "er_riktig": false}
+        {
+          "tekst": "column",
+          "er_riktig": false
+        },
+        {
+          "tekst": "wrap",
+          "er_riktig": false
+        },
+        {
+          "tekst": "row",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hva gir grid-template-columns: repeat(3, 1fr)?",
-      "begrunnelse": "Lysbildet om grid sier at repeat(3, 1fr) gir tre like kolonner.",
+      "tekst": "Hvilke to akser har flexbox?",
+      "begrunnelse": "Notatet nevner hovedakse og kryssakse.",
       "alternativer": [
-        {"tekst": "Én kolonne som er tre ganger så bred", "er_riktig": false},
-        {"tekst": "Tre like kolonner", "er_riktig": true},
-        {"tekst": "Tre rader som hver er 1 piksel høye", "er_riktig": false}
+        {
+          "tekst": "Rad-akse og celle-akse",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Hovedakse og kryssakse",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Indre akse og ytre akse",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva skjer hvis du setter width på et inline-element som span?",
-      "begrunnelse": "Inline-elementer flyter i teksten, og ifølge lysbildet virker ikke width på dem.",
+      "tekst": "Hva gjør justify-content?",
+      "begrunnelse": "Notatet sier at justify-content fordeler langs hovedaksen.",
       "alternativer": [
-        {"tekst": "Bredden dobles", "er_riktig": false},
-        {"tekst": "Elementet hopper til en ny linje", "er_riktig": false},
-        {"tekst": "Ingenting, width virker ikke på inline-elementer", "er_riktig": true}
+        {
+          "tekst": "Fordeler langs hovedaksen",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Plasserer langs kryssaksen",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Lar elementene gå over flere linjer",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva brukes en media query til?",
-      "begrunnelse": "Oppsummeringen sier at media queries tilpasser oppsettet til skjermen, for eksempel med @media (min-width: 600px) { ... }.",
+      "tekst": "Hva gjør align-items?",
+      "begrunnelse": "Notatet sier at align-items plasserer langs kryssaksen.",
       "alternativer": [
-        {"tekst": "Å spille av video på siden", "er_riktig": false},
-        {"tekst": "Å tilpasse oppsettet til skjermen", "er_riktig": true},
-        {"tekst": "Å hente data fra en database", "er_riktig": false}
+        {
+          "tekst": "Fordeler langs hovedaksen",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Setter mellomrom mellom elementene",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Plasserer langs kryssaksen",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hva betyr minmax(200px, 1fr) for en kolonne i grid?",
-      "begrunnelse": "Lysbildet sier at minmax(200px, 1fr) betyr at kolonnen aldri blir smalere enn 200px.",
+      "tekst": "Hvilken verdi er oppgitt for justify-content?",
+      "begrunnelse": "Notatet lister flex-start, center, space-between og space-around.",
       "alternativer": [
-        {"tekst": "Kolonnen er alltid nøyaktig 200px", "er_riktig": false},
-        {"tekst": "Kolonnen blir aldri bredere enn 200px", "er_riktig": false},
-        {"tekst": "Kolonnen blir aldri smalere enn 200px", "er_riktig": true}
+        {
+          "tekst": "space-between",
+          "er_riktig": true
+        },
+        {
+          "tekst": "repeat",
+          "er_riktig": false
+        },
+        {
+          "tekst": "auto-fit",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva må du huske å ha i head for at responsiv design skal virke?",
-      "begrunnelse": "Lysbildet om responsiv design minner om å ha viewport-meta i head.",
+      "tekst": "Hva brukes gap til i flexbox?",
+      "begrunnelse": "Notatet sier at gap er mellomrom mellom elementene.",
       "alternativer": [
-        {"tekst": "Viewport-meta", "er_riktig": true},
-        {"tekst": "Et skript som laster inn grid", "er_riktig": false},
-        {"tekst": "En tabell over skjermstørrelser", "er_riktig": false}
-      ]
-    },
-    {
-      "tekst": "Hva gjør gap i flexbox?",
-      "begrunnelse": "Lysbildet om justering sier at gap gir mellomrom mellom elementene.",
-      "alternativer": [
-        {"tekst": "Den lager en kant rundt hvert element", "er_riktig": false},
-        {"tekst": "Den skjuler elementer som ikke får plass", "er_riktig": false},
-        {"tekst": "Den gir mellomrom mellom elementene", "er_riktig": true}
+        {
+          "tekst": "Å la elementene gå over flere linjer",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Mellomrom mellom elementene",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Startstørrelsen til elementene",
+          "er_riktig": false
+        }
       ]
     },
     {
       "tekst": "Hva gjør flex-wrap: wrap?",
-      "begrunnelse": "Ifølge lysbildet lar flex-wrap: wrap elementene gå over flere linjer.",
+      "begrunnelse": "Notatet sier at wrap lar elementene gå over flere linjer.",
       "alternativer": [
-        {"tekst": "Den pakker elementene inn i en ramme", "er_riktig": false},
-        {"tekst": "Den lar elementene gå over flere linjer", "er_riktig": true},
-        {"tekst": "Den gjør alle elementene like brede", "er_riktig": false}
-      ]
-    },
-    {
-      "tekst": "Hva beskriver flex-basis?",
-      "begrunnelse": "Lysbildet sier at flex-basis er startstørrelsen før vekst og krymping.",
-      "alternativer": [
-        {"tekst": "Startstørrelsen før vekst og krymping", "er_riktig": true},
-        {"tekst": "Avstanden mellom elementene", "er_riktig": false},
-        {"tekst": "Hvor mange linjer elementene kan bruke", "er_riktig": false}
+        {
+          "tekst": "Gir elementene lik størrelse",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Lar elementene gå over flere linjer",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Skjuler elementer som ikke får plass",
+          "er_riktig": false
+        }
       ]
     },
     {
       "tekst": "Hva styrer flex-grow?",
-      "begrunnelse": "Lysbildet sier at flex-grow avgjør hvor mye et element vokser av den ledige plassen.",
+      "begrunnelse": "Notatet sier at flex-grow er hvor mye et element vokser av ledig plass.",
       "alternativer": [
-        {"tekst": "Hvor mye et element vokser av den ledige plassen", "er_riktig": true},
-        {"tekst": "Hvor stor skriften i elementet blir", "er_riktig": false},
-        {"tekst": "Hvor mange nye elementer som legges til", "er_riktig": false}
+        {
+          "tekst": "Hvor mye et element krymper",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Startstørrelsen",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Hvor mye et element vokser av ledig plass",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Når kommer flex-shrink til nytte?",
-      "begrunnelse": "flex-shrink bestemmer hvor mye et element krymper når plassen er for liten.",
+      "tekst": "Hva styrer flex-shrink?",
+      "begrunnelse": "Notatet sier at flex-shrink er hvor mye elementet krymper når plassen er for liten.",
       "alternativer": [
-        {"tekst": "Når elementet skal skjules på mobil", "er_riktig": false},
-        {"tekst": "Når det er ledig plass som skal fylles", "er_riktig": false},
-        {"tekst": "Når plassen er for liten og elementene må krympe", "er_riktig": true}
+        {
+          "tekst": "Hvor mye elementet krymper når plassen er for liten",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Hvor mye elementet vokser",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Avstanden mellom elementene",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva brukes grid-template-areas til?",
-      "begrunnelse": "Lysbildet om plassering i grid sier at grid-template-areas gir navn til områder.",
+      "tekst": "Hva er flex-basis?",
+      "begrunnelse": "Notatet sier at flex-basis er startstørrelsen før vekst og krymping.",
       "alternativer": [
-        {"tekst": "Å sette bakgrunnsfarge på rutenettet", "er_riktig": false},
-        {"tekst": "Å gi navn til områder i rutenettet", "er_riktig": true},
-        {"tekst": "Å telle hvor mange elementer det er", "er_riktig": false}
+        {
+          "tekst": "Retningen på hovedaksen",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Maksimal størrelse etter vekst",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Startstørrelsen før vekst og krymping",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hva gjør repeat(auto-fit, minmax(200px, 1fr))?",
-      "begrunnelse": "Ifølge lysbildet tilpasser repeat(auto-fit, minmax(200px, 1fr)) antall kolonner etter plassen.",
+      "tekst": "Hva betyr flex: 1 ifølge notatet?",
+      "begrunnelse": "Notatet sier at flex: 1 betyr at alle deler ledig plass likt.",
       "alternativer": [
-        {"tekst": "Den lager alltid 200 kolonner", "er_riktig": false},
-        {"tekst": "Den tilpasser antall kolonner etter plassen", "er_riktig": true},
-        {"tekst": "Den låser rutenettet til tre kolonner", "er_riktig": false}
+        {
+          "tekst": "Elementene får ikke vokse",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Alle deler ledig plass likt",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Elementene legges i én kolonne",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva skiller inline-block fra inline?",
-      "begrunnelse": "inline-block står i teksten som inline, men kan i tillegg få width og height.",
+      "tekst": "Hvor mange dimensjoner gir display: grid?",
+      "begrunnelse": "Notatet sier at grid gir et rutenett i to dimensjoner.",
       "alternativer": [
-        {"tekst": "inline-block kan ikke stå i teksten", "er_riktig": false},
-        {"tekst": "inline-block skjuler elementet", "er_riktig": false},
-        {"tekst": "inline-block står i teksten, men kan få width og height", "er_riktig": true}
+        {
+          "tekst": "Én dimensjon",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Tre dimensjoner",
+          "er_riktig": false
+        },
+        {
+          "tekst": "To dimensjoner",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hvilken teknikk anbefaler forelesningen for sideoppsett?",
-      "begrunnelse": "Lysbildet «Flexbox eller grid?» sier grid for sideoppsett.",
+      "tekst": "Hva er fr i grid?",
+      "begrunnelse": "Notatet sier at fr er en brøkdel av den ledige plassen.",
       "alternativer": [
-        {"tekst": "Grid", "er_riktig": true},
-        {"tekst": "display: inline", "er_riktig": false},
-        {"tekst": "display: none", "er_riktig": false}
+        {
+          "tekst": "En brøkdel av den ledige plassen",
+          "er_riktig": true
+        },
+        {
+          "tekst": "En fast pikselverdi",
+          "er_riktig": false
+        },
+        {
+          "tekst": "En forkortelse for frame",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvilke elementer nevnes som eksempler på display: block?",
-      "begrunnelse": "Lysbildet om display nevner div, p og h1 som eksempler på block. span, a og em er eksempler på inline.",
+      "tekst": "Hva gir repeat(3, 1fr)?",
+      "begrunnelse": "Notatet sier at det gir tre like kolonner.",
       "alternativer": [
-        {"tekst": "span, a og em", "er_riktig": false},
-        {"tekst": "rem, vw og vh", "er_riktig": false},
-        {"tekst": "div, p og h1", "er_riktig": true}
+        {
+          "tekst": "Én kolonne som er tre ganger så bred",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Tre like kolonner",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Tre rader på 1px",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvilke relative enheter nevnes på lysbildet om responsiv design?",
-      "begrunnelse": "Lysbildet nevner rem, em, %, vw og vh som relative enheter.",
+      "tekst": "Hva gjør grid-column: 1 / 3?",
+      "begrunnelse": "Notatet sier at det strekker et element over to kolonner.",
       "alternativer": [
-        {"tekst": "rem, em, %, vw og vh", "er_riktig": true},
-        {"tekst": "Bare px", "er_riktig": false},
-        {"tekst": "block, inline og none", "er_riktig": false}
+        {
+          "tekst": "Lager tre kolonner",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Plasserer elementet i kolonne 3 alene",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Strekker elementet over to kolonner",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hvilke deler består boksen til et element av i boksmodellen?",
-      "begrunnelse": "Ifølge lysbildet er hvert element en boks med innhold, padding, border og margin.",
+      "tekst": "Hva gjør grid-template-areas?",
+      "begrunnelse": "Notatet sier at den gir navn til områder.",
       "alternativer": [
-        {"tekst": "Rad, kolonne, celle og rutenett", "er_riktig": false},
-        {"tekst": "Innhold, padding, border og margin", "er_riktig": true},
-        {"tekst": "Skrift, farge, bakgrunn og bilde", "er_riktig": false}
+        {
+          "tekst": "Gir navn til områder",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Setter mellomrom mellom ruter",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Lager media queries",
+          "er_riktig": false
+        }
+      ]
+    },
+    {
+      "tekst": "Hva betyr minmax(200px, 1fr)?",
+      "begrunnelse": "Notatet sier at kolonnen aldri blir smalere enn 200px.",
+      "alternativer": [
+        {
+          "tekst": "Kolonnen er alltid nøyaktig 200px",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Kolonnen blir aldri bredere enn 200px",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Kolonnen blir aldri smalere enn 200px",
+          "er_riktig": true
+        }
+      ]
+    },
+    {
+      "tekst": "Hva brukes flexbox helst til ifølge notatet?",
+      "begrunnelse": "Notatet sier flexbox for innhold som bestemmer størrelsen, som en meny, og at det er endimensjonalt.",
+      "alternativer": [
+        {
+          "tekst": "Sideoppsett i to dimensjoner",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Innhold som bestemmer størrelsen, som en meny",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Bare å skjule elementer",
+          "er_riktig": false
+        }
       ]
     }
   ]

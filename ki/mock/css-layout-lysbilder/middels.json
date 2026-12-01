@@ -1,276 +1,546 @@
 {
   "sprak": "nb",
-  "modell": "claude-opus-5-5",
-  "prompt_versjon": "1",
+  "modell": "claude-sonnet-5-5",
+  "prompt_versjon": "2",
   "sporsmal": [
     {
-      "tekst": "Et element har width: 200px, padding: 20px og border: 5px, og box-sizing er ikke satt. Hvor bred blir boksen fra kant til kant, uten margin?",
-      "begrunnelse": "Som standard gjelder width bare innholdet. Padding og border kommer i tillegg på begge sider: 200 + 2 · 20 + 2 · 5 = 250px.",
+      "tekst": "Hva er forskjellen på padding og margin i boksmodellen?",
+      "begrunnelse": "Notatet sier at padding er luft innenfor kanten, mens margin er luft utenfor.",
       "alternativer": [
-        {"tekst": "200px", "er_riktig": false},
-        {"tekst": "225px", "er_riktig": false},
-        {"tekst": "250px", "er_riktig": true}
+        {
+          "tekst": "Padding er luft innenfor kanten, margin er luft utenfor",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Padding er luft utenfor kanten, margin er luft innenfor",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Padding er selve kanten, margin er innholdet",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva er forskjellen på justify-content og align-items i flexbox?",
-      "begrunnelse": "Lysbildet om justering sier at justify-content fordeler langs hovedaksen, mens align-items plasserer langs kryssaksen.",
+      "tekst": "Hvilke deler består en boks av ifølge boksmodellen?",
+      "begrunnelse": "Notatet sier at hvert element er en boks med innhold, padding, border og margin.",
       "alternativer": [
-        {"tekst": "justify-content virker langs hovedaksen, align-items langs kryssaksen", "er_riktig": true},
-        {"tekst": "justify-content virker langs kryssaksen, align-items langs hovedaksen", "er_riktig": false},
-        {"tekst": "justify-content brukes i grid, align-items i flexbox", "er_riktig": false}
+        {
+          "tekst": "Innhold, padding, border og margin",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Innhold, display, border og gap",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Width, height, flex og grid",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "En flex-beholder har flex-direction: column. I hvilken retning fordeler justify-content elementene?",
-      "begrunnelse": "justify-content virker langs hovedaksen. Med column går hovedaksen loddrett, så elementene fordeles loddrett.",
+      "tekst": "Hva gjelder width for som standard, uten box-sizing: border-box?",
+      "begrunnelse": "Standard er at width bare gjelder innholdet, så padding og border kommer i tillegg.",
       "alternativer": [
-        {"tekst": "Vannrett, fordi justify-content alltid virker vannrett", "er_riktig": false},
-        {"tekst": "Loddrett, fordi hovedaksen nå går loddrett", "er_riktig": true},
-        {"tekst": "Ingen retning, justify-content virker bare med row", "er_riktig": false}
+        {
+          "tekst": "Innhold, padding og border til sammen",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Bare innholdet",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Innhold og margin",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvorfor passer grid bedre enn flexbox til et sideoppsett med header, sidemeny, innhold og footer?",
-      "begrunnelse": "Et sideoppsett må styre både rader og kolonner. Grid arbeider i to dimensjoner samtidig, mens flexbox bare arbeider i én.",
+      "tekst": "Hva endrer box-sizing: border-box?",
+      "begrunnelse": "Med border-box tas padding og border med i width.",
       "alternativer": [
-        {"tekst": "Fordi oppsettet må styre rader og kolonner samtidig", "er_riktig": true},
-        {"tekst": "Fordi flexbox ikke kan ha mer enn tre elementer", "er_riktig": false},
-        {"tekst": "Fordi grid lar innholdet bestemme størrelsen", "er_riktig": false}
+        {
+          "tekst": "Margin fjernes fra boksen",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Elementet får en synlig ramme",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Padding og border regnes med i width",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "En grid-beholder er 800px bred og har grid-template-columns: 200px 1fr 2fr, uten gap. Hvor bred blir den siste kolonnen?",
-      "begrunnelse": "fr er en brøkdel av den ledige plassen. Etter den faste kolonnen på 200px er det 600px igjen, som deles i 3 fr. Da er 1fr 200px og 2fr 400px.",
+      "tekst": "Et element har width: 200px og padding: 20px på hver side, og standard box-sizing. Hva er riktig om innholdsbredden?",
+      "begrunnelse": "Standard er at width bare gjelder innholdet, så padding legges utenpå og elementet blir bredere enn 200px.",
       "alternativer": [
-        {"tekst": "200px", "er_riktig": false},
-        {"tekst": "533px", "er_riktig": false},
-        {"tekst": "400px", "er_riktig": true}
+        {
+          "tekst": "Innholdet er 160px bredt",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Innholdet er 200px bredt, og padding kommer i tillegg",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Innholdet er 240px bredt",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvordan henger media queries med min-width sammen med mobil først?",
-      "begrunnelse": "Mobil først betyr å lage for liten skjerm og utvide for stor. En regel som @media (min-width: 600px) legger til endringer når skjermen blir bred nok.",
+      "tekst": "Hvordan oppfører et block-element seg?",
+      "begrunnelse": "Block starter på ny linje og tar hele bredden, som div, p og h1.",
       "alternativer": [
-        {"tekst": "min-width-reglene lager stilen for mobil, og grunnstilen er for stor skjerm", "er_riktig": false},
-        {"tekst": "Grunnstilen er for liten skjerm, og min-width-reglene utvider oppsettet for større skjermer", "er_riktig": true},
-        {"tekst": "Med mobil først trengs ingen media queries", "er_riktig": false}
+        {
+          "tekst": "Det flyter i teksten og ignorerer width",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Det vises ikke og tar ingen plass",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Det starter på ny linje og tar hele bredden",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Du setter width: 300px på et span, men bredden endrer seg ikke. Hvorfor?",
-      "begrunnelse": "span er et inline-element. Inline-elementer flyter i teksten, og ifølge lysbildet virker ikke width på dem.",
+      "tekst": "Hvilket av disse elementene er som standard inline?",
+      "begrunnelse": "Notatet nevner span, a og em som inline-elementer.",
       "alternativer": [
-        {"tekst": "Fordi span mangler box-sizing: border-box", "er_riktig": false},
-        {"tekst": "Fordi span er inline, og width virker ikke på inline-elementer", "er_riktig": true},
-        {"tekst": "Fordi span har display: none som standard", "er_riktig": false}
+        {
+          "tekst": "div",
+          "er_riktig": false
+        },
+        {
+          "tekst": "span",
+          "er_riktig": true
+        },
+        {
+          "tekst": "h1",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvorfor er flexbox et godt valg til en navigasjonsmeny?",
-      "begrunnelse": "Lysbildet sier at flexbox passer for innhold som bestemmer størrelsen, som en meny. En meny ligger dessuten i én dimensjon, en rad eller en kolonne.",
+      "tekst": "Hvorfor virker ikke width på et inline-element?",
+      "begrunnelse": "Notatet sier at inline flyter i teksten og at width ikke virker.",
       "alternativer": [
-        {"tekst": "Fordi flexbox er den eneste måten å legge elementer på en rad", "er_riktig": false},
-        {"tekst": "Fordi grid ikke kan brukes inni en header", "er_riktig": false},
-        {"tekst": "Fordi menyen ligger i én dimensjon, og innholdet bestemmer størrelsen", "er_riktig": true}
+        {
+          "tekst": "Fordi inline-elementer alltid har margin",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Fordi inline-elementer flyter i teksten og width ikke virker på dem",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Fordi width bare virker i flexbox",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Et element har box-sizing: border-box, width: 200px, padding: 20px og border: 5px. Hvor bredt blir innholdsområdet?",
-      "begrunnelse": "Med border-box er padding og border med i width. Innholdet får det som er igjen: 200 − 2 · 20 − 2 · 5 = 150px.",
+      "tekst": "Hva kjennetegner display: inline-block?",
+      "begrunnelse": "Inline-block ligger i teksten, men kan ha width og height.",
       "alternativer": [
-        {"tekst": "150px", "er_riktig": true},
-        {"tekst": "160px", "er_riktig": false},
-        {"tekst": "200px", "er_riktig": false}
+        {
+          "tekst": "Det ligger i teksten, men kan ha width og height",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Det tar hele bredden og starter på ny linje",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Det skjules fra siden",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvilken situasjon passer best for repeat(auto-fit, minmax(200px, 1fr))?",
-      "begrunnelse": "auto-fit sammen med minmax tilpasser antall kolonner etter plassen, med kolonner som aldri blir smalere enn 200px. Det passer for et galleri der antall kort per rad skal endre seg med bredden.",
+      "tekst": "Hva skjer med et element med display: none?",
+      "begrunnelse": "None betyr at elementet ikke vises og ikke tar plass.",
       "alternativer": [
-        {"tekst": "En meny med fem lenker der hver lenke er så bred som teksten", "er_riktig": false},
-        {"tekst": "Et element som skal fjernes helt på små skjermer", "er_riktig": false},
-        {"tekst": "Et galleri med kort der antall kort per rad følger skjermbredden", "er_riktig": true}
+        {
+          "tekst": "Det vises, men uten innhold",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Det er usynlig, men tar fortsatt plass",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Det vises ikke og tar ingen plass",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Du vil ha mellomrom mellom kortene i en flex-rad, men ikke ut mot kantene av beholderen. Hva er mest direkte?",
-      "begrunnelse": "gap gir mellomrom mellom elementene. Margin på hvert kort gir også luft ytterst, og padding på beholderen gir bare luft innenfor kanten av beholderen.",
+      "tekst": "På hvilket element settes display: flex?",
+      "begrunnelse": "Det settes på forelderen, flex-beholderen, og barna blir flex-elementer.",
       "alternativer": [
-        {"tekst": "gap på flex-beholderen", "er_riktig": true},
-        {"tekst": "margin på hvert kort", "er_riktig": false},
-        {"tekst": "padding på flex-beholderen", "er_riktig": false}
+        {
+          "tekst": "På hvert barn som skal ordnes",
+          "er_riktig": false
+        },
+        {
+          "tekst": "På forelderen, som blir flex-beholder",
+          "er_riktig": true
+        },
+        {
+          "tekst": "På body-elementet alltid",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva betyr det at grid er todimensjonalt?",
-      "begrunnelse": "Grid gir et rutenett i to dimensjoner og styrer rader og kolonner samtidig. Flexbox har også to akser, men legger ut elementene i én dimensjon om gangen.",
+      "tekst": "Hva blir barna i en flex-beholder kalt?",
+      "begrunnelse": "Barna blir flex-elementer når forelderen har display: flex.",
       "alternativer": [
-        {"tekst": "At grid kan bruke både px og fr", "er_riktig": false},
-        {"tekst": "At grid styrer rader og kolonner samtidig", "er_riktig": true},
-        {"tekst": "At grid har en hovedakse og en kryssakse, som flexbox", "er_riktig": false}
+        {
+          "tekst": "Grid-celler",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Flex-elementer",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Inline-blokker",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvordan virker flex-basis og flex-grow sammen?",
-      "begrunnelse": "flex-basis er startstørrelsen før vekst og krymping. flex-grow avgjør deretter hvor mye av den ledige plassen elementet får i tillegg.",
+      "tekst": "Hva er standardverdien for flex-direction?",
+      "begrunnelse": "Notatet oppgir row som standard, alternativet er column.",
       "alternativer": [
-        {"tekst": "flex-basis er den største bredden, og flex-grow den minste", "er_riktig": false},
-        {"tekst": "flex-basis bestemmer avstanden mellom elementene, og flex-grow bredden", "er_riktig": false},
-        {"tekst": "Elementet starter på flex-basis, og flex-grow fordeler den ledige plassen som er igjen", "er_riktig": true}
+        {
+          "tekst": "row",
+          "er_riktig": true
+        },
+        {
+          "tekst": "column",
+          "er_riktig": false
+        },
+        {
+          "tekst": "wrap",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Flex-elementene er til sammen bredere enn beholderen, og flex-wrap er ikke satt til wrap. Hva skjer?",
-      "begrunnelse": "Det er flex-wrap: wrap som lar elementene gå over flere linjer. Uten den blir de på én linje, og flex-shrink avgjør hvor mye de krymper når plassen er for liten.",
+      "tekst": "Hva gjør justify-content i flexbox?",
+      "begrunnelse": "justify-content fordeler elementene langs hovedaksen.",
       "alternativer": [
-        {"tekst": "De går automatisk over på neste linje", "er_riktig": false},
-        {"tekst": "De blir på én linje og krymper etter flex-shrink", "er_riktig": true},
-        {"tekst": "Det siste elementet skjules som med display: none", "er_riktig": false}
+        {
+          "tekst": "Plasserer elementene langs kryssaksen",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Fordeler elementene langs hovedaksen",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Lar elementene gå over flere linjer",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva skjer i en vanlig flex-rad (flex-direction: row) når du setter justify-content: center?",
-      "begrunnelse": "Med row går hovedaksen vannrett, og justify-content fordeler langs hovedaksen. center samler derfor elementene midt på vannrett.",
+      "tekst": "Hvilken egenskap plasserer elementer langs kryssaksen?",
+      "begrunnelse": "align-items plasserer langs kryssaksen, mens justify-content gjelder hovedaksen.",
       "alternativer": [
-        {"tekst": "Elementene samles midt på, vannrett", "er_riktig": true},
-        {"tekst": "Elementene midtstilles loddrett", "er_riktig": false},
-        {"tekst": "Teksten inni elementene midtstilles, men elementene flytter seg ikke", "er_riktig": false}
+        {
+          "tekst": "justify-content",
+          "er_riktig": false
+        },
+        {
+          "tekst": "flex-basis",
+          "er_riktig": false
+        },
+        {
+          "tekst": "align-items",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Et element har box-sizing: border-box, width: 100px og margin: 20px. Hvorfor tar det mer enn 100px plass?",
-      "begrunnelse": "border-box tar bare med padding og border i width. Margin er luft utenfor kanten og kommer i tillegg.",
+      "tekst": "Hvilken verdi hører til justify-content ifølge notatet?",
+      "begrunnelse": "space-between er blant verdiene nevnt: flex-start, center, space-between, space-around.",
       "alternativer": [
-        {"tekst": "Fordi margin er luft utenfor kanten og ikke er med i width", "er_riktig": true},
-        {"tekst": "Fordi border-box legger margin til i width", "er_riktig": false},
-        {"tekst": "Fordi padding alltid kommer i tillegg til width", "er_riktig": false}
+        {
+          "tekst": "space-between",
+          "er_riktig": true
+        },
+        {
+          "tekst": "auto-fit",
+          "er_riktig": false
+        },
+        {
+          "tekst": "border-box",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Du setter display: flex på en ul med li-elementer som hver inneholder en lenke. Hvilke elementer blir flex-elementer?",
-      "begrunnelse": "display: flex settes på forelderen, og det er barna som blir flex-elementer. Her er det li-elementene som er barn av ul, ikke lenkene inni dem.",
+      "tekst": "Hva brukes gap til i flexbox?",
+      "begrunnelse": "gap gir mellomrom mellom elementene.",
       "alternativer": [
-        {"tekst": "ul-elementet selv", "er_riktig": false},
-        {"tekst": "Lenkene inni li-elementene", "er_riktig": false},
-        {"tekst": "li-elementene, som er barna til ul", "er_riktig": true}
+        {
+          "tekst": "Å gi mellomrom mellom elementene",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Å gi luft innenfor kanten av hvert element",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Å la elementene gå over flere linjer",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva skjer med en kolonne med minmax(200px, 1fr) når det er mer enn 200px plass?",
-      "begrunnelse": "200px er bare minstebredden. Den øvre grensen er 1fr, så kolonnen kan vokse og ta sin brøkdel av den ledige plassen.",
+      "tekst": "Hva gjør flex-wrap: wrap?",
+      "begrunnelse": "Det lar elementene gå over flere linjer.",
       "alternativer": [
-        {"tekst": "Den blir stående på 200px", "er_riktig": false},
-        {"tekst": "Den kan vokse og ta sin brøkdel av den ledige plassen", "er_riktig": true},
-        {"tekst": "Den deler seg i to kolonner", "er_riktig": false}
+        {
+          "tekst": "Det krymper elementene til de passer på én linje",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Det snur retningen til kolonne",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Det lar elementene gå over flere linjer",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hvorfor havner en div på en ny linje, mens en lenke (a) blir stående i teksten?",
-      "begrunnelse": "Lysbildet om display nevner div som eksempel på block, som gir ny linje og tar hele bredden, og a som eksempel på inline, som flyter i teksten.",
+      "tekst": "Hva styrer flex-grow?",
+      "begrunnelse": "flex-grow bestemmer hvor mye et element vokser av den ledige plassen.",
       "alternativer": [
-        {"tekst": "Fordi div har større margin enn a", "er_riktig": false},
-        {"tekst": "Fordi a har box-sizing: border-box", "er_riktig": false},
-        {"tekst": "Fordi div er block, mens a er inline", "er_riktig": true}
+        {
+          "tekst": "Hvor mye elementet krymper når plassen er for liten",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Hvor mye elementet vokser av ledig plass",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Startstørrelsen til elementet",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Tre kort med flex-basis: 300px står i en 600px bred flex-beholder uten wrap. Hvilken egenskap avgjør hvor mye hvert kort krymper?",
-      "begrunnelse": "Kortene trenger 900px, men har bare 600px. flex-shrink bestemmer hvor mye et element krymper når plassen er for liten.",
+      "tekst": "Når kommer flex-shrink til anvendelse?",
+      "begrunnelse": "flex-shrink styrer krymping når plassen er for liten.",
       "alternativer": [
-        {"tekst": "flex-shrink", "er_riktig": true},
-        {"tekst": "flex-grow", "er_riktig": false},
-        {"tekst": "flex-basis", "er_riktig": false}
+        {
+          "tekst": "Når det er mye ledig plass",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Når elementet skal få en ramme",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Når plassen er for liten",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "To flex-elementer har samme flex-basis. Du vil at det ene skal få to tredjedeler av den ledige plassen og det andre én tredjedel. Hva gjør du?",
-      "begrunnelse": "flex-grow avgjør hvor mye et element vokser av ledig plass. Med flex-grow 2 og 1 deles den ledige plassen i tre deler, fordelt 2 : 1.",
+      "tekst": "Hva er flex-basis?",
+      "begrunnelse": "flex-basis er startstørrelsen før vekst og krymping.",
       "alternativer": [
-        {"tekst": "flex-shrink: 2 på det ene og flex-shrink: 1 på det andre", "er_riktig": false},
-        {"tekst": "flex-grow: 2 på det ene og flex-grow: 1 på det andre", "er_riktig": true},
-        {"tekst": "gap: 2 på det ene og gap: 1 på det andre", "er_riktig": false}
+        {
+          "tekst": "Maksimal størrelse etter vekst",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Startstørrelsen før vekst og krymping",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Mellomrommet mellom elementene",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva er forskjellen på grid-template-columns: 200px 1fr og grid-template-columns: repeat(2, 1fr)?",
-      "begrunnelse": "200px er en fast bredde, og 1fr tar den ledige plassen som er igjen. repeat(2, 1fr) gir to like kolonner som deler plassen likt.",
+      "tekst": "Hva betyr flex: 1 på flex-elementene?",
+      "begrunnelse": "flex: 1 betyr at alle deler den ledige plassen likt.",
       "alternativer": [
-        {"tekst": "Den første har én fast kolonne og én som tar resten, den andre har to like kolonner", "er_riktig": true},
-        {"tekst": "Begge gir to like brede kolonner", "er_riktig": false},
-        {"tekst": "Den første gir to faste kolonner på 200px, den andre to kolonner på 1px", "er_riktig": false}
+        {
+          "tekst": "Elementene får akkurat 1px bredde",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Bare det første elementet vokser",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Alle deler ledig plass likt",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hva skjer med elementene rundt når ett element får display: none?",
-      "begrunnelse": "Et element med display: none vises ikke og tar ingen plass. Elementene rundt rykker derfor inn som om det ikke fantes.",
+      "tekst": "Hvor mange dimensjoner gir display: grid?",
+      "begrunnelse": "Grid gir et rutenett i to dimensjoner.",
       "alternativer": [
-        {"tekst": "Det blir et tomt hull der elementet stod", "er_riktig": false},
-        {"tekst": "De rykker inn, fordi elementet ikke tar plass", "er_riktig": true},
-        {"tekst": "De skjules også", "er_riktig": false}
+        {
+          "tekst": "Én dimensjon",
+          "er_riktig": false
+        },
+        {
+          "tekst": "To dimensjoner",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Tre dimensjoner",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvordan kan flexbox og grid kombineres på samme side?",
-      "begrunnelse": "Forelesningen anbefaler grid for sideoppsett og flexbox for innhold som en meny, og sier at de godt kan kombineres.",
+      "tekst": "Hva er fr i grid?",
+      "begrunnelse": "fr er en brøkdel av den ledige plassen.",
       "alternativer": [
-        {"tekst": "De kan ikke kombineres, siden må velge én av dem", "er_riktig": false},
-        {"tekst": "Begge må settes på det samme elementet", "er_riktig": false},
-        {"tekst": "Grid styrer sideoppsettet, og flexbox ordner for eksempel menyen inni ett av områdene", "er_riktig": true}
+        {
+          "tekst": "En fast pikselverdi",
+          "er_riktig": false
+        },
+        {
+          "tekst": "En prosent av skjermbredden",
+          "er_riktig": false
+        },
+        {
+          "tekst": "En brøkdel av den ledige plassen",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hva er nytten av grid-template-areas i et sideoppsett?",
-      "begrunnelse": "grid-template-areas gir navn til områder i rutenettet, for eksempel header og meny, slik at oppsettet blir lett å lese og elementene kan plasseres i områdene.",
+      "tekst": "Hvordan fordeles bredden med grid-template-columns: 200px 1fr 2fr?",
+      "begrunnelse": "Første kolonne er fast 200px, og resten av plassen deles slik at den siste får dobbelt så mye som den midterste.",
       "alternativer": [
-        {"tekst": "Det gjør rutenettet endimensjonalt som flexbox", "er_riktig": false},
-        {"tekst": "Det gjør media queries unødvendige", "er_riktig": false},
-        {"tekst": "Områdene får navn, for eksempel header og meny, som elementene kan plasseres i", "er_riktig": true}
+        {
+          "tekst": "Tre like brede kolonner",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Én fast kolonne på 200px og to fleksible der den siste får dobbelt så mye som den midterste",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Tre kolonner på henholdsvis 200px, 1px og 2px",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Tre flex-elementer har flex: 1, men det ene har mer tekst enn de andre. Hva sier lysbildet om hvordan den ledige plassen fordeles?",
-      "begrunnelse": "Ifølge lysbildet betyr flex: 1 at alle deler den ledige plassen likt.",
+      "tekst": "Hva gir repeat(3, 1fr)?",
+      "begrunnelse": "Det gir tre like kolonner.",
       "alternativer": [
-        {"tekst": "Alle tre deler den ledige plassen likt", "er_riktig": true},
-        {"tekst": "Elementet med mest tekst får all ledig plass", "er_riktig": false},
-        {"tekst": "Ingen av dem vokser, fordi teksten bestemmer bredden", "er_riktig": false}
+        {
+          "tekst": "Tre like kolonner",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Én kolonne som er tre ganger så bred",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Tre rader med ulik høyde",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvorfor blir kolonnene i repeat(3, 1fr) like brede?",
-      "begrunnelse": "fr er en brøkdel av den ledige plassen. Når alle tre kolonnene er 1fr, får de like stor brøkdel.",
+      "tekst": "Hva gjør grid-column: 1 / 3?",
+      "begrunnelse": "Det strekker et element over to kolonner.",
       "alternativer": [
-        {"tekst": "Fordi 1fr alltid er 100px", "er_riktig": false},
-        {"tekst": "Fordi hver kolonne får like stor brøkdel av den ledige plassen", "er_riktig": true},
-        {"tekst": "Fordi repeat låser bredden til innholdet i den første kolonnen", "er_riktig": false}
+        {
+          "tekst": "Plasserer elementet i kolonne 3 av 1",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Lager tre kolonner",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Strekker elementet over to kolonner",
+          "er_riktig": true
+        }
       ]
     },
     {
-      "tekst": "Hva er fordelen med box-sizing: border-box når du endrer padding?",
-      "begrunnelse": "Med border-box er padding og border med i width. Boksen blir derfor like bred som width uansett hvor mye padding du legger til.",
+      "tekst": "Hva betyr minmax(200px, 1fr)?",
+      "begrunnelse": "Kolonnen blir aldri smalere enn 200px, men kan vokse til 1fr.",
       "alternativer": [
-        {"tekst": "Boksen blir bredere jo mer padding du legger til", "er_riktig": false},
-        {"tekst": "Boksen beholder bredden du satte med width", "er_riktig": true},
-        {"tekst": "Paddingen havner utenfor margin", "er_riktig": false}
+        {
+          "tekst": "Kolonnen blir aldri bredere enn 200px",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Kolonnen blir aldri smalere enn 200px",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Kolonnen er alltid nøyaktig 200px",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hvorfor hører relative enheter som rem, % og vw hjemme i responsiv design?",
-      "begrunnelse": "Relative enheter nevnes på lysbildet om responsiv design. De gjør at størrelser kan følge noe annet, i stedet for å være låst til faste piksler som ikke tilpasser seg skjermen.",
+      "tekst": "Hva oppnår repeat(auto-fit, minmax(200px, 1fr))?",
+      "begrunnelse": "Antall kolonner tilpasses plassen, mens hver kolonne er minst 200px.",
       "alternativer": [
-        {"tekst": "De gir nøyaktig samme størrelse på alle skjermer", "er_riktig": false},
-        {"tekst": "De gjør at siden lastes raskere", "er_riktig": false},
-        {"tekst": "Størrelsene kan tilpasse seg i stedet for å være låst til faste piksler", "er_riktig": true}
+        {
+          "tekst": "Alltid nøyaktig to kolonner",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Antall kolonner tilpasses tilgjengelig plass",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Alle elementer havner i én kolonne",
+          "er_riktig": false
+        }
       ]
     },
     {
-      "tekst": "Hva er forskjellen på display: block og display: inline-block?",
-      "begrunnelse": "block gir ny linje og tar hele bredden. inline-block står i teksten, men kan likevel få width og height.",
+      "tekst": "Hva er hovedforskjellen på flexbox og grid?",
+      "begrunnelse": "Flexbox er én dimensjon, en rad eller en kolonne, mens grid er to dimensjoner samtidig.",
       "alternativer": [
-        {"tekst": "block starter på ny linje og tar hele bredden, inline-block står i teksten med egen width og height", "er_riktig": true},
-        {"tekst": "inline-block starter på ny linje, block står i teksten", "er_riktig": false},
-        {"tekst": "block kan ikke få width, inline-block kan", "er_riktig": false}
+        {
+          "tekst": "Flexbox er for to dimensjoner, grid for én",
+          "er_riktig": false
+        },
+        {
+          "tekst": "Flexbox er én dimensjon, grid er to dimensjoner",
+          "er_riktig": true
+        },
+        {
+          "tekst": "Flexbox virker bare på tekst, grid bare på bilder",
+          "er_riktig": false
+        }
       ]
     }
   ]
