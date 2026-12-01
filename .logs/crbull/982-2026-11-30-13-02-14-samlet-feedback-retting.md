@@ -59,3 +59,24 @@ Starte designløkka fra D1: forbedre design og informasjonsvisning skjermgruppe 
 - Designløkka: gruppe 2 (S3, S4, S13, S16), gruppe 3 (S5–S8), gruppe 4 (S9–S12, meld) og gruppe 5 (toppfelt, meny, S14) gjenstår. Deretter DESIGN.md og EXPERIENCE.md, med avviket for S1b (vanlig side, ikke modal).
 - Personvernerklæringen har kontaktperson «Ola Normann, ola@normann.no» (plassholder). Gruppa må si hvem det skal være før levering.
 
+
+## 2026-12-01 kl. 15:40 — crbull
+
+### Oppgave
+Fullføre designløkka (gruppe 2–5) og oppdatere DESIGN.md og EXPERIENCE.md. Christian ville se endringene i appen før de ble lagt inn i `main`.
+
+### Plan
+- Hver gruppe: bilder, poeng og forslag. Christian velger forslag, og endringene lages på en egen gren (`designlokke-gruppeN`) som bare committes lokalt.
+- Christian ser på grenen i appen og på bilder før og etter side om side. Ved «behold» blir grenen spolt fram inn i `main` og pushet, og grenen slettes.
+
+### Resultat
+- Gruppe 2 (S3, S4, S13, S16) i `212ce4b`: kort på «Nytt emne» og «Slett emne» (rød kant), tomme tilstander i lyse kort. Logg i `282f82a`.
+- Gruppe 3 (S5–S8) i `dddae7a`: «Lag ny quiz» i et kort (ny mal `_ny_quiz.html`) og øverst uten quiz, slik EXPERIENCE.md krever, opplastingen i et kort og hvit «Tilbake til notatet» på S8. Logg i `5fe582a`.
+- Gruppe 4 (S9–S12, meld) i `1d9b532`: poengsum og hvert svar i egne kort på S11/S12 (rød kant på feil, grønn på lært), like bokser i to kolonner på S10 og advarselskort på «Meld som feil». Logg i `3deec71`.
+- Gruppe 5 (toppfelt, meny, S14) i `4d643b4`: S14 i kort med tekst og knapp, og menyen markerer siden man står på (`aria-current`). Nye tester i `test_meny.py`.
+- DESIGN.md og EXPERIENCE.md oppdatert i `22bba97`: skjemakort, tomt kort, advarselskort, svarkort, menymarkering, `.tekst`, S1b som vanlig side, S14 og tilstandene på S3/S4/S7/S10/S11.
+- Alle sidene har minst 4 av 5 på alle punktene. 638 tester og 45 axe-tester OK, og ingen sider ruller sidelengs ved 320 px eller 200 %. Alt står i [designlogg.md](../../_bmad-output/implementation-artifacts/designlokke/designlogg.md).
+
+### Åpne punkter
+- Martin bør sjekke de nye kortene (S10, S11/S12, meld, menyen) med VoiceOver sammen med MAR-04 til MAR-08.
+- Kontaktpersonen i personvernerklæringen («Ola Normann») må byttes før levering.
