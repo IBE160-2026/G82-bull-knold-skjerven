@@ -80,3 +80,22 @@ Fullføre designløkka (gruppe 2–5) og oppdatere DESIGN.md og EXPERIENCE.md. C
 ### Åpne punkter
 - Martin bør sjekke de nye kortene (S10, S11/S12, meld, menyen) med VoiceOver sammen med MAR-04 til MAR-08.
 - Kontaktpersonen i personvernerklæringen («Ola Normann») må byttes før levering.
+
+## 2026-12-01 kl. 15:30 — crbull
+
+### Oppgave
+Story 6.4: kjøre målingen av KI-kvalitet og genereringstid mot ekte modell med nøkkelen fra Magnus, og fylle ut `ki-kvalitet-6-4.md`.
+
+### Plan
+- `maal_ki_kvalitet` kjøres med `TESTMODUS=0` bare for kommandoen. `.env` endres ikke, og serveren står i testmodus.
+- Christian valgte rettingen av feilen med 30 spørsmål og at Claude lager et utkast til SM-2-vurderingen.
+
+### Resultat
+- Første kjøring (`PROMPT_VERSJON` 1): 15 av 15 quizer med 10 spørsmål besto, med riktig språk. Alle tre tidskallene med 30 spørsmål feilet med `format` (28–29 av 30). En prøve med 20 ga 19 i to av tre kall. Det betyr at maks 20 ikke ville løst det, og Christian valgte da å be om flere og kutte.
+- Retting i `93128d0`: modellen bes om 2–4 ekstra spørsmål (`ekstra`), og svaret kuttes til valgt antall. `PROMPT_VERSJON` er 2, med nytt fingeravtrykk og nye tester. Mock-svarene er laget på nytt, og alle 15 med 30 spørsmål besto på første forsøk. 641 tester og 45 axe-tester OK.
+- Andre kjøring: alle 18 kallene besto, med 57 s typisk for 30 spørsmål. Claudes utkast til SM-2: 149 av 150 gode (99,3 %). Det ene er tvetydig (relativ sti på html/vanskelig nr. 6).
+- `ki-kvalitet-6-4.md`, begge rapportene og sprint-status i `2457083`.
+
+### Åpne punkter
+- Christian eller gruppa bekrefter SM-2-utkastet i rapporten for versjon 2. Deretter kan 6.4 settes til `done`.
+- `seed_testdata` og testen med ny klone (6.2) bør kjøres igjen etter de nye mock-svarene.
