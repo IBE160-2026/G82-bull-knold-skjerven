@@ -17,6 +17,8 @@
   «Avslutt» til Oversikt. Alle er brune bokser like brede ved siden av hverandre, to og to
   på mobil (SAM-03).
   Poengsummen får fokus når siden åpnes, så skjermlesere leser den opp (MAR-06).
+  Poengsummen står i et kort, og hvert svar i sitt eget kort. Feil svar har rød kant til
+  venstre, og lærte spørsmål grønn (designløkka, gruppe 4).
 {% endcomment %}
 
 {% block title %}{% if er_oving %}Øv på feil – {% endif %}Resultat – {{ omfang_navn }}{% endblock %}
@@ -29,16 +31,20 @@
 {% if er_oving %}<div class="ovemodus">
 <h1 class="mb-4 text-2xl font-semibold">Øv på feil</h1>{% else %}<h1 class="mb-4 text-2xl font-semibold">Resultat</h1>{% endif %}
 
+<div class="rounded-lg border border-border-subtle bg-surface p-4 shadow-md">
 <p role="status" tabindex="-1" autofocus class="text-3xl font-semibold tabular-nums">{{ okt.poengsum }} av {{ okt.antall }} riktige</p>
 {% if lagt_i_feilbanken %}
 <p class="mt-2 text-ink-secondary">{{ lagt_i_feilbanken }} spørsmål er lagt i feilbanken.</p>
 {% endif %}{% if antall_laert %}
 <p class="mt-2 text-ink-secondary">{{ antall_laert }} spørsmål er lært.</p>
+{% endif %}
+</div>
+{% if antall_laert %}
 
-<h2 class="mb-2 mt-8 text-lg font-semibold">Lært</h2>
-<ul class="flex flex-col gap-4">
+<h2 class="mb-3 mt-8 text-lg font-semibold">Lært</h2>
+<ul class="flex flex-col gap-3">
   {% for s in laerte %}
-  <li class="min-w-0 break-words">
+  <li class="min-w-0 break-words rounded-lg border border-border-subtle border-l-4 border-l-success bg-surface p-4 shadow-md">
     <strong{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.nr }}. {{ s.tekst }}</strong><br>
     <span class="font-semibold">Lært. Riktig svar var: <span{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.fasit.tekst }}</span></span><br>
     <span class="text-ink-secondary">Begrunnelse: <span{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.fasit.begrunnelse }}</span></span>
@@ -47,10 +53,10 @@
 </ul>
 {% endif %}
 
-<h2 class="mb-2 mt-8 text-lg font-semibold">Svar</h2>
-<ol class="flex flex-col gap-4">
+<h2 class="mb-3 mt-8 text-lg font-semibold">Svar</h2>
+<ol class="flex flex-col gap-3">
   {% for rad in rader %}
-  <li class="flex gap-3">
+  <li class="flex gap-3 rounded-lg border border-border-subtle bg-surface p-4 shadow-md{% if not rad.riktig %} border-l-4 border-l-error{% endif %}">
     <span class="{% if rad.riktig %}text-success{% else %}text-error{% endif %} font-semibold" aria-hidden="true">{% if rad.riktig %}✓{% else %}✕{% endif %}</span>
     <span class="min-w-0 break-words">
       <strong{% if rad.lang %} lang="{{ rad.lang }}"{% endif %}{% if rad.kan_meldes %} id="sporsmal-{{ rad.nr }}"{% endif %}>{{ rad.nr }}. {{ rad.tekst }}</strong><br>

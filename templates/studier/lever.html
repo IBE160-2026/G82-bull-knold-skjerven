@@ -3,7 +3,8 @@
   S10. Lenker til hvert spørsmål og «Lever» i et vanlig POST-skjema (AD-13). Med
   ubesvarte spørsmål er knappen aria-disabled (ikke disabled, så den kan nås med
   tastatur), og serveren avviser POST uansett. Ubesvarte spørsmål står i en egen
-  ramme med «!», og numrene i meldingen er lenker til dem (D4, MAG-07).
+  ramme med «!», og numrene i meldingen er lenker til dem (D4, MAG-07). Lista står i et
+  kort, alle radene er like bokser, og fra md står de i to kolonner (designløkka, gruppe 4).
 {% endcomment %}
 
 {% block title %}{% if er_oving %}Øv på feil – {% endif %}Se over og lever – {{ omfang_navn }}{% endblock %}
@@ -16,15 +17,17 @@
 <div{% if er_oving %} class="ovemodus"{% endif %}>
 <h1 class="mb-4 text-2xl font-semibold">Se over og lever</h1>
 
-<ol class="flex flex-col gap-2">
+<div class="rounded-lg border border-border-subtle bg-surface p-4 shadow-md">
+<ol class="grid gap-2 md:grid-cols-2">
   {% for s in sporsmal_liste %}
   {% if s.besvart %}
-  <li><a href="{{ s.url }}" class="inline-flex min-h-11 items-center gap-2 font-semibold underline"><span aria-hidden="true">✓</span>Spørsmål {{ s.nr }} – besvart</a></li>
+  <li><a href="{{ s.url }}" class="flex min-h-11 w-full items-center gap-2 rounded-md border-2 border-border-control bg-surface px-3 font-semibold text-ink underline"><span aria-hidden="true">✓</span>Spørsmål {{ s.nr }} – besvart</a></li>
   {% else %}
-  <li><a href="{{ s.url }}" class="inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-error bg-surface px-3 font-semibold text-error underline"><span aria-hidden="true">!</span>Spørsmål {{ s.nr }} – ikke besvart</a></li>
+  <li><a href="{{ s.url }}" class="flex min-h-11 w-full items-center gap-2 rounded-md border-2 border-error bg-surface px-3 font-semibold text-error underline"><span aria-hidden="true">!</span>Spørsmål {{ s.nr }} – ikke besvart</a></li>
   {% endif %}
   {% endfor %}
 </ol>
+</div>
 
 <form method="post" action="{% url 'studier:lever' okt.pk %}" class="mt-6" novalidate>
   {% csrf_token %}

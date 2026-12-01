@@ -543,8 +543,9 @@ class S9Test(OktTestCase):
         self.assertIn("<title>Se over og lever – notat – FåreQuiz</title>", html)
         self.assertIn(">Se over og lever</h1>", html)
         self.assertIn(
-            f'href="/okter/{self.okt.pk}/sporsmal/2/" class="inline-flex min-h-11 '
-            'items-center gap-2 font-semibold underline"><span aria-hidden="true">✓</span>'
+            f'href="/okter/{self.okt.pk}/sporsmal/2/" class="flex min-h-11 w-full '
+            "items-center gap-2 rounded-md border-2 border-border-control bg-surface px-3 "
+            'font-semibold text-ink underline"><span aria-hidden="true">✓</span>'
             "Spørsmål 2 – besvart</a>",
             html,
         )

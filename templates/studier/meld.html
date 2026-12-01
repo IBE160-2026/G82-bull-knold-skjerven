@@ -2,7 +2,8 @@
 {% comment %}
   Bekreftelsen før et spørsmål meldes som feil eller uklart (FR-31), fra en ✕-rad på S11 eller
   S12. Egen side, ikke popup. «Avbryt» står før knappen, som i slett_emne.html. POST på samme
-  URL melder og sender til resultatet (AD-13). Fasiten vises ikke.
+  URL melder og sender til resultatet (AD-13). Fasiten vises ikke. Advarselen står i et kort
+  med rød kant til venstre, som S13 (designløkka, gruppe 4).
 {% endcomment %}
 
 {% block title %}Meld som feil – {{ omfang_navn }}{% endblock %}
@@ -12,7 +13,8 @@
 {% endblock %}
 
 {% block innhold %}
-<h1 class="mb-4 text-2xl font-semibold">Melde spørsmålet som feil eller uklart?</h1>
+<section aria-labelledby="meld-tittel" class="rounded-lg border border-border-control border-l-4 border-l-error bg-surface p-5 shadow-md">
+<h1 id="meld-tittel" class="mb-4 text-2xl font-semibold">Melde spørsmålet som feil eller uklart?</h1>
 
 <p class="mb-4 min-w-0 break-words font-semibold"{% if lang %} lang="{{ lang }}"{% endif %}>{{ nr }}. {{ sporsmalstekst }}</p>
 
@@ -25,4 +27,5 @@
     <button type="submit" class="min-h-11 rounded-md bg-error px-4 py-2 font-semibold text-surface hover:brightness-90">Meld som feil</button>
   </form>
 </div>
+</section>
 {% endblock %}
