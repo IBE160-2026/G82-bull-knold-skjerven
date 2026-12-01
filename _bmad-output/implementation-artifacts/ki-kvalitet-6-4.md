@@ -2,7 +2,7 @@
 
 Story 6.4, spec `spec-6-4-ki-kvalitet-og-genereringstid.md`. Krav: SM-2, SM-4, FR-12, FR-15, NFR-7.
 
-Malen fylles ut etter kjøringen mot ekte modell. Feltene står tomme med en kort forklaring av hva som skal inn. Rapporten fra kommandoen ligger i `ki-kvalitet/` og er grunnlaget.
+Fylt ut 1.12.2026 etter kjøringene mot ekte modell. Rapportene fra kommandoen ligger i `ki-kvalitet/` og er grunnlaget.
 
 ## Slik kjører du målingen
 
@@ -26,73 +26,86 @@ Endres `EFFORT`, prompten eller skjemaet i `ki/generering.py` etterpå, økes `P
 
 ## 1. Oppsett
 
+Målingen ble kjørt to ganger 1.12.2026. Første kjøring (`PROMPT_VERSJON` 1) viste at quizer med 30 spørsmål feilet. Etter rettingen (se avsnitt 5 og 7) ble den kjørt på nytt med `PROMPT_VERSJON` 2. Tallene under gjelder den andre kjøringen, med mindre noe annet står.
+
 | | |
 |---|---|
-| Dato | *(datoen kjøringen ble gjort)* |
-| Modell | *(modellen i svarene, fra rapportens topp)* |
-| `PROMPT_VERSJON` | *(fra rapportens topp)* |
-| `effort` | *(fra rapportens topp)* |
-| `MAKS_TOKENS` | *(fra rapportens topp)* |
-| Rapport | *(filnavnet i `ki-kvalitet/`)* |
-| Kjørt av | *(navn)* |
+| Dato | 01.12.2026, kl. 14:25 (versjon 1) og 15:03 (versjon 2) |
+| Modell | `claude-sonnet-5-5` |
+| `PROMPT_VERSJON` | 1 i første kjøring, 2 i andre |
+| `effort` | `medium` |
+| `MAKS_TOKENS` | 16000 |
+| Rapport | [versjon 1](ki-kvalitet/ki-kvalitet-2026-12-01-14-25-37-claude-sonnet-5-5-medium.md) og [versjon 2](ki-kvalitet/ki-kvalitet-2026-12-01-15-03-48-claude-sonnet-5-5-medium.md) |
+| Kjørt av | Christian (kjørt av Claude i Christians økt) |
 
 ## 2. SM-4: form
 
-*(Hvor mange av de 15 quizene besto `sjekk` med nøyaktig valgt antall, tre ulike alternativer, ett riktig og ingen like spørsmål. List radene med «feil» og stoppgrunnen. `max_tokens` betyr avkuttet svar og peker mot `MAKS_TOKENS`.)*
+Alle quizene besto `sjekk` i begge kjøringene: nøyaktig valgt antall, tre ulike alternativer, ett riktig og ingen like spørsmål. Alle svarene stoppet med `end_turn`, så ingen ble kuttet av (`max_tokens`).
 
 | | |
 |---|---|
-| Quizer som besto | *( av 15)* |
-| Feil | *(dokument, nivå, feilkode, stoppgrunn)* |
+| Quizer som besto | 15 av 15 (begge kjøringene) |
+| Feil | Ingen i kvalitetskjøringen med 10 spørsmål. Tidskallene med 30 spørsmål feilet i versjon 1, se avsnitt 5. |
 
 ## 3. SM-2: kvalitet
 
-*(Fra den manuelle vurderingen i rapporten. Et spørsmål er godt når det er relevant, har riktig fasit og ikke er tvetydig. Målet er minst 90 %.)*
+Fra den manuelle vurderingen i rapporten for versjon 2. **Vurderingen er et utkast fra Claude og må bekreftes av Christian eller gruppa.** Claude leste alle 150 spørsmålene og sjekket de usikre mot teksten i testdokumentene (`scripts/lag_testdokumenter.py`).
 
 | | |
 |---|---|
-| Vurderte spørsmål | |
-| Gode spørsmål | |
-| Andel | *( %, mål ≥ 90 %)* |
-| Vurdert av | *(navn)* |
+| Vurderte spørsmål | 150 |
+| Gode spørsmål | 149 |
+| Andel | 99,3 % (mål ≥ 90 %) |
+| Vurdert av | Claude (utkast), ikke bekreftet ennå |
 
 ### Eksempler på dårlige spørsmål
 
-*(Noen få eksempler med dokument, nivå, spørsmålet og hva som er galt: ikke relevant, feil fasit eller tvetydig. Ta også med spørsmål meldt som feil i appen (4.3) hvis det finnes noen.)*
+- **html-struktur-og-semantikk / vanskelig, nr. 6 (tvetydig):** «Siden ligger i /blogg/innlegg.html. Hvilken lenke peker til index.html i mappen over?» Fasiten `../index.html` er riktig. Men alternativ B, `/index.html`, peker også til index.html én mappe opp, fordi mappen over `/blogg/` er roten. B er bare galt på grunn av tillegget «som alltid peker til samme mappe». Begrunnelsen nevner `om.html`, som ikke er et alternativ.
+- **Merknad uten trekk:** javascript-og-dom / vanskelig, nr. 1 bruker «she» om utvikleren. Spørsmålet er godt, men en kjønnsnøytral tekst hadde vært bedre.
+
+Ingen spørsmål er meldt som feil i appen (4.3) ennå.
 
 ## 4. Språk (FR-12)
 
-*(Er spørsmålene på notatets språk, og stemmer `sprak` med ventet: `en` for `javascript-og-dom.txt`, `nb` for de fire andre. List avvikene fra språkkolonnen i rapporten.)*
+Alle quizene hadde ventet språk i begge kjøringene: `en` for `javascript-og-dom.txt` og `nb` for de fire andre. Spørsmål, alternativer og begrunnelser i JS-quizene er på engelsk. Det er ingen avvik.
 
 ## 5. Genereringstid (FR-15, NFR-7)
 
-*(30 spørsmål fra `html-struktur-og-semantikk.pdf`, middels. Fra tidstabellen i rapporten. Typisk er medianen av rundene med OK, og lengste gjelder alle rundene.)*
+30 spørsmål fra `html-struktur-og-semantikk.pdf`, middels.
 
-Den målte tiden er bare `generer` og `sjekk` for ett kall. Appens frist på 120 s teller fra jobben starter og tar også med lesingen av filen og ett nytt forsøk ved `format`, så ventetiden i appen kan bli lengre.
+**Versjon 1: alle tre rundene feilet med `format`.** Modellen laget 29, 28 og 29 spørsmål, ikke 30, på 53 s per kall. I appen ville en quiz med 30 spørsmål da feilet to ganger på rad, først og så på det automatiske nye forsøket, og etter rundt 110 s fått «Klarte ikke å lage en gyldig quiz». En ekstra prøve med 20 spørsmål ga 19 i to av tre kall (43–49 s). Med 10 spørsmål besto alle. Modellen teller altså feil med ett eller to når antallet blir stort. Å senke maks til 20 ville derfor ikke løst det.
+
+**Retting (`PROMPT_VERSJON` 2):** Modellen bes om noen ekstra spørsmål (`ekstra(antall)` = 2 ved 5–14, 3 ved 15–29 og 4 ved 30), og svaret kuttes til valgt antall før `sjekk`. Prompten og skjemaet er ellers uendret. Mock-svarene er laget på nytt. Alle 15 med 30 spørsmål besto på første forsøk, på 47–65 s.
+
+**Versjon 2:**
 
 | | |
 |---|---|
-| Runder | |
-| Typisk (median) | *( s)* |
-| Lengste | *( s)* |
-| Mot 120 s | *(godt under, nær grensen eller over)* |
+| Runder | 3, alle OK |
+| Typisk (median) | 57,2 s |
+| Lengste | 58,2 s (65 s for det tregeste mock-kallet med 30 spørsmål) |
+| Mot 120 s | Godt under for ett kall. Hvis første forsøk feiler med `format`, blir to kall rundt 115–130 s, nær eller over fristen. Det skjedde ikke i noen av de 21 kallene med 30 spørsmål etter rettingen. |
+
+Kvalitetskallene med 10 spørsmål tok 32–45 s (31–40 s i versjon 1). De ekstra spørsmålene gjør kallene noen sekunder tregere.
 
 ## 6. Valg og begrunnelse
 
 ### Hel PDF eller uttrukket tekst
 
-*(Appen sender i dag PDF-en hel til modellen (`ki.les_fil`). Begrunn om det skal fortsette: kvalitet på lysbilde-PDF-en og den skannede PDF-en, som ikke har tekstlag, mot tid og pris. Bytte til uttrukket tekst endrer bare `ki.les_fil`, men er ikke gjort i denne storyen.)*
+Appen bør fortsette å sende PDF-en hel. Lysbilde-PDF-en (`css-layout-lysbilder`) og den skannede PDF-en uten tekstlag (`http-skannet`) ga like gode spørsmål som tekst-PDF-en, med riktig språk og ingen formatfeil. Den skannede PDF-en hadde ikke gitt noe med uttrukket tekst. Tiden er omtrent den samme for alle dokumentene (31–45 s for 10 spørsmål), så det er ingen tidsgevinst som veier opp.
 
 ### Sonnet eller Haiku
 
-*(Sammenlign kvalitet, andel, språk og tid hvis Haiku er kjørt med `--modell claude-haiku-5-5`. Raskere må ikke gå på bekostning av kvaliteten. Bytte gjøres med `KI_MODELL`.)*
+Haiku er ikke kjørt. Sonnet når målet med god margin, med 99,3 % gode spørsmål i utkastet, og holder seg godt under 120 s med 30 spørsmål. Det er derfor ingen grunn til å bytte nå. En sammenligning kan kjøres med `--modell claude-haiku-5-5` hvis gruppa vil ha kortere ventetid.
 
 ## 7. Konklusjon
 
 | | |
 |---|---|
-| `effort` | *(beholdes som `medium`, eller ny verdi med begrunnelse)* |
-| `MAKS_TOKENS` | *(beholdes, eller ny verdi hvis svar ble kuttet av)* |
-| Modell | *(standardmodellen som beholdes eller velges)* |
-| PRD-endring | *(ingen, eller forslag hvis 120 s ikke holder)* |
-| Ny `PROMPT_VERSJON` og mock-svar | *(ja eller nei)* |
+| `effort` | Beholdes som `medium` |
+| `MAKS_TOKENS` | Beholdes som 16000. Ingen svar ble kuttet av, heller ikke med 34 bestilte spørsmål. |
+| Modell | `claude-sonnet-5-5` beholdes |
+| PRD-endring | Ingen. Maks 30 spørsmål (FR-11) beholdes etter rettingen. |
+| Ny `PROMPT_VERSJON` og mock-svar | Ja: `PROMPT_VERSJON` 2 med ekstra spørsmål som kuttes til valgt antall, og nye mock-svar (commit `93128d0`). `seed_testdata` og testen med ny klone fra 6.2 bør kjøres igjen. |
+
+**Gjenstår:** Christian eller gruppa bekrefter SM-2-vurderingen i rapporten for versjon 2.
