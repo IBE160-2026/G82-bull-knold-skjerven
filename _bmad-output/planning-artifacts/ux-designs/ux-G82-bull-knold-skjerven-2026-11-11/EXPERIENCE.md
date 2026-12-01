@@ -2,7 +2,7 @@
 name: FåreQuiz
 status: final
 created: 2026-11-11
-updated: 2026-11-23
+updated: 2026-12-01
 sources:
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/addendum.md
@@ -33,18 +33,18 @@ Utseendet står i [DESIGN.md](DESIGN.md). Begrepene følger ordlisten i PRD-en (
 | S11 | Resultat | Lever på S10 | Poengsum, riktig og feil uten fasit, videre til «Øv på feil» | FR-19, FR-21 |
 | S12 | Øv på feil | Knapp på S7 eller S11 | Samme flyt som S9–S11 med spørsmålene i feilbanken. Resultatet viser fasiten for spørsmål som er lært. | FR-22, FR-23 |
 | S13 | Slett emne | «Slett emne» på S4 | Bekreftelsesside som viser hva som slettes | FR-6 |
-| S14 | Ikke funnet | Ukjent eller annen brukers ID | «Fant ikke siden» med lenke til Emner | FR-3 |
-| S1b | Personvern ved innlogging | Vises én gang, første gang brukeren logger inn og ikke har godtatt personvern | Dialog: notater går til KI-tjenesten, ansvar for personopplysninger, lenke til S15. Knappen «Jeg har forstått og godtar» lagrer tidspunktet. | FR-7, NFR-3 |
+| S14 | Ikke funnet | Ukjent eller annen brukers ID | «Fant ikke siden», «Sjekk adressen, eller gå tilbake til Oversikt.» og knappen «Gå til Oversikt» | FR-3 |
+| S1b | Personvern ved innlogging | Vises én gang, første gang brukeren logger inn og ikke har godtatt personvern | Egen side (ikke dialog, endret 1.12.2026): notater går til KI-tjenesten, ansvar for personopplysninger, lenke til S15. Knappen «Jeg har forstått og godtar» lagrer tidspunktet. | FR-7, NFR-3 |
 | S6b | Opplasting pågår | «Last opp» på S6 | Filnavn, fremdrift som reiserute og beskjed om å ikke lukke fanen | FR-8 |
 | S6c | Opplasting avbrutt | Fanen lukket eller nettet brutt under opplasting | «Opplastingen ble avbrutt. Filen er ikke lagret.» Ingen notat lagres. | FR-8 |
 | S15 | Personvernserklæring | Lenke på S1 og i S1b | Hva vi lagrer, hvorfor, hvem vi deler med, hvor lenge, og hvilke rettigheter du har | NFR-3 |
 | S16 | Nytt emne | «Nytt emne»-boksen på S3 | Emnenavn, valgfrie notater (som S6) og «Opprett emne». Tomt navn gir feilmelding. | FR-4, FR-8 |
 
-**Navigasjon:** Toppfeltet er mørkt og viser «FåreQuiz» (lenke til S3) til venstre. Til høyre står «‹ Tilbake», «Meny» og «Logg ut». «Tilbake» er en vanlig lenke til forelderen i hierarkiet (Emne → Oversikt, Notat og Last opp → emnet, Quiz, Se over og lever, Resultat og Øv på feil → notatet), med `aria-label` som sier hvor, for eksempel «Tilbake til Webutvikling». Den virker uten JavaScript og vises ikke på S3. «Meny» er en rullgardinmeny (`<details>`, uten JavaScript) med Oversikt, Nytt emne og Personvernerklæring. Tilbake, Meny og Logg ut vises på alle sider etter innlogging, men ikke for en utlogget besøkende på S1, S2 og S15. Under toppfeltet står en brødsmulesti, for eksempel «Emner › Webutvikling › HTML-forelesning». Når testmodus er på, ligger testmodus-banneret mellom toppfeltet og brødsmulestien på alle sider.
+**Navigasjon:** Toppfeltet er mørkt og viser «FåreQuiz» (lenke til S3) til venstre. Til høyre står «‹ Tilbake», «Meny» og «Logg ut». «Tilbake» er en vanlig lenke til forelderen i hierarkiet (Emne → Oversikt, Notat og Last opp → emnet, Quiz, Se over og lever, Resultat og Øv på feil → notatet), med `aria-label` som sier hvor, for eksempel «Tilbake til Webutvikling». Den virker uten JavaScript og vises ikke på S3. «Meny» er en rullgardinmeny (`<details>`, uten JavaScript) med Oversikt, Nytt emne og Personvernerklæring. Siden man står på, er markert og har `aria-current="page"`. Tilbake, Meny og Logg ut vises på alle sider etter innlogging, men ikke for en utlogget besøkende på S1, S2 og S15. Under toppfeltet står en brødsmulesti, for eksempel «Emner › Webutvikling › HTML-forelesning». Når testmodus er på, ligger testmodus-banneret mellom toppfeltet og brødsmulestien på alle sider.
 
 **Endret 23.11.2026:** Tidligere sto det at appen ikke skulle ha sidemeny eller hamburgermeny, fordi strukturen bare er tre nivåer dyp. Den beslutningen er reversert etter ønske fra gruppa. «Øv på feil» står ikke i menyen, fordi feilbanken hører til hvert notat og øving startes fra notatet (se «Valgt bort»). «Tilbake» går til forelderen og ikke til forrige side i nettleserhistorikken, slik at den virker uten JavaScript og sier hvor den fører. Prototypen bruker `history.back()` fordi toppfeltet der er felles for alle skjermbildene.
 
-**Bekreftelser og vilkår** vises som egne sider (S5, S13), ikke som popup-vinduer. Det eneste unntaket er personvern-dialogen ved første innlogging (S1b), som brukeren må bekrefte før hen kommer videre. Dialogen er en modal med fokusfelle og `aria-modal`. Esc lukker den ikke, fordi brukeren må svare.
+**Bekreftelser og vilkår** vises som egne sider (S1b, S5, S13 og «Meld som feil»), ikke som popup-vinduer. Brukeren må bekrefte vilkårene på S1b før hen kommer videre. **Endret 1.12.2026 (designløkka):** S1b var tegnet som en modal med fokusfelle og `aria-modal`, men er en vanlig side. En modal ville vært en endring i funksjon, og siden virker nå uten JavaScript.
 
 **Sortering:** Emner sorteres alfabetisk. Notater, quizer og historikk sorteres med det nyeste først.
 
@@ -77,8 +77,8 @@ Her står hvordan komponentene oppfører seg. Utseendet står i DESIGN.md under 
 | Skjema for ny quiz | S7 | Vanskelighetsgrad er en gruppe med tre radioknapper (lett, middels, vanskelig). Middels er valgt på forhånd. Antall er et tallfelt (min 5, maks 30, standard 10) med forklarende tekst. Knappen er «Lag quiz» (FR-11). |
 | Fremdrift | S8 | Tre steg i en liste: «Leser filen», «Lager spørsmål», «Sjekker quizen». Hvert steg er markert som ferdig, pågår eller venter med både ikon og tekst. Knappen er låst så lenge genereringen pågår (FR-14). |
 | Spørsmålsvisning | S9, S12 | Teksten «Spørsmål 3 av 10» og en stolpe øverst, med en reiserute der en miniversjon av fåret i ballongen flyr langs ruten, og et flagg i enden. Fåret er dekorativt, og teksten gir den samme informasjonen. Spørsmålet står på et flashcard midt på siden, og de tre svaralternativene står under kortet. Svaralternativet får en tydelig hover-markering (`card-hover`, kant og løft), så det kjennes klikkbart (FR-17). Under står «Forrige» og «Neste». Svaret lagres når studenten trykker «Neste» eller «Forrige» (FR-18). Studenten kan gå videre uten å svare, og ubesvarte spørsmål vises på S10. |
-| Oversikt før levering | S10 | Ett nummer per spørsmål, merket «Besvart» eller «Ikke besvart», og hvert nummer er en lenke til spørsmålet. «Lever» er låst til alle er besvart, og en tekst forteller hvilke som mangler (FR-17). |
-| Resultatliste | S11, S12 | Poengsummen øverst. For hvert spørsmål vises spørsmålsteksten, svaret studenten valgte og merket Riktig eller Feil. Fasiten vises ikke (FR-19). I «Øv på feil» vises fasiten for spørsmål som akkurat ble lært (FR-23). |
+| Oversikt før levering | S10 | Ett nummer per spørsmål, merket «Besvart» eller «Ikke besvart», og hvert nummer er en lenke til spørsmålet. Radene er like bokser i et kort (✓ eller !), i to kolonner fra `md`. «Lever» er låst til alle er besvart, og en tekst forteller hvilke som mangler (FR-17). |
+| Resultatliste | S11, S12 | Poengsummen i et kort øverst. Hvert spørsmål står i sitt eget kort med spørsmålsteksten, svaret studenten valgte og merket Riktig eller Feil. Feil svar har rød kant til venstre. Fasiten vises ikke (FR-19). I «Øv på feil» vises fasiten for spørsmål som akkurat ble lært (FR-23). |
 | KI-merke | S7, S9, S10, S11, S12 | I lister står den korte teksten «Laget av KI». På quizsidene (S9–S12) står den fulle teksten med modellnavn og advarsel øverst. Merket er tekst og ikke bare et ikon, og det kan ikke lukkes (NFR-9). Maskinlesbar merking: hver quiz lagres med feltet `ki_generert=true`, modellnavn og prompt-versjon (NFR-7). Det vises ikke i grensesnittet, men er del av dataene (KI-forordningen art. 50(2)). |
 | Dekningsvisning | S3, S4, S7 | Stolpe med prosent som tekst. På S7 står totalen øverst og lett, middels og vanskelig under, med vektingen forklart: «Vanskelige spørsmål teller mest (50 %)» (FR-24). |
 | Historikk | S7 | En tabell med dato, quiz (vanskelighetsgrad og antall) og poengsum, nyeste først. På mobil vises hver rad som et lite kort i stedet for en tabell (FR-26). |
@@ -88,9 +88,9 @@ Her står hvordan komponentene oppfører seg. Utseendet står i DESIGN.md under 
 
 | Tilstand | Skjermbilde | Hva som vises |
 |---|---|---|
-| Ingen emner | S3 | «Ingen emner ennå. Opprett ditt første emne.» og skjemaet for nytt emne. |
-| Ingen notater | S4 | «Ingen notater ennå. Last opp det første.» og knappen «Last opp notat». |
-| Notat uten quiz | S7 | Dekningsgraden er 0 % med teksten «Lag en quiz for å komme i gang». Skjemaet for ny quiz står øverst. |
+| Ingen emner | S3 | «Nytt emne»-boksen, og under den et lyst kort med «Ingen emner ennå. Opprett ditt første emne.» og en setning om hva man gjør videre. |
+| Ingen notater | S4 | Et lyst kort med «Ingen notater ennå. Last opp det første.» og «Når notatet er lastet opp, kan du lage en quiz på det.», og knappen «Last opp notat». |
+| Notat uten quiz | S7 | Kortet «Lag ny quiz» står øverst, rett under tittelen, med teksten «Lag en quiz for å komme i gang». Dekningsgraden viser «Ingen dekningsgrad» (story 7.1). |
 | Genereringen pågår | S8 | Fremdriftssteg og låst knapp. Fremdriften meldes til skjermleser, for eksempel «Lager spørsmål». |
 | Timeout | S8 | Feilmelding og knappen «Prøv igjen», som bruker samme fil og samme valg (FR-15). |
 | Feil format to ganger | S8 | «Klarte ikke å lage en gyldig quiz. Prøv igjen, eller velg færre spørsmål.» Ingen quiz lagres (FR-13). |
@@ -106,10 +106,10 @@ Her står hvordan komponentene oppfører seg. Utseendet står i DESIGN.md under 
 | Testmodus | Alle | Testmodus-banneret vises. På S1 står i tillegg testbrukerens e-post og passord (FR-28). |
 | Opplasting pågår | S6b | Filnavn og fremdrift som reiserute. «Last opp» er låst, og det står at fanen ikke bør lukkes. |
 | Opplasting avbrutt | S6c | «Opplastingen ble avbrutt. Filen er ikke lagret. Last opp på nytt.» Ingen notat lagres (FR-8). |
-| Personvern ikke godtatt | S1b | Dialogen vises etter innlogging, og brukeren kommer ikke videre før den er bekreftet. |
+| Personvern ikke godtatt | S1b | Vilkårssiden vises etter innlogging, og brukeren kommer ikke videre før den er bekreftet. |
 | Ugyldig e-post eller kort passord | S2 | Feilmelding ved feltet, for eksempel «Passordet må ha minst 8 tegn.», og fokus flyttes dit (FR-1). |
 | Emnenavn tomt eller tatt | S3, S4 | «Navnet kan ikke være tomt.» eller «Du har allerede et emne med dette navnet.» ved feltet, og fokus flyttes dit (FR-4). Samme gjelder nytt navn (FR-5), når det er avgjort hvordan det vises. |
-| Ingen forsøk | S7 | «Ingen forsøk ennå. Ta en quiz for å se historikken.» der historikken skulle stå (FR-26). |
+| Ingen forsøk | S7 | «Ingen forsøk ennå. Ta en quiz for å se historikken.» i et lyst kort der historikken skulle stå (FR-26). |
 | KI-tjenesten svarer ikke | S8 | «KI-tjenesten svarte ikke. Prøv igjen.» og knappen «Prøv igjen», som bruker samme fil og valg (FR-12, FR-15). |
 | Ingen fil valgt | S6 | «Velg en fil først.» ved filvelgeren, og fokus flyttes dit (FR-8). |
 
@@ -119,7 +119,7 @@ Her står hvordan komponentene oppfører seg. Utseendet står i DESIGN.md under 
 - **Quiz med tastatur:** Tab flytter til alternativgruppen. Piltastene velger alternativ, og et alternativ kan også velges med mellomrom. Enter eller Tab til «Neste» går videre. Det er ingen egne hurtigtaster, så det er ingenting å lære.
 - **Lagring:** Et svar lagres når studenten går til et annet spørsmål. Det finnes ingen egen «Lagre»-knapp. Lukker studenten fanen, er alle svar fram til forrige spørsmål lagret, og det siste valget også hvis HTMX rakk å sende det.
 - **Sletting** skjer bare via bekreftelsessiden S13, der studenten trykker «Slett emnet og alt innhold».
-- **Forbudt:** dra-og-slipp som eneste måte å gjøre noe på, informasjon som bare vises når man holder musepekeren over, tidsgrenser i quizen, automatiske popup-vinduer (unntatt personvern-dialogen på S1b), karuseller og animasjoner som ikke kan slås av.
+- **Forbudt:** dra-og-slipp som eneste måte å gjøre noe på, informasjon som bare vises når man holder musepekeren over, tidsgrenser i quizen, automatiske popup-vinduer, karuseller og animasjoner som ikke kan slås av.
 
 ## Tilgjengelighet
 
@@ -149,7 +149,7 @@ Appen følger WCAG 2.2 nivå A og AA (NFR-8). Kontrastkravene står i DESIGN.md.
 | S10 Se over og lever | Ubesvarte spørsmål er lenker med teksten «Spørsmål 4 – ikke besvart». Låst «Lever» har en synlig forklaring. |
 | S11 Resultat | Poengsummen leses opp som tekst, for eksempel «7 av 10 riktige». Riktig og feil vises med ikon, ordet «Riktig» eller «Feil» og farge, aldri bare farge (1.4.1). Ikonene har `aria-hidden`, fordi ordet står ved siden av. |
 | S13 Slett emne | Siden sier nøyaktig hva som slettes, for eksempel «4 notater, 9 quizer og all historikk». «Avbryt» kommer før «Slett» i tab-rekkefølgen. |
-| S14 Ikke funnet | Siden har en h1 «Fant ikke siden» og en lenke til Emner. Den sier ikke om dataene finnes (FR-3). |
+| S14 Ikke funnet | Siden har en h1 «Fant ikke siden» og knappen «Gå til Oversikt». Den sier ikke om dataene finnes (FR-3). |
 
 **Test (SM-7):** axe DevTools eller Lighthouse kjøres på alle skjermbildene: S1–S16, S1b, S6b og S6c. Deretter testes kjerneflyten UJ-1 manuelt, med bare tastatur og med skjermleser (NVDA på Windows eller VoiceOver på mobil).
 

@@ -3,7 +3,7 @@ name: FåreQuiz
 description: Quizapp for studenter som lager quiz av forelesningsnotater. Tailwind CSS i Django-maler. Dokumentet beskriver bare det som avviker fra Tailwinds standarder.
 status: final
 created: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-01
 sources:
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/addendum.md
@@ -181,8 +181,8 @@ Hjørnene er avrundet, men forsiktig. Inndatafelt har `{rounded.sm}`, knapper `{
 ## Komponenter
 
 - **Hovedknapp (`button-primary`):** `{colors.accent-strong}` med krem tekst (`{colors.surface}`). Det er høyst én per skjermbilde, for eksempel «Lag quiz», «Neste», «Lever» eller «Last opp».
-- **Sekundærknapp (`button-secondary`):** Kremhvit med brun kant, for «Forrige», «Avbryt» og «Gi nytt navn».
-- **Fareknapp (`button-danger`):** Rød med hvit tekst. Brukes bare på bekreftelsessiden for sletting av emne.
+- **Sekundærknapp (`button-secondary`):** Kremhvit med brun kant, for «Forrige», «Avbryt», «Last opp», «Tilbake til innlogging» (S15) og «Tilbake til notatet» ved feil på S8.
+- **Fareknapp (`button-danger`):** Terrakotta med hvit tekst. Brukes bare på bekreftelsessidene for sletting av emne (S13) og «Meld som feil».
 - **Svaralternativ (`option-card`):** Hele kortet er en radioknapp med etikett. Et valgt alternativ får tykkere `{colors.accent-strong}`-kant, beige bakgrunn og en fylt radioknapp. Valget vises altså med form og ikke bare med farge. Det er tre alternativer, og de står under hverandre på alle skjermer.
 - **Fremdriftslinje som reiserute (`progress`):** Ruten er stiplet i `{colors.accent-strong}`. Fyllet er en heltrukket linje. Et flagg i enden markerer målet, og en miniversjon av fåret i ballongen flyr langs ruten. Fåret står på enden av fyllet og flyttes med fremdriften. Det er dekorativt (`aria-hidden`), og «Spørsmål 3 av 10» gir informasjonen i tekst.
 - **Dekningsstolpe (`coverage-bar`):** Samme reiserute som fremdriftslinjen: stiplet spor i `{colors.accent-strong}`, fyll i kaffebrun, fåret i ballongen på enden av fyllet og et flagg ved 100 %. Den er mindre på kort og på emnesiden. Prosenten står alltid som tekst ved siden av.
@@ -190,12 +190,18 @@ Hjørnene er avrundet, men forsiktig. Inndatafelt har `{rounded.sm}`, knapper `{
 - **Testmodus-banner (`test-mode-banner`):** Et beige felt med teksten «Testmodus: quizene bruker mock-svar, ingen KI kalles». Det ligger under toppfeltet på alle sider når testmodus er på, med en tynn `{colors.accent}`-linje under.
 - **Resultatmerke (`result-mark-*`):** Ikonene ✓ eller ✗ (SVG) sammen med teksten «Riktig» eller «Feil», i `{colors.success}` eller `{colors.error}`.
 - **Kort (`card`):** For emner, notater og quizer i lister. Hele kortet er én lenke. Hvit bakgrunn, `{colors.border-subtle}`-kant og skyggen `0 4px 12px` med lav opasitet.
-- **Personvern-dialog (`dialog`):** En modal midt på siden, med bakgrunn i espressobrun med 60 % opasitet. Vises bare én gang, ved første innlogging (S1b). Tittelen er `h2`, og knappen «Jeg har forstått og godtar» er hovedknapp. Fokus flyttes inn i dialogen, og tilbake til utløseren når den lukkes.
+- **Skjemakort:** Skjemaene står i et kort med `{colors.border-control}`-kant og skygge: S1, S2, S6, S16 og «Lag ny quiz» på S7. Feltene er like brede som kortet, og hovedknappen er like bred som skjermen på mobil (designløkka 1.12.2026).
+- **Tomt kort:** Tomme tilstander står i et lyst kort uten skygge, med tilstanden i halvfet og en setning under om hva man gjør videre, for eksempel «Ingen notater ennå. Last opp det første.» (S3, S4, historikken på S7).
+- **Advarselskort:** Et kort med 4px `{colors.error}`-kant til venstre, for handlinger som ikke kan angres: S13 Slett emne og «Meld som feil». «Avbryt» er sekundærknapp, og handlingen er fareknapp.
+- **Svarkort (S11, S12):** Poengsummen står i et kort øverst, og hvert svar i sitt eget kort. Feil svar har 4px `{colors.error}`-kant til venstre, og lærte spørsmål på S12 har 4px `{colors.success}`-kant. Ikon og tekst står som før, så fargen er aldri eneste informasjon.
+- **Lengre tekst (`.tekst`):** Klassen i `static/css/input.css` gir overskrifter, avsnitt, lister og lenker stil uten klasser på hvert element. Brukes på S1b og S15.
+- **Vilkår ved første innlogging (S1b):** En vanlig side med et kort, de fire punktene som liste og hovedknappen «Jeg har forstått og godtar». **Endret 1.12.2026 (designløkka):** Den var tegnet som en modal med fokusfelle, men er en vanlig side, fordi en modal ville vært en endring i funksjon. Siden virker uten JavaScript.
 - **Flashcard (`flashcard`):** Spørsmålet i quizen og «Øv på feil». Kortet står midt på siden, maks 560px bredt, med større skygge enn `card`. Svaralternativene står under kortet, i en egen liste.
 - **Svaralternativ, hover (`option-card:hover`):** Bakgrunnen blir `{colors.card-hover}` (latte), kanten blir `{colors.accent-strong}`, og alternativet løftes 1px. Teksten beholder full kontrast.
 - **Fokusring (`focus-ring`):** 2px `{colors.accent-strong}` med 2px avstand, på alle elementer som kan få fokus. I toppfeltet brukes `{colors.focus-inverse}`, fordi den mørke fargen ikke har nok kontrast der. Den fjernes aldri (`outline: none` er forbudt).
 - **Logo (`brand`):** Fåret i varmluftsballongen (`favicon.svg` og symbolet `faar-ballong`). Fåret er kremhvitt med kaffebrunt ansikt, og ballongen er latte med kaffebrun kurv. Strekene er rene og enkle, så ikonet også fungerer som fane-ikon (favikon). I toppfeltet farges kurv og strek i krem, for å være synlig på mørk flate.
-- **Toppfelt (`topbar`):** `{colors.surface-inverse}` med `{colors.ink-inverse}`-tekst. «Logg ut» er `{colors.ink-inverse-secondary}`.
+- **Toppfelt (`topbar`):** `{colors.surface-inverse}` med `{colors.ink-inverse}`-tekst. «‹ Tilbake», «Meny» og «Logg ut» er like knapper med latte-kant.
+- **Meny:** Valgene står i et kremhvitt panel under «Meny». Siden man står på, har 4px `{colors.accent-strong}`-kant til venstre, `{colors.surface-muted}` som bakgrunn og `aria-current="page"` (designløkka 1.12.2026).
 - **Tallflis (`stat-tile`):** `{colors.surface-inverse}` med tallet i `{typography.score}` og en kort tekst under. Brukes på emnesiden for dekning og antall i feilbanken.
 
 ## Gjør og ikke gjør
@@ -208,6 +214,10 @@ Hjørnene er avrundet, men forsiktig. Inndatafelt har `{rounded.sm}`, knapper `{
 | Ha høyst én hovedknapp per skjermbilde | Ha flere farget knapper som konkurrerer |
 | Gi knapper og alternativer minst 44px høyde | Bruk små tekstlenker som eneste handling på mobil |
 | Hold deg til sand, krem og brunt, med latte som detalj | Bruk gradienter, konfetti eller flere figurer. Fåret i ballongen er den eneste figuren. |
+
+## Designløkka (1.12.2026)
+
+Alle skjermbildene ble gått gjennom i fem grupper etter D1 i møtet 29.11, med poeng på hierarki, lesbarhet, knapper og felt, plass, riktig info og konsistens. Komponentene over som er merket med designløkka, kom derfra. Poeng før og etter, bilder og hver endring står i [designloggen](../../../implementation-artifacts/designlokke/designlogg.md). Alle sidene endte på minst 4 av 5, og UU-kravene (axe, 320 px, 200 % zoom og 44 px trykkflate) holder.
 
 ## Forside (S1)
 

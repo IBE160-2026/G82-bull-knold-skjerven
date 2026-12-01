@@ -145,3 +145,33 @@ Alle har minst 4, og gruppa er ferdig.
 | Meld som feil | 4 | 4 | 5 | 5 | 4 | 4 | 4,3 |
 
 Plass på S11 og S12 er satt til 4: kortene gjør siden noe lengre, men hvert svar er lettere å skille fra det neste. Alle har minst 4, og gruppa er ferdig.
+
+## Gruppe 5: toppfeltet, menyen og Fant ikke siden (S14)
+
+**Runde 1 (1.12.2026).** Ingen side ruller sidelengs, heller ikke med menyen åpen på 320 px. På S14 hadde lenken «Gå til Oversikt» ingen stil og så ut som vanlig tekst. Menyen viste ikke hvilken side man står på.
+
+| Side | Hierarki | Lesbarhet | Knapper og felt | Plass | Riktig info | Konsistens | Snitt |
+|---|---|---|---|---|---|---|---|
+| Toppfeltet (320 px til PC) | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| Menyen åpen | 4 | 4 | 4 | 4 | 3 | 4 | 3,8 |
+| S14 Fant ikke siden | 3 | 4 | 2 | 4 | 3 | 2 | 3,0 |
+
+**Endringer (godkjent av Christian):** Endringene ble laget på en egen gren og vurdert i appen før de ble lagt inn i `main`.
+- S14: overskriften, teksten «Sjekk adressen, eller gå tilbake til Oversikt.» og en brun knapp «Gå til Oversikt» i et kort. Teksten sier ikke om siden eller dataene finnes (FR-3).
+- Menyen: siden man står på (Oversikt, Nytt emne eller Personvernerklæring) har brun kant til venstre, lys bakgrunn og `aria-current="page"`. Nye tester i `studier/tests/test_meny.py`.
+
+**Runde 2.** Ingen rulling eller elementer utenfor. axe 45 OK, 638 tester OK. Bilder før og etter (mobil) i [bilder/gruppe5](bilder/gruppe5/).
+
+| Side | Hierarki | Lesbarhet | Knapper og felt | Plass | Riktig info | Konsistens | Snitt |
+|---|---|---|---|---|---|---|---|
+| Toppfeltet (320 px til PC) | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| Menyen åpen | 4 | 4 | 4 | 4 | 4 | 4 | 4,0 |
+| S14 Fant ikke siden | 4 | 4 | 5 | 5 | 4 | 4 | 4,3 |
+
+Alle har minst 4, og gruppa er ferdig.
+
+## Løkka er ferdig
+
+Alle fem gruppene er gått gjennom, og alle sidene har minst 4 på alle punktene etter én endringsrunde per gruppe. DESIGN.md og EXPERIENCE.md er oppdatert 1.12.2026 med de nye komponentene (skjemakort, tomt kort, advarselskort, svarkort, menymarkering og `.tekst`) og med avviket for S1b, som er en vanlig side og ikke en modal.
+
+**Åpent:** kontaktpersonen i personvernerklæringen («Ola Normann») må byttes før levering, og Martin bør sjekke de nye kortene med VoiceOver sammen med MAR-04 til MAR-08.
