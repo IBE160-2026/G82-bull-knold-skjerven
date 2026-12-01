@@ -77,3 +77,38 @@ Alle har minst 4, og gruppa er ferdig.
 | S16 Nytt emne | 4 | 4 | 5 | 5 | 4 | 4 | 4,3 |
 
 Alle har minst 4, og gruppa er ferdig.
+
+## Gruppe 3: opplasting, generering og notatsiden (S5–S8)
+
+**Runde 1 (1.12.2026).** Ingen side ruller sidelengs. S7 uten quiz hadde skjemaet nederst, under to tomme kort, selv om EXPERIENCE.md («Notat uten quiz») og kommentaren i malen sier at det skal stå øverst. Skjemaene på S6 og S7 og den tomme historikken sto rett på bakgrunnen, mens resten av siden står i kort.
+
+| Side | Hierarki | Lesbarhet | Knapper og felt | Plass | Riktig info | Konsistens | Snitt |
+|---|---|---|---|---|---|---|---|
+| S5 Bekreft opplasting | 4 | 4 | 5 | 5 | 4 | 4 | 4,3 |
+| S6 Last opp (tom og med feil) | 4 | 4 | 4 | 5 | 4 | 3 | 4,0 |
+| S6b Opplasting pågår | 4 | 4 | 4 | 5 | 4 | 3 | 4,0 |
+| S7 Notat uten quiz | 3 | 4 | 4 | 3 | 3 | 3 | 3,3 |
+| S7 Notat med quizer | 4 | 4 | 4 | 4 | 4 | 3 | 3,8 |
+| S8 Lager quiz | 4 | 4 | 4 | 5 | 4 | 4 | 4,2 |
+| S8 Feil (tidsavbrudd, format, server) | 4 | 4 | 4 | 5 | 4 | 3 | 4,0 |
+
+**Endringer (godkjent av Christian):** Endringene ble laget på en egen gren og vurdert i appen før de ble lagt inn i `main`.
+- S7: «Lag ny quiz» står i et kort (ny mal `_ny_quiz.html`). Feltet og «Lag quiz» går over hele bredden på mobil, som de andre knappene på siden.
+- S7 uten quiz: kortet står øverst, rett under tittelen, med «Lag en quiz for å komme i gang» inne i kortet. Den tomme historikken står i et lyst kort.
+- S6: skjemaet står i et kort, som «Nytt emne». Rekkefølgen fra SAM-05 er den samme.
+- S8 feil: «Tilbake til notatet» er en hvit knapp ved siden av «Prøv igjen».
+- Den låste «Lag quiz» på S8 er beholdt, fordi EXPERIENCE.md krever den (FR-14).
+
+**Runde 2.** Ingen rulling eller elementer utenfor. axe 45 OK, 635 tester OK. Bilder før og etter (mobil) i [bilder/gruppe3](bilder/gruppe3/).
+
+| Side | Hierarki | Lesbarhet | Knapper og felt | Plass | Riktig info | Konsistens | Snitt |
+|---|---|---|---|---|---|---|---|
+| S5 Bekreft opplasting | 4 | 4 | 5 | 5 | 4 | 4 | 4,3 |
+| S6 Last opp (tom og med feil) | 4 | 4 | 4 | 5 | 4 | 4 | 4,2 |
+| S6b Opplasting pågår | 4 | 4 | 4 | 5 | 4 | 4 | 4,2 |
+| S7 Notat uten quiz | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| S7 Notat med quizer | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| S8 Lager quiz | 4 | 4 | 4 | 5 | 4 | 4 | 4,2 |
+| S8 Feil (tidsavbrudd, format, server) | 4 | 4 | 5 | 5 | 4 | 4 | 4,3 |
+
+Alle har minst 4, og gruppa er ferdig.
