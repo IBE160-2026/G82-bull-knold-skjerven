@@ -69,8 +69,9 @@ class FeilTestCase(GenereringTestCase):
             innhold, r'<button type="submit" autofocus[^>]*>Prøv igjen</button>'
         )
         self.assertIn(
-            f'<a href="/notater/{jobb.notat_id}/" class="underline">'
-            "Tilbake til notatet</a>",
+            f'<a href="/notater/{jobb.notat_id}/" class="inline-flex min-h-11 items-center '
+            "rounded-md border border-border-control bg-surface px-4 py-2 font-semibold "
+            'text-ink no-underline hover:bg-surface-muted">Tilbake til notatet</a>',
             html,
         )
         self.assertNotIn("hx-post", html)

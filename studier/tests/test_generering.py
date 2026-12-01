@@ -515,6 +515,9 @@ class SiderTest(GenereringTestCase):
             html.index("Lag en quiz for å komme i gang"),
             html.index(f'<form method="post" action="{self.notat_url}"'),
         )
+        # Uten quiz står kortet med skjemaet øverst, over dekningsgraden (designløkka, gruppe 3).
+        self.assertLess(html.index('aria-labelledby="ny-quiz-overskrift"'), html.index('aria-labelledby="dekning-overskrift"'))
+        self.assertLess(html.index("Lag ny quiz"), html.index("Lag en quiz for å komme i gang"))
 
     def test_s7_med_quiz_viser_kortene_nyeste_forst_over_skjemaet(self):
         with mock.patch.object(ki, "generer", return_value=_raatt(10)):

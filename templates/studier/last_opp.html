@@ -7,7 +7,7 @@
   «Velg fil»-boks med fokusmarkering, så nettleserens engelske tekst ikke vises (MAG-04).
   Skriptet viser filnavnet ved siden av og fjerner feilen når en fil velges (MAG-05).
   «Last opp» er en hvit knapp rett under filvalget, og meldingen om KI-tjenesten (FR-8)
-  står under knappen (SAM-05).
+  står under knappen (SAM-05). Skjemaet står i et kort, som «Nytt emne» (designløkka, gruppe 3).
 {% endcomment %}
 
 {% block title %}Last opp notat – {{ emne.navn }}{% endblock %}
@@ -21,7 +21,7 @@
 
 <p id="opplasting-avbrutt" role="alert" tabindex="-1" hidden class="mb-4 rounded-md border border-error px-4 py-2 font-semibold text-error"></p>
 
-<form id="opplasting" method="post" action="{% url 'studier:last_opp' emne.pk %}" enctype="multipart/form-data" novalidate
+<form id="opplasting" class="rounded-lg border border-border-control bg-surface p-5 shadow-md" method="post" action="{% url 'studier:last_opp' emne.pk %}" enctype="multipart/form-data" novalidate
       data-maks="{{ maks_storrelse }}"
       data-feil-ingen="{{ feil.ingen }}"
       data-feil-for-stor="{{ feil.for_stor }}"
