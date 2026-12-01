@@ -46,3 +46,34 @@ Løkka fra D1 i [test_feedback_samlet.md](../manuell-test/test_feedback_samlet.m
 Alle har minst 4, og gruppa er ferdig.
 
 **Utenfor løkka:** personvernerklæringen har kontaktperson «Ola Normann, ola@normann.no». Det ser ut som en plassholder og må byttes til en ekte kontakt i gruppa før levering. Teksten er ikke endret.
+
+## Gruppe 2: oversikt, emne, slett emne og nytt emne (S3, S4, S13, S16)
+
+**Runde 1 (1.12.2026).** Ingen side ruller sidelengs. Sidene med innhold var allerede gode etter SAM-02..SAM-11. Det som trakk ned, var de tomme tilstandene, som bare var en linje tekst rett på bakgrunnen, og at S13 og S16 ikke lignet resten av skjemaene.
+
+| Side | Hierarki | Lesbarhet | Knapper og felt | Plass | Riktig info | Konsistens | Snitt |
+|---|---|---|---|---|---|---|---|
+| S3 Oversikt (testbruker) | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| S3 Oversikt (ny bruker) | 3 | 4 | 4 | 5 | 3 | 3 | 3,7 |
+| S4 Emne med notater | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| S4 Emne uten notater | 4 | 4 | 5 | 5 | 3 | 3 | 4,0 |
+| S13 Slett emne | 4 | 4 | 5 | 5 | 4 | 3 | 4,2 |
+| S16 Nytt emne | 4 | 4 | 4 | 5 | 4 | 3 | 4,0 |
+
+**Endringer (godkjent av Christian):** Endringene ble laget på en egen gren og vurdert i appen før de ble lagt inn i `main`.
+- S16: skjemaet står i et kort, som innlogging og registrering, og feltet går over hele bredden.
+- S13: advarselen og knappene står i et kort med rød kant til venstre.
+- S3 og S4: «Ingen emner ennå» og «Ingen notater ennå» står i et lyst kort, med en setning om hva man gjør videre.
+
+**Runde 2.** Ingen rulling eller elementer utenfor. axe 45 OK, 635 tester OK. Bilder før og etter i [bilder/gruppe2](bilder/gruppe2/).
+
+| Side | Hierarki | Lesbarhet | Knapper og felt | Plass | Riktig info | Konsistens | Snitt |
+|---|---|---|---|---|---|---|---|
+| S3 Oversikt (testbruker) | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| S3 Oversikt (ny bruker) | 4 | 4 | 4 | 5 | 4 | 4 | 4,2 |
+| S4 Emne med notater | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| S4 Emne uten notater | 4 | 4 | 5 | 5 | 4 | 4 | 4,3 |
+| S13 Slett emne | 4 | 4 | 5 | 5 | 4 | 4 | 4,3 |
+| S16 Nytt emne | 4 | 4 | 5 | 5 | 4 | 4 | 4,3 |
+
+Alle har minst 4, og gruppa er ferdig.
