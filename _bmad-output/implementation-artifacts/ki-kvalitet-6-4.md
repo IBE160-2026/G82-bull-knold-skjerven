@@ -49,14 +49,14 @@ Alle quizene besto `sjekk` i begge kjøringene: nøyaktig valgt antall, tre ulik
 
 ## 3. SM-2: kvalitet
 
-Fra den manuelle vurderingen i rapporten for versjon 2. **Vurderingen er et utkast fra Claude og må bekreftes av Christian eller gruppa.** Claude leste alle 150 spørsmålene og sjekket de usikre mot teksten i testdokumentene (`scripts/lag_testdokumenter.py`).
+Fra den manuelle vurderingen i rapporten for versjon 2. **Vurderingen er laget av Claude og godkjent av Christian 1.12.2026.** Claude leste alle 150 spørsmålene og sjekket de usikre mot teksten i testdokumentene (`scripts/lag_testdokumenter.py`).
 
 | | |
 |---|---|
 | Vurderte spørsmål | 150 |
 | Gode spørsmål | 149 |
 | Andel | 99,3 % (mål ≥ 90 %) |
-| Vurdert av | Claude (utkast), ikke bekreftet ennå |
+| Vurdert av | Claude (utkast), godkjent av Christian 1.12.2026 |
 
 ### Eksempler på dårlige spørsmål
 
@@ -108,4 +108,3 @@ Haiku er ikke kjørt. Sonnet når målet med god margin, med 99,3 % gode spørsm
 | PRD-endring | Ingen. Maks 30 spørsmål (FR-11) beholdes etter rettingen. |
 | Ny `PROMPT_VERSJON` og mock-svar | Ja: `PROMPT_VERSJON` 2 med ekstra spørsmål som kuttes til valgt antall, og nye mock-svar (commit `93128d0`). `seed_testdata` og testen med ny klone fra 6.2 bør kjøres igjen. |
 
-**Gjenstår:** Christian eller gruppa bekrefter SM-2-vurderingen i rapporten for versjon 2.

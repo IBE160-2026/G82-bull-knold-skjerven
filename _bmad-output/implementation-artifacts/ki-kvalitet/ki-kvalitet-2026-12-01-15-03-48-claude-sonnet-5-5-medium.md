@@ -58,7 +58,7 @@ Typisk gjelder de 3 rundene med OK. Lengste gjelder alle rundene.
 
 ## Manuell vurdering (SM-2)
 
-**Utkast fra Claude (1.12.2026), ikke bekreftet.** Kolonnene er fylt ut av Claude etter å ha lest alle spørsmålene og sjekket de usikre mot teksten i testdokumentene (`scripts/lag_testdokumenter.py`). Christian eller gruppa går over og bekrefter før tallet regnes som endelig.
+**Utkast fra Claude, godkjent av Christian 1.12.2026.** Kolonnene er fylt ut av Claude etter å ha lest alle spørsmålene og sjekket de usikre mot teksten i testdokumentene (`scripts/lag_testdokumenter.py`). Christian har gått gjennom og godkjent vurderingen.
 
 Skriv «ja» eller «nei» i de tre vurderingskolonnene for hvert spørsmål. Det riktige alternativet er merket **(riktig)**.
 

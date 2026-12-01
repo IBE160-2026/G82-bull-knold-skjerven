@@ -86,9 +86,9 @@ development_status:
   # sluttkontroll-6-3.md) og gruppas valg om feiltekstens kontrast mot kartlinjene.
   6-3-sluttkontroll-av-tilgang-og-universell-utforming: review
   # 6.4: kjørt mot ekte modell 1.12. 30 spørsmål feilet (28–29 av 30), rettet med
-  # PROMPT_VERSJON 2 (ekstra spørsmål som kuttes). ki-kvalitet-6-4.md er fylt ut. Venter på at
-  # gruppa bekrefter Claudes utkast til SM-2-vurderingen (149 av 150, 99,3 %).
-  6-4-ki-kvalitet-og-genereringstid: review
+  # PROMPT_VERSJON 2 (ekstra spørsmål som kuttes). ki-kvalitet-6-4.md er fylt ut, og SM-2
+  # (149 av 150, 99,3 %) er godkjent av Christian 1.12.
+  6-4-ki-kvalitet-og-genereringstid: done
   # 6.5: opplegget står i brukertest-6-5.md. Selve testen med 3–5 medstudenter gjøres av gruppa.
   6-5-brukertest-med-medstudenter: in-progress
   epic-6-retrospective: optional
