@@ -3,6 +3,13 @@
 {% block title %}Fant ikke siden{% endblock %}
 
 {% block innhold %}
-<h1 class="mb-4 text-2xl font-semibold">Fant ikke siden</h1>
-<p><a href="{% url 'startside' %}">Gå til Oversikt</a></p>
+{% comment %}
+  S14. Et kort med overskriften, en kort tekst og en brun knapp (designløkka, gruppe 5).
+  Teksten sier ikke om siden eller dataene finnes (FR-3).
+{% endcomment %}
+<section aria-labelledby="fant-ikke-tittel" class="rounded-lg border border-border-control bg-surface p-5 shadow-md">
+<h1 id="fant-ikke-tittel" class="mb-4 text-2xl font-semibold">Fant ikke siden</h1>
+<p class="mb-6">Sjekk adressen, eller gå tilbake til Oversikt.</p>
+<a href="{% url 'startside' %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface no-underline hover:bg-accent-hover md:w-auto">Gå til Oversikt</a>
+</section>
 {% endblock %}
