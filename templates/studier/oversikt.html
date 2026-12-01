@@ -50,7 +50,10 @@
   {% endfor %}
 </ul>
 {% else %}
-<p class="mt-6">Ingen emner ennå. Opprett ditt første emne.</p>
+<div class="mt-4 rounded-lg border border-border-subtle bg-surface p-4">
+  <p class="font-semibold">Ingen emner ennå. Opprett ditt første emne.</p>
+  <p class="mt-1 text-sm text-ink-secondary">Lag et emne med «Nytt emne» over, last opp et notat, og ta quizen.</p>
+</div>
 {% endif %}
 
 {% if fortsett_rader %}

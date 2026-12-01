@@ -68,7 +68,10 @@
   {% endfor %}
 </ul>
 {% else %}
-<p>Ingen notater ennå. Last opp det første.</p>
+<div class="rounded-lg border border-border-subtle bg-surface p-4">
+  <p class="font-semibold">Ingen notater ennå. Last opp det første.</p>
+  <p class="mt-1 text-sm text-ink-secondary">Når notatet er lastet opp, kan du lage en quiz på det.</p>
+</div>
 {% endif %}
 
 {% if notater %}
