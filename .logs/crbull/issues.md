@@ -55,3 +55,4 @@
 - [ ] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — Martin sjekker MAR-04, MAR-06, MAR-07 og MAR-08 med VoiceOver etter a04bed1
 - [x] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — Rett MAG-02, MAG-11, MAR-05 (10 s i testmodus) og D6.3 (feilfarge #963D1C), og kjør løkka med DESIGN.md og EXPERIENCE.md (D1) (delvis løst 2026-11-30: alle fire rettet, løkka og DESIGN.md/EXPERIENCE.md gjenstår)
 - [ ] 2026-11-30 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — Kjør løkka fra D1 og oppdater DESIGN.md og EXPERIENCE.md så de stemmer med appen etter Epic 7, SAM-01–SAM-09 og D2–D6
+- [ ] 2026-12-01 [samlet-feedback-retting](982-2026-11-30-13-02-14-samlet-feedback-retting.md) — Bytt kontaktpersonen «Ola Normann, ola@normann.no» i personvernerklæringen til en ekte kontakt i gruppa

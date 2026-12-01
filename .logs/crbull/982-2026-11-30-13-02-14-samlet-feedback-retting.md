@@ -39,3 +39,23 @@ Begynne å rette funnene i den felles fila [test_feedback_samlet.md](../../_bmad
 - Alle i gruppa må kjøre `uv run python manage.py migrate` etter pull, fordi 7.3 og 7.2 har nye migreringer (0002 og 0003).
 - Resten av den samlede fila er åpen: UU-funnene (MAR-04, MAR-06, MAR-07, MAR-08, MAR-09/10), MAG-02, MAG-04, MAG-05, MAG-10, MAG-11, MAR-05 (forsinkelse i testmodus), D6.3 (feilfarge) og SAM-01.
 - MAG-09: Magnus prøver å gjenskape og noterer stegene.
+
+## 2026-12-01 kl. 12:31 — crbull
+
+### Oppgave
+Starte designløkka fra D1: forbedre design og informasjonsvisning skjermgruppe for skjermgruppe innenfor faste rammer for UU og kontrast, og la Christian godkjenne forslagene for hver gruppe før de gjøres. Til slutt skal DESIGN.md og EXPERIENCE.md oppdateres.
+
+### Plan
+- Løkka følger forslaget i Magnus' logg [designlokke-og-pr-18](../magnusgjerstad/976-2026-11-29-19-36-27-designlokke-og-pr-18.md): bilder i fire størrelser, poeng 1–5 på seks punkter, endring, tester og nye bilder. Stopp ved minst 4 på alt eller etter 5 runder.
+- Bildene tas med testdata i en egen testdatabase, så Christians egne emner ikke påvirkes.
+- Christian valgte å godkjenne forslagene per gruppe.
+
+### Resultat
+- 30.11: SAM-10 (én boks for «Fortsett der du slapp»), SAM-11 (strek under overskrifter og emnenavn) og bakgrunnen tilbake (MAG-02 avvist) i `cdb9aea`.
+- 30.11: bildeverktøyet `farequiz/tests_designbilder.py` (`599baa7`). Det arver tilstandene fra `tests_axe.py`. Runde 1: 45 tilstander i fire størrelser, ingen sider ruller sidelengs.
+- Gruppe 1 (S1, S2, S1b, S15) i `d555c01`. S2, S1b og S15 hadde aldri fått stil (ingen klasser siden story 1.2, usynlige felt på S2). De har nå kort, synlige felt, knapper og ordentlig tekst (ny klasse `.tekst`). Poeng fra snitt 2,0–2,2 til 4,0–4,7. Designlogg og bilder før og etter: [designlogg.md](../../_bmad-output/implementation-artifacts/designlokke/designlogg.md). 635 tester og 45 axe-tester OK.
+
+### Åpne punkter
+- Designløkka: gruppe 2 (S3, S4, S13, S16), gruppe 3 (S5–S8), gruppe 4 (S9–S12, meld) og gruppe 5 (toppfelt, meny, S14) gjenstår. Deretter DESIGN.md og EXPERIENCE.md, med avviket for S1b (vanlig side, ikke modal).
+- Personvernerklæringen har kontaktperson «Ola Normann, ola@normann.no» (plassholder). Gruppa må si hvem det skal være før levering.
+
