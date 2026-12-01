@@ -112,3 +112,36 @@ Alle har minst 4, og gruppa er ferdig.
 | S8 Feil (tidsavbrudd, format, server) | 4 | 4 | 5 | 5 | 4 | 4 | 4,3 |
 
 Alle har minst 4, og gruppa er ferdig.
+
+## Gruppe 4: spørsmål, Se over og lever, resultat, øving og Meld som feil (S9–S12)
+
+**Runde 1 (1.12.2026).** Ingen side ruller sidelengs. Spørsmålssidene (S9, S12) var allerede gode. På resultatsidene sto alle svarene rett på kartbakgrunnen og fløt sammen, og poengsummen sto ikke i et kort. På S10 så besvarte og ubesvarte spørsmål ulike ut (lenke og boks). «Meld som feil» manglet advarselskortet som S13 fikk i gruppe 2.
+
+| Side | Hierarki | Lesbarhet | Knapper og felt | Plass | Riktig info | Konsistens | Snitt |
+|---|---|---|---|---|---|---|---|
+| S9 Spørsmål | 5 | 4 | 5 | 4 | 4 | 4 | 4,3 |
+| S9 Svaret ble ikke lagret | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| S10 Se over og lever | 4 | 4 | 3 | 3 | 4 | 3 | 3,5 |
+| S11 Resultat | 3 | 3 | 4 | 3 | 4 | 3 | 3,3 |
+| S12 Spørsmål (øving) | 5 | 4 | 5 | 4 | 4 | 4 | 4,3 |
+| S12 Resultat (øving) | 3 | 3 | 4 | 3 | 4 | 3 | 3,3 |
+| Meld som feil | 4 | 4 | 5 | 5 | 4 | 3 | 4,2 |
+
+**Endringer (godkjent av Christian):** Endringene ble laget på en egen gren og vurdert i appen før de ble lagt inn i `main`.
+- S11 og S12 resultat: poengsummen står i et kort, og hvert svar i sitt eget kort. Feil svar har rød kant til venstre, og lærte spørsmål på S12 grønn. Teksten og knappene er uendret.
+- S10: lista står i et kort, og alle radene er like bokser (✓ med nøytral kant, ! med rød kant). Fra md står de i to kolonner.
+- Meld som feil: advarselen og knappene står i et kort med rød kant til venstre, som S13.
+
+**Runde 2.** Ingen rulling eller elementer utenfor. axe 45 OK, 635 tester OK. Bilder før og etter (mobil) i [bilder/gruppe4](bilder/gruppe4/).
+
+| Side | Hierarki | Lesbarhet | Knapper og felt | Plass | Riktig info | Konsistens | Snitt |
+|---|---|---|---|---|---|---|---|
+| S9 Spørsmål | 5 | 4 | 5 | 4 | 4 | 4 | 4,3 |
+| S9 Svaret ble ikke lagret | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| S10 Se over og lever | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| S11 Resultat | 4 | 5 | 4 | 4 | 4 | 4 | 4,2 |
+| S12 Spørsmål (øving) | 5 | 4 | 5 | 4 | 4 | 4 | 4,3 |
+| S12 Resultat (øving) | 4 | 5 | 4 | 4 | 4 | 4 | 4,2 |
+| Meld som feil | 4 | 4 | 5 | 5 | 4 | 4 | 4,3 |
+
+Plass på S11 og S12 er satt til 4: kortene gjør siden noe lengre, men hvert svar er lettere å skille fra det neste. Alle har minst 4, og gruppa er ferdig.
