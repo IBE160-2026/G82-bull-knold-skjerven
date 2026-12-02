@@ -28,3 +28,21 @@ Gå gjennom det utsatte arbeidet i `deferred-work.md` og sortere hva som er løs
 ### Åpne punkter
 - Gruppa bestemmer teksten i personvernerklæringen (løftene, kontaktpersonen) og ordet «brukervilkår» på S1b.
 - Sjekk i GitHub Actions at alle stegene er grønne på `main`, også «requirements.txt er i takt» og «Seed på tom database».
+
+## 2026-12-02 kl. 16:00 — crbull
+
+### Oppgave
+Sjekke CI på `main` etter dagens push, nå som `gh` er logget inn.
+
+### Plan
+- `gh auth login --web` startet fra økta. Christian godkjente koden i nettleseren.
+- `gh run list` og `gh run view` for stegene i siste kjøring og i en rød kjøring.
+
+### Resultat
+- Siste kjøring (46895396284, `5cbc9c5`) er grønn i alle stegene: «requirements.txt er i takt», migreringer, ruff check og format, 641 tester, axe i Chromium og «Seed på tom database».
+- CI var rød fra 29.11 kl. 20:49 («Logg: samlet-feedback» var siste grønne) til 2.12 kl. 14:23. Alle de røde kjøringene feilet på `Ruff check`. Ruff-rettingen i `a72d1b9` løste det, og de tre kjøringene etter den er grønne.
+- `deferred-work.md`: uv-versjonen i CI er satt til løst, så det er 13 løste punkter og ingen uavgjorte.
+- To punkter om CI i `issues.md` er lukket.
+
+### Åpne punkter
+Ingen nye.
