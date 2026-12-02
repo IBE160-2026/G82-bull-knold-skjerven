@@ -31,9 +31,17 @@ class NavnVedOpplastingTest(GenereringTestCase):
         self.assertEqual(notat.navn, "a" * 100)
 
     def test_migreringen_bruker_samme_regel(self):
-        for originalnavn in ["a.txt", ".txt", "uke 3.forelesning.pdf", "x" * 130 + ".docx", "  .pdf"]:
+        for originalnavn in [
+            "a.txt",
+            ".txt",
+            "uke 3.forelesning.pdf",
+            "x" * 130 + ".docx",
+            "  .pdf",
+        ]:
             with self.subTest(originalnavn=originalnavn):
-                self.assertEqual(migrering.navn_fra_fil(originalnavn), navn_fra_fil(originalnavn))
+                self.assertEqual(
+                    migrering.navn_fra_fil(originalnavn), navn_fra_fil(originalnavn)
+                )
 
     def test_migreringen_fyller_navn_for_notater_som_finnes(self):
         Notat.objects.filter(pk=self.notat.pk).update(navn="")
@@ -54,7 +62,10 @@ class EndreNotatnavnTest(GenereringTestCase):
         self.assertIn(">Endre notatnavn</summary>", html)
         self.assertIn('value="notat"', html)
         self.assertIn("Navn på notatet", html)
-        self.assertLess(html.index('id="historikk-overskrift"'), html.index(">Endre notatnavn</summary>"))
+        self.assertLess(
+            html.index('id="historikk-overskrift"'),
+            html.index(">Endre notatnavn</summary>"),
+        )
         self.assertIn("<title>notat – FåreQuiz</title>", html)
         self.assertNotIn("notat.txt", html)
 

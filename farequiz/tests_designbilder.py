@@ -55,7 +55,9 @@ class Designbilder(tests_axe.AxeTest):
     def setUpClass(cls):
         cls.ut = os.environ.get("DESIGNBILDER")
         if not cls.ut:
-            raise SkipTest("Sett DESIGNBILDER=<mappe> for å ta skjermbilder til designløkka.")
+            raise SkipTest(
+                "Sett DESIGNBILDER=<mappe> for å ta skjermbilder til designløkka."
+            )
         Path(cls.ut).mkdir(parents=True, exist_ok=True)
         cls.funn = {}
         super().setUpClass()
@@ -64,7 +66,10 @@ class Designbilder(tests_axe.AxeTest):
     def tearDownClass(cls):
         super().tearDownClass()
         sti = Path(cls.ut) / "sjekk.json"
-        sti.write_text(json.dumps(cls.funn, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
+        sti.write_text(
+            json.dumps(cls.funn, ensure_ascii=False, indent=2, sort_keys=True),
+            encoding="utf-8",
+        )
 
     def test_brudd_gir_feil_med_regel_selector_og_url(self):
         """Selvtesten for axe-sjekken gjelder ikke her, fordi `sjekk` tar bilder i stedet."""
@@ -72,13 +77,19 @@ class Designbilder(tests_axe.AxeTest):
 
     def sjekk(self, tilstand):
         """Tar bilder av siden slik den er nå, i alle størrelsene, og noterer rulling og elementer utenfor."""
-        navn = re.sub(r"[^a-z0-9]+", "-", tilstand.lower().replace("å", "a").replace("ø", "o").replace("æ", "ae")).strip("-")
+        navn = re.sub(
+            r"[^a-z0-9]+",
+            "-",
+            tilstand.lower().replace("å", "a").replace("ø", "o").replace("æ", "ae"),
+        ).strip("-")
         opprinnelig = self.side.viewport_size
         resultat = {}
         for storrelse, bredde, hoyde in STORRELSER:
             self.side.set_viewport_size({"width": bredde, "height": hoyde})
             self.side.wait_for_timeout(150)
-            self.side.screenshot(path=str(Path(self.ut) / f"{navn}--{storrelse}.png"), full_page=True)
+            self.side.screenshot(
+                path=str(Path(self.ut) / f"{navn}--{storrelse}.png"), full_page=True
+            )
             resultat[storrelse] = self.side.evaluate(_UTENFOR)
         if opprinnelig:
             self.side.set_viewport_size(opprinnelig)

@@ -272,7 +272,10 @@ class SkjemaTest(OpplastingTestCase):
             r'[^>]*class="peer sr-only" aria-describedby="hjelp-fil valgt-fil"',
         )
         # MAG-04: etiketten er en brun «Velg fil»-boks med fokusmarkering, og filnavnet står ved siden av.
-        self.assertRegex(html, r'<label for="id_fil" class="[^"]*bg-accent-strong[^"]*peer-focus-visible:outline-2[^"]*">Velg fil</label>')
+        self.assertRegex(
+            html,
+            r'<label for="id_fil" class="[^"]*bg-accent-strong[^"]*peer-focus-visible:outline-2[^"]*">Velg fil</label>',
+        )
         self.assertIn('<span id="valgt-fil"', html)
         self.assertNotIn("Choose", html)
         self.assertIn('id="hjelp-fil"', html)
@@ -283,8 +286,14 @@ class SkjemaTest(OpplastingTestCase):
         )
         self.assertIn(">Last opp</button>", html)
         # SAM-05: hvit «Last opp» over meldingen om KI-tjenesten.
-        self.assertIn('class="min-h-11 rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink', html)
-        self.assertLess(html.index(">Last opp</button>"), html.index("sendes til en ekstern KI-tjeneste"))
+        self.assertIn(
+            'class="min-h-11 rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink',
+            html,
+        )
+        self.assertLess(
+            html.index(">Last opp</button>"),
+            html.index("sendes til en ekstern KI-tjeneste"),
+        )
         self.assertNotIn('role="alert" tabindex="-1" autofocus', html)
 
     def test_data_attributter_til_skriptet(self):

@@ -215,7 +215,9 @@ class AxeTest(StaticLiveServerTestCase):
         self.side.wait_for_selector("#feil-innlogging")
         self.sjekk("S1 feil innlogging")
         # MAR-07: feilmeldingen får fokus, så skjermlesere leser den opp.
-        self.assertEqual(self.side.evaluate("document.activeElement.id"), "feil-innlogging")
+        self.assertEqual(
+            self.side.evaluate("document.activeElement.id"), "feil-innlogging"
+        )
 
     def test_s1_okt_utlopt(self):
         self.gaa_til("/logg-inn/?next=/emner/1/")
@@ -450,7 +452,9 @@ class AxeTest(StaticLiveServerTestCase):
         self.gaa_til(f"/okter/{okt.pk}/resultat/")
         self.sjekk("S11 resultat")
         # MAR-06: poengsummen får fokus, så den leses opp når siden åpnes.
-        self.assertEqual(self.side.evaluate("document.activeElement.getAttribute('role')"), "status")
+        self.assertEqual(
+            self.side.evaluate("document.activeElement.getAttribute('role')"), "status"
+        )
 
     def test_meld_som_feil(self):
         self.seed()
@@ -536,7 +540,11 @@ class AxeTest(StaticLiveServerTestCase):
         boks = self.side.locator("nav[aria-label=Hovedmeny]").bounding_box()
         self.assertGreaterEqual(boks["x"], 0)
         self.assertLessEqual(boks["x"] + boks["width"], 320)
-        self.assertFalse(self.side.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"))
+        self.assertFalse(
+            self.side.evaluate(
+                "document.documentElement.scrollWidth > document.documentElement.clientWidth"
+            )
+        )
 
     def test_mobil_s7_med_quizer(self):
         self.seed()

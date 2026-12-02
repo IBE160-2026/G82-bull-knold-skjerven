@@ -258,7 +258,9 @@ def _ov_knapp(omfang, bruker):
         "fremdrift": fremdrift,
         "last": n == 0 and pabegynt is None,
         "url": reverse(
-            "studier:ov_pa_feil_emne" if isinstance(omfang, Emne) else "studier:ov_pa_feil",
+            "studier:ov_pa_feil_emne"
+            if isinstance(omfang, Emne)
+            else "studier:ov_pa_feil",
             args=[omfang.pk],
         ),
     }

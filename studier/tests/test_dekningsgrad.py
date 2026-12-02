@@ -206,7 +206,11 @@ class MatriseTest(DekningTestCase):
         self.assertEqual(dekning.nivaer, {LETT: None, MIDDELS: None, VANSKELIG: None})
         html = self._s7()
         self.assertIn('<p class="text-2xl font-semibold">Ingen dekningsgrad</p>', html)
-        kort = html[html.index('<h2 id="dekning-overskrift"') : html.index('<h2 id="ov-overskrift"')]
+        kort = html[
+            html.index('<h2 id="dekning-overskrift"') : html.index(
+                '<h2 id="ov-overskrift"'
+            )
+        ]
         self.assertNotIn("reiserute", kort)
         for navn in ("Lett", "Middels", "Vanskelig"):
             self.assertEqual(_nivaa_html(html, navn), "Ingen quiz")

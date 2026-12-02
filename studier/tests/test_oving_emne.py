@@ -22,7 +22,9 @@ migrering = importlib.import_module("studier.migrations.0003_okt_emne")
 class EmneovingTestCase(OktTestCase):
     def setUp(self):
         super().setUp()
-        self.notat_b = last_opp(self.emne, SimpleUploadedFile("b.txt", b"B."), self.bruker)
+        self.notat_b = last_opp(
+            self.emne, SimpleUploadedFile("b.txt", b"B."), self.bruker
+        )
         self.quiz_b = self._quiz(self.notat_b)
         self.emne_url = f"/emner/{self.emne.pk}/"
         self.ov_url = f"/emner/{self.emne.pk}/ov/"
@@ -33,14 +35,20 @@ class EmneovingTestCase(OktTestCase):
         self.aapne = [b[0], a[0], a[1]]
         for i, s in enumerate(self.aapne):
             rad = Feilbankrad.objects.create(sporsmal=s)
-            Feilbankrad.objects.filter(pk=rad.pk).update(opprettet=start + timedelta(minutes=i))
+            Feilbankrad.objects.filter(pk=rad.pk).update(
+                opprettet=start + timedelta(minutes=i)
+            )
         Feilbankrad.objects.create(sporsmal=a[2])
         Sporsmal.objects.filter(pk=a[2].pk).update(meldt_tidspunkt=timezone.now())
         Feilbankrad.objects.create(sporsmal=a[3], laert_tidspunkt=timezone.now())
 
     def _start(self):
         svar = self.client.post(self.ov_url)
-        okt = Okt.objects.filter(type=Okttype.OVING, notat__isnull=True).order_by("-pk").first()
+        okt = (
+            Okt.objects.filter(type=Okttype.OVING, notat__isnull=True)
+            .order_by("-pk")
+            .first()
+        )
         return svar, okt
 
     def _svar_alle(self, okt, riktig=True):
@@ -57,7 +65,9 @@ class EmneovingTest(EmneovingTestCase):
         self.assertIn(f'action="{self.ov_url}"', html)
         self.assertIn("Øv på feil (3)</button>", html)
         # SAM-08: notatene og quizene står over «Øv på feil», og boksene for slett og navn nederst.
-        self.assertLess(html.index("Notater og quizer"), html.index('id="ov-overskrift"'))
+        self.assertLess(
+            html.index("Notater og quizer"), html.index('id="ov-overskrift"')
+        )
         self.assertLess(html.index('id="ov-overskrift"'), html.index(">Slett emne</a>"))
 
     def test_start_for_emnet(self):
@@ -67,7 +77,9 @@ class EmneovingTest(EmneovingTestCase):
         self.assertEqual(okt.emne, self.emne)
         self.assertIsNone(okt.notat)
         self.assertIsNone(okt.quiz)
-        self.assertEqual([r["sporsmal"] for r in okt.innhold], [s.pk for s in self.aapne])
+        self.assertEqual(
+            [r["sporsmal"] for r in okt.innhold], [s.pk for s in self.aapne]
+        )
 
     def test_fortsett_samme_okt(self):
         _, okt = self._start()
@@ -108,11 +120,18 @@ class EmneovingTest(EmneovingTestCase):
         html = self.client.get(f"/okter/{okt.pk}/resultat/").content.decode()
         self.assertIn(f'action="{self.ov_url}"', html)
         self.assertIn("Øv på feil (3)</button>", html)
-        self.assertRegex(html, rf'href="{self.emne_url}" class="[^"]*bg-accent-strong[^"]*">Tilbake til emnet</a>')
+        self.assertRegex(
+            html,
+            rf'href="{self.emne_url}" class="[^"]*bg-accent-strong[^"]*">Tilbake til emnet</a>',
+        )
         self.assertIn(">Avslutt</a>", html)
         self.assertNotIn("Tilbake til notatet", html)
         self.assertNotIn("Ta på nytt", html)
-        rekkefolge = [html.index("Øv på feil (3)</button>"), html.index("Tilbake til emnet"), html.index(">Avslutt</a>")]
+        rekkefolge = [
+            html.index("Øv på feil (3)</button>"),
+            html.index("Tilbake til emnet"),
+            html.index(">Avslutt</a>"),
+        ]
         self.assertEqual(rekkefolge, sorted(rekkefolge))
 
     def test_sidene_i_okten_viser_emnet(self):
@@ -127,9 +146,13 @@ class EmneovingTest(EmneovingTestCase):
         sider["meld"] = self.client.get(f"/okter/{okt.pk}/meld/1/").content.decode()
         for navn, html in sider.items():
             with self.subTest(side=navn):
-                self.assertRegex(html, r"<title>[^<]* – Webutvikling – FåreQuiz</title>")
+                self.assertRegex(
+                    html, r"<title>[^<]* – Webutvikling – FåreQuiz</title>"
+                )
                 self.assertIn('aria-label="Tilbake til Webutvikling"', html)
-                nav = re.search(r'<nav aria-label="Brødsmuler".*?</nav>', html, re.DOTALL).group()
+                nav = re.search(
+                    r'<nav aria-label="Brødsmuler".*?</nav>', html, re.DOTALL
+                ).group()
                 self.assertIn(f'href="{self.emne_url}"', nav)
                 self.assertNotIn("/notater/", nav)
 
@@ -165,12 +188,17 @@ class ModellTest(EmneovingTestCase):
         start_eller_fortsett_okt(emne=self.emne)
         with self.assertRaises(IntegrityError), transaction.atomic():
             Okt.objects.create(
-                emne=self.emne, notat=None, type=Okttype.OVING, status=Oktstatus.PABEGYNT
+                emne=self.emne,
+                notat=None,
+                type=Okttype.OVING,
+                status=Oktstatus.PABEGYNT,
             )
 
     def test_forsok_uten_notat_er_ikke_lov(self):
         with self.assertRaises(IntegrityError), transaction.atomic():
-            Okt.objects.create(emne=self.emne, notat=None, quiz=self.quiz, type=Okttype.FORSOK)
+            Okt.objects.create(
+                emne=self.emne, notat=None, quiz=self.quiz, type=Okttype.FORSOK
+            )
 
     def test_save_setter_emne_fra_notat(self):
         okt = Okt.objects.create(notat=self.notat, quiz=self.quiz, type=Okttype.FORSOK)

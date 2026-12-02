@@ -293,9 +293,13 @@ class ModellGenereringTest(SimpleTestCase):
 
     def test_ett_ekstra_er_nok_og_for_fa_gir_format(self):
         """Målingen i 6.4: 29 av 30 og 19 av 20. Med ekstra holder ett for mye, men for få feiler fortsatt."""
-        raatt = self.kjor(FalskKlient(svar=modellsvar(json.dumps(lag_quiz(31)))), antall=30)
+        raatt = self.kjor(
+            FalskKlient(svar=modellsvar(json.dumps(lag_quiz(31)))), antall=30
+        )
         self.assertEqual(len(sjekk(raatt.tekst, 30).sporsmal), 30)
-        raatt = self.kjor(FalskKlient(svar=modellsvar(json.dumps(lag_quiz(29)))), antall=30)
+        raatt = self.kjor(
+            FalskKlient(svar=modellsvar(json.dumps(lag_quiz(29)))), antall=30
+        )
         with self.assertRaises(KIFeil) as fanget:
             sjekk(raatt.tekst, 30)
         self.assertEqual(fanget.exception.kode, "format")
@@ -423,7 +427,9 @@ def prompt_fingeravtrykk():
         json.dumps(generering._NIVAER, sort_keys=True),
         generering.EFFORT,
         # Regelen for ekstra spørsmål (story 6.4).
-        json.dumps([generering.ekstra(n) for n in range(1, generering.MAKS_ANTALL + 1)]),
+        json.dumps(
+            [generering.ekstra(n) for n in range(1, generering.MAKS_ANTALL + 1)]
+        ),
         # Brukerturen: oppgaveteksten og `<notat>`-rammen rundt teksten.
         json.dumps(
             generering._innhold_blokker(Innhold("", "txt", "X"), "lett", 1),

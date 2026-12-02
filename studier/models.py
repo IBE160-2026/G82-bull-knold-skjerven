@@ -269,7 +269,9 @@ class Okt(models.Model):
         # `start_eller_fortsett_okt` setter `emne` selv (AD-6).
         if self.emne_id is None and self.notat_id is not None:
             self.emne_id = (
-                Notat.objects.filter(pk=self.notat_id).values_list("emne_id", flat=True).get()
+                Notat.objects.filter(pk=self.notat_id)
+                .values_list("emne_id", flat=True)
+                .get()
             )
         super().save(*args, **kwargs)
 

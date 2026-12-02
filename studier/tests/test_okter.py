@@ -393,7 +393,7 @@ class S9Test(OktTestCase):
         siste = self._html(5)
         self.assertIn(
             '<button type="submit" name="retning" value="lever" class="min-h-11 w-full '
-            'rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface '
+            "rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface "
             'hover:bg-accent-hover">Se over og lever</button>',
             siste,
         )
@@ -527,7 +527,9 @@ class S9Test(OktTestCase):
         # «Se over og lever» Neste (SAM-02).
         self.assertEqual(knapper, ["neste", "forrige", "neste"])
         siste = re.search(
-            r"<form method=\"post\" action=\"/okter/.*?</form>", self._html(5), re.DOTALL
+            r"<form method=\"post\" action=\"/okter/.*?</form>",
+            self._html(5),
+            re.DOTALL,
         ).group()
         self.assertEqual(
             re.findall(r'<button type="submit" name="retning" value="(\w+)"', siste),

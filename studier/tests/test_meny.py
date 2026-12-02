@@ -15,14 +15,23 @@ class MenyTest(TestCase):
 
     def _meny(self, url):
         html = self.client.get(url).content.decode()
-        return re.search(r'<nav aria-label="Hovedmeny".*?</nav>', html, re.DOTALL).group()
+        return re.search(
+            r'<nav aria-label="Hovedmeny".*?</nav>', html, re.DOTALL
+        ).group()
 
     def test_siden_man_star_pa_er_markert(self):
-        for url, tekst in (("/", "Oversikt"), ("/emner/ny/", "Nytt emne"), ("/personvern/", "Personvernerklæring")):
+        for url, tekst in (
+            ("/", "Oversikt"),
+            ("/emner/ny/", "Nytt emne"),
+            ("/personvern/", "Personvernerklæring"),
+        ):
             with self.subTest(url=url):
                 meny = self._meny(url)
                 self.assertEqual(meny.count('aria-current="page"'), 1)
-                self.assertRegex(meny, rf'aria-current="page" class="[^"]*border-l-4[^"]*">{tekst}</a>')
+                self.assertRegex(
+                    meny,
+                    rf'aria-current="page" class="[^"]*border-l-4[^"]*">{tekst}</a>',
+                )
 
     def test_ingen_markering_pa_andre_sider(self):
         self.assertNotIn('aria-current="page"', self._meny("/finnes-ikke/"))
@@ -36,6 +45,11 @@ class FantIkkeTest(TestCase):
         svar = self.client.get("/emner/999999/")
         self.assertEqual(svar.status_code, 404)
         html = svar.content.decode()
-        self.assertIn('<h1 id="fant-ikke-tittel" class="mb-4 text-2xl font-semibold">Fant ikke siden</h1>', html)
+        self.assertIn(
+            '<h1 id="fant-ikke-tittel" class="mb-4 text-2xl font-semibold">Fant ikke siden</h1>',
+            html,
+        )
         self.assertIn("Sjekk adressen, eller gå tilbake til Oversikt.", html)
-        self.assertRegex(html, r'<a href="/" class="[^"]*bg-accent-strong[^"]*">Gå til Oversikt</a>')
+        self.assertRegex(
+            html, r'<a href="/" class="[^"]*bg-accent-strong[^"]*">Gå til Oversikt</a>'
+        )

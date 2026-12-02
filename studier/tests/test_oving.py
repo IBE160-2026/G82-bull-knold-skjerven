@@ -288,7 +288,9 @@ class OvingMer(OvingTestCase):
         html = self.client.get(self.notat_url).content.decode()
         self.assertIn("Påbegynt – alle 3 besvart", html)
         svar = self.client.post(self.ov_url)
-        self.assertRedirects(svar, f"/okter/{okt.pk}/lever/", fetch_redirect_response=False)
+        self.assertRedirects(
+            svar, f"/okter/{okt.pk}/lever/", fetch_redirect_response=False
+        )
 
     def test_s11_fortsett_uten_apne_rader(self):
         self._rader(2, 0)

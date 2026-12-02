@@ -40,7 +40,9 @@ class EndreNavnTest(TestCase):
         self.assertLess(tom_liste, slett)
         self.assertLess(slett, endre)
         self.assertRegex(html, r'class="[^"]*bg-error[^"]*">Slett emne</a>')
-        self.assertRegex(html, r'class="[^"]*bg-accent-strong[^"]*">Endre emnenavn</summary>')
+        self.assertRegex(
+            html, r'class="[^"]*bg-accent-strong[^"]*">Endre emnenavn</summary>'
+        )
 
     def test_nytt_navn_lagres_og_sender_til_s4(self):
         svar = self.client.post(self._url(), {"navn": "  Biologi "})

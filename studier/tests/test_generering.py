@@ -516,8 +516,13 @@ class SiderTest(GenereringTestCase):
             html.index(f'<form method="post" action="{self.notat_url}"'),
         )
         # Uten quiz står kortet med skjemaet øverst, over dekningsgraden (designløkka, gruppe 3).
-        self.assertLess(html.index('aria-labelledby="ny-quiz-overskrift"'), html.index('aria-labelledby="dekning-overskrift"'))
-        self.assertLess(html.index("Lag ny quiz"), html.index("Lag en quiz for å komme i gang"))
+        self.assertLess(
+            html.index('aria-labelledby="ny-quiz-overskrift"'),
+            html.index('aria-labelledby="dekning-overskrift"'),
+        )
+        self.assertLess(
+            html.index("Lag ny quiz"), html.index("Lag en quiz for å komme i gang")
+        )
 
     def test_s7_med_quiz_viser_kortene_nyeste_forst_over_skjemaet(self):
         with mock.patch.object(ki, "generer", return_value=_raatt(10)):
@@ -560,9 +565,7 @@ class SiderTest(GenereringTestCase):
         self.assertIn(
             f'<a href="/emner/{self.emne.pk}/" class="underline">Webutvikling</a>', html
         )
-        self.assertIn(
-            f'<a href="{self.notat_url}" class="underline">notat</a>', html
-        )
+        self.assertIn(f'<a href="{self.notat_url}" class="underline">notat</a>', html)
         self.assertIn('<span aria-current="page">Lager quiz</span>', html)
         self.assertIn('aria-label="Tilbake til notat"', html)
         self.assertIn('<div id="fremdrift" aria-live="polite"', html)
@@ -574,9 +577,14 @@ class SiderTest(GenereringTestCase):
         # MAG-10: reiseruten med fåret står i #fremdrift, er skjult for skjermleser og svever mens jobben pågår.
         start = html.index('<div id="fremdrift"')
         region = html[start : html.index("<ol", start)]
-        self.assertIn('<div class="reiserute reiserute-faar reiserute-laster" aria-hidden="true">', region)
+        self.assertIn(
+            '<div class="reiserute reiserute-faar reiserute-laster" aria-hidden="true">',
+            region,
+        )
         self.assertIn('<span style="width: 15%"></span>', region)
-        self.assertIn('<li class="flex items-center gap-2 font-semibold text-ink">', html)
+        self.assertIn(
+            '<li class="flex items-center gap-2 font-semibold text-ink">', html
+        )
         self.assertIn("Lager spørsmål (venter)", html)
         self.assertIn("Sjekker quizen (venter)", html)
         self.assertIn(

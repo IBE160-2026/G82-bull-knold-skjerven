@@ -59,20 +59,39 @@ class ForsinkelseTest(SimpleTestCase):
 
     def test_verdier_fra_innstillingen(self):
         with mock.patch("ki._tvunget", False):
-            for verdi, ventet in [("10", 10.0), ("2.5", 2.5), ("0", 0.0), ("-3", 0.0), ("999", 60.0), ("tull", 10.0), ("", 10.0)]:
-                with self.subTest(verdi=verdi), override_settings(TESTMODUS_FORSINKELSE=verdi):
+            for verdi, ventet in [
+                ("10", 10.0),
+                ("2.5", 2.5),
+                ("0", 0.0),
+                ("-3", 0.0),
+                ("999", 60.0),
+                ("tull", 10.0),
+                ("", 10.0),
+            ]:
+                with (
+                    self.subTest(verdi=verdi),
+                    override_settings(TESTMODUS_FORSINKELSE=verdi),
+                ):
                     self.assertEqual(ki.testmodus_forsinkelse(), ventet)
 
     def test_generer_venter_i_testmodus_for_mock_svaret(self):
-        innhold = ki.les_fil(Path(settings.BASE_DIR) / "testdokumenter" / "javascript-og-dom.txt")
-        with mock.patch("ki._tvunget", False), override_settings(TESTMODUS="1", TESTMODUS_FORSINKELSE="10"), mock.patch("ki.generering.time.sleep") as sov:
+        innhold = ki.les_fil(
+            Path(settings.BASE_DIR) / "testdokumenter" / "javascript-og-dom.txt"
+        )
+        with (
+            mock.patch("ki._tvunget", False),
+            override_settings(TESTMODUS="1", TESTMODUS_FORSINKELSE="10"),
+            mock.patch("ki.generering.time.sleep") as sov,
+        ):
             svar = ki.generer(innhold, "middels", 5, timeout=120)
         sov.assert_called_once_with(10.0)
         self.assertTrue(svar.tekst)
 
     def test_generer_venter_ikke_naar_testmodus_er_tvunget(self):
         ki.tving_testmodus()
-        innhold = ki.les_fil(Path(settings.BASE_DIR) / "testdokumenter" / "javascript-og-dom.txt")
+        innhold = ki.les_fil(
+            Path(settings.BASE_DIR) / "testdokumenter" / "javascript-og-dom.txt"
+        )
         with mock.patch("ki.generering.time.sleep") as sov:
             ki.generer(innhold, "middels", 5, timeout=120)
         sov.assert_not_called()

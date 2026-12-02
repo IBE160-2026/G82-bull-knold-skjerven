@@ -310,7 +310,10 @@ class UtloggingTest(TestCase):
         html = self.client.get("/").content.decode()
         stil = "inline-flex min-h-11 cursor-pointer items-center rounded-md border border-accent px-3 py-1.5 text-sm font-semibold text-ink-inverse hover:bg-white/10"
         self.assertIn(f'class="{stil}">Logg ut</button>', html)
-        self.assertIn(f'class="{stil.replace("cursor-pointer ", "cursor-pointer list-none ")}">Meny</summary>', html)
+        self.assertIn(
+            f'class="{stil.replace("cursor-pointer ", "cursor-pointer list-none ")}">Meny</summary>',
+            html,
+        )
 
 
 @override_settings(ROOT_URLCONF=__name__)

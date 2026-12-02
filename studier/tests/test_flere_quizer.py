@@ -182,9 +182,7 @@ class FlereQuizerTest(FlereQuizerTestCase):
             f'<a href="/emner/{self.emne.pk}/" class="underline">Webutvikling</a>',
             steg[1],
         )
-        self.assertIn(
-            f'<span aria-current="page">{self.notat.navn}</span>', steg[2]
-        )
+        self.assertIn(f'<span aria-current="page">{self.notat.navn}</span>', steg[2])
 
 
 class AnnensNotatTest(GenereringTestCase):

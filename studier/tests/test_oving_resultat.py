@@ -6,7 +6,6 @@ from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
-from farequiz import feilmeldinger
 from studier.models import (
     Feilbankrad,
     Hendelse,

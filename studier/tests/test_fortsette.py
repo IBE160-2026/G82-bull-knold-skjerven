@@ -91,12 +91,21 @@ class OversiktBoksTest(FortsetteTestCase):
         detaljer = boks.index("<details")
         self.assertIn("Vis 1 påbegynte til</summary>", boks)
         # SAM-09: knappen som åpner resten, er en hvit boks.
-        self.assertRegex(boks, r'<summary class="[^"]*border-border-control bg-surface[^"]*">Vis 1 påbegynte til</summary>')
+        self.assertRegex(
+            boks,
+            r'<summary class="[^"]*border-border-control bg-surface[^"]*">Vis 1 påbegynte til</summary>',
+        )
         # SAM-10: én boks for hele seksjonen, og knappene er like store (w-56).
         seksjon = html[html.index('<section aria-labelledby="fortsett-overskrift"') :]
-        self.assertTrue(seksjon.startswith('<section aria-labelledby="fortsett-overskrift" class="mt-8 rounded-lg border border-accent bg-surface p-4 shadow-md">'))
+        self.assertTrue(
+            seksjon.startswith(
+                '<section aria-labelledby="fortsett-overskrift" class="mt-8 rounded-lg border border-accent bg-surface p-4 shadow-md">'
+            )
+        )
         self.assertNotIn("shadow-md", boks[boks.index("<ul") :])
-        self.assertRegex(boks, r'<summary class="[^"]* w-56 [^"]*">Vis 1 påbegynte til</summary>')
+        self.assertRegex(
+            boks, r'<summary class="[^"]* w-56 [^"]*">Vis 1 påbegynte til</summary>'
+        )
         self.assertRegex(boks, r'class="[^"]* w-56 [^"]*">Fortsett quizen</a>')
         self.assertLess(boks.index("Middels, 10 spørsmål"), detaljer)
         self.assertGreater(boks.index("Middels, 5 spørsmål"), detaljer)

@@ -208,7 +208,7 @@ class MatriseTest(EmneTestCase):
 
     def test_notat_med_quiz_som_ikke_er_tatt_teller_ikke_i_snittet(self):
         """Story 7.1: et notat med quiz uten levert svar har ingen dekningsgrad og hoppes over."""
-        quiz = self._quiz(LETT, 2)
+        self._quiz(LETT, 2)
         annet = self._notat("annet.txt")
         self._forsok(self._quiz(LETT, 2, notat=annet), riktige=2)
         self._forsok(self._quiz(MIDDELS, 2, notat=annet), riktige=2)
@@ -322,7 +322,9 @@ class HtmlTest(EmneTestCase):
         """SAM-06: flisen for emnets dekningsgrad har reiseruten med fåret."""
         self._fr25()
         html = self._s4()
-        flis = html[html.index('<div class="stat-tile') : html.index("Spørsmål i feilbanken")]
+        flis = html[
+            html.index('<div class="stat-tile') : html.index("Spørsmål i feilbanken")
+        ]
         self.assertIn('<div class="reiserute reiserute-faar" aria-hidden="true">', flis)
         self.assertIn('<span style="width: 60%"></span>', flis)
 
