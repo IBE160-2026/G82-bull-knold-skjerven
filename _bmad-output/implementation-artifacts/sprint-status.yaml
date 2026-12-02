@@ -44,35 +44,35 @@ development_status:
   1-6-slette-emne: done
   epic-1-retrospective: optional
 
-  epic-2: in-progress
+  epic-2: done
   2-1-lese-filen-og-sjekke-quizutkastet: done
   # 2.2: de håndskrevne mock-svarene fra 26.11 er erstattet. `lag_mocksvar` ble kjørt med ekte
   # nøkkel 1.12 (93128d0, PROMPT_VERSJON 2): 15 av 15 med 30 spørsmål besto på første forsøk.
   2-2-generere-med-modellen-eller-mock-svar: done
   2-3-laste-opp-notat: done
-  2-4-lage-quiz-med-fremdrift: review
-  2-5-feil-timeout-og-prøv-igjen: review
-  2-6-flere-quizer-per-notat: review
+  2-4-lage-quiz-med-fremdrift: done
+  2-5-feil-timeout-og-prøv-igjen: done
+  2-6-flere-quizer-per-notat: done
   epic-2-retrospective: optional
 
-  epic-3: in-progress
-  3-1-starte-og-svare-på-en-quiz: review
-  3-2-regelen-for-feilbanken: review
-  3-3-levere-og-se-resultatet: review
-  3-4-ta-en-quiz-på-nytt: review
-  3-5-fortsette-der-jeg-slapp: review
+  epic-3: done
+  3-1-starte-og-svare-på-en-quiz: done
+  3-2-regelen-for-feilbanken: done
+  3-3-levere-og-se-resultatet: done
+  3-4-ta-en-quiz-på-nytt: done
+  3-5-fortsette-der-jeg-slapp: done
   epic-3-retrospective: optional
 
-  epic-4: in-progress
-  4-1-øve-på-feilbanken: review
-  4-2-levere-øvingen-og-se-hva-som-er-lært: review
-  4-3-melde-et-spørsmål-som-feil: review
+  epic-4: done
+  4-1-øve-på-feilbanken: done
+  4-2-levere-øvingen-og-se-hva-som-er-lært: done
+  4-3-melde-et-spørsmål-som-feil: done
   epic-4-retrospective: optional
 
-  epic-5: in-progress
-  5-1-dekningsgrad-per-notat: review
-  5-2-dekningsgrad-per-emne: review
-  5-3-historikk-per-notat: review
+  epic-5: done
+  5-1-dekningsgrad-per-notat: done
+  5-2-dekningsgrad-per-emne: done
+  5-3-historikk-per-notat: done
   epic-5-retrospective: optional
 
   epic-6: in-progress
@@ -95,8 +95,8 @@ development_status:
   epic-6-retrospective: optional
   # Epic 7 kom til 30.11 etter den manuelle testen (D2, D3, D5),
   # se planning-artifacts/sprint-change-proposal-2026-11-30-d2-d3-d5.md. Byggerekkefølge: 7.1, 7.3, 7.2.
-  epic-7: in-progress
-  7-1-dekningsgrad-over-gjorte-nivaer: review
-  7-2-ove-pa-feil-for-et-helt-emne: review
-  7-3-gi-notat-nytt-navn: review
+  epic-7: done
+  7-1-dekningsgrad-over-gjorte-nivaer: done
+  7-2-ove-pa-feil-for-et-helt-emne: done
+  7-3-gi-notat-nytt-navn: done
   epic-7-retrospective: optional
