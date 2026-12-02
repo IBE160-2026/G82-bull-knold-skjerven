@@ -23,6 +23,8 @@ Klon repoet og gå inn i mappa:
 
 Kjør resten av kommandoene i denne mappa.
 
+På Windows kan kloningen stoppe med «Filename too long» hvis mappa du kloner til, har en lang sti, fordi noen filer i repoet har lange navn. Klon da til en kortere sti, for eksempel `C:\kode`, eller kjør `git config --global core.longpaths true` og klon på nytt.
+
 **Med uv:**
 
     uv sync

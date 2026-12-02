@@ -93,7 +93,9 @@ class S10Test(LeveringTestCase):
         self._besvar(3, True)
         html = self.client.get(self._lever_url()).content.decode()
         tekst = re.search(r'<p id="lever-ubesvarte"[^>]*>(.*?)</p>', html).group(1)
-        self.assertEqual(re.sub(r"<[^>]+>", "", tekst), "Du har ikke svart på spørsmål 2, 4 og 5.")
+        self.assertEqual(
+            re.sub(r"<[^>]+>", "", tekst), "Du har ikke svart på spørsmål 2, 4 og 5."
+        )
         self.assertEqual(tekst.count("<a href="), 3)
         # De ubesvarte står i en egen ramme med «!» (D4).
         self.assertEqual(html.count('<span aria-hidden="true">!</span>Spørsmål'), 3)
@@ -214,11 +216,17 @@ class S11Test(LeveringTestCase):
             html.index("Øv på feil (3)</button>"),
             html.index(">Ta på nytt</button>"),
             html.index(">Tilbake til notatet</a>"),
-            html.index('href="/" class="inline-flex min-h-11 w-full items-center justify-center'),
+            html.index(
+                'href="/" class="inline-flex min-h-11 w-full items-center justify-center'
+            ),
         ]
         self.assertEqual(rekkefolge, sorted(rekkefolge))
         # SAM-03: alle fire er brune bokser i samme rad (to og to på mobil).
-        rad = re.search(r'<div class="mt-8 grid grid-cols-2 items-end gap-3 md:flex">.*?</div>', html, re.DOTALL).group()
+        rad = re.search(
+            r'<div class="mt-8 grid grid-cols-2 gap-3 md:flex">.*?</div>',
+            html,
+            re.DOTALL,
+        ).group()
         self.assertEqual(rad.count("bg-accent-strong"), 4)
         self.assertIn(">Avslutt</a>", rad)
         # Ingen tekstlenker lenger: bare `no-underline`, aldri klassen `underline`.
