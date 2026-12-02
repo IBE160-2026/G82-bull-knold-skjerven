@@ -4,15 +4,28 @@ Story 6.5. Krav: SM-6, NFR-1, FR-18. Gruppa lar 3–5 medstudenter løse oppgave
 
 Dokumentet har tre deler: forberedelse, gjennomføring og funn. Kopier observasjonsskjemaet én gang per deltaker.
 
+*Oppdatert 2.12.2026 etter designløkka og epic 7: S1b er en vanlig side, «Øv på feil» finnes også for hele emnet (7.2), dekningsgraden teller bare nivåer som er gjort (7.1), og notater kan få nytt navn (7.3). Oppgavene er sjekket mot appen på `main` (`6b641f9`).*
+
+*Prøvekjørt 2.12 (Christian og Claude, Playwright, testmodus): oppgave 1–10 og 12 gikk gjennom fra en tom konto. Det gjelder registrering, S1b, nytt emne, vilkårene før første opplasting, quiz på cirka 11 s og levering. «Ta på nytt» ble avbrutt etter 5 svar og fortsatt på mobil (390 px) via «Fortsett der du slapp», uten vannrett rulling. Videre øving på feil, et JavaScript-notat med `lang="en"`, dekningsgrad og historikk, og nytt navn på notatet. Ingen feil i appen. Prøvekjøringen erstatter ikke testen med ekte deltakere.*
+
 ## 1. Forberedelse
+
+### Planlegging
+
+- [ ] 3–5 deltakere er spurt. Sett av **40 minutter per deltaker**: cirka 30 minutter til oppgavene og 10 minutter til spørsmålene etterpå og til å nullstille.
+- [ ] Testen er ferdig senest **9.12**, så det er tid til å rette kritiske funn før fristen 15.12 kl. 15:00.
+- [ ] Et rolig rom med strøm. Minst én i gruppa kjenner oppsettet og kan rette det hvis serveren stopper.
 
 ### Sjekkliste før første deltaker
 
-- [ ] Appen er klonet fra `main` og startet etter README-en. Testmodus er nok, og banneret vises. Med ekte modell må `.env` ha nøkkelen og `TESTMODUS=0`.
-- [ ] Databasen er tom for deltakerne. Hver deltaker lager sin egen konto, så det blir ingen spor etter forrige deltaker.
+- [ ] Appen er klonet fra `main` og startet etter README-en, med `migrate`. Testmodus er nok, og banneret vises. Med ekte modell må `.env` ha nøkkelen og `TESTMODUS=0`. `seed_testdata` trengs ikke, fordi deltakerne lager egne kontoer.
+- [ ] Hver deltaker lager sin egen konto, så det blir ingen spor etter forrige deltaker.
+- [ ] Et lappeark per deltaker med e-post og passord de skal bruke, for eksempel `d1@test.no` og `fare-d1-2026`. Passordet må ha minst 8 tegn. Da kan de logge inn på mobilen i oppgave 7 uten å huske noe, og ingen ekte e-post blir lagret.
 - [ ] Testdokumentene ligger klare på skrivebordet: `html-struktur-og-semantikk.pdf`, `css-layout-lysbilder.pdf` og `javascript-og-dom.txt` fra `testdokumenter/`.
-- [ ] Mobilen er satt opp etter README-avsnittet «Mobil på samme nett». Maskinens IP-adresse står i `ALLOWED_HOSTS`, og serveren kjører med `runserver 0.0.0.0:8000`. Prøv adressen på mobilen før testen.
-- [ ] Nettleseren på PC-en er i vanlig vindu, med zoom 100 % og ingen lagrede innlogginger for appen.
+- [ ] Mobilen er satt opp etter README-avsnittet «Mobil på samme nett». Maskinens IP-adresse står i `ALLOWED_HOSTS`, og serveren kjører med `runserver 0.0.0.0:8000`. Prøv adressen på mobilen **i rommet der testen skal være**, før første deltaker.
+  - Skolenett som eduroam stenger ofte for trafikk mellom enheter, og da får ikke mobilen kontakt med maskinen. Bruk i så fall et delt nett fra en mobil (hotspot) og koble både PC-en og testmobilen til det. IP-adressen endrer seg da, så legg den nye inn i `ALLOWED_HOSTS` og start serveren på nytt.
+  - Windows spør om brannmuren første gang. Tillat på private nett.
+- [ ] Nettleseren på PC-en er i vanlig vindu, med zoom 100 % og ingen lagrede innlogginger for appen. Logg ut på PC-en og mobilen etter hver deltaker.
 - [ ] Rollene er fordelt: én **leder** som leser opp og gir oppgavene, og én eller to **observatører** som skriver. Lederen hjelper ikke. Svaret på spørsmål er «Hva ville du gjort hvis du var alene?»
 - [ ] Hver deltaker har sagt ja til å være med. Navn skrives ikke ned. Deltakerne kalles D1–D5.
 
@@ -32,7 +45,7 @@ Minst én deltaker gjør oppgave 7 på mobil (SM-6).
 
 ### Introduksjon (lederen leser opp)
 
-> Takk for at du vil være med. Vi tester appen, ikke deg, så det finnes ingen gale svar. Tenk gjerne høyt: si hva du ser etter, hva du tror skjer og hva som overrasker deg. Vi hjelper deg ikke underveis, fordi vi vil se hvor appen ikke forklarer seg selv. Hvis du står fast, kan du si «jeg gir opp», så går vi videre. Det tar cirka 25 minutter.
+> Takk for at du vil være med. Vi tester appen, ikke deg, så det finnes ingen gale svar. Tenk gjerne høyt: si hva du ser etter, hva du tror skjer og hva som overrasker deg. Vi hjelper deg ikke underveis, fordi vi vil se hvor appen ikke forklarer seg selv. Hvis du står fast, kan du si «jeg gir opp», så går vi videre. Det tar cirka 30 minutter.
 
 ### Oppgavene
 
@@ -40,17 +53,18 @@ Oppgavene beskriver hva deltakeren vil oppnå, ikke hvilke knapper de skal trykk
 
 | # | Oppgave (leses opp) | Reise | Observatøren ser etter |
 |---|---|---|---|
-| 1 | «Du har hørt om en app som lager quizer fra forelesningsnotater. Lag deg en bruker.» | UJ-1 | Finner registreringen, forstår feilmeldinger og vilkår/personvern-dialogen |
+| 1 | «Du har hørt om en app som lager quizer fra forelesningsnotater. Lag deg en bruker med e-posten og passordet på lappen.» | UJ-1 | Finner registreringen, forstår feilmeldinger, leser eller hopper over vilkårssiden (S1b) etter registreringen |
 | 2 | «Du tar faget Webutvikling. Gjør klar et sted i appen for det faget.» | UJ-1 | Finner «Nytt emne», forstår ordet «emne» |
 | 3 | «Legg inn forelesningsnotatet om HTML. Det ligger på skrivebordet.» | UJ-1 | Finner opplastingen, forstår vilkårene før første opplasting, ser fremdriften |
-| 4 | «Lag en quiz på middels nivå med 10 spørsmål.» | UJ-1 | Valg av nivå og antall, forstår stegene mens quizen lages og at knappen er låst |
+| 4 | «Lag en quiz på middels nivå med 10 spørsmål.» | UJ-1 | Valg av nivå og antall, forstår stegene mens quizen lages (cirka 10 sekunder i testmodus), og at quizen starter av seg selv på spørsmål 1 |
 | 5 | «Ta quizen og lever. Fortell hvor mange du fikk riktig, og hvilke du svarte feil på.» | UJ-1 | Navigering mellom spørsmål, «Se over og lever», forstår resultatet uten fasit, ser KI-merket |
 | 6 | «Du skal teste deg på samme notat en gang til. Svar på omtrent halvparten av spørsmålene og lukk fanen, som om du må gå.» | UJ-3 | Finner «Ta på nytt», tør å lukke fanen |
 | 7 | «Senere åpner du appen på mobilen. Fortsett der du slapp, og lever.» (Minst én deltaker gjør dette på mobil, de andre på PC-en.) | UJ-3 | Logger inn på mobilen, finner «Fortsett der du slapp» eller «Påbegynt», ser at svarene er lagret, kan lese og trykke på liten skjerm |
-| 8 | «Øv på spørsmålene du har svart feil på. Finn ut hva som skjer når du svarer riktig.» | UJ-2 | Finner «Øv på feil», forstår regelen om to riktige på rad og at fasiten vises når et spørsmål er lært |
+| 8 | «Øv på spørsmålene du har svart feil på. Finn ut hva som skjer når du svarer riktig.» | UJ-2 | Finner «Øv på feil» (på resultatet, notatet eller emnet), forstår regelen om to riktige på rad («1 av 2 riktige på rad») og at fasiten vises når et spørsmål er lært |
 | 9 | «Legg inn ett notat til, om CSS eller JavaScript, og lag en quiz på et annet nivå.» | UJ-2 | Gjenbruker det de lærte i oppgave 3–4 |
-| 10 | «Hvor mye av faget har du øvd på nå? Og når tok du quizene?» | UJ-2 | Finner dekningsgraden for notat og emne, og historikken |
+| 10 | «Hvor mye av faget har du øvd på nå? Og når tok du quizene?» | UJ-2 | Finner dekningsgraden for notat og emne og historikken på notatet. Forstår de hva prosenten betyr? Den teller bare nivåene de har tatt quiz på, og emnet er snittet av notatene. |
 | 11 | (Valgfri) «Du synes et av spørsmålene var uklart. Si fra om det.» | UJ-2 | Finner «Meld som feil eller uklart» og forstår at det ikke kan angres |
+| 12 | (Valgfri) «Notatet har fått filnavnet som navn. Gi det et navn du kjenner igjen.» | UJ-2 | Finner «Endre notatnavn» på notatsiden |
 
 Merknader til oppgavene:
 
@@ -58,6 +72,9 @@ Merknader til oppgavene:
 - En fil som ikke er et testdokument, gir en quiz fra standarddokumentet og en merknad om det. Gi bare testdokumentene til deltakerne.
 - Timeout og «Prøv igjen» (feiltilfellet i UJ-3) kan ikke testes med mock-svar. Det står ikke på oppgavelisten.
 - Ett spørsmål blir lært først etter to riktige svar på rad etter at det kom i feilbanken. I oppgave 8 holder det at deltakeren forstår regelen. Det trenger ikke å skje.
+- Resultatsiden viser ikke riktig svar for spørsmål som er besvart feil, før de er lært. Det er med vilje. Noter om deltakeren lurer på det, men forklar det ikke underveis.
+- Et spørsmål er dekket når det har minst ett riktig svar og ikke ligger åpent i feilbanken. Dekningsgraden kan derfor være 0 % selv om poengsummen var 5 av 10, hvis alle spørsmålene er besvart feil minst én gang. Det skjedde i prøvekjøringen. Noter hvordan deltakeren tolker tallet i oppgave 10, men forklar det ikke.
+- Stopper serveren, starter observatøren den igjen. Svarene er lagret, så deltakeren fortsetter der de var. Noter det i skjemaet.
 
 ### Spørsmål etterpå (lederen spør)
 
@@ -84,6 +101,7 @@ Deltaker: D__ · Dato: ____ · Leder: ____ · Observatør: ____ · Enhet i oppga
 | 9 | | | | | |
 | 10 | | | | | |
 | 11 | | | | | |
+| 12 | | | | | |
 
 Svar på spørsmålene etterpå:
 
