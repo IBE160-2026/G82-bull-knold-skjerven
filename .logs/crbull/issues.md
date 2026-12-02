@@ -62,5 +62,5 @@
 - [ ] 2026-12-02 [klonetest-6-2-windows](980-2026-12-02-13-40-00-klonetest-6-2-windows.md) — Klonetest på macOS eller Linux (6.2), av en som ikke skrev README-en, før 6.2 settes til done
 - [ ] 2026-12-02 [klonetest-6-2-windows](980-2026-12-02-13-40-00-klonetest-6-2-windows.md) — Kloning feiler på Windows hvis mappa har en sti på over ca. 114 tegn (filer i _bmad-output har 144 tegn): kort ned mappenavnet for arkitekturen eller gi README-en et hint
 - [ ] 2026-12-02 [klonetest-6-2-windows](980-2026-12-02-13-40-00-klonetest-6-2-windows.md) — Sjekk i GitHub Actions at «Seed på tom database» kjørte på 19bd2fd og ikke ble hoppet over
-- [ ] 2026-12-02 [uu-etterkontroll-6-3](979-2026-12-02-14-15-00-uu-etterkontroll-6-3.md) — Gruppa bestemmer om de 15 stories i review (2.4–2.6, 3.1–3.5, 4.1–4.3, 5.1–5.3, 7.1–7.3) settes til done nå eller etter skjermlesertesten
+- [x] 2026-12-02 [uu-etterkontroll-6-3](979-2026-12-02-14-15-00-uu-etterkontroll-6-3.md) — Gruppa bestemmer om de 17 stories i review (2.4–2.6, 3.1–3.5, 4.1–4.3, 5.1–5.3, 7.1–7.3) settes til done nå eller etter skjermlesertesten (løst 2026-12-02: satt til done i 699f1f6, skjermleseren følges opp under 6.3)
 - [ ] 2026-12-02 [uu-etterkontroll-6-3](979-2026-12-02-14-15-00-uu-etterkontroll-6-3.md) — «Tilbake til notatet» og «Avslutt» på S11 står ikke på linje på 360 px (kosmetisk)
