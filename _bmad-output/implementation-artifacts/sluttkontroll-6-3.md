@@ -116,3 +116,27 @@ Gjøres av en i gruppa, i testmodus med testbrukeren (`sensor@farequiz.no` / `se
 | # | Skjermbilde | Funn | Alvorlighet | Rettet / åpent punkt |
 |---|---|---|---|---|
 | | | | | |
+
+## 5. Automatisk etterkontroll 2.12.2026
+
+Etter designløkka og rettingene i `a04bed1` og `115bc7f` er det som kan sjekkes uten skjermleser, kjørt på nytt. Testen gikk mot `runserver` i en ny klone av `main` (`19bd2fd`) med testbrukeren etter `seed_testdata`, i Playwright med headless Chromium på Windows. Utført av Christian med Claude. Skriptene er ikke lagt i repoet.
+
+| | |
+|---|---|
+| Tester | 641 OK. axe (`--tag nettleser`): 45 OK, 0 brudd |
+| Sider | S1, S2, S15 (utlogget), S3, S4, S16, S6, S7 med og uten quiz, S9, S10, S11, S12-resultat, Meld som feil, S13 og S14 (innlogget) |
+
+| # | Sjekk | Resultat |
+|---|---|---|
+| 13 | 320 × 640 og 360 × 800: ingen vannrett rulling, toppfeltet er ikke kuttet | OK på alle sidene. Django sin feilside for utviklere (`DEBUG=True`) ruller vannrett, men den ser ikke sensor. Den ekte S14 (`DEBUG=False`) er dekket av axe. |
+| 14 | 200 % tekst (rot-skrift 200 % på 1280 px) og 200 % zoom (640 px bredde) | OK på alle sidene |
+| MAR-09/10 | Menyen åpen på 320 × 640, 640 × 360 og 640 × 720 (S3, S4, S16, S9, S12-resultat, S15) | OK. Menyen og «Tilbake» er ikke kuttet. |
+| 4 | Første Tab på S1 | «Hopp til innhold» |
+| 10 / MAR-07 | Fokus etter feil innlogging (S1), «Lever» med manglende svar (S10), «Last opp» uten fil (S6) og tomt navn (S16) | Fokus går til feilmeldingen (`role="alert"`) i alle fire |
+| 11 / MAR-08 | Fokus når S9 åpnes og etter «Neste» | Fokus går til KI-merket, som står rett før spørsmålet. Etter «Neste» går fokus også til KI-merket på neste spørsmål, ikke til `legend`. Det følger rettingen av MAR-08: KI-merket leses først, så spørsmålet. |
+| 8 / MAR-06 | Fokus når S11 og S12-resultatet åpnes | Fokus går til poengsummen (`role="status"`), for eksempel «7 av 10 riktige» |
+| 9 | S1b | S1b er en vanlig side siden 1.12 (EXPERIENCE.md), ikke en modal. Fokusfelle og Esc gjelder derfor ikke lenger. En ny bruker sendes til `/vilkar/` fra `/` til vilkårene er godtatt. |
+
+Resultatsiden viser ikke fasit eller begrunnelse for feil svar som ikke er lært. Det er riktig etter AD-20 (`fasit_synlig`), ikke en feil.
+
+**Gjenstår manuelt:** punkt 2 (hele kjerneflyten med NVDA eller VoiceOver), at MAR-06, MAR-07 og MAR-08 faktisk leses opp, og punkt 6, 7 og 12. Fokusflyttingen over viser bare at fokus havner på riktig element, ikke hva skjermleseren sier.

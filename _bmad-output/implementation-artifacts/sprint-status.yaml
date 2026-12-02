@@ -82,8 +82,9 @@ development_status:
   # med uv og uten .env, sjekklisten i Playwright). Gjenstår: macOS/Linux, av en som ikke
   # skrev README-en.
   6-2-readme-og-test-med-ny-klone: review
-  # 6.3 venter på den manuelle kontrollen med tastatur og skjermleser (sjekklisten i
-  # sluttkontroll-6-3.md) og gruppas valg om feiltekstens kontrast mot kartlinjene.
+  # 6.3: tastatur er kontrollert av Martin 29.11, feilfargen er #963D1C (D6.3), og reflow, 200 %
+  # og fokusflytting er kjørt automatisk 2.12 (avsnitt 5 i sluttkontroll-6-3.md). Venter på
+  # skjermleser: punkt 2 og MAR-06/07/08 med VoiceOver eller NVDA.
   6-3-sluttkontroll-av-tilgang-og-universell-utforming: review
   # 6.4: kjørt mot ekte modell 1.12. 30 spørsmål feilet (28–29 av 30), rettet med
   # PROMPT_VERSJON 2 (ekstra spørsmål som kuttes). ki-kvalitet-6-4.md er fylt ut, og SM-2
