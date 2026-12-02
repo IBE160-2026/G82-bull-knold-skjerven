@@ -6,11 +6,9 @@ Alle punktene er sjekket mot koden på `main` (`d74d358`). Hvert punkt har `reso
 
 | Status | Antall | Punkter |
 |---|---|---|
-| Løst | 12 | Lenkene i personvernerklæringen, `max_tokens`, mock-vakten, axe etter epic 7, fil uten rad ved sletting (1.6), leverte økter i flyten (3.1), kildesjekken for `registrer_svar` (3.2), «Ta på nytt» for øving og «Fortsett» på S11 (3.4), sekundærknappene (3.4), JavaScript-flytene på S6 (2.3) og S8 (2.5), som er dekket av axe-testen i nettleser |
+| Løst | 13 | Lenkene i personvernerklæringen, `max_tokens`, mock-vakten, axe etter epic 7, fil uten rad ved sletting (1.6), leverte økter i flyten (3.1), kildesjekken for `registrer_svar` (3.2), «Ta på nytt» for øving og «Fortsett» på S11 (3.4), sekundærknappene (3.4), JavaScript-flytene på S6 (2.3) og S8 (2.5), som er dekket av axe-testen i nettleser, og uv-versjonen i CI (6.2) |
 | Gruppa bestemmer | 2 | Løftene i personvernerklæringen og «brukervilkår» uten egen side (1.2) |
 | Kjent begrensning | 4 | `--parallel` og testmodus (1.1), Tailwind-binæren (1.6), S16 uten filer (UX-DR34), tellingen «lagt i feilbanken» etter `nullstilt` (3.3) |
-| Ikke avgjort | 1 | uv-versjonen i CI (6.2): må sjekkes i GitHub Actions |
-
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-1-prosjektskjelett-med-datamodell-og-ci.md`
   summary: Ingen test eller CI-steg sjekker at testmodus tvinges på i arbeidsprosessene når testene kjøres med `--parallel`.
   evidence: Django 5.2 kaller `process_setup` bare med spawn (standard på Windows). CI kjører testene serielt, så fjernes `TestmodusParallelSuite.process_setup`, blir CI fortsatt grønn. Et parallelt CI-steg krever eksplisitt spawn-oppsett, fordi Python 3.14 på Linux bruker forkserver som standard.
@@ -84,7 +82,7 @@ Alle punktene er sjekket mot koden på `main` (`d74d358`). Hvert punkt har `reso
 - source_spec: `_bmad-output/implementation-artifacts/spec-6-2-readme-og-test-med-ny-klone.md`
   summary: CI-steget «requirements.txt er i takt» kan feile falskt hvis uv-versjonen i CI (siste fra `setup-uv`) formaterer `uv export` annerledes enn den lokale (0.12.21).
   evidence: Review av 6.2 (E2), ikke påvist (maybe-false, medium hvis sant). Avgjøres ved første CI-kjøring av PR-en. Feiler steget uten at avhengighetene er endret, kan versjonen låses med `with: version: "0.12.21"` i `astral-sh/setup-uv`.
-  status: ikke avgjort (2.12). CI bruker `astral-sh/setup-uv@v10.3.3` uten låst uv-versjon. Om steget «requirements.txt er i takt» er grønt, er ikke sjekket, fordi `gh` ikke var logget inn. Se i GitHub Actions. Feiler steget uten at avhengighetene er endret, lås versjonen som foreslått over.
+  resolved: sjekket 2.12. Steget «requirements.txt er i takt» er grønt med `astral-sh/setup-uv@v10.3.3` (kjøring 46895396284 på `5cbc9c5`), så eksporten er lik. Versjonen er ikke låst. Feiler steget senere uten at avhengighetene er endret, lås den som foreslått over.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-7-2-ove-pa-feil-for-et-helt-emne.md`
   summary: Kjør axe-testene i nettleseren (`manage.py test --tag nettleser`) etter Epic 7, særlig for den nye seksjonen «Øv på feil» på S4.
