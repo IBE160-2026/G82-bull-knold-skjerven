@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 12:26
-last_updated: 2026-11-30
+last_updated: 2026-12-02
 project: G82-bull-knold-skjerven
 project_key: NOKEY
 tracking_system: file-system
@@ -46,10 +46,9 @@ development_status:
 
   epic-2: in-progress
   2-1-lese-filen-og-sjekke-quizutkastet: done
-  # ki/mock/ er committet 26.11, men håndskrevet av Claude Opus 5.5 utenfor appen (Magnus' valg),
-  # i strid med spec-ens «ikke håndskrevne mock-svar». 2.2 står i review til `lag_mocksvar`
-  # er kjørt med ekte nøkkel og har erstattet filene.
-  2-2-generere-med-modellen-eller-mock-svar: review
+  # 2.2: de håndskrevne mock-svarene fra 26.11 er erstattet. `lag_mocksvar` ble kjørt med ekte
+  # nøkkel 1.12 (93128d0, PROMPT_VERSJON 2): 15 av 15 med 30 spørsmål besto på første forsøk.
+  2-2-generere-med-modellen-eller-mock-svar: done
   2-3-laste-opp-notat: done
   2-4-lage-quiz-med-fremdrift: review
   2-5-feil-timeout-og-prøv-igjen: review

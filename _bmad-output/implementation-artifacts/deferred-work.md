@@ -23,9 +23,11 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-generere-med-modellen-eller-mock-svar.md`
   summary: Når svaret ender med `stop_reason == "max_tokens"`, er det avkuttet og blir `format`. Et nytt forsøk med samme `MAKS_TOKENS = 16000` feiler trolig på samme måte (ikke verifisert, middels).
   evidence: Det er uvisst om 30 spørsmål med begrunnelse og tenking ved `effort: "medium"` får plass i 16000 tokens. Det avgjøres ved første ekte kjøring av `lag_mocksvar`. Ender noen kall med `max_tokens`, øk `MAKS_TOKENS` (under SDK-grensen for kall uten streaming) eller bytt til streaming.
+  resolved: målt i 6.4 (1.12). Alle svarene stoppet med `end_turn`, ingen med `max_tokens` (`ki-kvalitet-6-4.md`).
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-generere-med-modellen-eller-mock-svar.md`
   summary: Når `ki/mock/` committes, må vakten i `EkteMockfilerTest` (`skipTest` når manifestet mangler) fjernes. Det må også komme en test som kaller `generer` mot den ekte, upatchede `MOCK_MAPPE` for hvert testdokument.
   evidence: Utsatt med vilje etter beslutningen «Bygg nå, kjør senere» (25.11). Til da kan testmodus mangle mock-filer uten at CI feiler.
+  resolved: vakten er fjernet. `EkteMockfilerTest` sjekker alle de ekte mock-filene med `sjekk(..., 30)` og `PROMPT_VERSJON`, og at manifestet dekker hvert testdokument. Testen kaller `sjekk` på filene, ikke `generer`.
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-3-laste-opp-notat.md`
   summary: Nytt emne (S16) med valgfrie filer (UX-DR34): opprett emnet og last opp hver fil med `last_opp` og samme regler som S6. Feiler én fil, opprettes ikke emnet, og ingen filer blir liggende.
   evidence: Skilt ut fra story 2.3 etter brukerens valg 25.11, slik at 2.3 blir mindre. Det kan leveres for seg, og det gjenbruker `valider_fil` og `last_opp` fra 2.3.
