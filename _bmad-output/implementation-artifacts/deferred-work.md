@@ -10,6 +10,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-2-registrere-konto-logge-inn-og-godta-vilkarene.md`
   summary: Tre lenker i §4.1 i personvernerklæringen går til forsider (`claude.com`, `anthropic.com`), ikke til dokumentene de nevner (Privacy Center, veiledning om DPA og SCC, Trust Center).
   evidence: Plassholderlenker fra prototypen. De riktige adressene må slås opp og legges inn.
+  resolved: 2.12 (`d10b7f5`). Lenkene går til privacy.claude.com (Commercial Customers og artikkelen om DPA) og trust.anthropic.com, sjekket samme dag.
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-2-registrere-konto-logge-inn-og-godta-vilkarene.md`
   summary: S1b sier «Ved å gå videre godtar du våre brukervilkår», men det finnes ingen egen vilkårsside, og `vilkar_godtatt` har ingen versjon, så dialogen kan ikke vises på nytt når vilkårene endres.
   evidence: Teksten kommer fra prototypen. Versjonering står ikke i PRD-en, men §9 i personvernerklæringen lover varsel ved vesentlige endringer.
