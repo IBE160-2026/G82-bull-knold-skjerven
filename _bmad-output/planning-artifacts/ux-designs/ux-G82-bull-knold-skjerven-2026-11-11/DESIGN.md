@@ -3,7 +3,7 @@ name: FåreQuiz
 description: Quizapp for studenter som lager quiz av forelesningsnotater. Tailwind CSS i Django-maler. Dokumentet beskriver bare det som avviker fra Tailwinds standarder.
 status: final
 created: 2026-11-11
-updated: 2026-12-01
+updated: 2026-12-03
 sources:
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/addendum.md
@@ -202,6 +202,7 @@ Hjørnene er avrundet, men forsiktig. Inndatafelt har `{rounded.sm}`, knapper `{
 - **Logo (`brand`):** Fåret i varmluftsballongen (`favicon.svg` og symbolet `faar-ballong`). Fåret er kremhvitt med kaffebrunt ansikt, og ballongen er latte med kaffebrun kurv. Strekene er rene og enkle, så ikonet også fungerer som fane-ikon (favikon). I toppfeltet farges kurv og strek i krem, for å være synlig på mørk flate.
 - **Toppfelt (`topbar`):** `{colors.surface-inverse}` med `{colors.ink-inverse}`-tekst. «‹ Tilbake», «Meny» og «Logg ut» er like knapper med latte-kant.
 - **Meny:** Valgene står i et kremhvitt panel under «Meny». Siden man står på, har 4px `{colors.accent-strong}`-kant til venstre, `{colors.surface-muted}` som bakgrunn og `aria-current="page"` (designløkka 1.12.2026).
+- **Navigasjonspanel (`navpanel`, lagt til 3.12.2026):** Fra `lg` står et kremhvitt kort (`{colors.surface}`, `{colors.border-subtle}`-kant, samme skygge som de andre kortene (`shadow-md`), `{rounded.lg}`) til venstre for innholdet, 240px bredt. Øverst står «Emner» i halvfet `{colors.ink-secondary}` som en etikett, ikke en overskrift. Teksten er `{typography.meta}`-størrelse. Hvert emne og notat er en rad med en pil (▸, dreid ned når raden er åpen, 24px bred, `{colors.ink-secondary}`, `aria-hidden`) og navnet som lenke i `{colors.ink}`. Når musepekeren er over pilen, får bare pilen `{colors.surface-muted}` som bakgrunn. Over navnet får lenken sin egen bakgrunn i samme farge og understrek. Radene er omtrent 32px høye. Det er et unntak fra `{spacing.tap-min}` som bare gjelder PC, der panelet vises, og radene er fortsatt over 24px (WCAG 2.5.8). Notatene og quizene er rykket inn med en tynn `{colors.border-subtle}`-linje til venstre. Quizene står i `{colors.ink-secondary}`. Det man står i, er markert som i menyen: 4px `{colors.accent-strong}`-kant til venstre, `{colors.surface-muted}` som bakgrunn og halvfet skrift. Klassene står i `static/css/input.css`.
 - **Tallflis (`stat-tile`):** `{colors.surface-inverse}` med tallet i `{typography.score}` og en kort tekst under. Brukes på emnesiden for dekning og antall i feilbanken.
 
 ## Gjør og ikke gjør

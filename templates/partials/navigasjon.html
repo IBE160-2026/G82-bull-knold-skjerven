@@ -1,0 +1,61 @@
+{% comment %}
+  Navigasjonspanelet (spec-navigasjonspanel): emnene, under hvert emne notatene, og under
+  hvert notat quizene. Vises fra lg (1024 px), skjult under det. Emner og notater er
+  <details>, så de kan åpnes og lukkes uten JavaScript (AD-13), og ingenting lagres om
+  hva som er åpent. Emnet og notatet man står i, er åpne og markert.
+  Lenken til siden man står på (S4 eller S7) har aria-current="page", og et emne eller
+  notat man står under, har aria-current="location" (verdien settes i context processoren).
+  Navnene er lenker til S4 og S7, og en quiz lenker til quizkortet på S7 med samme tekst.
+  En lenke kan ikke ligge i <summary> (axe: nested-interactive), så lenken står foran
+  <details> og legges over raden med CSS. I <summary> står pilen (▸ i en span med
+  aria-hidden, dreid ned når raden er åpen), en tekst for skjermleser («Notater i …»)
+  og en usynlig kopi av navnet, så raden blir like høy som lenken.
+  Dataene kommer fra den late context processoren `navigasjon` (bare egne data, AD-8).
+{% endcomment %}
+<nav aria-label="Emner og notater" class="navpanel hidden lg:block">
+  <div class="rounded-lg border border-border-subtle bg-surface p-2 text-sm shadow-md">
+    <p class="px-2 pt-1 pb-2 font-semibold text-ink-secondary">Emner</p>
+    {% if navigasjon.emner %}
+    <ul class="flex flex-col gap-0.5">
+      {% for emne in navigasjon.emner %}
+      <li class="navpanel-punkt">
+        <a href="{% url 'studier:emne' emne.pk %}" class="navpanel-lenke{% if emne.aktiv %} navpanel-aktiv{% endif %}"{% if emne.aria_current %} aria-current="{{ emne.aria_current }}"{% endif %}>{{ emne.navn }}</a>
+        <details{% if emne.aktiv %} open{% endif %}>
+          <summary class="navpanel-rad"><span class="navpanel-pil" aria-hidden="true">▸</span><span class="sr-only">Notater i {{ emne.navn }}</span><span class="navpanel-lenke navpanel-plass{% if emne.aktiv %} navpanel-aktiv{% endif %}" aria-hidden="true">{{ emne.navn }}</span></summary>
+          {% with notater=emne.notater.all %}
+          {% if notater %}
+          <ul class="ml-3 flex flex-col gap-0.5 border-l border-border-subtle pl-2">
+            {% for notat in notater %}
+            <li class="navpanel-punkt">
+              <a href="{% url 'studier:notat' notat.pk %}" class="navpanel-lenke{% if notat.aktiv %} navpanel-aktiv{% endif %}"{% if notat.aria_current %} aria-current="{{ notat.aria_current }}"{% endif %}>{{ notat.navn }}</a>
+              <details{% if notat.aktiv %} open{% endif %}>
+                <summary class="navpanel-rad"><span class="navpanel-pil" aria-hidden="true">▸</span><span class="sr-only">Quizer i {{ notat.navn }}</span><span class="navpanel-lenke navpanel-plass{% if notat.aktiv %} navpanel-aktiv{% endif %}" aria-hidden="true">{{ notat.navn }}</span></summary>
+                {% with quizer=notat.quizer.all %}
+                {% if quizer %}
+                <ul class="ml-3 flex flex-col border-l border-border-subtle pl-2">
+                  {% for quiz in quizer %}
+                  <li><a href="{% url 'studier:notat' notat.pk %}#quiz-{{ quiz.pk }}" class="block rounded-md px-2 py-1.5 text-ink-secondary no-underline hover:bg-surface-muted hover:underline">{{ quiz.get_vanskelighetsgrad_display }}, {{ quiz.antall_sporsmal }} spørsmål</a></li>
+                  {% endfor %}
+                </ul>
+                {% else %}
+                <p class="ml-3 border-l border-border-subtle py-1.5 pl-4 text-ink-secondary">Ingen quizer ennå</p>
+                {% endif %}
+                {% endwith %}
+              </details>
+            </li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p class="ml-3 border-l border-border-subtle py-1.5 pl-4 text-ink-secondary">Ingen notater ennå</p>
+          {% endif %}
+          {% endwith %}
+        </details>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="px-2 pb-2">Ingen emner ennå</p>
+    <p class="px-2 pb-1"><a href="{% url 'studier:ny_emne' %}" class="font-semibold text-accent-strong underline">Nytt emne</a></p>
+    {% endif %}
+  </div>
+</nav>

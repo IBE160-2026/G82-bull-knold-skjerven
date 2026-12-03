@@ -96,6 +96,7 @@ Alle punktene er sjekket mot koden på `main` (`d74d358`). Hvert punkt har `reso
 - source_spec: none
   summary: Navigasjonspanel til venstre på brede skjermer med emner, notater og quizer som kan kollapses (tilbakemelding fra Magnus 3.12).
   evidence: Skilt ut fra samme forespørsel som S4-overskriften fordi det er et eget mål som endrer den felles sidemalen på alle sider. Bygges etter sletting av notat i samme økt.
+  resolved: 3.12 i spec-navigasjonspanel.md (panel fra lg med emner, notater og quizer som kan åpnes og lukkes).
 - source_spec: `_bmad-output/implementation-artifacts/spec-slette-notat.md`
   summary: Ingen bekreftelse etter sletting av notat (S13b) eller emne (S13). Man havner på S4 eller S3 uten statusmelding, og skjermleserbrukere får ikke vite at slettingen gikk.
   evidence: Review av slette-notat (BH9). S13 har det samme mønsteret fra før, og EXPERIENCE.md sier ingenting om tilbakemelding etter sletting. Forslag: en statusmelding med `role="status"` på målsiden, for eksempel med Djangos messages.

@@ -59,6 +59,8 @@ class FlereQuizerTest(FlereQuizerTestCase):
         midt = self._quiz("vanskelig", 20, dager_siden=1)
         nyest = self._quiz("middels", 10)
         html = self._html()
+        # Navigasjonspanelet før `main` har de samme quiztekstene.
+        html = html[html.index("<main") :]
         kort = self._kort(html)
         self.assertEqual(len(kort), 3)
         forventet = [
@@ -120,6 +122,8 @@ class FlereQuizerTest(FlereQuizerTestCase):
         self._quiz("lett", 5, dager_siden=1, forhandslagret=False)
         self._quiz("middels", 10, forhandslagret=True)
         html = self._html()
+        # Navigasjonspanelet før `main` har de samme quiztekstene.
+        html = html[html.index("<main") :]
         nyest, eldst = self._kort(html)
         merknad = feilmeldinger.TESTMODUS_FORHANDSLAGRET
         self.assertIn(merknad, nyest)

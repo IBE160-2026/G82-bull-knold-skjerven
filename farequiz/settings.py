@@ -94,6 +94,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "farequiz.context_processors.testmodus",
+                "farequiz.context_processors.navigasjon",
             ],
         },
     },

@@ -31,6 +31,8 @@ class EndreNavnTest(TestCase):
     def test_s4_har_h2_og_gi_nytt_navn_nederst_ved_slett(self):
         """CHR-04: h2 over notatene, bare for skjermleser (tilbakemelding fra Magnus 3.12). SAM-04: «Slett emne» (rød boks) over «Endre emnenavn» (brun boks), etter lista."""
         html = self.client.get(f"/emner/{self.emne.pk}/").content.decode()
+        # Navigasjonspanelet før `main` har også «Ingen notater ennå».
+        html = html[html.index("<main") :]
         self.assertRegex(
             html, r'<h2[^>]*class="[^"]*\bsr-only\b[^"]*"[^>]*>Notater og quizer</h2>'
         )

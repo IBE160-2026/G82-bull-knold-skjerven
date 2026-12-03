@@ -63,7 +63,7 @@ def startside(request):
     emner = list(
         egne(Emne, request.user)
         .annotate(antall_notater=Count("notater"))
-        .order_by(Lower("navn"))
+        .order_by(Lower("navn"), "pk")
     )
     # Dekningsgraden for alle emnene i et fast antall spørringer (FR-25).
     dekninger = dekningsgrad.for_emner(emner)

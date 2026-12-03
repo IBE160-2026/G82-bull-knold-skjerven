@@ -347,6 +347,8 @@ class NotatsidenTest(OpplastingTestCase):
         eldre = last_opp(self.emne, _fil("eldre.pdf", PDF), self.bruker)
         nyere = last_opp(self.emne, _fil("nyere.txt", b"tekst"), self.bruker)
         html = self.client.get(f"/emner/{self.emne.pk}/").content.decode()
+        # Navigasjonspanelet før `main` har de samme notatlenkene.
+        html = html[html.index("<main") :]
         self.assertIn(f'href="/emner/{self.emne.pk}/last-opp/"', html)
         self.assertLess(
             html.index(f'href="/notater/{nyere.pk}/"'),

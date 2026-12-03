@@ -533,6 +533,8 @@ class SiderTest(GenereringTestCase):
             opprettet=timezone.now() - timedelta(days=1)
         )
         html = self.client.get(self.notat_url).content.decode()
+        # Navigasjonspanelet før `main` har de samme quiztekstene.
+        html = html[html.index("<main") :]
         self.assertNotIn("Lag en quiz for å komme i gang", html)
         self.assertEqual(html.count("Laget av KI"), 2)
         self.assertLess(
