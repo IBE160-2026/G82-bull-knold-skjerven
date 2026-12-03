@@ -88,3 +88,10 @@ Alle punktene er sjekket mot koden på `main` (`d74d358`). Hvert punkt har `reso
   summary: Kjør axe-testene i nettleseren (`manage.py test --tag nettleser`) etter Epic 7, særlig for den nye seksjonen «Øv på feil» på S4.
   evidence: Chromium for Playwright er ikke installert på maskinen der 7.1–7.3 ble bygget, så testene er hoppet over.
   resolved: kjørt 30.11 etter UU-rettingene (`a04bed1`), 45 tester OK.
+
+- source_spec: none
+  summary: Slette et notat inne i et emne, ikke bare hele emnet (tilbakemelding fra Magnus 3.12).
+  evidence: Skilt ut fra samme forespørsel som S4-overskriften fordi det er et eget mål som kan leveres alene, og som endrer AD-14 (sletting bare via emnet). Bygges som neste spec i samme økt.
+- source_spec: none
+  summary: Navigasjonspanel til venstre på brede skjermer med emner, notater og quizer som kan kollapses (tilbakemelding fra Magnus 3.12).
+  evidence: Skilt ut fra samme forespørsel som S4-overskriften fordi det er et eget mål som endrer den felles sidemalen på alle sider. Bygges etter sletting av notat i samme økt.

@@ -170,7 +170,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | **S3 og S4: Oversikt og emne** | | | | | |
 | [CHR-01](test_feedback_christian.md) | S3 | «Fortsett der du slapp» blir rotete og skyver emnene ned. Avgjort: emnene først, «Fortsett der du slapp» under. Sammenslåing med `<details>` står fortsatt som forslag | forbedring | mindre | rettet i `36360cd`: emnene først, siste forsøk vises, resten i `<details>` |
 | [CHR-02](test_feedback_christian.md) | S4 | «I feilbanken» → «Spørsmål i feilbanken» i flisen og på notatkortene | forbedring | kosmetisk | rettet i `36360cd` |
-| [CHR-04](test_feedback_christian.md) | S4 | Mangler h2 over notatene, for eksempel «Notater og quizer» | forbedring | mindre | rettet i `36360cd` |
+| [CHR-04](test_feedback_christian.md) | S4 | Mangler h2 over notatene, for eksempel «Notater og quizer» | forbedring | mindre | rettet i `36360cd`. Endret 3.12: h2-en er bare for skjermleser, se SAM-08 |
 | [MAG-03](test_feedback_magnus.md), [CHR-05](test_feedback_christian.md) | S4 | «Gi nytt navn» er for synlig og tar for mye plass. Se sammenslåtte funn | forbedring | mindre | rettet for emner i `36360cd`. Notater fikk samme mønster i `a5d0d70` (story 7.3) |
 | [MAG-08](test_feedback_magnus.md) | S4, S12 | «Øv på feil» for hele emnet, i tillegg til per notat | forbedring | mindre | rettet i `f028d1e` (story 7.2), må sjekkes i nettleser |
 | [MAG-12](test_feedback_magnus.md) | S3, S4, S7 | Dekningsgraden trekkes ned av nivåer man ikke har gjort | forbedring | alvorlig | rettet i `d01d9c0` (story 7.1), må sjekkes i nettleser |
@@ -200,7 +200,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | SAM-05 | S5/S6 | «Last opp» hvit og over meldingen om KI-tjenesten | forbedring | kosmetisk | rettet i `84ab622`, må sjekkes i nettleser |
 | SAM-06 | S4 | Sauen mangler i flisen for emnets dekningsgrad | forbedring | kosmetisk | rettet i `67dceee`, må sjekkes i nettleser |
 | SAM-07 | toppfeltet | «Logg ut» skal se ut som «Tilbake» og «Meny» | forbedring | kosmetisk | rettet i `115bc7f`, må sjekkes i nettleser |
-| SAM-08 | S4 | «Notater og quizer» skal stå over «Øv på feil» | forbedring | kosmetisk | rettet i `890c74a`, må sjekkes i nettleser |
+| SAM-08 | S4 | «Notater og quizer» skal stå over «Øv på feil» | forbedring | kosmetisk | rettet i `890c74a`. Endret 3.12: overskriften er skjult visuelt |
 | SAM-09 | S3 | «Vis N påbegynte til» bør være en hvit boks | forbedring | kosmetisk | rettet i `a089578`, må sjekkes i nettleser |
 | SAM-10 | S3 | «Fortsett der du slapp» som én boks, med «Vis N påbegynte til» i samme boks og like stor som «Fortsett quizen» | forbedring | kosmetisk | rettet i `cdb9aea`, må sjekkes i nettleser |
 | SAM-11 | alle | En strek under overskriftene og under emnenavnene på S3 | forbedring | kosmetisk | rettet i `cdb9aea`, må sjekkes i nettleser |
@@ -326,7 +326,8 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 - **Dato:** 30.11.2026, Christian, testmodus
 - **Faktisk:** Etter story 7.2 sto seksjonen «Øv på feil» for hele emnet over «Notater og quizer».
 - **Retting:** Rekkefølgen på S4 er nå: tallflisene, «Notater og quizer» (med «Last opp notat» og notatkortene), «Øv på feil», og nederst «Slett emne» og «Endre emnenavn».
-- **Status:** rettet i `890c74a`, må sjekkes i nettleser
+- **Endret 3.12 (tilbakemelding fra Magnus):** Overskriften «Notater og quizer» vises ikke lenger, fordi den var nesten lik emnenavnet. Den står igjen for skjermleser (`sr-only`) og navngir seksjonen med «Last opp notat» og notatkortene. Rekkefølgen er den samme. Se [spec-s4-uten-synlig-overskrift-notater-og-quizer.md](../spec-s4-uten-synlig-overskrift-notater-og-quizer.md).
+- **Status:** rettet i `890c74a`. Sjekk rekkefølgen i nettleser, med og uten notater
 
 ### SAM-09: «Vis N påbegynte til» som hvit boks
 

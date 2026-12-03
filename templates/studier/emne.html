@@ -10,6 +10,9 @@
   Nederst står «Slett emne» som rød boks og under den «Endre emnenavn» som brun boks som
   åpner skjemaet (<details>) (SAM-04, MAG-03, CHR-05).
   «Øv på feil» for hele emnet står under notatene når emnet har notater (story 7.2, SAM-08).
+  H2-en «Notater og quizer» er bare for skjermleser (sr-only): den synlige overskriften var nesten
+  lik h1 og sa ikke noe nytt (tilbakemelding fra Magnus 3.12). Den navngir seksjonen med
+  «Last opp notat» og lista, slik «Øv på feil» har sin egen seksjon.
   Flisen for emnets dekningsgrad har reiseruten med fåret i lyse farger (SAM-06).
 {% endcomment %}
 
@@ -41,7 +44,8 @@
 </dl>
 {% endif %}
 
-<h2 class="mb-3 text-lg font-semibold">Notater og quizer</h2>
+<section aria-labelledby="notater-overskrift">
+<h2 id="notater-overskrift" class="sr-only">Notater og quizer</h2>
 
 <p class="mb-4"><a href="{% url 'studier:last_opp' emne.pk %}" class="inline-flex min-h-11 items-center rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface no-underline hover:bg-accent-hover">Last opp notat</a></p>
 
@@ -73,6 +77,7 @@
   <p class="mt-1 text-sm text-ink-secondary">Når notatet er lastet opp, kan du lage en quiz på det.</p>
 </div>
 {% endif %}
+</section>
 
 {% if notater %}
 <section aria-labelledby="ov-overskrift" class="mt-6 rounded-lg border border-border-subtle bg-surface p-4 shadow-md">

@@ -65,6 +65,14 @@ class EmneovingTest(EmneovingTestCase):
         self.assertIn(f'action="{self.ov_url}"', html)
         self.assertIn("Øv på feil (3)</button>", html)
         # SAM-08: notatene og quizene står over «Øv på feil», og boksene for slett og navn nederst.
+        # H2-en «Notater og quizer» er bare for skjermleser (3.12), og står før første notatkort.
+        self.assertRegex(
+            html, r'<h2[^>]*class="[^"]*\bsr-only\b[^"]*"[^>]*>Notater og quizer</h2>'
+        )
+        self.assertLess(
+            html.index("Notater og quizer"),
+            html.index('<ul class="flex flex-col gap-3">'),
+        )
         self.assertLess(
             html.index("Notater og quizer"), html.index('id="ov-overskrift"')
         )

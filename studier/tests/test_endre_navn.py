@@ -29,9 +29,13 @@ class EndreNavnTest(TestCase):
         self.assertIn("Lagre navn", html)
 
     def test_s4_har_h2_og_gi_nytt_navn_nederst_ved_slett(self):
-        """CHR-04: h2 over notatene. SAM-04: «Slett emne» (rød boks) over «Endre emnenavn» (brun boks), etter lista."""
+        """CHR-04: h2 over notatene, bare for skjermleser (tilbakemelding fra Magnus 3.12). SAM-04: «Slett emne» (rød boks) over «Endre emnenavn» (brun boks), etter lista."""
         html = self.client.get(f"/emner/{self.emne.pk}/").content.decode()
-        self.assertIn(">Notater og quizer</h2>", html)
+        self.assertRegex(
+            html, r'<h2[^>]*class="[^"]*\bsr-only\b[^"]*"[^>]*>Notater og quizer</h2>'
+        )
+        self.assertNotRegex(html, r"<h2[^>]*text-lg[^>]*>Notater og quizer</h2>")
+        self.assertIn('<section aria-labelledby="notater-overskrift">', html)
         h2 = html.index("Notater og quizer")
         tom_liste = html.index("Ingen notater ennå")
         endre = html.index(">Endre emnenavn</summary>")
