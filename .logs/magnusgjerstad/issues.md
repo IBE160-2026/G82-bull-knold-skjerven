@@ -78,6 +78,10 @@
 - [x] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — MAG-06: notater trenger feltet `navn` og en migrering for å kunne få nytt navn og beholde originalnavnet. Oppdater datamodellen i arkitekturen (løst 2026-11-29: AD-14 i 4c8c19c)
 - [ ] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — oppdater PRD-en for D2 (øving per emne, FR-21–FR-23), D3 (dekningsgrad over gjorte nivåer, FR-24/FR-25) og D5 (navn på notat), med bmad-prd eller bmad-correct-course, før koden endres
 - [ ] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — oppdater EXPERIENCE.md og DESIGN.md med bmad-ux: rekkefølgen på S3 (D2), knappene på S10–S12 (D4), feilfargen #963D1C (D6.3) og regelen for sauen i reiserute (SAM-01)
-- [ ] 2026-12-03 [slette-notat](973-2026-12-03-19-23-18-slette-notat.md) — kjør axe-testen for S13b (`--tag nettleser`, krever Chromium for Playwright)
-- [ ] 2026-12-03 [slette-notat](973-2026-12-03-19-23-18-slette-notat.md) — personvernerklæringen nevner bare sletting av emner (`epics-christian.md` er rettet 2026-12-03)
+- [x] 2026-12-03 [slette-notat](973-2026-12-03-19-23-18-slette-notat.md) — kjør axe-testen for S13b (`--tag nettleser`, krever Chromium for Playwright) (løst 2026-12-03: 46 axe-tester OK etter playwright install chromium)
+- [x] 2026-12-03 [slette-notat](973-2026-12-03-19-23-18-slette-notat.md) — personvernerklæringen nevner bare sletting av emner (`epics-christian.md` er rettet 2026-12-03) (løst 2026-12-03 i 3ceef2a)
 - [ ] 2026-12-03 [slette-notat](973-2026-12-03-19-23-18-slette-notat.md) — prøv S13b i nettleser med bare tastatur og ved 320 px
+- [ ] 2026-12-03 [tilbakemelding-og-ui-lokke](972-2026-12-03-20-12-56-tilbakemelding-og-ui-lokke.md) — gi Christian og Martin beskjed om at FR-10 (slette notat) er tilbake og snur beslutningen fra 11.11
+- [ ] 2026-12-03 [tilbakemelding-og-ui-lokke](972-2026-12-03-20-12-56-tilbakemelding-og-ui-lokke.md) — gruppa godkjenner avvikene i UI-løkka: SAM-03 («Tilbake»/«Avslutt» med kant) og SAM-04 («Slett emne» med rød kant)
+- [ ] 2026-12-03 [tilbakemelding-og-ui-lokke](972-2026-12-03-20-12-56-tilbakemelding-og-ui-lokke.md) — test navigasjonspanelet og S13b med bare tastatur og NVDA/VoiceOver
+- [ ] 2026-12-03 [tilbakemelding-og-ui-lokke](972-2026-12-03-20-12-56-tilbakemelding-og-ui-lokke.md) — ingen bekreftelse etter sletting av notat eller emne (deferred-work, BH9)
