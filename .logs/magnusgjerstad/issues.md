@@ -78,3 +78,6 @@
 - [x] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — MAG-06: notater trenger feltet `navn` og en migrering for å kunne få nytt navn og beholde originalnavnet. Oppdater datamodellen i arkitekturen (løst 2026-11-29: AD-14 i 4c8c19c)
 - [ ] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — oppdater PRD-en for D2 (øving per emne, FR-21–FR-23), D3 (dekningsgrad over gjorte nivåer, FR-24/FR-25) og D5 (navn på notat), med bmad-prd eller bmad-correct-course, før koden endres
 - [ ] 2026-11-29 [samlet-feedback](975-2026-11-29-20-05-35-samlet-feedback.md) — oppdater EXPERIENCE.md og DESIGN.md med bmad-ux: rekkefølgen på S3 (D2), knappene på S10–S12 (D4), feilfargen #963D1C (D6.3) og regelen for sauen i reiserute (SAM-01)
+- [ ] 2026-12-03 [slette-notat](973-2026-12-03-19-23-18-slette-notat.md) — kjør axe-testen for S13b (`--tag nettleser`, krever Chromium for Playwright)
+- [ ] 2026-12-03 [slette-notat](973-2026-12-03-19-23-18-slette-notat.md) — `epics-christian.md` sier fortsatt at FR-10 er fjernet, og personvernerklæringen nevner bare sletting av emner
+- [ ] 2026-12-03 [slette-notat](973-2026-12-03-19-23-18-slette-notat.md) — prøv S13b i nettleser med bare tastatur og ved 320 px
