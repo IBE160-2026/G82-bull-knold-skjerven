@@ -175,3 +175,56 @@ Alle har minst 4, og gruppa er ferdig.
 Alle fem gruppene er gått gjennom, og alle sidene har minst 4 på alle punktene etter én endringsrunde per gruppe. DESIGN.md og EXPERIENCE.md er oppdatert 1.12.2026 med de nye komponentene (skjemakort, tomt kort, advarselskort, svarkort, menymarkering og `.tekst`) og med avviket for S1b, som er en vanlig side og ikke en modal.
 
 **Åpent:** kontaktpersonen i personvernerklæringen («Ola Normann») må byttes før levering, og Martin bør sjekke de nye kortene med VoiceOver sammen med MAR-04 til MAR-08.
+
+## UI-løkka (3.12.2026)
+
+Etter tilbakemeldingen fra Magnus 3.12 er tre ting bygget først: overskriften «Notater og quizer» på S4 er skjult visuelt, notater kan slettes, og det er lagt til et navigasjonspanel. Deretter ble alle tilstandene gått gjennom på nytt.
+
+Rammene er de samme som over. Skjermbildetesten har fått en ekstra størrelse, `bred` (1920×1080), så man ser hvordan panelet og innholdet fyller en stor skjerm.
+
+**Runde 1 (etter navigasjonspanelet).** Ingen side ruller sidelengs i noen av de fem størrelsene. Dette trakk ned:
+- **Tomrom på bred skjerm:** Panelet sto helt til venstre og innholdet midt på siden, med nesten 500 px tomrom mellom dem.
+- **Svakt hierarki:** H1 (24 px, halvfet) var nesten lik seksjonsoverskriftene (18 px, halvfet, samme strek).
+- **«Lag ny quiz» på S7:** Vanskelighetsgraden var små, blå standardradioknapper som ikke lignet resten av appen.
+- **S11:** Alle fire knappene var like brune, og ingenting viste hva som var neste steg. De sju riktige svarene tok like mye plass som feilene, så knappene havnet langt nede på mobil.
+- **«Slett emne» og «Slett notat»:** De var fylte røde knapper, like tunge som hovedhandlingene.
+- **S9:** Fremdriften og KI-merket var bredere enn spørsmålet.
+
+| Side | Hierarki | Lesbarhet | Knapper og felt | Plass | Riktig info | Konsistens | Snitt |
+|---|---|---|---|---|---|---|---|
+| S3 Oversikt (bred) | 3 | 4 | 4 | 2 | 4 | 4 | 3,5 |
+| S4 Emne | 3 | 4 | 4 | 3 | 4 | 4 | 3,7 |
+| S7 Notat | 3 | 4 | 3 | 3 | 4 | 3 | 3,3 |
+| S9 Spørsmål | 4 | 4 | 5 | 4 | 4 | 3 | 4,0 |
+| S11 Resultat | 3 | 4 | 3 | 2 | 4 | 4 | 3,3 |
+
+**Endringer (runde 1 og 2):**
+- **Panel og innhold:** De står som én sentrert gruppe: panel 16rem, mellomrom 2rem og innhold 48rem som før. Bunnteksten følger innholdet.
+- **H1:** fet og `md:text-3xl` (30 px fra 768 px), 24 px på mobil.
+- **«Lag ny quiz»:**
+  - Nivåene er valgrader med kant, 44 px høye og tre i bredden fra `sm`.
+  - Den valgte raden får tykkere kant, lys bakgrunn og fet tekst.
+  - Radioknappen har appens brune farge.
+- **S11 og S12:**
+  - «Øv på feil (N)» og «Ta på nytt» er fylte brune knapper. «Tilbake til notatet/emnet» og «Avslutt» har brun kant på lys bakgrunn.
+  - Riktige svar er kompakte: mindre luft, 14 px tekst og svak skygge. Feilene har full størrelse og rød kant.
+- **Sletting:** Inngangen på S4 og S7 er en boks med rød kant og rød tekst på lys bakgrunn. På bekreftelsessidene S13 og S13b er knappen fortsatt fylt rød.
+- **S9:** KI-merket, «Spørsmål N av M» og reiseruten er like brede som spørsmålet (560 px).
+
+**Runde 3.** Ingen rulling eller elementer utenfor. 685 tester og 46 axe-tester er OK. Bilder før og etter står i [bilder/ui-lokke](bilder/ui-lokke/).
+
+| Side | Hierarki | Lesbarhet | Knapper og felt | Plass | Riktig info | Konsistens | Snitt |
+|---|---|---|---|---|---|---|---|
+| S3 Oversikt (bred) | 4 | 4 | 4 | 4 | 4 | 4 | 4,0 |
+| S4 Emne | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| S7 Notat | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| S9 Spørsmål | 4 | 4 | 5 | 4 | 4 | 5 | 4,3 |
+| S11 Resultat | 4 | 4 | 5 | 4 | 4 | 4 | 4,2 |
+
+Alle har minst 4, og løkka stopper.
+
+**Avvik fra tidligere beslutninger, til gruppa:**
+- SAM-03 sa at alle valgene etter resultatet er brune bokser. De er fortsatt bokser i én rad, men to av dem har bare brun kant, så det er tydelig hva som er neste steg.
+- SAM-04 sa at «Slett emne» er en rød boks. Den er fortsatt en rød boks, men med kant i stedet for fyll.
+
+**Forslag som ikke er gjort:** På S3 står «Oversikt» både som brødsmule og som h1. Brødsmulen kan sløyfes på S3, men brødsmulene er en gruppebeslutning (story 1.3).

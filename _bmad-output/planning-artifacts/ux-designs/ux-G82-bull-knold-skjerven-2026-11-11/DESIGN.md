@@ -220,6 +220,25 @@ Hjørnene er avrundet, men forsiktig. Inndatafelt har `{rounded.sm}`, knapper `{
 
 Alle skjermbildene ble gått gjennom i fem grupper etter D1 i møtet 29.11, med poeng på hierarki, lesbarhet, knapper og felt, plass, riktig info og konsistens. Komponentene over som er merket med designløkka, kom derfra. Poeng før og etter, bilder og hver endring står i [designloggen](../../../implementation-artifacts/designlokke/designlogg.md). Alle sidene endte på minst 4 av 5, og UU-kravene (axe, 320 px, 200 % zoom og 44 px trykkflate) holder.
 
+## UI-løkka (3.12.2026)
+
+Etter navigasjonspanelet ble alle tilstandene gått gjennom på nytt, se [designlogg.md](../../../implementation-artifacts/designlokke/designlogg.md). Fargene og tokenene er de samme som før. Endringene:
+
+- **Sideoppsett:** Fra `lg` står panelet (16rem) og innholdet (48rem) som én sentrert gruppe med 2rem mellomrom. Bunnteksten følger innholdet.
+- **H1:** fet, 24 px på mobil og 30 px fra `md`. Seksjonsoverskriftene (h2) er fortsatt 18 px, halvfet.
+- **Valgrader i skjemaer** («Lag ny quiz» på S7):
+  - Hver verdi er en rad med `{colors.border-control}`-kant, minst `{spacing.tap-min}` høy og tre i bredden fra `sm`.
+  - Den valgte raden har 2px kant, `{colors.surface-muted}` og fet tekst.
+  - Radioknappen har `accent-color: {colors.accent-strong}`.
+- **Knapper i to nivåer:**
+  - Hovedhandlinger er fylte (`{colors.accent-strong}`).
+  - Handlinger som tar deg bort fra siden, for eksempel «Tilbake til notatet» og «Avslutt» på S11/S12, har `{colors.border-control}`-kant på `{colors.surface}`.
+- **Sletting:**
+  - Inngangen på S4 og S7 er en boks med 2px `{colors.error}`-kant og rød tekst på `{colors.surface}`.
+  - Den fylte røde knappen brukes bare på bekreftelsessidene (S13, S13b) og «Meld som feil».
+- **Resultatlista (S11/S12):** Riktige svar er kompakte (14 px tekst, mindre luft, svak skygge). Feilene har full størrelse og 4px `{colors.error}`-kant.
+- **S9:** KI-merket, posisjonen og reiseruten er like brede som spørsmålet (560 px).
+
 ## Forside (S1)
 
 Forsiden for besøkende har en hero: overskrift og kort intro til venstre med knappen «Registrer deg», og en stabel med tre flashcards til høyre. Under hero er tre kremhvite informasjonskort (last opp, ta quizen, øv på feilene), og så innloggingsskjemaet. Flashcardene er dekorative (`aria-hidden`), og informasjonen står i teksten.

@@ -221,13 +221,15 @@ class S11Test(LeveringTestCase):
             ),
         ]
         self.assertEqual(rekkefolge, sorted(rekkefolge))
-        # SAM-03: alle fire er brune bokser i samme rad (to og to på mobil).
+        # SAM-03: alle fire er bokser i samme rad (to og to på mobil). UI-løkka 3.12: «Øv på feil»
+        # og «Ta på nytt» er fylt brune, «Tilbake» og «Avslutt» har brun kant på lys bakgrunn.
         rad = re.search(
             r'<div class="mt-8 grid grid-cols-2 gap-3 md:flex">.*?</div>',
             html,
             re.DOTALL,
         ).group()
-        self.assertEqual(rad.count("bg-accent-strong"), 4)
+        self.assertEqual(rad.count("bg-accent-strong"), 2)
+        self.assertEqual(rad.count("border-border-control bg-surface"), 2)
         self.assertIn(">Avslutt</a>", rad)
         # Ingen tekstlenker lenger: bare `no-underline`, aldri klassen `underline`.
         self.assertNotRegex(rad, r"(?<![-\w])underline")

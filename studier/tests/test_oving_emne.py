@@ -130,7 +130,7 @@ class EmneovingTest(EmneovingTestCase):
         self.assertIn("Øv på feil (3)</button>", html)
         self.assertRegex(
             html,
-            rf'href="{self.emne_url}" class="[^"]*bg-accent-strong[^"]*">Tilbake til emnet</a>',
+            rf'href="{self.emne_url}" class="[^"]*border-border-control[^"]*">Tilbake til emnet</a>',
         )
         self.assertIn(">Avslutt</a>", html)
         self.assertNotIn("Tilbake til notatet", html)

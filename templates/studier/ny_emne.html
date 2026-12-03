@@ -9,7 +9,7 @@
 {% block innhold %}
 {% comment %}S16. Skjemaet står i et kort, som innloggingen og registreringen (designløkka, gruppe 2).{% endcomment %}
 <section aria-labelledby="nytt-emne-tittel" class="rounded-lg border border-border-control bg-surface p-5 shadow-md">
-<h1 id="nytt-emne-tittel" class="mb-4 text-2xl font-semibold">Nytt emne</h1>
+<h1 id="nytt-emne-tittel" class="mb-4 text-2xl font-bold md:text-3xl">Nytt emne</h1>
 
 <form method="post" action="{% url 'studier:ny_emne' %}" novalidate>
   {% csrf_token %}

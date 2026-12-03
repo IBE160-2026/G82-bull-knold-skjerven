@@ -46,7 +46,7 @@ class FantIkkeTest(TestCase):
         self.assertEqual(svar.status_code, 404)
         html = svar.content.decode()
         self.assertIn(
-            '<h1 id="fant-ikke-tittel" class="mb-4 text-2xl font-semibold">Fant ikke siden</h1>',
+            '<h1 id="fant-ikke-tittel" class="mb-4 text-2xl font-bold md:text-3xl">Fant ikke siden</h1>',
             html,
         )
         self.assertIn("Sjekk adressen, eller gå tilbake til Oversikt.", html)

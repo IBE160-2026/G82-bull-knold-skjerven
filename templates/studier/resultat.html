@@ -29,7 +29,7 @@
 
 {% block innhold %}
 {% if er_oving %}<div class="ovemodus">
-<h1 class="mb-4 text-2xl font-semibold">Øv på feil</h1>{% else %}<h1 class="mb-4 text-2xl font-semibold">Resultat</h1>{% endif %}
+<h1 class="mb-4 text-2xl font-bold md:text-3xl">Øv på feil</h1>{% else %}<h1 class="mb-4 text-2xl font-bold md:text-3xl">Resultat</h1>{% endif %}
 
 <div class="rounded-lg border border-border-subtle bg-surface p-4 shadow-md">
 <p role="status" tabindex="-1" autofocus class="text-3xl font-semibold tabular-nums">{{ okt.poengsum }} av {{ okt.antall }} riktige</p>
@@ -54,9 +54,10 @@
 {% endif %}
 
 <h2 class="mb-3 mt-8 text-lg font-semibold">Svar</h2>
-<ol class="flex flex-col gap-3">
+<ol class="flex flex-col gap-2">
   {% for rad in rader %}
-  <li class="flex gap-3 rounded-lg border border-border-subtle bg-surface p-4 shadow-md{% if not rad.riktig %} border-l-4 border-l-error{% endif %}">
+  {% comment %}UI-løkka 3.12: riktige svar er kompakte, så feilene og valgene under lista er lettere å finne.{% endcomment %}
+  <li class="flex gap-3 rounded-lg border border-border-subtle bg-surface {% if rad.riktig %}px-4 py-2.5 text-sm shadow-sm{% else %}p-4 shadow-md border-l-4 border-l-error{% endif %}">
     <span class="{% if rad.riktig %}text-success{% else %}text-error{% endif %} font-semibold" aria-hidden="true">{% if rad.riktig %}✓{% else %}✕{% endif %}</span>
     <span class="min-w-0 break-words">
       <strong{% if rad.lang %} lang="{{ rad.lang }}"{% endif %}{% if rad.kan_meldes %} id="sporsmal-{{ rad.nr }}"{% endif %}>{{ rad.nr }}. {{ rad.tekst }}</strong><br>
@@ -89,11 +90,11 @@
   </form>
   {% endif %}
   {% if notat %}
-  <a href="{% url 'studier:notat' notat.pk %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-accent-strong px-4 py-2 text-center font-semibold text-surface no-underline hover:bg-accent-hover md:flex-1">Tilbake til notatet</a>
+  <a href="{% url 'studier:notat' notat.pk %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-border-control bg-surface px-4 py-2 text-center font-semibold text-ink no-underline hover:bg-surface-muted md:flex-1">Tilbake til notatet</a>
   {% else %}
-  <a href="{% url 'studier:emne' emne.pk %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-accent-strong px-4 py-2 text-center font-semibold text-surface no-underline hover:bg-accent-hover md:flex-1">Tilbake til emnet</a>
+  <a href="{% url 'studier:emne' emne.pk %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-border-control bg-surface px-4 py-2 text-center font-semibold text-ink no-underline hover:bg-surface-muted md:flex-1">Tilbake til emnet</a>
   {% endif %}
-  <a href="{% url 'startside' %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-accent-strong px-4 py-2 text-center font-semibold text-surface no-underline hover:bg-accent-hover md:flex-1">Avslutt</a>
+  <a href="{% url 'startside' %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-border-control bg-surface px-4 py-2 text-center font-semibold text-ink no-underline hover:bg-surface-muted md:flex-1">Avslutt</a>
 </div>{% if er_oving %}
 </div>{% endif %}
 {% endblock %}

@@ -326,7 +326,8 @@ class NotatsidenTest(OpplastingTestCase):
         self.assertEqual(svar.status_code, 200)
         html = svar.content.decode()
         self.assertIn(
-            '<h1 class="mb-4 text-2xl font-semibold">HTML-forelesning</h1>', html
+            '<h1 class="mb-4 text-2xl font-bold md:text-3xl">HTML-forelesning</h1>',
+            html,
         )
         self.assertIn("Lag en quiz for å komme i gang", html)
         self.assertIn(

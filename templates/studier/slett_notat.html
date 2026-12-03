@@ -9,7 +9,7 @@
 {% block innhold %}
 {% comment %}S13b (FR-10). Samme oppsett som S13: egen side, ikke popup, og «Avbryt» før «Slett» (NFR-8).{% endcomment %}
 <section aria-labelledby="slett-tittel" class="rounded-lg border border-border-control border-l-4 border-l-error bg-surface p-5 shadow-md">
-<h1 id="slett-tittel" class="mb-4 text-2xl font-semibold">Slette notatet «{{ notat.navn }}»?</h1>
+<h1 id="slett-tittel" class="mb-4 text-2xl font-bold md:text-3xl">Slette notatet «{{ notat.navn }}»?</h1>
 
 {% if antall_quizer %}
 <p class="mb-6">Dette sletter notatet med fila, {{ antall_quizer }} {% if antall_quizer == 1 %}quiz{% else %}quizer{% endif %}, forsøkene, feilbanken og all historikk for notatet. Spørsmålene fra notatet fjernes også fra «Øv på feil» for hele emnet. Andre notater i emnet påvirkes ikke. Det kan ikke angres.</p>

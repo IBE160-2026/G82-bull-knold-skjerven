@@ -168,7 +168,7 @@ class VisSlettesidenTest(SlettNotatTestCase):
         html = self.client.get(self.notat_url).content.decode()
         lenke = html.index(f'href="{self.url}"')
         self.assertIn(">Slett notat</a>", html)
-        self.assertIn("bg-error", html[lenke : html.index(">Slett notat</a>")])
+        self.assertIn("border-error", html[lenke : html.index(">Slett notat</a>")])
         self.assertLess(
             html.index('id="historikk-overskrift"'), html.index(">Slett notat</a>")
         )

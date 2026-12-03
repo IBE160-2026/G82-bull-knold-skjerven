@@ -20,15 +20,17 @@
 
 {% block innhold %}
 <div{% if er_oving %} class="ovemodus"{% endif %}>
+<div class="mx-auto max-w-[560px]">
 <p id="ki-merke" tabindex="-1"{% if not feilmelding %} autofocus{% endif %} class="mb-2 border-l-4 border-ink-secondary bg-surface-sunken px-4 py-2 text-sm">Laget av KI ({{ modellnavn }}). Spørsmålene kan inneholde feil.</p>
 
 {% if er_oving %}
-<h1 class="text-2xl font-semibold">Øv på feil</h1>
+<h1 class="text-2xl font-bold md:text-3xl">Øv på feil</h1>
 <p class="text-base font-semibold tabular-nums">{{ posisjon }}</p>
 {% else %}
 <h1 class="text-base font-semibold tabular-nums">{{ posisjon }}</h1>
 {% endif %}
 {% widthratio nr antall 100 as prosent %}{% include "partials/reiserute.html" with prosent=prosent %}
+</div>
 
 <form method="post" action="{% url 'studier:sporsmal' okt.pk nr %}" novalidate>
   {% csrf_token %}

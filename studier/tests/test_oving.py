@@ -195,7 +195,9 @@ class OvingSideTest(OvingTestCase):
     def test_s9_oving(self):
         okt = self._oving()
         html = self.client.get(self._url(okt, 1)).content.decode()
-        self.assertIn('<h1 class="text-2xl font-semibold">Øv på feil</h1>', html)
+        self.assertIn(
+            '<h1 class="text-2xl font-bold md:text-3xl">Øv på feil</h1>', html
+        )
         self.assertIn("Spørsmål 1 av 2", html)
         self.assertIn("Laget av KI (", html)
         self.assertIn('class="ovemodus"', html)

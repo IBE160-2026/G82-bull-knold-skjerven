@@ -6,7 +6,7 @@ når `DESIGNBILDER` peker på en mappe:
 
     DESIGNBILDER=<mappe> uv run python manage.py test farequiz.tests_designbilder --tag nettleser
 
-For hver tilstand lagres helsidebilder ved PC (1366×768), mobil (390×844),
+For hver tilstand lagres helsidebilder ved bred skjerm (1920×1080), PC (1366×768), mobil (390×844),
 smal skjerm (320×640) og 200 % zoom (683 px bred, samme oppsett som 200 % på
 1366 px). `sjekk.json` sier om siden ruller sidelengs eller har elementer som
 stikker ut av skjermen i hver størrelse. Testdatabasen er en egen database, så
@@ -25,6 +25,8 @@ from django.test import tag
 from farequiz import tests_axe
 
 STORRELSER = [
+    # Bred skjerm, for å se hvordan navigasjonspanelet og innholdet fyller plassen (UI-løkka 3.12).
+    ("bred", 1920, 1080),
     ("pc", 1366, 768),
     ("mobil", 390, 844),
     ("smal", 320, 640),

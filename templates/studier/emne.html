@@ -23,7 +23,7 @@
 {% endblock %}
 
 {% block innhold %}
-<h1 class="mb-4 text-2xl font-semibold">{{ emne.navn }}</h1>
+<h1 class="mb-4 text-2xl font-bold md:text-3xl">{{ emne.navn }}</h1>
 
 {% if notater %}
 <dl class="mb-6 grid gap-3 md:grid-cols-2">
@@ -88,7 +88,7 @@
 {% endif %}
 
 <div class="mt-8 flex flex-col gap-3">
-<p><a href="{% url 'studier:slett_emne' emne.pk %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md px-4 py-2 text-center font-semibold text-surface no-underline md:w-64 bg-error hover:opacity-90">Slett emne</a></p>
+<p><a href="{% url 'studier:slett_emne' emne.pk %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md px-4 py-2 text-center font-semibold text-error no-underline md:w-64 border-2 border-error bg-surface hover:bg-surface-muted">Slett emne</a></p>
 <details{% if navn_form.navn.errors %} open{% endif %}>
   <summary class="inline-flex min-h-11 w-full items-center justify-center rounded-md px-4 py-2 text-center font-semibold text-surface no-underline md:w-64 cursor-pointer bg-accent-strong hover:bg-accent-hover">Endre emnenavn</summary>
   <form method="post" action="{% url 'studier:endre_navn' emne.pk %}" novalidate class="mt-3 rounded-lg border border-border-subtle bg-surface p-4">

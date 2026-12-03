@@ -66,7 +66,9 @@ class OvingResultatTest(OvingResultatTestCase):
         self.assertEqual(svar.context["antall_laert"], 2)
         # Rekkefølgen på siden.
         rekke = [
-            html.index('<h1 class="mb-4 text-2xl font-semibold">Øv på feil</h1>'),
+            html.index(
+                '<h1 class="mb-4 text-2xl font-bold md:text-3xl">Øv på feil</h1>'
+            ),
             html.index('role="status"'),
             html.index("2 spørsmål er lært."),
             html.index(">Lært</h2>"),
@@ -193,7 +195,9 @@ class OvingResultatTest(OvingResultatTestCase):
         self.assertNotIn("riktige på rad", html)
         self.assertNotIn("Feilbanken er tom", html)
         self.assertFalse(svar.context["feilbank_tom"])
-        self.assertIn('<h1 class="mb-4 text-2xl font-semibold">Resultat</h1>', html)
+        self.assertIn(
+            '<h1 class="mb-4 text-2xl font-bold md:text-3xl">Resultat</h1>', html
+        )
         self.assertRegex(html, r"<title>Resultat – notat ")
         # Det lærte spørsmålet har fortsatt fasiten inne i raden.
         laert = self.quiz.sporsmal.order_by("id").first()

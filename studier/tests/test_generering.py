@@ -495,7 +495,7 @@ class SiderTest(GenereringTestCase):
         self.assertIn("Lag en quiz for å komme i gang", html)
         self.assertNotIn('<h2 class="mb-3 text-lg font-semibold">Quizer</h2>', html)
         self.assertIn(
-            '<legend class="mb-1 font-semibold">Vanskelighetsgrad</legend>', html
+            '<legend class="mb-2 font-semibold">Vanskelighetsgrad</legend>', html
         )
         for verdi in ("lett", "middels", "vanskelig"):
             self.assertIn(f'value="{verdi}"', html)
@@ -563,7 +563,9 @@ class SiderTest(GenereringTestCase):
         svar = self.client.get(f"/jobber/{jobb.pk}/")
         self.assertEqual(svar.status_code, 200)
         html = svar.content.decode()
-        self.assertIn('<h1 class="mb-4 text-2xl font-semibold">Lager quiz</h1>', html)
+        self.assertIn(
+            '<h1 class="mb-4 text-2xl font-bold md:text-3xl">Lager quiz</h1>', html
+        )
         self.assertIn(
             f'<a href="/emner/{self.emne.pk}/" class="underline">Webutvikling</a>', html
         )

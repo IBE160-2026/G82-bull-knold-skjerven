@@ -45,7 +45,7 @@ class EndreNavnTest(TestCase):
         self.assertLess(h2, tom_liste)
         self.assertLess(tom_liste, slett)
         self.assertLess(slett, endre)
-        self.assertRegex(html, r'class="[^"]*bg-error[^"]*">Slett emne</a>')
+        self.assertRegex(html, r'class="[^"]*border-error[^"]*">Slett emne</a>')
         self.assertRegex(
             html, r'class="[^"]*bg-accent-strong[^"]*">Endre emnenavn</summary>'
         )
