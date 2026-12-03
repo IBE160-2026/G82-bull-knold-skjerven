@@ -1,14 +1,10 @@
 """Emner (FR-4–FR-6). Eneste sted som oppretter, endrer eller sletter `Emne` (AD-1, AD-14)."""
 
-import logging
-
-from django.core.files.storage import default_storage
 from django.db import transaction
 from django.http import Http404
 
 from studier.models import Emne, Notat
-
-logger = logging.getLogger(__name__)
+from studier.services.sletting import slett_filer
 
 
 def _rens_navn(navn):
@@ -34,19 +30,11 @@ def gi_nytt_navn(emne, navn):
     return emne
 
 
-def _slett_filer(filnavn):
-    """Sletter filene etter commit. En fil som mangler eller ikke kan slettes, hoppes over."""
-    for navn in filnavn:
-        try:
-            default_storage.delete(navn)
-        except Exception:  # Én feil skal aldri stoppe resten av filene.
-            logger.warning("Kunne ikke slette fila %s.", navn, exc_info=True)
-
-
 def slett_emne(emne):
     """Sletter `emne` med alt innhold (cascade), og filene etter commit (AD-14).
 
-    Eneste sted som sletter `Notat`, `Quiz`, `Okt` eller `Feilbankrad`.
+    Sammen med `services.sletting.slett_notat` eneste sted som sletter `Notat`,
+    `Quiz`, `Okt` eller `Feilbankrad`.
     """
     with transaction.atomic():
         filnavn = [
@@ -55,4 +43,4 @@ def slett_emne(emne):
             if navn
         ]
         Emne.objects.filter(pk=emne.pk).delete()
-        transaction.on_commit(lambda: _slett_filer(filnavn), robust=True)
+        transaction.on_commit(lambda: slett_filer(filnavn), robust=True)

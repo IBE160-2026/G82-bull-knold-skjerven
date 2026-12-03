@@ -4,7 +4,7 @@ Et spørsmål er i feilbanken når raden finnes, `laert_tidspunkt` er tom og
 spørsmålet ikke er meldt som feil (FR-31, `Sporsmal.objects.ikke_meldt()`). Det
 blir lært etter `RIKTIGE_FOR_LAERT` riktige svar på rad. Feil svar nullstiller
 telleren, også for et lært spørsmål, som da kommer tilbake. Rader slettes aldri
-(bare med emnet, AD-14). Kalles bare fra leveringen (`lever_okt`, story 3.3).
+(bare med emnet eller notatet, AD-14). Kalles bare fra leveringen (`lever_okt`, story 3.3).
 """
 
 from django.db import transaction

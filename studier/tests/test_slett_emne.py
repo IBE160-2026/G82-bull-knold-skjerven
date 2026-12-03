@@ -169,7 +169,7 @@ class SlettTest(MedFilerTestCase):
         emne = kjede[Emne]
         self.assertFalse((self.media / kjede[Notat].fil.name).exists())
         with (
-            self.assertNoLogs("studier.services.emner", level="WARNING"),
+            self.assertNoLogs("studier.services.sletting", level="WARNING"),
             self.captureOnCommitCallbacks(execute=True) as tilbakekall,
         ):
             svar = self.client.post(f"/emner/{emne.pk}/slett/")
@@ -199,7 +199,7 @@ class SlettTest(MedFilerTestCase):
 
         with (
             mock.patch.object(default_storage, "delete", side_effect=feiler_forste),
-            self.assertLogs("studier.services.emner", level="WARNING"),
+            self.assertLogs("studier.services.sletting", level="WARNING"),
             self.captureOnCommitCallbacks(execute=True),
         ):
             svar = self.client.post(f"/emner/{kjede[Emne].pk}/slett/")
@@ -229,7 +229,7 @@ class SlettTest(MedFilerTestCase):
 
         with (
             mock.patch.object(default_storage, "delete", side_effect=feiler_forste),
-            self.assertLogs("studier.services.emner", level="WARNING"),
+            self.assertLogs("studier.services.sletting", level="WARNING"),
             self.captureOnCommitCallbacks(execute=True),
         ):
             svar = self.client.post(f"/emner/{kjede[Emne].pk}/slett/")
@@ -325,10 +325,13 @@ SLETTEMONSTER = re.compile(
 
 
 class KildesjekkTest(TestCase):
-    """Bare `slett_emne` sletter `Notat`, `Quiz`, `Okt` eller `Feilbankrad` (AD-14)."""
+    """Bare `slett_emne` og `slett_notat` sletter `Notat`, `Quiz`, `Okt` eller `Feilbankrad` (AD-14)."""
 
     APPER = ("farequiz", "kontoer", "studier", "ki")
-    TILLATT = Path("studier") / "services" / "emner.py"
+    TILLATT = (
+        Path("studier") / "services" / "emner.py",
+        Path("studier") / "services" / "sletting.py",
+    )
 
     def _kildefiler(self):
         rot = Path(settings.BASE_DIR)
@@ -339,7 +342,7 @@ class KildesjekkTest(TestCase):
                 deler = relativ.parts
                 if "tests" in deler or fil.name.startswith("tests"):
                     continue
-                if "migrations" in deler or relativ == self.TILLATT:
+                if "migrations" in deler or relativ in self.TILLATT:
                     continue
                 yield relativ, fil.read_text(encoding="utf-8")
 

@@ -1,23 +1,22 @@
 """Notater (FR-7, FR-8, FR-32). Eneste sted som lager `Notat` eller endrer navnet (AD-1, AD-14).
 
+Sletting av et notat ligger i `services.sletting` (FR-10).
+
 Originalfilene lagres under `MEDIA_ROOT` og serveres aldri over HTTP (AD-8).
 """
 
 import io
-import logging
 import zipfile
 from pathlib import PurePosixPath
 
 import docx
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.core.files.storage import default_storage
 from django.db import transaction
 from django.http import Http404
 
 from farequiz import feilmeldinger
 from studier.models import Emne, Filtype, Notat
-
-logger = logging.getLogger(__name__)
+from studier.services.sletting import slett_filer
 
 MAKS_STORRELSE = 5 * 1024 * 1024
 ENDELSER = {
@@ -117,13 +116,6 @@ def valider_fil(opplastet_fil):
     return filtype
 
 
-def _slett_fil(navn):
-    try:
-        default_storage.delete(navn)
-    except Exception:  # Feilen som utløste slettingen er viktigst.
-        logger.warning("Kunne ikke slette fila %s.", navn, exc_info=True)
-
-
 def last_opp(emne, opplastet_fil, bruker):
     """Lagrer filen og et nytt `Notat` i `emne`. Eneste sted som lager `Notat`.
 
@@ -156,6 +148,6 @@ def last_opp(emne, opplastet_fil, bruker):
             notat.save()
     except BaseException:
         if lagret:
-            _slett_fil(lagret)
+            slett_filer([lagret])
         raise
     return notat

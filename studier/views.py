@@ -57,6 +57,7 @@ from studier.services.okter import (
     omfang_filter,
     start_eller_fortsett_okt,
 )
+from studier.services.sletting import slett_notat as slett_notat_tjeneste
 from studier.services.sporsmal import meld_sporsmal
 from studier.tilgang import egne, hent_egen, hent_egen_eller_none
 
@@ -342,6 +343,24 @@ def endre_notatnavn(request, pk):
         gi_notat_nytt_navn(objekt, navn_form.cleaned_data["navn"])
         return redirect("studier:notat", pk=objekt.pk)
     return _vis_notat(request, objekt, NyQuizForm(), navn_form)
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+def slett_notat(request, pk):
+    """S13b: GET viser bekreftelsen, POST sletter notatet og sender til emnet (S4) (FR-10)."""
+    objekt = hent_egen(Notat, pk, request.user)
+    if request.method == "POST":
+        slett_notat_tjeneste(objekt)
+        return redirect("studier:emne", pk=objekt.emne_id)
+    return render(
+        request,
+        "studier/slett_notat.html",
+        {
+            "notat": objekt,
+            "antall_quizer": objekt.quizer.count(),
+            **_emne_kontekst(objekt.emne, "Slett notat", notat=objekt),
+        },
+    )
 
 
 def _vis_notat(request, objekt, form, navn_form=None):

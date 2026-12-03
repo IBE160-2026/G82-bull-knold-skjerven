@@ -2,7 +2,7 @@
 title: "PRD: Foredragsnotater → Quiz"
 status: final
 created: 2026-11-11
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # PRD: Foredragsnotater → Quiz
@@ -121,7 +121,7 @@ En bruker kan gi et emne nytt navn.
 En bruker kan slette et emne etter å ha bekreftet det.
 - Alle notater i emnet slettes, med filene, quizene, forsøkene, feilbankene og historikken deres.
 - Andre emner og dekningsgraden deres påvirkes ikke.
-- Sletting av emner er den eneste måten å slette data på i v1. Enkeltnotater og enkeltquizer kan ikke slettes alene.
+- Et notat kan også slettes alene (FR-10). En quiz kan ikke slettes alene. *(Endret 3.12.2026, tilbakemelding fra Magnus.)*
 
 #### FR-32: Gi notat nytt navn
 En bruker kan gi et notat nytt navn. Realiserer UJ-2.
@@ -156,8 +156,14 @@ Appen sender innholdet i filen til KI-modellen.
 - Fra DOCX og TXT hentes teksten ut og sendes.
 - Alle de fem testdokumentene gir en quiz, også lysbilde-PDF-en og den skannede PDF-en.
 
-#### FR-10: (Fjernet 11.11.2026)
-Gruppa bestemte at et notat ikke kan slettes alene i v1. Notater slettes bare sammen med emnet (FR-6). ID-en beholdes, slik at de andre kravnumrene ikke endres.
+#### FR-10: Slette notat
+En bruker kan slette et notat etter å ha bekreftet det.
+- Notatet slettes med filen, quizene, forsøkene, feilbanken og historikken.
+- Etter slettingen kommer brukeren til emnesiden.
+- Spørsmålene fra notatet fjernes fra «Øv på feil» for hele emnet. Poengsummen for en levert øving regnes på nytt fra spørsmålene som er igjen. En øving som bare hadde spørsmål fra notatet, slettes.
+- Andre notater og dekningsgraden deres påvirkes ikke. Dekningsgraden for emnet regnes etterpå bare av de andre notatene (FR-25).
+- Quizer kan fortsatt ikke slettes alene.
+- *(Fjernet 11.11.2026, lagt inn igjen med samme ID 3.12.2026 etter tilbakemelding fra Magnus: et notat som er lastet opp feil eller ikke trengs, ble stående.)*
 
 ### 4.4 Lage quiz
 
@@ -194,7 +200,7 @@ Tar genereringen for lang tid, avbrytes den, og brukeren får knappen «Prøv ig
 En bruker kan lage flere quizer for samme notat, med samme eller ulike valg. Realiserer UJ-2.
 - Hver quiz vises for seg på notatsiden med vanskelighetsgrad, antall spørsmål og dato.
 - Spørsmål kan gå igjen på tvers av quizer om samme notat.
-- En quiz kan ikke slettes alene. Den slettes bare sammen med emnet (FR-6).
+- En quiz kan ikke slettes alene. Den slettes bare sammen med notatet (FR-10) eller emnet (FR-6).
 
 ### 4.5 Ta quiz
 
@@ -379,7 +385,7 @@ Alt i kap. 4: konto, emner, opplasting med vilkår, quizgenerering med formatsje
   - Feide/SSO
   - andre KI-leverandører enn Anthropic
   - samlet score på tvers av emner
-  - sletting av et enkelt notat eller en enkelt quiz
+  - sletting av en enkelt quiz
 
 ## 8. Suksessmål
 

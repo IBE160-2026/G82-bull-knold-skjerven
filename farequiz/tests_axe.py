@@ -484,6 +484,11 @@ class AxeTest(StaticLiveServerTestCase):
         self.gaa_til(f"/emner/{emne.pk}/slett/")
         self.sjekk("S13")
 
+    def test_s13b_slett_notat(self):
+        self.seed()
+        self.gaa_til(f"/notater/{self.notat(HTML).pk}/slett/")
+        self.sjekk("S13b")
+
     def test_s14_fant_ikke_siden(self):
         self.logg_inn(self.bruker())
         self.gaa_til("/emner/999999/")

@@ -5,7 +5,8 @@
   Reiseruten er skjult for skjermleser, fordi prosenten står som tekst.
   Bare gjorte nivåer teller (story 7.1): et nivå med quiz uten levert svar viser «Ikke tatt ennå»,
   og uten gjorte nivåer står «Ingen dekningsgrad» uten reiserute.
-  Nederst: «Endre notatnavn» for notatet som brun boks (FR-32, story 7.3, SAM-04), samme mønster som på S4.
+  Nederst: «Slett notat» som rød boks (S13b, FR-10) og under den «Endre notatnavn» som brun boks
+  (FR-32, story 7.3, SAM-04), samme mønster som på S4.
   Quizkortene, nyeste først, og skjemaet for ny quiz i et kort (_ny_quiz.html). Uten quiz
   står kortet øverst, rett under tittelen, ellers under quizkortene (designløkka, gruppe 3). «Ta quiz» på hvert kort er et POST-skjema som
   starter eller fortsetter forsøket og åpner S9. Har quizen et levert forsøk, heter
@@ -128,7 +129,9 @@
   {% endif %}
 </section>
 
-<details class="mt-8"{% if navn_form.navn.errors %} open{% endif %}>
+<div class="mt-8 flex flex-col gap-3">
+<p><a href="{% url 'studier:slett_notat' notat.pk %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md px-4 py-2 text-center font-semibold text-surface no-underline md:w-64 bg-error hover:opacity-90">Slett notat</a></p>
+<details{% if navn_form.navn.errors %} open{% endif %}>
   <summary class="inline-flex min-h-11 w-full items-center justify-center rounded-md px-4 py-2 text-center font-semibold text-surface no-underline md:w-64 cursor-pointer bg-accent-strong hover:bg-accent-hover">Endre notatnavn</summary>
   <form method="post" action="{% url 'studier:endre_notatnavn' notat.pk %}" novalidate class="mt-3 rounded-lg border border-border-subtle bg-surface p-4">
     {% csrf_token %}
@@ -140,4 +143,5 @@
     <button type="submit" class="mt-3 min-h-11 rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink">Lagre navn</button>
   </form>
 </details>
+</div>
 {% endblock %}

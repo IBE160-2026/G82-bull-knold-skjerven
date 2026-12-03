@@ -151,8 +151,14 @@ class FlereQuizerTest(FlereQuizerTestCase):
     def test_ingen_sletting_av_en_enkelt_quiz(self):
         quiz = self._quiz()
         html = self._html()
-        self.assertNotIn("Slett", html)
-        self.assertNotIn("slett", html)
+        # Bare lenken «Slett notat» (FR-10) nevner sletting. Quizen har ingen egen.
+        slett_notat = (
+            f'<a href="/notater/{self.notat.pk}/slett/" class="[^"]*">Slett notat</a>'
+        )
+        self.assertEqual(len(re.findall(slett_notat, html)), 1)
+        uten_notatlenken = re.sub(slett_notat, "", html)
+        self.assertNotIn("Slett", uten_notatlenken)
+        self.assertNotIn("slett", uten_notatlenken)
         # Skjemaene i innholdet er «Ta quiz» (story 3.1) og «Lag ny quiz».
         innhold = re.search(r"<main .*?</main>", html, re.DOTALL).group()
         self.assertEqual(

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Slett notat – {{ notat.navn }}{% endblock %}
+
+{% block brodsmuler %}
+{% include "partials/brodsmuler.html" with brodsmuler=brodsmuler %}
+{% endblock %}
+
+{% block innhold %}
+{% comment %}S13b (FR-10). Samme oppsett som S13: egen side, ikke popup, og «Avbryt» før «Slett» (NFR-8).{% endcomment %}
+<section aria-labelledby="slett-tittel" class="rounded-lg border border-border-control border-l-4 border-l-error bg-surface p-5 shadow-md">
+<h1 id="slett-tittel" class="mb-4 text-2xl font-semibold">Slette notatet «{{ notat.navn }}»?</h1>
+
+{% if antall_quizer %}
+<p class="mb-6">Dette sletter notatet med fila, {{ antall_quizer }} {% if antall_quizer == 1 %}quiz{% else %}quizer{% endif %}, forsøkene, feilbanken og all historikk for notatet. Spørsmålene fra notatet fjernes også fra «Øv på feil» for hele emnet. Andre notater i emnet påvirkes ikke. Det kan ikke angres.</p>
+{% else %}
+<p class="mb-6">Dette sletter notatet med fila. Det har ingen quizer ennå. Det kan ikke angres.</p>
+{% endif %}
+
+<div class="flex flex-wrap items-center gap-3">
+  <a href="{% url 'studier:notat' notat.pk %}" class="inline-flex min-h-11 items-center rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink no-underline">Avbryt</a>
+  <form method="post" action="{% url 'studier:slett_notat' notat.pk %}" class="m-0">
+    {% csrf_token %}
+    <button type="submit" class="min-h-11 rounded-md bg-error px-4 py-2 font-semibold text-surface hover:brightness-90">Slett notatet og alt innhold</button>
+  </form>
+</div>
+</section>
+{% endblock %}

@@ -2,7 +2,8 @@
 Hele datamodellen for FåreQuiz (AD-3, AD-6, AD-7, AD-9, AD-14).
 
 Bare `Emne` kan lagres rett fra skjema. All annen skriving skjer i
-`studier/services/` (AD-1), og sletting skjer bare via `slett_emne` (AD-14).
+`studier/services/` (AD-1), og sletting skjer bare via `slett_emne` og
+`slett_notat` (AD-14).
 """
 
 import uuid
@@ -302,7 +303,7 @@ class Svar(models.Model):
 
 
 class Feilbankrad(models.Model):
-    """Høyst én per spørsmål. Slettes aldri utenom emnesletting (AD-3)."""
+    """Høyst én per spørsmål. Slettes bare når emnet eller notatet slettes (AD-3)."""
 
     sporsmal = models.OneToOneField(
         Sporsmal, on_delete=models.CASCADE, related_name="feilbankrad"

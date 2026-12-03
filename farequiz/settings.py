@@ -54,7 +54,7 @@ TESTMODUS = _env_tekst("TESTMODUS")
 TESTMODUS_FORSINKELSE = _env_tekst("TESTMODUS_FORSINKELSE", "10")
 
 
-# Applikasjoner. Ingen django.contrib.admin (AD-14: sletting bare via slett_emne).
+# Applikasjoner. Ingen django.contrib.admin (AD-14: sletting bare via slett_emne og slett_notat).
 
 INSTALLED_APPS = [
     "django.contrib.auth",

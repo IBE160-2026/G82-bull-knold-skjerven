@@ -2,7 +2,7 @@
 name: FåreQuiz
 status: final
 created: 2026-11-11
-updated: 2026-12-01
+updated: 2026-12-03
 sources:
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/addendum.md
@@ -26,13 +26,14 @@ Utseendet står i [DESIGN.md](DESIGN.md). Begrepene følger ordlisten i PRD-en (
 | S4 | Emne | Kort på S3 | Notatene i emnet med dekningsgrad, «Last opp notat», «Gi nytt navn», «Slett emne» | FR-5, FR-6, FR-24, FR-25 |
 | S5 | Vilkår (kort) | «Last opp notat» første gang, det vil si når brukeren ikke har noen notater ennå | Bekrefter at vilkårene er godtatt ved innlogging, og lenke til S15 | FR-7, NFR-9 |
 | S6 | Last opp notat | «Last opp notat» på S4, eller etter S5 | Filvelger, formater og KI-varsel | FR-8 |
-| S7 | **Notat** | Kort på S4, eller etter opplasting | Dekningsgrad per nivå, «Øv på feil», «Lag ny quiz», quizlisten og historikken | FR-11, FR-16, FR-22, FR-24, FR-26 |
+| S7 | **Notat** | Kort på S4, eller etter opplasting | Dekningsgrad per nivå, «Øv på feil», «Lag ny quiz», quizlisten og historikken. Nederst «Slett notat» og «Endre notatnavn». | FR-10, FR-11, FR-16, FR-22, FR-24, FR-26, FR-32 |
 | S8 | Generering | «Lag quiz» på S7 | Stegene i fremdriften, timeout og «Prøv igjen» | FR-12 til FR-15 |
 | S9 | **Ta quiz** | Quizkort på S7, eller etter S8 | Ett spørsmål om gangen | FR-17, FR-18, NFR-9 |
 | S10 | Se over og lever | Etter siste spørsmål på S9 | Oversikt over besvarte og ubesvarte spørsmål, «Lever» | FR-17 |
 | S11 | Resultat | Lever på S10 | Poengsum, riktig og feil uten fasit, videre til «Øv på feil» | FR-19, FR-21 |
 | S12 | Øv på feil | Knapp på S7 eller S11 | Samme flyt som S9–S11 med spørsmålene i feilbanken. Resultatet viser fasiten for spørsmål som er lært. | FR-22, FR-23 |
 | S13 | Slett emne | «Slett emne» på S4 | Bekreftelsesside som viser hva som slettes | FR-6 |
+| S13b | Slett notat | «Slett notat» på S7 | Bekreftelsesside som S13: notatet med fila, quizene, forsøkene, feilbanken og historikken. Etter sletting kommer man til S4. Lagt til 3.12.2026. | FR-10 |
 | S14 | Ikke funnet | Ukjent eller annen brukers ID | «Fant ikke siden», «Sjekk adressen, eller gå tilbake til Oversikt.» og knappen «Gå til Oversikt» | FR-3 |
 | S1b | Personvern ved innlogging | Vises én gang, første gang brukeren logger inn og ikke har godtatt personvern | Egen side (ikke dialog, endret 1.12.2026): notater går til KI-tjenesten, ansvar for personopplysninger, lenke til S15. Knappen «Jeg har forstått og godtar» lagrer tidspunktet. | FR-7, NFR-3 |
 | S6b | Opplasting pågår | «Last opp» på S6 | Filnavn, fremdrift som reiserute og beskjed om å ikke lukke fanen | FR-8 |
@@ -40,11 +41,11 @@ Utseendet står i [DESIGN.md](DESIGN.md). Begrepene følger ordlisten i PRD-en (
 | S15 | Personvernserklæring | Lenke på S1 og i S1b | Hva vi lagrer, hvorfor, hvem vi deler med, hvor lenge, og hvilke rettigheter du har | NFR-3 |
 | S16 | Nytt emne | «Nytt emne»-boksen på S3 | Emnenavn, valgfrie notater (som S6) og «Opprett emne». Tomt navn gir feilmelding. | FR-4, FR-8 |
 
-**Navigasjon:** Toppfeltet er mørkt og viser «FåreQuiz» (lenke til S3) til venstre. Til høyre står «‹ Tilbake», «Meny» og «Logg ut». «Tilbake» er en vanlig lenke til forelderen i hierarkiet (Emne → Oversikt, Notat og Last opp → emnet, Quiz, Se over og lever, Resultat og Øv på feil → notatet), med `aria-label` som sier hvor, for eksempel «Tilbake til Webutvikling». Den virker uten JavaScript og vises ikke på S3. «Meny» er en rullgardinmeny (`<details>`, uten JavaScript) med Oversikt, Nytt emne og Personvernerklæring. Siden man står på, er markert og har `aria-current="page"`. Tilbake, Meny og Logg ut vises på alle sider etter innlogging, men ikke for en utlogget besøkende på S1, S2 og S15. Under toppfeltet står en brødsmulesti, for eksempel «Emner › Webutvikling › HTML-forelesning». Når testmodus er på, ligger testmodus-banneret mellom toppfeltet og brødsmulestien på alle sider.
+**Navigasjon:** Toppfeltet er mørkt og viser «FåreQuiz» (lenke til S3) til venstre. Til høyre står «‹ Tilbake», «Meny» og «Logg ut». «Tilbake» er en vanlig lenke til forelderen i hierarkiet (Emne → Oversikt, Notat og Last opp → emnet, Quiz, Se over og lever, Resultat, Øv på feil og Slett notat → notatet), med `aria-label` som sier hvor, for eksempel «Tilbake til Webutvikling». Den virker uten JavaScript og vises ikke på S3. «Meny» er en rullgardinmeny (`<details>`, uten JavaScript) med Oversikt, Nytt emne og Personvernerklæring. Siden man står på, er markert og har `aria-current="page"`. Tilbake, Meny og Logg ut vises på alle sider etter innlogging, men ikke for en utlogget besøkende på S1, S2 og S15. Under toppfeltet står en brødsmulesti, for eksempel «Emner › Webutvikling › HTML-forelesning». Når testmodus er på, ligger testmodus-banneret mellom toppfeltet og brødsmulestien på alle sider.
 
 **Endret 23.11.2026:** Tidligere sto det at appen ikke skulle ha sidemeny eller hamburgermeny, fordi strukturen bare er tre nivåer dyp. Den beslutningen er reversert etter ønske fra gruppa. «Øv på feil» står ikke i menyen, fordi feilbanken hører til hvert notat og øving startes fra notatet (se «Valgt bort»). «Tilbake» går til forelderen og ikke til forrige side i nettleserhistorikken, slik at den virker uten JavaScript og sier hvor den fører. Prototypen bruker `history.back()` fordi toppfeltet der er felles for alle skjermbildene.
 
-**Bekreftelser og vilkår** vises som egne sider (S1b, S5, S13 og «Meld som feil»), ikke som popup-vinduer. Brukeren må bekrefte vilkårene på S1b før hen kommer videre. **Endret 1.12.2026 (designløkka):** S1b var tegnet som en modal med fokusfelle og `aria-modal`, men er en vanlig side. En modal ville vært en endring i funksjon, og siden virker nå uten JavaScript.
+**Bekreftelser og vilkår** vises som egne sider (S1b, S5, S13, S13b og «Meld som feil»), ikke som popup-vinduer. Brukeren må bekrefte vilkårene på S1b før hen kommer videre. **Endret 1.12.2026 (designløkka):** S1b var tegnet som en modal med fokusfelle og `aria-modal`, men er en vanlig side. En modal ville vært en endring i funksjon, og siden virker nå uten JavaScript.
 
 **Sortering:** Emner sorteres alfabetisk. Notater, quizer og historikk sorteres med det nyeste først.
 
@@ -118,7 +119,7 @@ Her står hvordan komponentene oppfører seg. Utseendet står i DESIGN.md under 
 - Studenten klikker eller trykker for å gjøre noe. Alle handlinger er vanlige lenker, knapper eller skjemaer.
 - **Quiz med tastatur:** Tab flytter til alternativgruppen. Piltastene velger alternativ, og et alternativ kan også velges med mellomrom. Enter eller Tab til «Neste» går videre. Det er ingen egne hurtigtaster, så det er ingenting å lære.
 - **Lagring:** Et svar lagres når studenten går til et annet spørsmål. Det finnes ingen egen «Lagre»-knapp. Lukker studenten fanen, er alle svar fram til forrige spørsmål lagret, og det siste valget også hvis HTMX rakk å sende det.
-- **Sletting** skjer bare via bekreftelsessiden S13, der studenten trykker «Slett emnet og alt innhold».
+- **Sletting** skjer bare via bekreftelsessidene S13 og S13b, der studenten trykker «Slett emnet og alt innhold» eller «Slett notatet og alt innhold». Det er ingen popup og ingen angring. En quiz kan ikke slettes alene. *(Endret 3.12.2026: S13b for å slette et notat.)*
 - **Forbudt:** dra-og-slipp som eneste måte å gjøre noe på, informasjon som bare vises når man holder musepekeren over, tidsgrenser i quizen, automatiske popup-vinduer, karuseller og animasjoner som ikke kan slås av.
 
 ## Tilgjengelighet
@@ -149,9 +150,10 @@ Appen følger WCAG 2.2 nivå A og AA (NFR-8). Kontrastkravene står i DESIGN.md.
 | S10 Se over og lever | Ubesvarte spørsmål er lenker med teksten «Spørsmål 4 – ikke besvart». Låst «Lever» har en synlig forklaring. |
 | S11 Resultat | Poengsummen leses opp som tekst, for eksempel «7 av 10 riktige». Riktig og feil vises med ikon, ordet «Riktig» eller «Feil» og farge, aldri bare farge (1.4.1). Ikonene har `aria-hidden`, fordi ordet står ved siden av. |
 | S13 Slett emne | Siden sier nøyaktig hva som slettes, for eksempel «4 notater, 9 quizer og all historikk». «Avbryt» kommer før «Slett» i tab-rekkefølgen. |
+| S13b Slett notat | Som S13. Siden sier hva som slettes, for eksempel «notatet med fila, 2 quizer, forsøkene, feilbanken og all historikk for notatet». «Avbryt» kommer før «Slett» i tab-rekkefølgen. |
 | S14 Ikke funnet | Siden har en h1 «Fant ikke siden» og knappen «Gå til Oversikt». Den sier ikke om dataene finnes (FR-3). |
 
-**Test (SM-7):** axe DevTools eller Lighthouse kjøres på alle skjermbildene: S1–S16, S1b, S6b og S6c. Deretter testes kjerneflyten UJ-1 manuelt, med bare tastatur og med skjermleser (NVDA på Windows eller VoiceOver på mobil).
+**Test (SM-7):** axe DevTools eller Lighthouse kjøres på alle skjermbildene: S1–S16, S1b, S6b, S6c og S13b. Deretter testes kjerneflyten UJ-1 manuelt, med bare tastatur og med skjermleser (NVDA på Windows eller VoiceOver på mobil).
 
 ## Responsivt og plattform
 

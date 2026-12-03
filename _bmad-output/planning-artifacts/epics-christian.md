@@ -35,7 +35,7 @@ FR-6: En bruker kan slette et emne etter bekreftelse. Alle notater i emnet slett
 FR-7: En bruker må godta vilkårene før første opplasting. Vilkårene vises bare til de er godtatt, og sier at brukeren er ansvarlig for personopplysninger, at innholdet sendes til Anthropic, og at quizene lages av KI og kan inneholde feil. Tidspunktet lagres på brukeren.
 FR-8: En bruker kan laste opp PDF, DOCX eller TXT på maks 5 MB, uansett sideantall, under et emne. For stor fil og feil format avvises med melding som oppgir grensen eller formatene. Filen lagres for nye quizer. Siden viser at innholdet sendes til en ekstern KI-tjeneste.
 FR-9: PDF sendes hel til KI-modellen. Fra DOCX og TXT hentes teksten ut. Alle fem testdokumentene gir en quiz, også lysbilde-PDF-en og den skannede PDF-en.
-FR-10: (Fjernet 11.11.2026. Notater slettes bare sammen med emnet.)
+FR-10: Slette notat. Fjernet 11.11.2026, lagt inn igjen 3.12.2026: et notat kan slettes alene etter bekreftelse (S13b), med fil, quizer, forsøk, feilbank og historikk. Se `spec-slette-notat.md`.
 FR-11: Brukeren velger vanskelighetsgrad (lett, middels, vanskelig) og antall spørsmål (5–30) før generering. Standard er middels og 10.
 FR-12: Appen lager en quiz med valgt antall og vanskelighetsgrad. Hvert spørsmål har tre ulike alternativer og nøyaktig ett riktig. Ingen like spørsmål. Spørsmålene er på notatets språk.
 FR-13: Appen sjekker formatet fra KI-modellen (antall spørsmål, tre alternativer, ett riktig, ingen like alternativer eller spørsmål). Ved feil genereres det på nytt én gang. Feiler det igjen, får brukeren feilmelding og ingen quiz lagres.

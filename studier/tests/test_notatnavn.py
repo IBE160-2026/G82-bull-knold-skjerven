@@ -83,7 +83,7 @@ class EndreNotatnavnTest(GenereringTestCase):
         self.assertEqual(svar.status_code, 200)
         html = svar.content.decode()
         self.assertIn(feilmeldinger.NAVN_TOMT, html)
-        self.assertIn('<details class="mt-8" open>', html)
+        self.assertIn("<details open>", html)
         self.assertIn('aria-invalid="true" aria-describedby="feil-endre-navn"', html)
         self.assertIn('id="feil-endre-navn" role="alert" tabindex="-1" autofocus', html)
         self.notat.refresh_from_db()

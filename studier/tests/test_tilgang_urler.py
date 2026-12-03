@@ -74,6 +74,7 @@ OPPSETT = {
         GET_POST,
         lambda kjede: {"vanskelighetsgrad": "lett", "antall": "5"},
     ),
+    "studier:slett_notat": Oppsett(_pk(Notat), GET_POST),
     "studier:ov_pa_feil": Oppsett(_pk(Notat), BARE_POST),
     "studier:ov_pa_feil_emne": Oppsett(_pk(Emne), BARE_POST),
     "studier:endre_notatnavn": Oppsett(
