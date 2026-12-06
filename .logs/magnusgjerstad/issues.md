@@ -85,3 +85,6 @@
 - [x] 2026-12-03 [tilbakemelding-og-ui-lokke](972-2026-12-03-20-12-56-tilbakemelding-og-ui-lokke.md) — gruppa godkjenner avvikene i UI-løkka: SAM-03 («Tilbake»/«Avslutt» med kant) og SAM-04 («Slett emne» med rød kant) (løst 2026-12-06: gruppa er orientert og beholder koden)
 - [ ] 2026-12-03 [tilbakemelding-og-ui-lokke](972-2026-12-03-20-12-56-tilbakemelding-og-ui-lokke.md) — test navigasjonspanelet og S13b med bare tastatur og NVDA/VoiceOver
 - [ ] 2026-12-03 [tilbakemelding-og-ui-lokke](972-2026-12-03-20-12-56-tilbakemelding-og-ui-lokke.md) — ingen bekreftelse etter sletting av notat eller emne (deferred-work, BH9)
+- [ ] 2026-12-06 [zip-opplasting](971-2026-12-06-14-39-02-zip-opplasting.md) — prøv en ekte ZIP med ekte modell og en PDF over 20 MB (bare testet med mindre grenser og mock)
+- [ ] 2026-12-06 [zip-opplasting](971-2026-12-06-14-39-02-zip-opplasting.md) — sjekk i nettleseren at fokus flyttes til «Prøv igjen» på S8b når en quiz feiler
+- [ ] 2026-12-06 [zip-opplasting](971-2026-12-06-14-39-02-zip-opplasting.md) — gruppa avgjør om PROMPT_VERSJON skal økes nå som PDF-er over 20 MB sendes som tekst
