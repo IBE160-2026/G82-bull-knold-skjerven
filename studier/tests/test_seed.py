@@ -26,6 +26,7 @@ from studier.models import (
     Oktstatus,
     Okttype,
     Quiz,
+    Sammendrag,
     Svar,
 )
 from studier.services.emner import opprett_emne
@@ -64,6 +65,7 @@ def telling():
         "emner": Emne.objects.count(),
         "notater": Notat.objects.count(),
         "quizer": Quiz.objects.count(),
+        "sammendrag": Sammendrag.objects.count(),
         "leverte forsøk": okter.filter(
             type=Okttype.FORSOK, status=Oktstatus.LEVERT
         ).count(),
@@ -88,6 +90,7 @@ FORVENTET = {
     "emner": 1,
     "notater": 3,
     "quizer": 3,
+    "sammendrag": 3,
     "leverte forsøk": 3,
     "påbegynte forsøk": 1,
     "leverte øvinger": 1,
@@ -150,6 +153,17 @@ class ForsteKjoringTest(SeedTestCase):
         )
         self.assertEqual(len(self.filer_pa_disk()), 3)
         self.assertIn(testbruker.EPOST, ut)
+
+    def test_alle_notatene_har_ferdig_sammendrag_fra_testmodus(self):
+        """FR-36, AD-12: seed lager sammendragene lokalt, uten KI."""
+        self.seed()
+        for notat in Notat.objects.all():
+            with self.subTest(notat=notat.originalnavn):
+                sammendrag = notat.sammendrag
+                self.assertEqual(sammendrag.status, "ferdig")
+                self.assertIs(sammendrag.testmodus, True)
+                self.assertTrue(sammendrag.avsnitt)
+                self.assertTrue(sammendrag.begreper)
 
     def test_quizene_og_de_apne_radene_per_notat(self):
         self.seed()

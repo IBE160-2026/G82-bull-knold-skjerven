@@ -1,0 +1,16 @@
+{% comment %}
+  Svaret fra /notater/<id>/sammendrag/steg/ (FR-36). Når tilstanden er endret, byttes
+  statuslinjen og innholdet i kortet (hx-swap-oob, bare innholdet). Så lenge
+  sammendraget lages, kommer et nytt spørreelement.
+{% endcomment %}
+{% if endret %}
+<div id="sammendrag-status" hx-swap-oob="innerHTML">
+{% include "studier/_sammendrag_status.html" with kunngjor=True %}
+</div>
+<div id="sammendrag-innhold" hx-swap-oob="innerHTML">
+{% include "studier/_sammendrag_innhold.html" %}
+</div>
+{% endif %}
+{% if tilstand == "lager" %}
+{% include "studier/_sammendrag_spor.html" %}
+{% endif %}

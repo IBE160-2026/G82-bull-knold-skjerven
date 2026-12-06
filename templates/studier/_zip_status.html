@@ -1,5 +1,6 @@
 {% comment %}
   Innholdet i aria-live-regionen #fremdrift på S8b: en kort statuslinje, for eksempel
-  «css: Quizen er klar. 2 av 3 quizer er klare.» Hele listen leses ikke opp på nytt.
+  «css: Quizen er klar. 2 av 3 quizer og 1 av 3 sammendrag er klare.» Hele listen leses
+  ikke opp på nytt. Notater uten sammendrag (fra før FR-36) telles ikke med.
 {% endcomment %}
-<p class="mb-3 font-semibold">{% if melding %}{{ melding }} {% endif %}{{ antall_ferdig }} av {{ rader|length }} quizer er klare.</p>
+<p class="mb-3 font-semibold">{% if melding %}{{ melding }} {% endif %}{% if med_sammendrag %}{{ antall_ferdig }} av {{ rader|length }} quizer og {{ antall_sammendrag }} av {{ med_sammendrag }} sammendrag er klare.{% else %}{{ antall_ferdig }} av {{ rader|length }} quizer er klare.{% endif %}</p>

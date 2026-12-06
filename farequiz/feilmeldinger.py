@@ -70,6 +70,23 @@ SVAR_IKKE_LAGRET = "Svaret ble ikke lagret. Sjekk nettet og prøv igjen."
 LEVER_HJELP = "Du kan levere når alle spørsmålene er besvart."
 
 
+# Sammendraget på S7 og S8b (FR-36). Samme tekster som for quizer, unntatt der
+# teksten nevner quizen.
+SAMMENDRAG_FEIL = {
+    **GENERERING_FEIL,
+    "format": "Klarte ikke å lage et gyldig sammendrag. Prøv igjen.",
+    "for_lite_innhold": (
+        "Filen har for lite tekst til å lage et sammendrag. "
+        "Last opp et notat med mer innhold."
+    ),
+}
+SAMMENDRAG_FINNES_IKKE = "Notatet finnes ikke lenger, så sammendraget ble ikke laget."
+TESTMODUS_SAMMENDRAG = (
+    "Testmodus: sammendraget er laget av appen fra de første setningene i notatet, "
+    "ikke av KI."
+)
+
+
 # Quizkort på S7 for quiz med `forhandslagret=True` (FR-27, UX-DR26).
 TESTMODUS_FORHANDSLAGRET = (
     "Testmodus: denne quizen er laget fra et forhåndslagret testdokument, "
@@ -80,3 +97,8 @@ TESTMODUS_FORHANDSLAGRET = (
 def generering_feilet(kode):
     """Teksten for feilkoden. Tom eller ukjent kode gir teksten for `api_feil`."""
     return GENERERING_FEIL.get(kode or "", GENERERING_FEIL["api_feil"])
+
+
+def sammendrag_feilet(kode):
+    """Teksten for feilkoden til et sammendrag. Tom eller ukjent kode gir teksten for `api_feil`."""
+    return SAMMENDRAG_FEIL.get(kode or "", SAMMENDRAG_FEIL["api_feil"])

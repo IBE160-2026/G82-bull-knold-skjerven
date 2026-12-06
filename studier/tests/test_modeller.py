@@ -13,6 +13,7 @@ from studier.models import (
     Oktstatus,
     Okttype,
     Quiz,
+    Sammendrag,
     Sporsmal,
     Svar,
     Zipopplasting,
@@ -189,6 +190,7 @@ class CascadeTest(TestCase):
             Svar,
             Feilbankrad,
             Zipopplasting,
+            Sammendrag,
         ):
             with self.subTest(modell=modell.__name__):
                 self.assertFalse(modell.objects.filter(pk=kjede[modell].pk).exists())

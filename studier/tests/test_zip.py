@@ -136,13 +136,13 @@ class VanligZipTest(ZipTestCase):
         self.assertTrue(all(j.zipopplasting == opplasting for j in jobber))
 
         html = self.client.get(f"/zip/{opplasting.pk}/").content.decode()
-        self.assertIn("Lager quizer</h1>", html)
-        self.assertIn("0 av 3 quizer er klare.", html)
+        self.assertIn("Lager quizer og sammendrag</h1>", html)
+        self.assertIn("0 av 3 quizer og 0 av 3 sammendrag er klare.", html)
         self.assertIn(f'hx-post="/zip/{opplasting.pk}/steg/"', html)
         # Bare statuslinjen ligger i aria-live-regionen. Kortene står utenfor.
         self.assertRegex(
             html,
-            r'<div id="fremdrift" aria-live="polite"[^>]*>\s*<p[^>]*>0 av 3 quizer er klare\.</p>\s*</div>',
+            r'<div id="fremdrift" aria-live="polite"[^>]*>\s*<p[^>]*>0 av 3 quizer og 0 av 3 sammendrag er klare\.</p>\s*</div>',
         )
         self.assertIn('<ol id="zip-liste"', html)
 
@@ -265,7 +265,8 @@ class BlandetZipTest(ZipTestCase):
         self.assertEqual(Quiz.objects.count(), 2)
         html = self.client.get(f"/zip/{opplasting.pk}/").content.decode()
         self.assertIn(tekst, html)
-        self.assertIn("2 av 2 quizer er klare.", html)
+        # «Et notat.» er for kort til et sammendrag (for_lite_innhold, FR-36).
+        self.assertIn("2 av 2 quizer og 1 av 2 sammendrag er klare.", html)
         self.assertIn(f'href="/emner/{self.emne.pk}/"', html[html.index("<main") :])
         self.assertIn("Gå til Webutvikling</a>", html)
         self.assertNotIn("hx-post", html)
@@ -454,7 +455,7 @@ class EnJobbFeilerTest(ZipTestCase):
         )
         html = self.client.get(f"/zip/{opplasting.pk}/").content.decode()
         self.assertIn(feilmeldinger.GENERERING_FEIL["timeout"], html)
-        self.assertIn("2 av 3 quizer er klare.", html)
+        self.assertIn("2 av 3 quizer og 3 av 3 sammendrag er klare.", html)
         self.assertIn(f'<input type="hidden" name="notat" value="{css.pk}">', html)
         self.assertIn('Prøv igjen<span class="sr-only"> for css</span>', html)
 
@@ -516,7 +517,7 @@ class EnJobbFeilerTest(ZipTestCase):
         opplasting = Zipopplasting.objects.get()
         slett_notat(Notat.objects.get(navn="css"))
         html = self.client.get(f"/zip/{opplasting.pk}/").content.decode()
-        self.assertIn("0 av 2 quizer er klare.", html)
+        self.assertIn("0 av 2 quizer og 0 av 2 sammendrag er klare.", html)
 
     def test_slettet_emne_gir_sluttfragment(self):
         self._send(TRE_GYLDIGE)
@@ -803,7 +804,7 @@ class ProvIgjenOgS7Test(ZipTestCase):
         opplasting = Zipopplasting.objects.get()
         forste, andre, _ = Genereringsjobb.objects.order_by("pk")
         vist = ",".join(
-            f"{j.pk}:{j.status}" for j in Genereringsjobb.objects.order_by("pk")
+            f"{j.pk}:{j.status}:venter" for j in Genereringsjobb.objects.order_by("pk")
         )
         with (
             mock.patch.object(ki, "les_fil", side_effect=ki.KIFeil(Feilkode.API_FEIL)),
@@ -813,7 +814,8 @@ class ProvIgjenOgS7Test(ZipTestCase):
             self._steg(opplasting, vist)
             forste.refresh_from_db()
             vist = ",".join(
-                f"{j.pk}:{j.status}" for j in Genereringsjobb.objects.order_by("pk")
+                f"{j.pk}:{j.status}:venter"
+                for j in Genereringsjobb.objects.order_by("pk")
             )
             html = self._steg(opplasting, vist).content.decode()
         forste.refresh_from_db()
@@ -823,4 +825,7 @@ class ProvIgjenOgS7Test(ZipTestCase):
         self.assertNotIn(f'id="zip-rad-{andre.notat_id}"', html)
         self.assertIn('<p role="alert" class="mb-2 font-semibold text-error">', html)
         self.assertIn("autofocus", html)
-        self.assertIn("html: Quizen ble ikke laget. 0 av 3 quizer er klare.", html)
+        self.assertIn(
+            "html: Quizen ble ikke laget. 0 av 3 quizer og 0 av 3 sammendrag er klare.",
+            html,
+        )

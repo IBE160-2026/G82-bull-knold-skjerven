@@ -76,6 +76,12 @@ OPPSETT = {
     ),
     "studier:slett_notat": Oppsett(_pk(Notat), GET_POST),
     "studier:slett_quiz": Oppsett(_pk(Quiz), GET_POST),
+    "studier:sammendrag": Oppsett(
+        _pk(Notat), BARE_POST, lambda kjede: {"zip": kjede[Zipopplasting].pk}
+    ),
+    "studier:sammendrag_steg": Oppsett(
+        _pk(Notat), BARE_POST, lambda kjede: {"vist": "lager"}
+    ),
     "studier:ov_pa_feil": Oppsett(_pk(Notat), BARE_POST),
     "studier:ov_pa_feil_emne": Oppsett(_pk(Emne), BARE_POST),
     "studier:endre_notatnavn": Oppsett(

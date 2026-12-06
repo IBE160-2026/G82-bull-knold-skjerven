@@ -1,0 +1,41 @@
+{% comment %}
+  Innholdet i kortet «Sammendrag og begreper» (FR-36), utenfor aria-live-regionen.
+  Ferdig: merket «Laget av KI» med modellen (NFR-9), eller «Testmodus» når sammendraget
+  er laget lokalt uten KI (AD-12). Avsnittene og begrepene får `lang` når notatet ikke
+  er på norsk (3.1.2). Begrepene står i en `<dl>`.
+{% endcomment %}
+{% if tilstand == "ferdig" %}
+<p class="mb-3 flex flex-wrap items-center gap-2">
+  {% if sammendrag.testmodus %}
+  <span class="rounded-md bg-surface-sunken px-2 py-1 text-sm font-semibold">Testmodus</span>
+  <span class="text-sm text-ink-secondary">{{ testmodus_tekst }}</span>
+  {% else %}
+  <span class="rounded-md bg-surface-sunken px-2 py-1 text-sm font-semibold">Laget av KI</span>
+  <span class="text-sm text-ink-secondary">{{ modellnavn }} · Kan inneholde feil.</span>
+  {% endif %}
+</p>
+<div{% if lang %} lang="{{ lang }}"{% endif %}>
+  {% for avsnitt in sammendrag.avsnitt %}
+  <p class="mb-3">{{ avsnitt }}</p>
+  {% endfor %}
+</div>
+<h3 class="mb-2 mt-4 font-semibold">Begreper</h3>
+<dl{% if lang %} lang="{{ lang }}"{% endif %} class="flex flex-col gap-2">
+  {% for rad in sammendrag.begreper %}
+  <div>
+    <dt class="font-semibold">{{ rad.begrep }}</dt>
+    <dd class="text-ink-secondary">{{ rad.forklaring }}</dd>
+  </div>
+  {% endfor %}
+</dl>
+{% elif tilstand == "lager" %}
+<p class="text-sm text-ink-secondary">Det kan ta opptil to minutter. Forlater du siden, fortsetter det når du kommer tilbake.</p>
+{% else %}
+{% if tilstand == "mangler" %}
+<p class="mb-3">Notatet har ikke sammendrag ennå.</p>
+{% endif %}
+<form method="post" action="{% url 'studier:sammendrag' notat.pk %}">
+  {% csrf_token %}
+  <button type="submit" class="min-h-11 rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover">{% if tilstand == "feilet" %}Prøv igjen<span class="sr-only"> å lage sammendraget</span>{% else %}Lag sammendrag{% endif %}</button>
+</form>
+{% endif %}

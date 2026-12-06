@@ -15,6 +15,8 @@ from studier.models import (
     Oktstatus,
     Okttype,
     Quiz,
+    Sammendrag,
+    Sammendragstatus,
     Sporsmal,
     Svar,
     Zipopplasting,
@@ -65,6 +67,15 @@ def lag_kjede(bruker, emnenavn="HTML", zip=False):
     okt = Okt.objects.create(notat=notat, quiz=quiz, type=Okttype.FORSOK)
     svar = Svar.objects.create(okt=okt, sporsmal=sporsmal, alternativ=riktig)
     feilbankrad = Feilbankrad.objects.create(sporsmal=sporsmal)
+    sammendrag = Sammendrag.objects.create(
+        notat=notat,
+        status=Sammendragstatus.FERDIG,
+        sprak="nb",
+        tekst="HTML gir struktur.\n\nSemantikk gir mening.",
+        begreper=[{"begrep": "HTML", "forklaring": "Språket for struktur."}],
+        modell="claude-sonnet-5-5",
+        prompt_versjon="1",
+    )
     kjede = {
         Emne: emne,
         Notat: notat,
@@ -75,6 +86,7 @@ def lag_kjede(bruker, emnenavn="HTML", zip=False):
         Okt: okt,
         Svar: svar,
         Feilbankrad: feilbankrad,
+        Sammendrag: sammendrag,
     }
     if zip:
         kjede[Zipopplasting] = zipopplasting

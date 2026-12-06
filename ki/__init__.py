@@ -1,5 +1,5 @@
 """
-KI-adapteren: fil inn, sjekket quizutkast ut.
+KI-adapteren: fil inn, sjekket quizutkast eller sammendrag ut.
 
 `ki` kjenner ikke databasen og importerer aldri fra `studier` eller `kontoer`.
 `er_testmodus()` er eneste kilde til om appen kjører i testmodus (AD-12).
@@ -11,16 +11,26 @@ from .feil import KIFeil
 from .fil import Innhold, les_fil
 from .format import QuizUtkast, sjekk
 from .generering import PROMPT_VERSJON, RaattSvar, generer, visningsnavn
+from .oppsummering import (
+    OPPSUMMERING_VERSJON,
+    Begrep,
+    SammendragUtkast,
+    oppsummer,
+)
 
 __all__ = [
+    "OPPSUMMERING_VERSJON",
     "PROMPT_VERSJON",
+    "Begrep",
     "Innhold",
     "KIFeil",
     "QuizUtkast",
     "RaattSvar",
+    "SammendragUtkast",
     "er_testmodus",
     "generer",
     "les_fil",
+    "oppsummer",
     "sjekk",
     "testmodus_forsinkelse",
     "tving_testmodus",
@@ -54,6 +64,8 @@ def er_testmodus():
 
 def testmodus_forsinkelse():
     """Sekunder `generer` venter før mock-svaret i testmodus (D6, MAR-05, AD-12).
+
+    `oppsummer` venter like lenge, men høyst `oppsummering.MAKS_FORSINKELSE`.
 
     `TESTMODUS_FORSINKELSE` (standard 10). Ugyldig verdi gir 10, negativ gir 0,
     og over 60 gir 60, så genereringen aldri kommer nær fristen på 120 s.

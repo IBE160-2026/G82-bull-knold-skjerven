@@ -15,6 +15,12 @@ urlpatterns = [
     path("notater/<int:pk>/", views.notat, name="notat"),
     path("notater/<int:pk>/ov/", views.ov_pa_feil, name="ov_pa_feil"),
     path("notater/<int:pk>/slett/", views.slett_notat, name="slett_notat"),
+    path("notater/<int:pk>/sammendrag/", views.sammendrag, name="sammendrag"),
+    path(
+        "notater/<int:pk>/sammendrag/steg/",
+        views.sammendrag_steg,
+        name="sammendrag_steg",
+    ),
     path("jobber/<int:pk>/", views.jobb, name="jobb"),
     path("jobber/<int:pk>/steg/", views.steg, name="steg"),
     path("zip/<int:pk>/", views.zip_fremdrift, name="zip"),

@@ -1,0 +1,11 @@
+{% comment %}
+  Innholdet i aria-live-regionen #sammendrag-status (FR-36). Med `kunngjor` (svaret fra
+  et steg) står «Sammendraget er klart.» for skjermleser når det er ferdig.
+{% endcomment %}
+{% if tilstand == "lager" %}
+<p class="mb-2 font-semibold">Lager sammendrag …</p>
+{% elif tilstand == "feilet" %}
+<p role="alert" class="mb-2 font-semibold text-error">{{ feilmelding }}</p>
+{% elif tilstand == "ferdig" and kunngjor %}
+<p class="sr-only">Sammendraget er klart.</p>
+{% endif %}

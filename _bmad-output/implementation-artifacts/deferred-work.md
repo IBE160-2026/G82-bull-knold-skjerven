@@ -104,3 +104,6 @@ Alle punktene er sjekket mot koden på `main` (`d74d358`). Hvert punkt har `reso
 - source_spec: `_bmad-output/implementation-artifacts/spec-zip-opplasting.md`
   summary: For en PDF over 20 MB trekkes teksten ut med pypdf både i steget `leser` og i steget `lager`, uten tidsgrense. En svært stor PDF kan bruke mye av fristen på 120 s.
   evidence: Review av zip-opplasting (EC7), maybe-false. Tiden for uttrekket er ikke målt. Det avgjøres ved å måle `les_fil` på en ekte PDF på 40–50 MB. Er den treg, kan teksten trekkes ut én gang, eller fristen sjekkes etter `les_fil`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-sammendrag-og-begrepsliste.md`
+  summary: Ingen test av at S8b sender videre til S4 for en ZIP-opplasting fra før FR-36, der notatene mangler `Sammendrag`-rad (`mangler` regnes som ferdig i `_alt_klart`).
+  evidence: Review av sammendrag (VG2). Alle ZIP-tester lager notatene med `last_opp`, som alltid lager raden. Det gjelder bare opplastinger fra før 6.12.2026, og S8b har lenken «Gå til emnet».

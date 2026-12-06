@@ -37,6 +37,8 @@ from studier.models import (
     Okt,
     Oktstatus,
     Okttype,
+    Sammendrag,
+    Sammendragstatus,
     Svar,
 )
 from studier.services.emner import opprett_emne
@@ -378,6 +380,61 @@ class AxeTest(StaticLiveServerTestCase):
         self.gaa_til(f"/notater/{self.notat(HTML).pk}/")
         self.side.wait_for_selector("text=Påbegynt")
         self.sjekk("S7 med quizer og påbegynt forsøk")
+
+    # Kortet «Sammendrag og begreper» på S7 (FR-36)
+
+    def _sammendrag(self, **felt):
+        self.seed()
+        notat = self.notat(TXT)
+        Sammendrag.objects.filter(notat=notat).update(**felt)
+        return notat
+
+    def test_s7_sammendrag_lager(self):
+        notat = self._sammendrag(status=Sammendragstatus.VENTER)
+        # Steget holdes tilbake, så kortet blir stående som det er.
+        self.side.route("**/sammendrag/steg/", lambda route: None)
+        self.gaa_til(f"/notater/{notat.pk}/")
+        self.side.wait_for_selector("#sammendrag-status p")
+        self.sjekk("S7 sammendraget lages")
+
+    def test_s7_sammendrag_blir_ferdig_uten_ny_innlasting(self):
+        notat = self._sammendrag(status=Sammendragstatus.VENTER)
+        self.gaa_til(f"/notater/{notat.pk}/")
+        self.side.wait_for_selector("#sammendrag dl dt", timeout=15000)
+        self.assertEqual(
+            Sammendrag.objects.get(notat=notat).status, Sammendragstatus.FERDIG
+        )
+        self.sjekk("S7 sammendraget er ferdig etter HTMX")
+
+    def test_s7_sammendrag_ferdig(self):
+        self.seed()
+        self.gaa_til(f"/notater/{self.notat(HTML).pk}/")
+        self.side.wait_for_selector("#sammendrag dl")
+        self.sjekk("S7 sammendraget er ferdig")
+
+    def test_s7_sammendrag_feilet(self):
+        notat = self._sammendrag(
+            status=Sammendragstatus.FEILET, feilkode=Feilkode.TIMEOUT
+        )
+        self.gaa_til(f"/notater/{notat.pk}/")
+        self.side.wait_for_selector("#sammendrag-status [role=alert]")
+        self.sjekk("S7 sammendraget feilet")
+
+    def test_s7_sammendrag_ingen_serverkontakt(self):
+        notat = self._sammendrag(status=Sammendragstatus.VENTER)
+        self.side.route("**/sammendrag/steg/", lambda route: route.fulfill(status=500))
+        self.gaa_til(f"/notater/{notat.pk}/")
+        self.side.wait_for_selector(
+            f"#sammendrag-status [role=alert]:has-text('{feilmeldinger.INGEN_SERVERKONTAKT}')"
+        )
+        # Hjelpeteksten er byttet med en vei videre.
+        self.assertFalse(self.side.is_visible("text=Det kan ta opptil to minutter"))
+        self.assertTrue(
+            self.side.is_visible(
+                "#sammendrag-innhold a:has-text('Last inn siden på nytt')"
+            )
+        )
+        self.sjekk("S7 sammendraget uten serverkontakt")
 
     def _jobb(self, **felt):
         self.seed()

@@ -39,6 +39,14 @@ class Jobbstatus(models.TextChoices):
     FEILET = "feilet", "Feilet"
 
 
+class Sammendragstatus(models.TextChoices):
+    # Sammendraget lages i ett steg: `venter` → `lager` → `ferdig` eller `feilet` (FR-36, AD-9).
+    VENTER = "venter", "Venter"
+    LAGER = "lager", "Lager"
+    FERDIG = "ferdig", "Ferdig"
+    FEILET = "feilet", "Feilet"
+
+
 class Feilkode(models.TextChoices):
     TIMEOUT = "timeout", "Tidsavbrudd"
     FORMAT = "format", "Feil format"
@@ -190,6 +198,48 @@ class Quiz(models.Model):
 
     def __str__(self):
         return f"Quiz {self.pk} ({self.vanskelighetsgrad})"
+
+
+class Sammendrag(models.Model):
+    """Sammendraget og begrepslisten for ett notat (FR-36). Skrives bare av `services.sammendrag`.
+
+    `tekst` er avsnittene skilt med en tom linje. `begreper` er
+    `[{"begrep": ..., "forklaring": ...}]`. `testmodus` er sann når sammendraget
+    er laget lokalt uten KI (AD-12).
+    """
+
+    notat = models.OneToOneField(
+        Notat, on_delete=models.CASCADE, related_name="sammendrag"
+    )
+    status = models.CharField(
+        max_length=6,
+        choices=Sammendragstatus.choices,
+        default=Sammendragstatus.VENTER,
+    )
+    startet = models.DateTimeField(null=True, blank=True)
+    runde = models.PositiveSmallIntegerField(default=1)
+    i_gang = models.BooleanField(default=False)
+    feilkode = models.CharField(
+        max_length=16, choices=Feilkode.choices, blank=True, default=""
+    )
+    sprak = models.CharField("språk", max_length=35, blank=True, default="")
+    tekst = models.TextField(blank=True, default="")
+    begreper = models.JSONField(default=list, blank=True)
+    modell = models.CharField(max_length=100, blank=True, default="")
+    prompt_versjon = models.CharField(max_length=20, blank=True, default="")
+    testmodus = models.BooleanField(default=False)
+    opprettet = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "sammendrag"
+        verbose_name_plural = "sammendrag"
+
+    def __str__(self):
+        return f"Sammendrag for notat {self.notat_id} ({self.status})"
+
+    @property
+    def avsnitt(self):
+        return [a for a in self.tekst.split("\n\n") if a.strip()]
 
 
 class SporsmalQuerySet(models.QuerySet):

@@ -11,16 +11,16 @@
   igjen» er et vanlig skjema. fremdrift.js viser data-feil-server når spørringen feiler.
 {% endcomment %}
 
-{% block title %}Lager quizer – {{ emne.navn }}{% endblock %}
+{% block title %}Lager quizer og sammendrag – {{ emne.navn }}{% endblock %}
 
 {% block brodsmuler %}
 {% include "partials/brodsmuler.html" with brodsmuler=brodsmuler %}
 {% endblock %}
 
 {% block innhold %}
-<h1 class="mb-4 text-2xl font-bold md:text-3xl">Lager quizer</h1>
+<h1 class="mb-4 text-2xl font-bold md:text-3xl">Lager quizer og sammendrag</h1>
 
-<p class="mb-4">{{ opplasting.get_vanskelighetsgrad_display }}, {{ opplasting.antall }} spørsmål i hver quiz.</p>
+<p class="mb-4">{{ opplasting.get_vanskelighetsgrad_display }}, {{ opplasting.antall }} spørsmål i hver quiz. Hvert notat får også et sammendrag med begreper.</p>
 
 {% if opplasting.overhoppet %}
 <p id="hoppet-over" class="mb-4 border-l-4 border-ink-secondary bg-surface-sunken px-4 py-3 text-sm">Hoppet over: {% for fil in opplasting.overhoppet %}{{ fil.navn }} ({{ fil.grunn }}){% if not forloop.last %}, {% endif %}{% endfor %}</p>

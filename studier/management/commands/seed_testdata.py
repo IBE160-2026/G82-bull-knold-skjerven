@@ -20,6 +20,7 @@ from studier.services.emner import opprett_emne, slett_emne
 from studier.services.generering import generer_synkront
 from studier.services.notater import last_opp
 from studier.services.okter import lagre_svar, lever_okt, start_eller_fortsett_okt
+from studier.services.sammendrag import lag_synkront
 from studier.services.vilkar import godta_vilkar
 
 EMNE = "Webutvikling"
@@ -42,10 +43,14 @@ class Command(BaseCommand):
 
         bruker = self._klargjor_bruker()
         emne = opprett_emne(bruker, EMNE)
-        html, docx, _txt = [
+        notater = [
             self._last_opp(emne, mappe / navn, bruker) for navn in (HTML, DOCX, TXT)
         ]
+        html, docx, _txt = notater
         try:
+            # Sammendraget lages lokalt i testmodus, uten KI (FR-36, AD-12).
+            for notat in notater:
+                lag_synkront(notat)
             self._html_notat(html)
             self._docx_notat(docx)
         except ki.KIFeil as feil:

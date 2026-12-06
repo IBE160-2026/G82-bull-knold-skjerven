@@ -4,6 +4,10 @@
   er i gang, viser stegene og reiseruten fra S8 (_steg.html). En jobb som nettopp har
   feilet, viser feilteksten med role="alert", og fokus flyttes til «Prøv igjen», som
   på S8. «Prøv igjen» er et vanlig skjema som lager en ny jobb for notatet (FR-15).
+  Under quizen står sammendraget (FR-36): «venter», «lages nå», «klart», «lag det på
+  notatsiden» (notat fra før FR-36) eller feilteksten uten «Prøv igjen.»
+  med role="alert" (bare når det nettopp har feilet) og «Prøv sammendraget igjen», som
+  sender tilbake hit. Fokus flyttes ikke for sammendraget.
 {% endcomment %}
 <li id="zip-rad-{{ rad.notat.pk }}"{% if oob %} hx-swap-oob="outerHTML"{% endif %} class="rounded-lg border border-border-subtle bg-surface p-4 shadow-md">
   <h2 class="mb-2 text-lg font-semibold"><a href="{% url 'studier:notat' rad.notat.pk %}" class="underline">{{ rad.notat.navn }}</a></h2>
@@ -20,5 +24,19 @@
     <input type="hidden" name="notat" value="{{ rad.notat.pk }}">
     <button type="submit"{% if rad.fokus %} autofocus{% endif %} class="min-h-11 rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover">Prøv igjen<span class="sr-only"> for {{ rad.notat.navn }}</span></button>
   </form>
+  {% endif %}
+  {% if rad.sammendrag_tilstand == "lager" %}
+  <p class="mt-2 text-ink-secondary"><span aria-hidden="true" class="font-bold">{% if rad.sammendrag.status == "lager" %}…{% else %}○{% endif %}</span> Sammendrag: {% if rad.sammendrag.status == "lager" %}lages nå{% else %}venter{% endif %}</p>
+  {% elif rad.sammendrag_tilstand == "ferdig" %}
+  <p class="mt-2 text-success"><span aria-hidden="true" class="font-bold">✓</span> Sammendraget er klart</p>
+  {% elif rad.sammendrag_tilstand == "feilet" %}
+  <p{% if rad.varsle_sammendrag %} role="alert"{% endif %} class="mb-2 mt-2 font-semibold text-error">Sammendrag: {{ rad.sammendrag_feilmelding }}</p>
+  <form method="post" action="{% url 'studier:sammendrag' rad.notat.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="zip" value="{{ opplasting.pk }}">
+    <button type="submit" class="min-h-11 rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted">Prøv sammendraget igjen<span class="sr-only"> for {{ rad.notat.navn }}</span></button>
+  </form>
+  {% elif rad.sammendrag_tilstand == "mangler" %}
+  <p class="mt-2 text-ink-secondary">Sammendrag: lag det på notatsiden</p>
   {% endif %}
 </li>

@@ -1,0 +1,5 @@
+{% comment %}
+  Spørreelementet i kortet på S7 (FR-36): kjører ett steg med tilstanden kortet sist
+  viste, med en gang etter et kjørt steg, ellers etter 1 s.
+{% endcomment %}
+<div id="sammendrag-spor" hx-post="{% url 'studier:sammendrag_steg' notat.pk %}" hx-trigger="load{% if vent %} delay:1s{% endif %}" hx-vals='{"vist": "{{ tilstand }}"}' hx-target="this" hx-swap="outerHTML"></div>

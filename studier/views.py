@@ -1,5 +1,5 @@
 """Views for emner og notater: Nytt emne (S16), emnesiden (S4), Slett emne (S13), Slett notat (S13b), Slett quiz (S13c),
-Last opp notat (S5/S6), quizer fra en ZIP (S8b), notatsiden (S7), generering (S8),
+Last opp notat (S5/S6), quizer fra en ZIP (S8b), notatsiden (S7) med sammendraget, generering (S8),
 Ta quiz (S9), Se over og lever (S10), Resultat (S11) og Meld som feil. Oversikt (S3) ligger i farequiz/views.py."""
 
 from django.contrib import messages
@@ -29,6 +29,8 @@ from studier.models import (
     Oktstatus,
     Okttype,
     Quiz,
+    Sammendrag,
+    Sammendragstatus,
     Sporsmal,
     Svar,
     Vanskelighetsgrad,
@@ -66,6 +68,8 @@ from studier.services.okter import (
     omfang_filter,
     start_eller_fortsett_okt,
 )
+from studier.services.sammendrag import for_notater as sammendrag_for_notater
+from studier.services.sammendrag import kjor_sammendrag, prov_igjen, utlop
 from studier.services.sletting import slett_notat as slett_notat_tjeneste
 from studier.services.sletting import slett_quiz as slett_quiz_tjeneste
 from studier.services.sporsmal import meld_sporsmal
@@ -373,6 +377,80 @@ def endre_notatnavn(request, pk):
     return _vis_notat(request, objekt, NyQuizForm(), navn_form)
 
 
+def _sammendrag_tilstand(sammendrag):
+    """«mangler» (eldre notat), «lager» (`venter` eller `lager`), «ferdig» eller «feilet»."""
+    if sammendrag is None:
+        return "mangler"
+    if sammendrag.status in (Sammendragstatus.FERDIG, Sammendragstatus.FEILET):
+        return sammendrag.status
+    return "lager"
+
+
+def _sammendrag_kontekst(notat_objekt, sammendrag, vent=False):
+    """Konteksten til kortet «Sammendrag og begreper» på S7 (FR-36)."""
+    tilstand = _sammendrag_tilstand(sammendrag)
+    kontekst = {
+        "notat": notat_objekt,
+        "sammendrag": sammendrag,
+        "tilstand": tilstand,
+        "vent": vent,
+        "ingen_serverkontakt": feilmeldinger.INGEN_SERVERKONTAKT,
+    }
+    if tilstand == "ferdig":
+        # Modellen som laget sammendraget, aldri gjeldende innstilling (AD-11).
+        kontekst["modellnavn"] = ki.visningsnavn(sammendrag.modell)
+        kontekst["lang"] = _lang(sammendrag.sprak)
+        kontekst["testmodus_tekst"] = feilmeldinger.TESTMODUS_SAMMENDRAG
+    elif tilstand == "feilet":
+        kontekst["feilmelding"] = feilmeldinger.sammendrag_feilet(sammendrag.feilkode)
+    return kontekst
+
+
+def _hent_sammendrag(notat_objekt):
+    return Sammendrag.objects.filter(notat=notat_objekt).first()
+
+
+@require_POST
+def sammendrag(request, pk):
+    """«Lag sammendrag» og «Prøv igjen» i kortet på S7, og på S8b med `zip` (FR-36).
+
+    Lager raden, eller setter en feilet rad tilbake til `venter`, og sender
+    tilbake til S7, eller til S8b når `zip` er en egen ZIP-opplasting med notatet.
+    Virker uten JavaScript, men selve genereringen krever det (AD-13).
+    """
+    objekt = hent_egen(Notat, pk, request.user)
+    prov_igjen(objekt)
+    zip_id = request.POST.get("zip")
+    if zip_id:
+        opplasting = hent_egen_eller_none(Zipopplasting, zip_id, request.user)
+        if opplasting is not None and opplasting.jobber.filter(notat=objekt).exists():
+            return redirect("studier:zip", pk=opplasting.pk)
+    return redirect(reverse("studier:notat", args=[objekt.pk]) + "#sammendrag")
+
+
+@require_POST
+def sammendrag_steg(request, pk):
+    """Kjører ett steg av sammendraget og gir fragmentet til kortet på S7 (FR-36).
+
+    `vist` er tilstanden kortet sist viste. Er den uendret, byttes bare
+    spørreelementet. Er notatet slettet, gis et sluttfragment med status 200.
+    Et annens notat gir 404.
+    """
+    objekt = hent_egen_eller_none(Notat, pk, request.user)
+    if objekt is None:
+        return render(
+            request,
+            "studier/_sammendrag_slutt.html",
+            {"melding": feilmeldinger.SAMMENDRAG_FINNES_IKKE},
+        )
+    rad = _hent_sammendrag(objekt)
+    kjort = kjor_sammendrag(rad.pk) if rad is not None else False
+    rad = _hent_sammendrag(objekt)
+    kontekst = _sammendrag_kontekst(objekt, rad, vent=not kjort)
+    kontekst["endret"] = kontekst["tilstand"] != request.POST.get("vist")
+    return render(request, "studier/_sammendrag_steg.html", kontekst)
+
+
 @require_http_methods(["GET", "HEAD", "POST"])
 def slett_notat(request, pk):
     """S13b: GET viser bekreftelsen, POST sletter notatet og sender til emnet (S4) (FR-10).
@@ -508,6 +586,11 @@ def _vis_notat(request, objekt, form, navn_form=None):
     quiz_per_pk = {quiz.pk: quiz for quiz in quizer}
     for okt in historikk:
         okt.quiz = quiz_per_pk[okt.quiz_id]
+    # En rad som har stått for lenge, settes til `feilet`/`timeout` før visningen (FR-15).
+    sammendrag_rad = _hent_sammendrag(objekt)
+    if sammendrag_rad is not None and sammendrag_rad.status == Sammendragstatus.LAGER:
+        utlop(sammendrag_rad.pk)
+        sammendrag_rad.refresh_from_db()
     return render(
         request,
         "studier/notat.html",
@@ -522,6 +605,8 @@ def _vis_notat(request, objekt, form, navn_form=None):
             "dekning": _dekning(objekt),
             "historikk": historikk,
             "navn_form": navn_form,
+            # Kortet «Sammendrag og begreper» (FR-36). `notat` er det samme objektet.
+            **_sammendrag_kontekst(objekt, sammendrag_rad),
             **_emne_kontekst(objekt.emne, objekt.navn),
         },
     )
@@ -648,13 +733,14 @@ def steg(request, pk):
 
 
 def _zip_rader(opplasting):
-    """Ett element per notat fra ZIP-en, i rekkefølgen fra ZIP-en, med notatets siste jobb.
+    """Ett element per notat fra ZIP-en, i rekkefølgen fra ZIP-en, med notatets siste jobb og sammendraget.
 
     Notatene finnes via jobbene, så et notat som er slettet, er ikke med.
     """
     siste = {}
     for jobb in opplasting.jobber.select_related("notat").order_by("pk"):
         siste[jobb.notat_id] = jobb
+    sammendrag = sammendrag_for_notater(list(siste))
     rader = []
     for jobb in siste.values():
         if jobb.status in SLUTTSTATUSER:
@@ -663,55 +749,112 @@ def _zip_rader(opplasting):
             tilstand = "venter"
         else:
             tilstand = "pagar"
-        rader.append({"jobb": jobb, "notat": jobb.notat, "tilstand": tilstand})
+        rad_sammendrag = sammendrag.get(jobb.notat_id)
+        rader.append(
+            {
+                "jobb": jobb,
+                "notat": jobb.notat,
+                "tilstand": tilstand,
+                "sammendrag": rad_sammendrag,
+                "sammendrag_tilstand": _sammendrag_tilstand(rad_sammendrag),
+            }
+        )
     return rader
 
 
 def _gjeldende(rader):
-    """Jobben som skal kjøres nå: en som alt er i gang, ellers den første som venter.
+    """Det som skal kjøres nå, som `(jobb, sammendrag)` der bare ett er satt, eller `None`.
 
-    Slik kjøres jobbene én om gangen, også når en feilet jobb prøves igjen (FR-33).
+    Alle quizene først: en jobb som er i gang, ellers den første som venter.
+    Deretter sammendragene: et som er i gang, ellers det første som venter. Slik
+    kjøres ett KI-kall om gangen, og et sammendrag som henger eller tar lang tid,
+    holder aldri igjen quizene (FR-33, FR-36).
     """
     for tilstand in ("pagar", "venter"):
         for rad in rader:
             if rad["tilstand"] == tilstand:
-                return rad["jobb"]
+                return rad["jobb"], None
+    for status in (Sammendragstatus.LAGER, Sammendragstatus.VENTER):
+        for rad in rader:
+            if rad["sammendrag"] is not None and rad["sammendrag"].status == status:
+                return None, rad["sammendrag"]
     return None
 
 
+def _sammendrag_status(rad):
+    """Statusen til sammendraget slik den står i signaturen: `venter` og `lager` skilles."""
+    return rad["sammendrag"].status if rad["sammendrag"] is not None else "mangler"
+
+
 def _signatur(rad):
-    return f"{rad['jobb'].pk}:{rad['jobb'].status}"
+    return f"{rad['jobb'].pk}:{rad['jobb'].status}:{_sammendrag_status(rad)}"
 
 
 def _zip_kontekst(opplasting, rader, vent=False, vist=None):
     """Konteksten til S8b. `vist` er signaturen siden viste før dette steget.
 
-    Med `vist` (fra `zip_steg`) får bare radene som er endret, `endret`, og en
-    rad som nettopp har feilet, får `varsle` (role="alert") og fokus på «Prøv
-    igjen», som S8. Statuslinjen i aria-live-regionen sier hva som er endret.
+    Med `vist` (fra `zip_steg`) får bare radene som er endret, `endret`. En quiz
+    som nettopp har feilet, får `varsle` (role="alert") og fokus på «Prøv igjen»,
+    som S8. Et sammendrag som nettopp har feilet, får `varsle_sammendrag`, men
+    fokus flyttes ikke. Statuslinjen i aria-live-regionen sier hva som er endret.
     Uten `vist` (GET) varsles alle feilede rader, men fokus flyttes bare når
     ingen jobber er igjen.
     """
     vist_sett = set((vist or "").split(",")) if vist is not None else None
+    # Hva siden viste for hver jobb: {jobb-pk: (status, sammendragstatus)}.
+    forrige = {}
+    for signatur in vist_sett or ():
+        deler = signatur.split(":")
+        if len(deler) == 3:
+            forrige[deler[0]] = (deler[1], deler[2])
     endringer = []
     for rad in rader:
         if rad["tilstand"] == "pagar":
             rad.update(_fremdrift_kontekst(rad["jobb"]))
         elif rad["tilstand"] == Jobbstatus.FEILET:
             rad["feilmelding"] = feilmeldinger.generering_feilet(rad["jobb"].feilkode)
+        if rad["sammendrag_tilstand"] == "feilet":
+            # Uten «Prøv igjen.» på slutten, fordi knappen står rett under.
+            rad["sammendrag_feilmelding"] = feilmeldinger.sammendrag_feilet(
+                rad["sammendrag"].feilkode
+            ).removesuffix(" Prøv igjen.")
         rad["endret"] = vist_sett is None or _signatur(rad) not in vist_sett
-        rad["varsle"] = rad["endret"] and rad["tilstand"] == Jobbstatus.FEILET
+        gammel = forrige.get(str(rad["jobb"].pk))
+        # Quizen og sammendraget sammenlignes hver for seg med det siden viste.
+        quiz_endret = (
+            vist_sett is None or gammel is None or gammel[0] != rad["jobb"].status
+        )
+        rad["sammendrag_endret"] = (
+            vist_sett is None or gammel is None or gammel[1] != _sammendrag_status(rad)
+        )
+        rad["quiz_endret"] = quiz_endret
+        rad["varsle"] = quiz_endret and rad["tilstand"] == Jobbstatus.FEILET
+        rad["varsle_sammendrag"] = (
+            rad["sammendrag_endret"] and rad["sammendrag_tilstand"] == "feilet"
+        )
         if vist_sett is not None and rad["endret"]:
             endringer.append(rad)
     antall_ferdig = sum(rad["tilstand"] == Jobbstatus.FERDIG for rad in rader)
-    i_gang = any(rad["tilstand"] in ("pagar", "venter") for rad in rader)
+    antall_sammendrag = sum(rad["sammendrag_tilstand"] == "ferdig" for rad in rader)
+    # Et notat uten sammendrag (fra før FR-36) telles ikke med.
+    med_sammendrag = sum(rad["sammendrag_tilstand"] != "mangler" for rad in rader)
+    i_gang = any(
+        rad["tilstand"] in ("pagar", "venter") or rad["sammendrag_tilstand"] == "lager"
+        for rad in rader
+    )
     varslet = [rad for rad in rader if rad["varsle"]]
     if varslet and (vist_sett is not None or not i_gang):
         varslet[0]["fokus"] = True
     melding = ""
     if endringer:
         rad = endringer[-1]
-        if rad["tilstand"] == Jobbstatus.FERDIG:
+        if rad["sammendrag_endret"] and not rad["quiz_endret"]:
+            tekst = {
+                Sammendragstatus.FERDIG: "Sammendraget er klart",
+                Sammendragstatus.FEILET: "Sammendraget ble ikke laget",
+                Sammendragstatus.LAGER: "Lager sammendrag",
+            }.get(_sammendrag_status(rad), "Sammendraget venter")
+        elif rad["tilstand"] == Jobbstatus.FERDIG:
             tekst = "Quizen er klar"
         elif rad["tilstand"] == Jobbstatus.FEILET:
             tekst = "Quizen ble ikke laget"
@@ -727,6 +870,8 @@ def _zip_kontekst(opplasting, rader, vent=False, vist=None):
         "opplasting": opplasting,
         "rader": rader,
         "antall_ferdig": antall_ferdig,
+        "antall_sammendrag": antall_sammendrag,
+        "med_sammendrag": med_sammendrag,
         "i_gang": i_gang,
         "vent": vent,
         "melding": melding,
@@ -736,21 +881,35 @@ def _zip_kontekst(opplasting, rader, vent=False, vist=None):
 
 
 def _alt_klart(opplasting, rader):
-    """Alle quizene er laget og ingen filer ble hoppet over: da går siden til emnet (S4)."""
+    """Alle quizene og sammendragene er laget og ingen filer ble hoppet over: da går siden til emnet (S4).
+
+    Et notat uten sammendrag (lastet opp før FR-36) holder ikke siden igjen.
+    """
     return (
         bool(rader)
         and all(rad["tilstand"] == Jobbstatus.FERDIG for rad in rader)
+        and all(rad["sammendrag_tilstand"] in ("ferdig", "mangler") for rad in rader)
         and not opplasting.overhoppet
     )
 
 
+def _kjor_gjeldende(gjeldende):
+    """Kjører ett steg av det `_gjeldende` ga. Gir `True` hvis et steg ble kjørt."""
+    if gjeldende is None:
+        return False
+    jobb, rad = gjeldende
+    if jobb is not None:
+        return kjor_steg(jobb.pk)
+    return kjor_sammendrag(rad.pk)
+
+
 @require_http_methods(["GET", "HEAD", "POST"])
 def zip_fremdrift(request, pk):
-    """S8b: quizene for notatene fra en ZIP, én jobb om gangen via `zip_steg` (FR-33).
+    """S8b: quizene og sammendragene for notatene fra en ZIP, ett steg om gangen via `zip_steg` (FR-33, FR-36).
 
     POST med `notat` er «Prøv igjen» for en jobb som feilet, og virker uten
-    JavaScript. Er alle quizene laget og ingen filer hoppet over, sendes
-    brukeren til emnet (S4).
+    JavaScript. Er alle quizene og sammendragene laget og ingen filer hoppet
+    over, sendes brukeren til emnet (S4).
     """
     opplasting = hent_egen(Zipopplasting, pk, request.user)
     if request.method == "POST":
@@ -770,10 +929,18 @@ def zip_fremdrift(request, pk):
                 # Notatet har alt en jobb startet fra S7: vis den på S8.
                 return redirect("studier:jobb", pk=jobb.pk)
         return redirect("studier:zip", pk=opplasting.pk)
-    # Setter en jobb som har stått for lenge, til `feilet`/`timeout` (FR-15).
-    gjeldende = _gjeldende(_zip_rader(opplasting))
-    if gjeldende is not None:
-        aktiv_jobb(gjeldende.notat)
+    # Setter en jobb eller et sammendrag som har stått for lenge, til `feilet`/`timeout` (FR-15).
+    rader = _zip_rader(opplasting)
+    gjeldende = _gjeldende(rader)
+    if gjeldende is not None and gjeldende[0] is not None:
+        aktiv_jobb(gjeldende[0].notat)
+    # Alle sammendrag som er i gang, fordi de først får tur etter quizene.
+    for rad in rader:
+        if (
+            rad["sammendrag"] is not None
+            and rad["sammendrag"].status == Sammendragstatus.LAGER
+        ):
+            utlop(rad["sammendrag"].pk)
     rader = _zip_rader(opplasting)
     if _alt_klart(opplasting, rader):
         return redirect("studier:emne", pk=opplasting.emne_id)
@@ -782,7 +949,7 @@ def zip_fremdrift(request, pk):
         "studier/zip.html",
         {
             **_zip_kontekst(opplasting, rader),
-            **_emne_kontekst(opplasting.emne, "Lager quizer"),
+            **_emne_kontekst(opplasting.emne, "Lager quizer og sammendrag"),
             "ingen_serverkontakt": feilmeldinger.INGEN_SERVERKONTAKT,
         },
     )
@@ -790,17 +957,16 @@ def zip_fremdrift(request, pk):
 
 @require_POST
 def zip_steg(request, pk):
-    """Kjører ett steg av gjeldende jobb og gir fremdriftsfragmentet for ZIP-en (FR-33).
+    """Kjører ett steg av gjeldende jobb eller sammendrag og gir fremdriftsfragmentet for ZIP-en (FR-33, FR-36).
 
-    Bruker `kjor_steg`, som S8. Når ingen jobber er igjen og alt er klart, gis
-    `HX-Redirect` til emnet. Er ZIP-opplastingen slettet med emnet, gis
-    sluttfragmentet.
+    Bruker `kjor_steg` og `kjor_sammendrag`, som S8 og S7. Når ingenting er
+    igjen og alt er klart, gis `HX-Redirect` til emnet. Er ZIP-opplastingen
+    slettet med emnet, gis sluttfragmentet.
     """
     opplasting = hent_egen_eller_none(Zipopplasting, pk, request.user)
     if opplasting is None:
         return _sluttfragment(request)
-    gjeldende = _gjeldende(_zip_rader(opplasting))
-    kjort = kjor_steg(gjeldende.pk) if gjeldende is not None else False
+    kjort = _kjor_gjeldende(_gjeldende(_zip_rader(opplasting)))
     rader = _zip_rader(opplasting)
     vist = request.POST.get("vist", "")
     kontekst = _zip_kontekst(opplasting, rader, vent=not kjort, vist=vist)

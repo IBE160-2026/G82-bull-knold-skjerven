@@ -15,7 +15,7 @@ Ordene i ordlisten (kap. 3) brukes med nøyaktig samme betydning i hele dokument
 
 ## 1. Visjon
 
-Studenten laster opp forelesningsnotatene sine under egne emner og får en quiz laget av KI. Quizen tas i appen og gir poeng. Spørsmål studenten svarer feil på, havner i en feilbank og kommer tilbake til de er lært. En vektet dekningsgrad viser hvor godt studenten kan stoffet i hvert notat og hvert emne.
+Studenten laster opp forelesningsnotatene sine under egne emner og får en quiz laget av KI, og et sammendrag med de viktigste begrepene (FR-36). Quizen tas i appen og gir poeng. Spørsmål studenten svarer feil på, havner i en feilbank og kommer tilbake til de er lært. En vektet dekningsgrad viser hvor godt studenten kan stoffet i hvert notat og hvert emne.
 
 Å lese notatene på nytt gir gjenkjenning, ikke forståelse. Aktiv gjenkalling virker bedre, men gode quizspørsmål tar tid å lage selv. Studenten vet heller ikke hva hen faktisk ikke kan. Appen tar seg av begge deler: den lager spørsmålene, og den følger opp feilene.
 
@@ -44,7 +44,7 @@ Appen er laget for studenter generelt, men designes og testes med medstudenter. 
 Tore går 2. år på bachelor og har hørt at det er lurt å teste seg selv før eksamen. Han registrerer seg med e-post og passord og oppretter emnet «Webutvikling». Han laster opp PDF-en fra forelesningen om HTML. Første gang han laster opp, godtar han vilkårene. Han velger middels vanskelighetsgrad og 10 spørsmål og trykker «Lag quiz». Han ser hvilket steg genereringen er på, og knappen er låst så lenge den pågår. Han svarer på alle spørsmålene, leverer og får 7 av 10. Han ser hvilke spørsmål som var feil, men ikke hva som var riktig svar. De tre feilsvarene ligger nå i feilbanken. *(Realiserer FR-1, FR-4, FR-7, FR-8, FR-11 til FR-14, FR-17, FR-19, FR-21.)*
 
 **UJ-2. Tore lager quizer for resten av forelesningene og følger progresjonen.**
-Tore likte det og laster opp notatene fra forelesningene om CSS, JavaScript og UX-design under samme emne, samlet i én ZIP-fil som gir en quiz for hvert notat. For hvert notat lager han quizer på flere vanskelighetsgrader. På emnesiden ser han dekningsgraden for hvert notat og for hele emnet. Han ser også historikken med alle forsøk, dato og poengsum. Kvelden før eksamen åpner han «Øv på feil» på mobilen og jobber seg gjennom feilbanken. Når han har svart riktig på et spørsmål to ganger på rad, er det lært, og nå får han se fasiten. *(Realiserer FR-16, FR-22 til FR-26, FR-32 og FR-33.)*
+Tore likte det og laster opp notatene fra forelesningene om CSS, JavaScript og UX-design under samme emne, samlet i én ZIP-fil som gir en quiz for hvert notat. Før han lager quizer, leser han sammendraget og begrepslisten for hvert notat på notatsiden. For hvert notat lager han quizer på flere vanskelighetsgrader. På emnesiden ser han dekningsgraden for hvert notat og for hele emnet. Han ser også historikken med alle forsøk, dato og poengsum. Kvelden før eksamen åpner han «Øv på feil» på mobilen og jobber seg gjennom feilbanken. Når han har svart riktig på et spørsmål to ganger på rad, er det lært, og nå får han se fasiten. *(Realiserer FR-16, FR-22 til FR-26, FR-32, FR-33 og FR-36.)*
 
 **UJ-3. Tore blir avbrutt midt i en quiz.**
 Tore har svart på halvparten av spørsmålene da han må gå. Han lukker fanen. Senere åpner han appen på mobilen og ser at quizen står som påbegynt. Han fortsetter fra spørsmålet han kom til, med de første svarene lagret, og leverer. *(Realiserer FR-18.)*
@@ -63,7 +63,8 @@ Sensor kloner repoet og følger README-en. Testmodus er på som standard. Sensor
 - **Notat:** En opplastet fil og alt som hører til den. Har et navn som kan endres (FR-32). Hører til ett emne. Har mange quizer og én feilbank.
 - **Fil:** Originalfilen til et notat (PDF, DOCX eller TXT, maks 50 MB). Lagres slik at nye quizer kan lages uten ny opplasting.
 - **Vilkår:** Teksten brukeren må godta før første opplasting.
-- **Generering:** Kallet til KI-modellen som lager en quiz fra filen.
+- **Generering:** Kallet til KI-modellen som lager en quiz eller et sammendrag fra filen.
+- **Sammendrag:** En kort oppsummering av notatet i noen avsnitt, med en begrepsliste: de viktigste begrepene i notatet med en kort forklaring. Laget av KI, på notatets språk. Ett per notat (FR-36).
 - **Quiz:** Et sett spørsmål laget fra ett notat med én vanskelighetsgrad og et valgt antall spørsmål (5–30). Et notat kan ha mange quizer.
 - **Vanskelighetsgrad:** Lett, middels eller vanskelig. Gjelder hele quizen og alle spørsmålene i den.
 - **Spørsmål:** Hører til én quiz. Har tre ulike alternativer, og nøyaktig ett av dem er riktig.
@@ -77,7 +78,7 @@ Sensor kloner repoet og følger README-en. Testmodus er på som standard. Sensor
 - **Dekket:** Et spørsmål er dekket når det er besvart riktig og ikke ligger i feilbanken.
 - **Dekningsgrad:** Andelen dekkede spørsmål, vektet etter vanskelighetsgrad (se FR-24). Finnes for notat og emne.
 - **Historikk:** Liste over alle leverte forsøk for et notat, med dato og poengsum.
-- **Testmodus:** Driftsmodus der genereringen bruker mock-svar i stedet for å kalle KI-modellen.
+- **Testmodus:** Driftsmodus der genereringen bruker mock-svar i stedet for å kalle KI-modellen. Sammendraget lages da lokalt av appen fra teksten i notatet (FR-36).
 - **Mock-svar:** Lagrede svar fra ekte genereringer på testdokumentene.
 - **Testdokument:** En av de faste filene som brukes til testing og i testmodus. Settet består minst av en vanlig tekst-PDF på ca. 10 sider, en lysbilde-PDF, en skannet PDF, en DOCX og en TXT.
 - **Testbruker:** En ferdig konto med eksempeldata som sensor kan logge inn med i testmodus.
@@ -342,17 +343,33 @@ API-nøkkel, modellnavn og testmodus settes i `.env`. Repoet har `.env.example`.
 README-en beskriver hvordan appen installeres og kjøres lokalt, hvordan sensor logger inn som testbrukeren, og hvordan sensor eventuelt legger inn sin egen nøkkel for å teste med ekte modell.
 - Med en ny klone og README-en kjører hele kjerneflyten i testmodus uten API-nøkkel.
 
+### 4.9 Sammendrag og begrepsliste
+
+**Beskrivelse:** Hvert notat får et sammendrag og en begrepsliste laget av KI, så studenten raskt ser hva notatet handler om og hvilke begreper som er viktige. *(Lagt til 6.12.2026, tilbakemelding fra Magnus. Var videre arbeid.)*
+
+#### FR-36: Sammendrag og begrepsliste
+Appen lager et sammendrag og en begrepsliste for hvert notat når det lastes opp, også for hvert notat fra en ZIP-fil (FR-33). Realiserer UJ-2.
+- Sammendraget er opptil 6 korte avsnitt. Begrepslisten har opptil 15 begreper, hvert med en kort forklaring. Begge bygger bare på notatet og er på notatets språk.
+- Notatsiden viser dem i kortet «Sammendrag og begreper» over quizene. Kortet er merket «Laget av KI» med modellen og at innholdet kan inneholde feil (NFR-9).
+- Sammendraget lages mens brukeren venter, uten bakgrunnsjobb, som i FR-12. Etter vanlig opplasting lages det på notatsiden, og ved ZIP-opplasting på fremdriftssiden, etter at alle quizene er laget. Forlater brukeren siden før det er ferdig, fortsetter det når notatsiden åpnes igjen.
+- Feiler det, eller tar det mer enn 120 sekunder, vises feilen og «Prøv igjen» (FR-15). Det stopper aldri quizene.
+- Et notat med for lite tekst gir feilen «for lite innhold» (FR-13), uten kall til KI-modellen.
+- Et notat som ble lastet opp før funksjonen kom, får knappen «Lag sammendrag».
+- I testmodus kalles ikke KI-modellen. Sammendraget lages av appen fra de første setningene i notatet, og det er merket «Testmodus» (FR-27).
+- Sammendraget slettes med notatet og emnet (FR-6, FR-10). Det kan ikke redigeres eller slettes alene.
+- Prioritet: bør.
+
 ## 5. Tverrgående krav og regelverk
 
 ### 5.1 Tverrgående krav (NFR)
 
 - **NFR-1 Mobil:** Quiz, «Øv på feil», feilbank og historikk kan brukes på en skjerm som er 360 px bred, uten vannrett rulling.
 - **NFR-2 Sikkerhet:** Passord lagres bare som hash. Alle sider unntatt innlogging og registrering krever innlogging. Tilgang sjekkes på eier for hver forespørsel (se FR-3).
-- **NFR-3 Personvern:** Filer og data lagres bare lokalt i appens database og filområde. Innhold sendes bare til KI-tjenesten ved generering, og aldri i testmodus.
+- **NFR-3 Personvern:** Filer og data lagres bare lokalt i appens database og filområde. Innhold sendes bare til KI-tjenesten ved generering av quiz og sammendrag, og aldri i testmodus.
 - **NFR-4 Lokal kjøring:** Appen krever ingen betalte kontoer, ingen eksterne tjenester utenom KI-modellen og ingen database-server.
 - **NFR-5 KI-kall samlet:** Alle kall til KI-modellen går gjennom én modul, slik at modell, prompt og testmodus styres ett sted.
 - **NFR-6 Språk:** Grensesnittet er på norsk. Quizen lages på notatets språk.
-- **NFR-7 Sporbar KI-kvalitet:** Hver quiz lagrer hvilken modell og prompt-versjon som laget den.
+- **NFR-7 Sporbar KI-kvalitet:** Hver quiz og hvert sammendrag lagrer hvilken modell og prompt-versjon som laget det.
 
 ### 5.2 Universell utforming (WCAG 2.2)
 
@@ -373,18 +390,19 @@ README-en beskriver hvordan appen installeres og kjøres lokalt, hvordan sensor 
 
 ### 5.3 EU AI Act
 
-Gruppa vurderer appen som et KI-system med *begrenset risiko* (nivå 3 av 4). Det betyr at den har krav om åpenhet. Appen er ikke et høyrisikosystem for utdanning, fordi den ikke vurderer læringsutbytte med KI. KI lager bare spørsmålene. Retting, poengsum, feilbank og dekningsgrad er faste regler i koden.
+Gruppa vurderer appen som et KI-system med *begrenset risiko* (nivå 3 av 4). Det betyr at den har krav om åpenhet. Appen er ikke et høyrisikosystem for utdanning, fordi den ikke vurderer læringsutbytte med KI. KI lager bare spørsmålene og sammendragene. Retting, poengsum, feilbank og dekningsgrad er faste regler i koden.
 
 **NFR-9 Merking av KI-innhold:** Brukeren får tydelig beskjed om at quizene er laget av KI.
 - Hver quiz er merket «Laget av KI» der den vises, på notatsiden, mens den tas og i «Øv på feil».
 - Merkingen gjelder også i testmodus, fordi mock-svarene kommer fra ekte genereringer.
 - Merkingen sier hvilken modell som laget quizen (NFR-7), og at spørsmålene kan inneholde feil.
+- Sammendraget og begrepslisten er merket «Laget av KI» på samme måte. Et sammendrag fra testmodus er merket «Testmodus», fordi det ikke er laget av KI (FR-36).
 - Vilkårene opplyser om det samme (FR-7).
 
 ## 6. Ikke-mål
 
 - Appen er ikke en chatbot og svarer ikke på spørsmål om stoffet.
-- Appen lager ikke sammendrag, begrepslister eller noe annet enn quizer i v1.
+- Appen lager ikke noe annet enn quizer, sammendrag og begrepslister (FR-36).
 - Appen hostes ikke offentlig i v1. Den kjøres lokalt.
 - Appen deler ikke data mellom brukere og har ingen roller.
 - Ingenting kan lastes ned fra appen.
@@ -393,12 +411,11 @@ Gruppa vurderer appen som et KI-system med *begrenset risiko* (nivå 3 av 4). De
 
 ### 7.1 Med i v1
 
-Alt i kap. 4: konto, emner, opplasting med vilkår, quizgenerering med formatsjekk, quiz med lagring underveis, feilbank og «Øv på feil», dekningsgrad og historikk, testmodus og README. I tillegg kommer kravene i kap. 5, blant annet universell utforming etter WCAG 2.2 og merking av KI-innhold etter AI Act.
+Alt i kap. 4: konto, emner, opplasting med vilkår, quizgenerering med formatsjekk, quiz med lagring underveis, feilbank og «Øv på feil», dekningsgrad og historikk, sammendrag og begrepsliste (fra 6.12.2026), testmodus og README. I tillegg kommer kravene i kap. 5, blant annet universell utforming etter WCAG 2.2 og merking av KI-innhold etter AI Act.
 
 ### 7.2 Ikke med i v1 (videre arbeid)
 
-- **Sammendrag og begrepsliste:** Flyttet ut av v1 av gruppa 11.11.
-- **Valg av detaljnivå:** Følger sammendraget.
+- **Valg av detaljnivå for sammendraget:** Sammendrag og begrepsliste er med i v1 fra 6.12.2026 (FR-36), men studenten kan ikke velge hvor detaljert det er.
 - **Temaer innen et emne:** Notater og quizer kan grupperes i temaer. For eksempel kan HTML, CSS og JavaScript i emnet webutvikling samles i temaet «programmeringsspråk».
 - **Videre læring:**
   - KI-genererte oppfølgingsquizer om temaene studenten bommet på

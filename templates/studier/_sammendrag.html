@@ -1,0 +1,22 @@
+{% comment %}
+  Kortet «Sammendrag og begreper» på S7 (FR-36), over quizene. #sammendrag-status er en
+  fast aria-live-region med bare en kort statuslinje: «Lager sammendrag …», feilteksten
+  (role="alert") eller, etter et steg, «Sammendraget er klart.» for skjermleser. Selve
+  sammendraget står i #sammendrag-innhold utenfor regionen, så det ikke leses opp i sin
+  helhet. Mens sammendraget lages, driver #sammendrag-spor ett steg om gangen (AD-9), og
+  forlates siden, fortsetter det når siden åpnes igjen. «Lag sammendrag» og «Prøv igjen»
+  er vanlige skjemaer. Fokus flyttes ikke, fordi studenten kan være et annet sted på siden.
+{% endcomment %}
+<section id="sammendrag" aria-labelledby="sammendrag-overskrift" class="mb-6 rounded-lg border border-border-subtle bg-surface p-4 shadow-md">
+  <h2 id="sammendrag-overskrift" class="mb-3 text-lg font-semibold">Sammendrag og begreper</h2>
+  <div id="sammendrag-status" aria-live="polite" data-feil-server="{{ ingen_serverkontakt }}">
+  {% include "studier/_sammendrag_status.html" %}
+  </div>
+  <div id="sammendrag-innhold">
+  {% include "studier/_sammendrag_innhold.html" %}
+  </div>
+  {% if tilstand == "lager" %}
+  {% include "studier/_sammendrag_spor.html" %}
+  <noscript><p class="mt-2 font-semibold">JavaScript må være på for å lage sammendraget. Slå det på i nettleseren og last inn siden på nytt.</p></noscript>
+  {% endif %}
+</section>

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load dekning %}
+{% load dekning static %}
 {% comment %}
   S7. Dekningsgraden øverst (FR-24, UX-DR23), avrundet med `hel_prosent` (AD-4).
   Reiseruten er skjult for skjermleser, fordi prosenten står som tekst.
@@ -7,6 +7,8 @@
   og uten gjorte nivåer står «Ingen dekningsgrad» uten reiserute.
   Nederst: «Slett notat» som rød boks (S13b, FR-10) og under den «Endre notatnavn» som brun boks
   (FR-32, story 7.3, SAM-04), samme mønster som på S4.
+  Kortet «Sammendrag og begreper» (_sammendrag.html, FR-36) står rett over quizene. Mens
+  sammendraget lages, lastes htmx og fremdrift.js, og kortet driver genereringen.
   Quizkortene, nyeste først, og skjemaet for ny quiz i et kort (_ny_quiz.html). Uten quiz
   står kortet øverst, rett under tittelen, ellers under quizkortene (designløkka, gruppe 3). «Ta quiz» på hvert kort er et POST-skjema som
   starter eller fortsetter forsøket og åpner S9. Har quizen et levert forsøk, heter
@@ -60,6 +62,8 @@
   <h2 id="ov-overskrift" class="mb-3 text-lg font-semibold">Øv på feil</h2>
   {% include "studier/_ov_pa_feil.html" with id_prefiks="ov" %}
 </section>
+
+{% include "studier/_sammendrag.html" %}
 
 {% if quizer %}
 <h2 class="mb-3 text-lg font-semibold">Quizer</h2>
@@ -150,3 +154,5 @@
 </details>
 </div>
 {% endblock %}
+
+{% block skript %}{{ block.super }}{% if tilstand == "lager" %}<script src="{% static 'js/htmx.min.js' %}" defer></script><script src="{% static 'js/fremdrift.js' %}" defer></script>{% endif %}{% endblock %}

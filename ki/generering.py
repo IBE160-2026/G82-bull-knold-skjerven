@@ -211,22 +211,20 @@ def _klient(timeout):
     )
 
 
-def _fra_modell(innhold, vanskelighetsgrad, antall, timeout):
+def kall_modell(timeout, system, blokker, skjema, maks_tokens):
+    """Sender én forespørsel med structured outputs og gir svaret fra SDK-en (AD-11).
+
+    Brukes av `generer` og `oppsummer`, så modell, `effort`, fallback og
+    feilkodene er de samme. Hever bare `KIFeil`, også når modellen avslår.
+    """
     try:
         svar = _klient(timeout).beta.messages.create(
             model=settings.KI_MODELL,
-            max_tokens=MAKS_TOKENS,
-            system=SYSTEMPROMPT,
-            messages=[
-                {
-                    "role": "user",
-                    "content": _innhold_blokker(
-                        innhold, vanskelighetsgrad, antall + ekstra(antall)
-                    ),
-                }
-            ],
+            max_tokens=maks_tokens,
+            system=system,
+            messages=[{"role": "user", "content": blokker}],
             output_config={
-                "format": {"type": "json_schema", "schema": SKJEMA},
+                "format": {"type": "json_schema", "schema": skjema},
                 "effort": EFFORT,
             },
             betas=[FALLBACK_BETA],
@@ -254,10 +252,24 @@ def _fra_modell(innhold, vanskelighetsgrad, antall, timeout):
 
     if svar.stop_reason == "refusal":
         raise KIFeil("api_feil", "modellen avslo forespørselen")
+    return svar
 
-    tekst = "".join(blokk.text for blokk in svar.content if blokk.type == "text")
+
+def svartekst(svar):
+    """Teksten i svaret, uten tenkeblokker."""
+    return "".join(blokk.text for blokk in svar.content if blokk.type == "text")
+
+
+def _fra_modell(innhold, vanskelighetsgrad, antall, timeout):
+    svar = kall_modell(
+        timeout,
+        SYSTEMPROMPT,
+        _innhold_blokker(innhold, vanskelighetsgrad, antall + ekstra(antall)),
+        SKJEMA,
+        MAKS_TOKENS,
+    )
     return RaattSvar(
-        tekst=_med_metadata(tekst, svar.model, antall),
+        tekst=_med_metadata(svartekst(svar), svar.model, antall),
         forhandslagret=False,
         modell=svar.model,
         prompt_versjon=PROMPT_VERSJON,
@@ -265,14 +277,11 @@ def _fra_modell(innhold, vanskelighetsgrad, antall, timeout):
     )
 
 
-def _innhold_blokker(innhold, vanskelighetsgrad, antall):
-    oppgave = (
-        f"Lag nøyaktig {antall} spørsmål fra notatet.\n"
-        f"Vanskelighetsgrad: {_NIVAER[vanskelighetsgrad]}"
-    )
+def notat_blokk(innhold):
+    """Notatet som innholdsblokk: en PDF som sendes hel, ellers tekst i `<notat>`."""
     # Bytes betyr en PDF som sendes hel. En stor PDF er alt gjort om til tekst (FR-9).
     if isinstance(innhold.data, bytes):
-        dokument = {
+        return {
             "type": "document",
             "source": {
                 "type": "base64",
@@ -280,9 +289,15 @@ def _innhold_blokker(innhold, vanskelighetsgrad, antall):
                 "data": base64.standard_b64encode(innhold.data).decode("ascii"),
             },
         }
-        return [dokument, {"type": "text", "text": oppgave}]
-    notat = f"<notat>\n{innhold.data}\n</notat>"
-    return [{"type": "text", "text": notat}, {"type": "text", "text": oppgave}]
+    return {"type": "text", "text": f"<notat>\n{innhold.data}\n</notat>"}
+
+
+def _innhold_blokker(innhold, vanskelighetsgrad, antall):
+    oppgave = (
+        f"Lag nøyaktig {antall} spørsmål fra notatet.\n"
+        f"Vanskelighetsgrad: {_NIVAER[vanskelighetsgrad]}"
+    )
+    return [notat_blokk(innhold), {"type": "text", "text": oppgave}]
 
 
 def _med_metadata(tekst, modell, antall):

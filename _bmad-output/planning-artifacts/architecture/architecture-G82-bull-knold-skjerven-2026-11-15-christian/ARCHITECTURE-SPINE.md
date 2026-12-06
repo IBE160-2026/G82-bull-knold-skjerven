@@ -9,7 +9,7 @@ status: final
 created: '2026-11-15'
 updated: '2026-12-06'
 author: Christian
-binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, FR-33, FR-34, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9]
+binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, FR-33, FR-34, FR-36, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9]
 sources:
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/addendum.md
@@ -23,6 +23,7 @@ sources:
   - ../../../implementation-artifacts/spec-slette-notat.md
   - ../../../implementation-artifacts/spec-zip-opplasting.md
   - ../../../implementation-artifacts/spec-slette-en-quiz.md
+  - ../../../implementation-artifacts/spec-sammendrag-og-begrepsliste.md
 companions: []
 ---
 
@@ -43,6 +44,8 @@ PRD-en er oppdatert tilsvarende 30.11 (FR-22–FR-25 og den nye FR-32), se [spri
 
 **Endret 6.12 (quiz):** En enkelt quiz kan slettes (ny FR-34, tilbakemelding fra Magnus). Det endrer AD-1, AD-3, AD-14, AD-16 og URL-konvensjonen, se [spec-slette-en-quiz.md](../../../implementation-artifacts/spec-slette-en-quiz.md).
 
+**Endret 6.12 (sammendrag):** Hvert notat får et sammendrag og en begrepsliste laget av KI (ny FR-36, tilbakemelding fra Magnus). Det endrer AD-1, AD-9, AD-10, AD-11, AD-12, AD-14, datamodellen og URL-konvensjonen, se [spec-sammendrag-og-begrepsliste.md](../../../implementation-artifacts/spec-sammendrag-og-begrepsliste.md).
+
 ## Designparadigme
 
 Lagdelt Django-monolitt med tjenestelag. Avhengigheter går bare nedover. `ki` importerer aldri fra `studier` eller `kontoer`.
@@ -53,7 +56,7 @@ Lagdelt Django-monolitt med tjenestelag. Avhengigheter går bare nedover. `ki` i
 | Tjenester | `studier/services/` | Domeneregler og alle skrivinger listet i AD-1. |
 | Tilgang | `studier/tilgang.py` | Eierfiltrering (AD-8). |
 | Modeller | `kontoer/models.py`, `studier/models.py` | Data og constraints. |
-| KI-adapter | `ki/` | Fil → sjekket quizutkast. Kjenner ikke databasen. |
+| KI-adapter | `ki/` | Fil → sjekket quizutkast eller sammendrag. Kjenner ikke databasen. |
 
 ```mermaid
 flowchart TD
@@ -73,7 +76,7 @@ flowchart TD
 
 - **Binds:** FR-6–FR-8, FR-10, FR-12–FR-23, FR-28, FR-31, FR-34
 - **Prevents:** At views, skjemaer og seed hver får sin egen versjon av reglene.
-- **Rule:** Bare funksjoner i `studier/services/` oppretter, endrer eller sletter `Notat` (via `last_opp`, `navn` via `services.notater.gi_nytt_navn`, og sletting via `services.sletting.slett_notat` og `services.emner.slett_emne`, AD-14), `Quiz` (sletting også via `services.sletting.slett_quiz`), `Okt`, `Svar`, `Feilbankrad`, `Genereringsjobb`, filer på disk, `Bruker.vilkar_godtatt` og `Sporsmal.meldt_tidspunkt`. Views og management-kommandoer kaller tjenestene. Bare `Emne` (opprette, gi nytt navn) kan lagres rett fra et skjema. Skjemaet får `eier` i konstruktøren og sjekker selv at navnet er unikt hos eieren, uten å skille mellom store og små bokstaver.
+- **Rule:** Bare funksjoner i `studier/services/` oppretter, endrer eller sletter `Notat` (via `last_opp`, `navn` via `services.notater.gi_nytt_navn`, og sletting via `services.sletting.slett_notat` og `services.emner.slett_emne`, AD-14), `Quiz` (sletting også via `services.sletting.slett_quiz`), `Okt`, `Svar`, `Feilbankrad`, `Genereringsjobb`, `Sammendrag` (bare `services.sammendrag`, og raden lages av `last_opp`, endret 6.12), filer på disk, `Bruker.vilkar_godtatt` og `Sporsmal.meldt_tidspunkt`. Views og management-kommandoer kaller tjenestene. Bare `Emne` (opprette, gi nytt navn) kan lagres rett fra et skjema. Skjemaet får `eier` i konstruktøren og sjekker selv at navnet er unikt hos eieren, uten å skille mellom store og små bokstaver.
 - **Meldte spørsmål (FR-31):** Bare `services.sporsmal.meld_sporsmal(sporsmal)` skriver `meldt_tidspunkt`, og meldingen kan ikke angres. `Sporsmal.objects.ikke_meldt()` er eneste filter for meldte spørsmål og brukes i `apne_rader`, innholdet i nye økter (AD-16) og `services.dekningsgrad` (AD-4).
 
 ### AD-2 – Én funksjon registrerer et svar mot feilbanken
@@ -150,7 +153,7 @@ flowchart TD
 
 ### AD-9 – Generering er en stegvis HTMX-kjede med en jobbrad
 
-- **Binds:** FR-12–FR-15, FR-33
+- **Binds:** FR-12–FR-15, FR-33, FR-36
 - **Prevents:** Doble KI-kall ved ny innlasting av siden, to quizer fra én jobb, og jobber som henger.
 - **Rule:**
   - **Jobben:** `Genereringsjobb` har `notat`, `zipopplasting` (valgfri, endret 6.12), `vanskelighetsgrad`, `antall`, `startet`, `status`, `runde` (1 eller 2), `i_gang`, `feilkode`, `raatt_svar`, `forhandslagret`, `modell` og `prompt_versjon`.
@@ -162,6 +165,7 @@ flowchart TD
   - **Når notatet er borte:** Mangler jobben eller notatet, returneres et sluttfragment, ikke 404.
   - **ZIP-opplasting (endret 6.12, FR-33):** `services.zip.last_opp_zip` lager notatene med `last_opp` og én jobb per notat med `opprett_jobb(..., zipopplasting=...)`, i én transaksjon og uten KI-kall (AD-19). Disse jobbene starter i status `venter`, som regnes som aktiv, men ikke får timeout. Steget `venter` → `leser` setter `startet` på nytt, så fristen på 120 s gjelder hver jobb fra den får tur. Fremdriftssiden `/zip/<id>/` (S8b) driver jobbene én om gangen via `/zip/<id>/steg/`, som kaller `kjor_steg` på gjeldende jobb: en jobb som alt er i gang, ellers den første som venter. «Prøv igjen» lager en ny ventende jobb for notatet, men bare når notatets siste jobb i ZIP-en har feilet. Gir `opprett_jobb` en aktiv jobb som ikke hører til ZIP-en (startet fra S7), sendes brukeren til S8 for den. Ingen bakgrunnsarbeider.
   - **Køen drives bare av S8b:** Har notatet en aktiv jobb fra en ZIP, går «Lag quiz» og lenken «Se fremdriften» på S7 til S8b (`/zip/<id>/`), ikke til S8, så S8 aldri driver en ZIP-jobb mens S8b driver en annen. Forlates S8b, stopper køen. Ventende jobber får ikke timeout og fortsetter når S8b åpnes igjen. En jobb som var i gang, får timeout etter 120 s som før, og kan prøves igjen.
+  - **Sammendraget (endret 6.12, FR-36):** `Sammendrag` er en egen rad med `OneToOneField` til `Notat`, ikke en `Genereringsjobb`, så «aktiv jobb» og «én quiz per jobb» fortsatt bare gjelder quizer. Feltene er `status` ∈ {`venter`, `lager`, `ferdig`, `feilet`}, `startet`, `runde`, `i_gang`, `feilkode`, `sprak`, `tekst` (avsnitt skilt med en tom linje), `begreper` (JSON `[{begrep, forklaring}]`), `modell`, `prompt_versjon` og `testmodus`. `last_opp` lager raden i `venter` i samme transaksjon som notatet, uten KI-kall. `services.sammendrag.kjor_sammendrag` gjør hele KI-kallet i ett steg: raden tas og settes til `lager` med `startet` i samme betingede oppdatering (`filter(pk, status, i_gang=False).update(i_gang=True, status=lager, startet=now)`), som committes. Så kalles `ki.oppsummer`, og resultatet lagres som `ferdig`. Krasjer prosessen under kallet, står raden i `lager` og får `timeout` etter fristen, aldri i `venter` med `i_gang`. Formatfeil i runde 1 gir én runde til. En `lager`-rad som er eldre enn 120 s, settes til `feilet`/`timeout` når den leses (`utlop`). S7 driver raden med `/notater/<id>/sammendrag/steg/`, og «Lag sammendrag» og «Prøv igjen» er POST på `/notater/<id>/sammendrag/` (setter en feilet rad tilbake til `venter`). S8b driver sammendragene i samme kø som quizene, ett KI-kall om gangen: først alle quizene (en jobb som er i gang, ellers den første som venter), så sammendragene i samme rekkefølge. Et sammendrag som henger, holder derfor aldri igjen quizene. S8b setter alle sammendrag i `lager` over fristen til `timeout` når siden åpnes. Signaturen til en rad er `jobb:status:sammendragstatus`, med `venter` og `lager` hver for seg, og quizen og sammendraget sammenlignes hver for seg. S8b går til S4 først når også sammendragene er ferdige. Et notat uten rad telles ikke i «K av L sammendrag». Er S7 og S8b åpne samtidig, kan de kjøre hvert sitt kall, men aldri to for samme rad. Et notat fra før FR-36 har ingen rad og får knappen «Lag sammendrag». Ingen bakgrunnsarbeider.
   - **Utpakkingen skjer før transaksjonen:** `last_opp_zip` leser og sjekker alle filene først. Bare lagringen av filene og radene skjer i transaksjonen, så skrivelåsen i SQLite holdes kort.
 
 ```mermaid
@@ -184,7 +188,7 @@ stateDiagram-v2
 
 - **Binds:** FR-13, FR-15
 - **Prevents:** At hver utvikler finner opp egne feiltilstander og meldinger.
-- **Rule:** `feilkode` ∈ {`timeout`, `format`, `for_lite_innhold`, `for_stor`, `api_nokkel`, `api_feil`}. `ki` hever bare `KIFeil(kode)`. En fil som mangler, blir `api_feil`. Tekstene til brukeren står i `farequiz/feilmeldinger.py`. En feilet jobb lagrer ingen quiz.
+- **Rule:** `feilkode` ∈ {`timeout`, `format`, `for_lite_innhold`, `for_stor`, `api_nokkel`, `api_feil`}. `ki` hever bare `KIFeil(kode)`. En fil som mangler, blir `api_feil`. Tekstene til brukeren står i `farequiz/feilmeldinger.py`. En feilet jobb lagrer ingen quiz. Sammendraget bruker de samme kodene og tekstene (`sammendrag_feilet`), unntatt `format` og `for_lite_innhold`, der teksten nevner sammendraget i stedet for quizen (endret 6.12, FR-36).
 
 ### AD-11 – KI-adapteren og kontrakten mot den [ADOPTED]
 
@@ -195,12 +199,13 @@ stateDiagram-v2
     - `les_fil(sti) -> Innhold(sha256, type, data)`. PDF sendes hel. DOCX og TXT gir uttrukket tekst, med UTF-8 og cp1252 som reserve. En PDF over 20 MB (`GRENSE_PDF_HEL`) gir tekst hentet ut med pypdf. Uten tekst gir den `for_lite_innhold`, og kan den ikke leses (kryptert eller ødelagt), gir den `for_stor`, som ikke ber om et nytt forsøk (endret 6.12, FR-9). `data` er bytes bare for en PDF som sendes hel.
     - `generer(innhold, vanskelighetsgrad, antall, timeout) -> RaattSvar(tekst, forhandslagret, modell, prompt_versjon)`
     - `sjekk(raatt, antall) -> QuizUtkast`
+    - `oppsummer(innhold, timeout) -> SammendragUtkast(sprak, avsnitt, begreper: [Begrep(begrep, forklaring)], modell, prompt_versjon, testmodus)` (endret 6.12, FR-36). Den sjekker svaret selv og hever `KIFeil("format")` for et ugyldig eller avkuttet svar. Tomme avsnitt, tomme og like begreper tas bort, og det feiler bare når ingen er igjen. Det som er over grensene (opptil 6 avsnitt og 15 begreper), kuttes, og de første beholdes. Linjeskift inni et avsnitt slås sammen. Et `sprak` som ikke er en enkel BCP 47-kode (`[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*`, høyst 35 tegn), blir `nb`. Et tekstnotat under 20 tegn gir `for_lite_innhold` før noe kall, også i testmodus.
   - **`QuizUtkast`:** `sprak` (BCP 47), `modell`, `prompt_versjon`, `forhandslagret` og `sporsmal: [{tekst, begrunnelse, alternativer: [{tekst, er_riktig}] × 3}]`.
-  - **Kallet til modellen:** `generer` bruker structured outputs (`output_config.format`) med det samme skjemaet og setter `effort` eksplisitt.
+  - **Kallet til modellen:** `generer` bruker structured outputs (`output_config.format`) med det samme skjemaet og setter `effort` eksplisitt. `oppsummer` bruker samme kall (`kall_modell`), med samme modell, `effort`, fallback og feilkoder, og sitt eget skjema `{sprak, sammendrag: [avsnitt], begreper: [{begrep, forklaring}]}`.
   - **Sjekken:** `sjekk` håndhever FR-13 og at feltene finnes, også for mock-svar.
   - **Lagring:** `Quiz` lagrer `sprak`, `modell`, `prompt_versjon` og `forhandslagret` fra utkastet. Hvert `Sporsmal` lagrer `begrunnelse`.
   - **Visning:** Malene viser modellen med `ki.visningsnavn(quiz.modell)` og bruker aldri gjeldende innstilling.
-  - **Versjon:** `PROMPT_VERSJON` økes ved hver endring av prompt eller skjema.
+  - **Versjon:** `PROMPT_VERSJON` økes ved hver endring av prompt eller skjema. Sammendraget har sin egen `OPPSUMMERING_VERSJON` i `ki/oppsummering.py`, også låst med et fingeravtrykk i testene.
 
 ### AD-12 – Bare `ki` vet om testmodus
 
@@ -212,6 +217,7 @@ stateDiagram-v2
   - **Lage mock-svarene:** `manage.py lag_mocksvar` kjører testdokumentene mot ekte modell med 30 spørsmål per nivå og skriver mock-filene og manifestet.
   - **Malene:** En context processor gir malene flagget til testmodus-stripen.
   - **Forsinkelse (endret 29.11):** I testmodus venter `generer` i `TESTMODUS_FORSINKELSE` sekunder (standard 10) før mock-svaret returneres, så S8 oppfører seg som med ekte modell. Bare steget `lager` venter. `ki.tving_testmodus()` setter forsinkelsen til 0, så tester, CI og seed ikke venter. Ingen kode utenfor `ki` leser innstillingen.
+  - **Sammendrag (endret 6.12, FR-36):** I testmodus kaller `oppsummer` aldri API-et. Sammendraget lages lokalt og likt hver gang fra teksten i notatet: de første setningene, to og to, og begreper som står med stor forbokstav eller går igjen, med den første setningen de står i som forklaring. En PDF som ellers sendes hel, får teksten hentet ut med pypdf. Har teksten ingen vanlige setninger, brukes linjene, og lange biter kuttes. En PDF uten tekst som kan hentes ut lokalt, gir et kort merket sammendrag, ikke en feil. Utkastet har `testmodus=True` og `modell="testmodus"`, og malen merker det «Testmodus» i stedet for «Laget av KI». Forsinkelsen er `TESTMODUS_FORSINKELSE`, men høyst 3 s, og 0 etter `tving_testmodus()`.
 
 ### AD-13 – Svar lagres med vanlige skjemaer, HTMX bare som forbedring
 
@@ -231,7 +237,7 @@ stateDiagram-v2
   - **Modulen:** `services/sletting.py` har `slett_notat`, `slett_quiz` og `slett_filer`. Bare den og `services/emner.py` kan kalle `.delete()` på disse modellene, og en test sjekker det.
   - **Bare her:** Ingen andre steder enn `slett_emne`, `slett_notat` og `slett_quiz` sletter `Notat`, `Quiz`, `Okt` eller `Feilbankrad`.
   - **Filfeltene på `Notat`:** `fil` (`FileField`, `notater/<eier-id>/<uuid4><endelse>`), `originalnavn`, `filtype` ∈ {`pdf`, `docx`, `txt`} og `storrelse` (maks 50 MB, endret 6.12).
-  - **ZIP (endret 6.12, FR-33):** `last_opp_zip` pakker ut sikkert: bare filnavnet brukes, mapper, skjulte filer og `__MACOSX/` hoppes over, hver fil leses med en grense på 50 MB, ZIP i ZIP hoppes over, og ZIP-en avvises over 1000 oppføringer, 50 filer eller 500 MB utpakket. Feiler noe, rulles radene tilbake og filene som er skrevet, slettes med `slett_filer`. `Zipopplasting` (`emne`, `opprettet`, `vanskelighetsgrad`, `antall`, `overhoppet` som JSON) slettes med emnet (cascade). Jobbene får `zipopplasting` satt til null hvis den forsvinner.
+  - **ZIP (endret 6.12, FR-33):** `last_opp_zip` pakker ut sikkert: bare filnavnet brukes, mapper, skjulte filer og `__MACOSX/` hoppes over, hver fil leses med en grense på 50 MB, ZIP i ZIP hoppes over, og ZIP-en avvises over 1000 oppføringer, 50 filer eller 500 MB utpakket. Feiler noe, rulles radene tilbake og filene som er skrevet, slettes med `slett_filer`. `Sammendrag` slettes med notatet (cascade) og har ingen filer (endret 6.12, FR-36). `Zipopplasting` (`emne`, `opprettet`, `vanskelighetsgrad`, `antall`, `overhoppet` som JSON) slettes med emnet (cascade). Jobbene får `zipopplasting` satt til null hvis den forsvinner.
   - **Navnet på `Notat` (endret 29.11):** `navn` settes av `last_opp` til `originalnavn` uten endelse, og kan endres med `services.notater.gi_nytt_navn(notat, navn)`, med samme rensing og lengde som for emner. Navnet trenger ikke være unikt. `originalnavn` endres aldri. Malene og sidetitlene viser alltid `navn`.
 
 ### AD-15 – Egen brukermodell fra første migrering
@@ -316,7 +322,7 @@ stateDiagram-v2
 | Navn i kode | Norske identifikatorer uten æ, ø og å (`Sporsmal`, `Okt`, `Feilbankrad`, `vilkar_godtatt`). Ord fra PRD-ens ordliste brukes med samme betydning. |
 | Navn i grensesnitt | Norsk med æ, ø og å, ordene fra ordlisten, tone etter EXPERIENCE.md. |
 | Faste verdier | `vanskelighetsgrad` ∈ {`lett`, `middels`, `vanskelig`}. Andre faste verdier er definert i AD-ene. Alle lagres som `TextChoices`. |
-| URL-er | `/` (S3 Oversikt), `/emner/ny/` (S16), `/emner/<id>/`, `/emner/<id>/navn/`, `/emner/<id>/ov/` (øving på emnet), `/emner/<id>/last-opp/` (S5/S6), `/emner/<id>/slett/` (S13), `/notater/<id>/`, `/notater/<id>/navn/`, `/notater/<id>/slett/` (S13b, GET bekreftelse, POST sletter, FR-10), `/notater/<id>/ov/` (øving på notatet), `/quizer/<id>/start/`, `/quizer/<id>/slett/` (S13c, GET bekreftelse, POST sletter, FR-34), `/jobber/<id>/` (S8), `/jobber/<id>/steg/`, `/zip/<id>/` (S8b, GET fremdrift, POST «Prøv igjen» med `notat`, FR-33), `/zip/<id>/steg/`, `/okter/<id>/sporsmal/<nr>/`, `/okter/<id>/lever/` (GET viser S10, POST leverer), `/okter/<id>/resultat/`, `/okter/<id>/meld/<nr>/` (GET bekreftelse, POST melder spørsmålet, FR-31), `/vilkar/` (S1b), `/personvern/` (S15). S-numrene viser til EXPERIENCE.md. Heltalls-pk. |
+| URL-er | `/` (S3 Oversikt), `/emner/ny/` (S16), `/emner/<id>/`, `/emner/<id>/navn/`, `/emner/<id>/ov/` (øving på emnet), `/emner/<id>/last-opp/` (S5/S6), `/emner/<id>/slett/` (S13), `/notater/<id>/`, `/notater/<id>/navn/`, `/notater/<id>/slett/` (S13b, GET bekreftelse, POST sletter, FR-10), `/notater/<id>/ov/` (øving på notatet), `/notater/<id>/sammendrag/` (POST «Lag sammendrag» og «Prøv igjen», med valgfri `zip` for å gå tilbake til S8b, FR-36), `/notater/<id>/sammendrag/steg/` (POST, HTMX), `/quizer/<id>/start/`, `/quizer/<id>/slett/` (S13c, GET bekreftelse, POST sletter, FR-34), `/jobber/<id>/` (S8), `/jobber/<id>/steg/`, `/zip/<id>/` (S8b, GET fremdrift, POST «Prøv igjen» med `notat`, FR-33), `/zip/<id>/steg/`, `/okter/<id>/sporsmal/<nr>/`, `/okter/<id>/lever/` (GET viser S10, POST leverer), `/okter/<id>/resultat/`, `/okter/<id>/meld/<nr>/` (GET bekreftelse, POST melder spørsmålet, FR-31), `/vilkar/` (S1b), `/personvern/` (S15). S-numrene viser til EXPERIENCE.md. Heltalls-pk. |
 | Tid og språk | Lagres i UTC (`USE_TZ=True`) og vises i `Europe/Oslo`. Sidens `lang="nb"`. Spørsmål og alternativer får `lang="{{ quiz.sprak }}"` når språket ikke er norsk. |
 | Brukerendringer | Skjema → tjeneste → redirect (POST/redirect/GET). HTMX-svar er fragmenter i `templates/<app>/_<navn>.html`. CSRF-token sendes i `hx-headers` på `<body>`. |
 | Feilmeldinger | Tekster i `farequiz/feilmeldinger.py`. Plassering og roller etter EXPERIENCE.md. |
@@ -354,12 +360,12 @@ G82-bull-knold-skjerven/
   farequiz/            # settings, urls, feilmeldinger.py
   kontoer/             # Bruker, BrukerManager, innlogging, registrering
   studier/
-    models.py          # Emne, Notat, Quiz, Sporsmal, Alternativ, Okt, Svar, Feilbankrad, Genereringsjobb, Zipopplasting
-    services/          # notater, zip, generering, okter, feilbank, dekningsgrad, emner, sletting, vilkar
+    models.py          # Emne, Notat, Quiz, Sporsmal, Alternativ, Okt, Svar, Feilbankrad, Genereringsjobb, Zipopplasting, Sammendrag
+    services/          # notater, zip, generering, sammendrag, okter, feilbank, dekningsgrad, emner, sletting, vilkar
     tilgang.py
     management/commands/seed_testdata.py
   ki/
-    __init__.py        # les_fil, generer, sjekk, er_testmodus, tving_testmodus, visningsnavn, PROMPT_VERSJON
+    __init__.py        # les_fil, generer, sjekk, oppsummer, er_testmodus, tving_testmodus, visningsnavn, PROMPT_VERSJON
     management/commands/lag_mocksvar.py
     mock/manifest.json, mock/<dokument>/<vanskelighetsgrad>.json
   testdokumenter/
@@ -377,6 +383,7 @@ erDiagram
   Notat ||--o{ Genereringsjobb : har
   Emne ||--o{ Zipopplasting : har
   Zipopplasting |o--o{ Genereringsjobb : "driver"
+  Notat ||--o| Sammendrag : har
 
   Genereringsjobb ||--o| Quiz : gir
   Quiz ||--|{ Sporsmal : har
@@ -411,13 +418,14 @@ flowchart LR
 | Vilkår og opplasting (FR-7, FR-8, FR-33) | `services/vilkar`, `services/notater`, `services/zip` | AD-1, AD-14, AD-15, AD-23 |
 | Slette notat (FR-10) og quiz (FR-34) | `services/sletting` | AD-1, AD-3, AD-14, AD-16 |
 | Lese fil og generere (FR-9, FR-11–FR-16) | `services/generering`, `ki` | AD-9, AD-10, AD-11, AD-19 |
+| Sammendrag og begrepsliste (FR-36) | `services/sammendrag`, `ki/oppsummering` | AD-1, AD-9–AD-12, AD-14, AD-19 |
 | Ta quiz (FR-17–FR-20, FR-35) | `services/okter` | AD-6, AD-7, AD-13, AD-16–AD-18, AD-20 |
 | Feilbank og Øv på feil (FR-21–FR-23) | `services/feilbank`, `services/okter` | AD-2, AD-3, AD-5, AD-16, AD-20 |
 | Progresjon (FR-24–FR-26) | `services/dekningsgrad` | AD-4, AD-5, AD-6 |
 | Testmodus og testbruker (FR-27, FR-28) | `ki`, `seed_testdata`, `lag_mocksvar` | AD-12, AD-21 |
 | Konfigurasjon og README (FR-29, FR-30) | `settings.py`, `.env.example`, README | AD-22 |
-| KI-merking og sporbarhet (NFR-7, NFR-9) | `Quiz.modell`, `Quiz.prompt_versjon`, maler | AD-11 |
-| Språk (NFR-6, WCAG 3.1.2) | `Quiz.sprak`, maler | AD-11, konvensjoner |
+| KI-merking og sporbarhet (NFR-7, NFR-9) | `Quiz.modell`, `Quiz.prompt_versjon`, `Sammendrag.modell`, `Sammendrag.prompt_versjon`, maler | AD-11 |
+| Språk (NFR-6, WCAG 3.1.2) | `Quiz.sprak`, `Sammendrag.sprak`, maler | AD-11, konvensjoner |
 
 ## Utsatt
 

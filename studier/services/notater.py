@@ -16,6 +16,7 @@ from django.http import Http404
 
 from farequiz import feilmeldinger
 from studier.models import Emne, Filtype, Notat
+from studier.services.sammendrag import opprett_sammendrag
 from studier.services.sletting import slett_filer
 
 MAKS_STORRELSE = 50 * 1024 * 1024  # FR-8, endret fra 5 MB 6.12 (FR-33)
@@ -117,7 +118,9 @@ def valider_fil(opplastet_fil):
 
 
 def last_opp(emne, opplastet_fil, bruker):
-    """Lagrer filen og et nytt `Notat` i `emne`. Eneste sted som lager `Notat`.
+    """Lagrer filen og et nytt `Notat` i `emne`, med et `Sammendrag` som venter (FR-36).
+
+    Eneste sted som lager `Notat`.
 
     Hever `PermissionDenied` uten godtatte vilkår (FR-7, AD-23), `ValidationError`
     for en ugyldig fil og `Http404` hvis emnet ikke finnes eller ikke er brukerens.
@@ -146,6 +149,8 @@ def last_opp(emne, opplastet_fil, bruker):
             notat.fil.save(f"notat.{filtype}", opplastet_fil, save=False)
             lagret = notat.fil.name
             notat.save()
+            # Sammendraget lages på S7 eller S8b, ikke her (FR-36, AD-19).
+            opprett_sammendrag(notat)
     except BaseException:
         if lagret:
             slett_filer([lagret])
