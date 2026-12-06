@@ -88,3 +88,6 @@
 - [ ] 2026-12-06 [zip-opplasting](971-2026-12-06-14-39-02-zip-opplasting.md) — prøv en ekte ZIP med ekte modell og en PDF over 20 MB (bare testet med mindre grenser og mock)
 - [ ] 2026-12-06 [zip-opplasting](971-2026-12-06-14-39-02-zip-opplasting.md) — sjekk i nettleseren at fokus flyttes til «Prøv igjen» på S8b når en quiz feiler
 - [ ] 2026-12-06 [zip-opplasting](971-2026-12-06-14-39-02-zip-opplasting.md) — gruppa avgjør om PROMPT_VERSJON skal økes nå som PDF-er over 20 MB sendes som tekst
+- [ ] 2026-12-06 [sju-nye-funksjoner](970-2026-12-06-21-31-38-sju-nye-funksjoner.md) — test sammendrag, bilder (mobilbilder, håndskrift) og PPTX med ekte modell. Alt er testet med mock og testmodus
+- [ ] 2026-12-06 [sju-nye-funksjoner](970-2026-12-06-21-31-38-sju-nye-funksjoner.md) — ingen grense på gjentatte passordforsøk på S1, S17 og S18. Kjent begrensning, må løses samlet om den skal løses
+- [ ] 2026-12-06 [sju-nye-funksjoner](970-2026-12-06-21-31-38-sju-nye-funksjoner.md) — DESIGN.md: komponentlistene (advarselskort, fareknapp, skjemakort) nevner ikke S17 og S18
