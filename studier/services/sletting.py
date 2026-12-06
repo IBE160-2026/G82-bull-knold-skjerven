@@ -1,15 +1,25 @@
-"""Sletting av et notat og av filer (FR-10, AD-14).
+"""Sletting av et notat, en quiz og filer (FR-10, FR-34, AD-14).
 
 Sammen med `services.emner.slett_emne` eneste sted som sletter `Notat`, `Quiz`,
-`Okt` eller `Feilbankrad`. En quiz kan ikke slettes alene.
+`Okt` eller `Feilbankrad`.
 """
 
 import logging
 
 from django.core.files.storage import default_storage
 from django.db import transaction
+from django.db.models import Q
 
-from studier.models import Notat, Okt, Oktstatus, Okttype, Sporsmal, Svar
+from studier.models import (
+    Genereringsjobb,
+    Notat,
+    Okt,
+    Oktstatus,
+    Okttype,
+    Quiz,
+    Sporsmal,
+    Svar,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -26,16 +36,14 @@ def slett_filer(filnavn):
             logger.warning("Kunne ikke slette fila %s.", navn, exc_info=True)
 
 
-def _fjern_fra_emneovinger(emne_id, sporsmal_ider):
-    """Fjerner spørsmålene fra øvingene for hele emnet (tom `notat`), unntaket i AD-16.
+def _fjern_fra_ovinger(okter, sporsmal_ider):
+    """Fjerner spørsmålene fra øvingene i `okter`, unntaket i AD-16.
 
     En levert økt får `poengsum` og `antall` regnet på nytt fra svarene som er
     igjen. En økt uten spørsmål igjen slettes.
     """
     tomme = []
-    for okt in Okt.objects.filter(
-        emne_id=emne_id, notat__isnull=True, type=Okttype.OVING
-    ).only("pk", "status", "innhold"):
+    for okt in okter.filter(type=Okttype.OVING).only("pk", "status", "innhold"):
         innhold = [rad for rad in okt.innhold if rad["sporsmal"] not in sporsmal_ider]
         if len(innhold) == len(okt.innhold):
             continue
@@ -72,7 +80,11 @@ def slett_notat(notat):
             )
         )
         if sporsmal_ider:
-            _fjern_fra_emneovinger(rad["emne_id"], sporsmal_ider)
+            # Notatets egne øvinger slettes med notatet (cascade).
+            _fjern_fra_ovinger(
+                Okt.objects.filter(emne_id=rad["emne_id"], notat__isnull=True),
+                sporsmal_ider,
+            )
         Notat.objects.filter(pk=notat.pk).delete()
         filnavn = [rad["fil"]] if rad["fil"] else []
         pk = notat.pk
@@ -82,3 +94,36 @@ def slett_notat(notat):
             slett_filer(filnavn)
 
         transaction.on_commit(etter_commit, robust=True)
+
+
+def slett_quiz(quiz):
+    """Sletter `quiz` med spørsmål, forsøk, svar og feilbankrader (cascade) (FR-34, AD-14).
+
+    Spørsmålene fjernes først fra øvingene for notatet og for hele emnet, så de
+    andre quizene og dekningsgraden for spørsmålene deres er uendret. Jobben som
+    laget quizen, blir stående, men `raatt_svar` tømmes, fordi den har teksten
+    til quizen. Er quizen alt slettet, gjør funksjonen ingenting.
+    """
+    with transaction.atomic():
+        rad = (
+            Quiz.objects.filter(pk=quiz.pk)
+            .values("notat_id", "notat__emne_id", "jobb_id")
+            .first()
+        )
+        if rad is None:
+            return
+        sporsmal_ider = set(
+            Sporsmal.objects.filter(quiz_id=quiz.pk).values_list("pk", flat=True)
+        )
+        if sporsmal_ider:
+            _fjern_fra_ovinger(
+                Okt.objects.filter(
+                    Q(notat__isnull=True) | Q(notat_id=rad["notat_id"]),
+                    emne_id=rad["notat__emne_id"],
+                ),
+                sporsmal_ider,
+            )
+        Quiz.objects.filter(pk=quiz.pk).delete()
+        Genereringsjobb.objects.filter(pk=rad["jobb_id"]).update(raatt_svar="")
+        pk = quiz.pk
+        transaction.on_commit(lambda: logger.info("Quiz %s slettet.", pk), robust=True)

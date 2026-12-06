@@ -214,6 +214,7 @@ class UndersiderTest(PanelTestCase):
             (f"{self.emne_url}last-opp/", False),
             (f"{self.emne_url}slett/", False),
             (f"{self.notat_url}slett/", True),
+            (f"/quizer/{self.kjede[Quiz].pk}/slett/", True),
             (f"/okter/{levert.pk}/meld/1/", True),
         ):
             with self.subTest(url=url):
@@ -245,6 +246,33 @@ class UndersiderTest(PanelTestCase):
                 self.assertEqual(emne.aria_current, "location")
                 (notat,) = emne.notater.all()
                 self.assertEqual(notat.aria_current, "location" if forventet[1] else "")
+
+    def test_slett_quiz_for_andres_eller_slettet_quiz_apner_ingenting(self):
+        """S13c gir 404 for disse, så context processoren testes direkte (FR-34, AD-8)."""
+        annens = lag_kjede(lag_bruker("annen@eks.no"), "Annens")[Quiz]
+        slettet = Quiz.objects.create(
+            notat=self.notat,
+            jobb=Genereringsjobb.objects.create(
+                notat=self.notat, vanskelighetsgrad="lett", antall=5
+            ),
+            vanskelighetsgrad="lett",
+            sprak="nb",
+            modell="claude-test",
+            prompt_versjon="1",
+        )
+        slettet_pk = slettet.pk
+        Quiz.objects.filter(pk=slettet_pk).delete()
+        for pk in (annens.pk, slettet_pk):
+            with self.subTest(pk=pk):
+                url = f"/quizer/{pk}/slett/"
+                request = RequestFactory().get(url)
+                request.user = self.bruker
+                request.resolver_match = resolve(url)
+                nav = navigasjon(request)["navigasjon"]
+                self.assertEqual((nav.aktivt_emne, nav.aktivt_notat), (None, None))
+                (emne,) = nav.emner
+                self.assertEqual(emne.aria_current, "")
+                self.assertEqual(self.client.get(url).status_code, 404)
 
 
 class SkjultTest(TestCase):

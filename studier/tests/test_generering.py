@@ -545,10 +545,15 @@ class SiderTest(GenereringTestCase):
             html.index(f'<form method="post" action="{self.notat_url}"'),
         )
         self.assertIn(timezone.localtime(nyeste.opprettet).strftime("%Y"), html)
-        # Eneste lenker til quizene er «Ta quiz»-skjemaene (story 3.1).
+        # Lenkene til quizene er «Ta quiz»-skjemaet (story 3.1) og «Slett quiz» (FR-34).
         self.assertEqual(
             re.findall(r'"/quizer/[^"]*"', html),
-            [f'"/quizer/{nyeste.pk}/start/"', f'"/quizer/{eldste.pk}/start/"'],
+            [
+                f'"/quizer/{nyeste.pk}/start/"',
+                f'"/quizer/{nyeste.pk}/slett/"',
+                f'"/quizer/{eldste.pk}/start/"',
+                f'"/quizer/{eldste.pk}/slett/"',
+            ],
         )
         self.assertNotIn("Testmodus: denne quizen", html)
 

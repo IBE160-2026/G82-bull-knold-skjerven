@@ -332,7 +332,7 @@ SLETTEMONSTER = re.compile(
 
 
 class KildesjekkTest(TestCase):
-    """Bare `slett_emne` og `slett_notat` sletter `Notat`, `Quiz`, `Okt` eller `Feilbankrad` (AD-14)."""
+    """Bare `slett_emne`, `slett_notat` og `slett_quiz` sletter `Notat`, `Quiz`, `Okt` eller `Feilbankrad` (AD-14)."""
 
     APPER = ("farequiz", "kontoer", "studier", "ki")
     TILLATT = (

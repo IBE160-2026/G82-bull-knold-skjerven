@@ -584,8 +584,14 @@ class AxeTest(StaticLiveServerTestCase):
         self.gaa_til(f"/notater/{self.notat(HTML).pk}/slett/")
         self.sjekk("S13b")
 
+    def test_s13c_slett_quiz(self):
+        self.seed()
+        quiz = self.notat(HTML).quizer.first()
+        self.gaa_til(f"/quizer/{quiz.pk}/slett/")
+        self.sjekk("S13c")
+
     def _slett_og_sjekk_melding(self, sti, tilstand, melding):
-        """Sletter fra S13 eller S13b. Målsiden har statusmeldingen, og den har fokus."""
+        """Sletter fra S13, S13b eller S13c. Målsiden har statusmeldingen, og den har fokus."""
         self.gaa_til(sti)
         self.side.locator("main form button[type=submit]").click()
         self.side.wait_for_selector("main [role=status]")
@@ -603,6 +609,18 @@ class AxeTest(StaticLiveServerTestCase):
             f"/notater/{notat.pk}/slett/",
             "S4 etter sletting av notat",
             f"Notatet «{notat.navn}» er slettet.",
+        )
+
+    def test_s7_etter_sletting_av_quiz(self):
+        self.seed()
+        quiz = self.notat(HTML).quizer.first()
+        navn = (
+            f"{quiz.get_vanskelighetsgrad_display()}, {quiz.sporsmal.count()} spørsmål"
+        )
+        self._slett_og_sjekk_melding(
+            f"/quizer/{quiz.pk}/slett/",
+            "S7 etter sletting av quiz",
+            f"Quizen «{navn}» fra ",
         )
 
     def test_s3_etter_sletting_av_emne(self):

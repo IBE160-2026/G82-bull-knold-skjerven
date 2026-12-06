@@ -152,33 +152,41 @@ class FlereQuizerTest(FlereQuizerTestCase):
         (kort,) = self._kort(html)
         self.assertNotIn("Testmodus", kort)
 
-    def test_ingen_sletting_av_en_enkelt_quiz(self):
-        quiz = self._quiz()
+    def test_hvert_kort_har_slett_quiz(self):
+        eldre = self._quiz("lett", antall=5, dager_siden=1)
+        nyere = self._quiz("vanskelig", antall=7)
         html = self._html()
-        # Bare lenken «Slett notat» (FR-10) nevner sletting. Quizen har ingen egen.
-        slett_notat = (
-            f'<a href="/notater/{self.notat.pk}/slett/" class="[^"]*">Slett notat</a>'
-        )
-        self.assertEqual(len(re.findall(slett_notat, html)), 1)
-        uten_notatlenken = re.sub(slett_notat, "", html)
-        self.assertNotIn("Slett", uten_notatlenken)
-        self.assertNotIn("slett", uten_notatlenken)
-        # Skjemaene i innholdet er «Ta quiz» (story 3.1) og «Lag ny quiz».
+        # Én lenke «Slett quiz» per kort, til S13c for quizen på kortet (FR-34).
+        for kort, quiz, navn in zip(
+            self._kort(html[html.index("<main") :]),
+            (nyere, eldre),
+            ("Vanskelig, 7 spørsmål", "Lett, 5 spørsmål"),
+            strict=True,
+        ):
+            with self.subTest(quiz=quiz.pk):
+                self.assertIn(
+                    f'<a href="/quizer/{quiz.pk}/slett/" class="',
+                    kort,
+                )
+                with translation.override("nb"):
+                    dato = datofilter(timezone.localtime(quiz.opprettet), "j. F Y")
+                # Datoen skiller to like quizer (WCAG 2.4.4).
+                self.assertIn(
+                    f'Slett quiz<span class="sr-only"> {navn}, laget {dato}</span></a>',
+                    kort,
+                )
+        # Skjemaene i innholdet er uendret: ingen sletting rett fra S7.
         innhold = re.search(r"<main .*?</main>", html, re.DOTALL).group()
         self.assertEqual(
             re.findall(r'<form[^>]*action="([^"]*)"', innhold),
             [
                 f"/notater/{self.notat.pk}/ov/",
-                f"/quizer/{quiz.pk}/start/",
+                f"/quizer/{nyere.pk}/start/",
+                f"/quizer/{eldre.pk}/start/",
                 self.notat_url,
                 f"/notater/{self.notat.pk}/navn/",
             ],
         )
-        for metode in (self.client.get, self.client.post):
-            with self.subTest(metode=metode.__name__):
-                svar = metode(f"/quizer/{quiz.pk}/slett/")
-                self.assertEqual(svar.status_code, 404)
-        self.assertTrue(Quiz.objects.filter(pk=quiz.pk).exists())
 
     def test_brodsmulene_viser_oversikt_emne_notat(self):
         html = self._html()

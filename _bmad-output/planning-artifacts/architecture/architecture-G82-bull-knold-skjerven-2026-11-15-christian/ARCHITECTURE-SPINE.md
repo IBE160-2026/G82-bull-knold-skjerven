@@ -9,7 +9,7 @@ status: final
 created: '2026-11-15'
 updated: '2026-12-06'
 author: Christian
-binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, FR-33, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9]
+binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, FR-33, FR-34, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9]
 sources:
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/addendum.md
@@ -22,6 +22,7 @@ sources:
   - ../../../implementation-artifacts/manuell-test/test_feedback_samlet.md
   - ../../../implementation-artifacts/spec-slette-notat.md
   - ../../../implementation-artifacts/spec-zip-opplasting.md
+  - ../../../implementation-artifacts/spec-slette-en-quiz.md
 companions: []
 ---
 
@@ -39,6 +40,8 @@ PRD-en er oppdatert tilsvarende 30.11 (FR-22–FR-25 og den nye FR-32), se [spri
 **Endret 3.12:** Et notat kan slettes alene (FR-10 er tilbake i PRD-en, tilbakemelding fra Magnus). Det endrer AD-1, AD-3, AD-14, AD-16 og URL-konvensjonen, se [spec-slette-notat.md](../../../implementation-artifacts/spec-slette-notat.md).
 
 **Endret 6.12:** Flere notater kan lastes opp som én ZIP-fil, med én quiz per notat (ny FR-33, tilbakemelding fra Magnus). Grensen per fil er 50 MB (FR-8), og en PDF over 20 MB sendes som tekst (FR-9). Det endrer AD-9, AD-11, AD-14, datamodellen, URL-konvensjonen og stacken, se [spec-zip-opplasting.md](../../../implementation-artifacts/spec-zip-opplasting.md).
+
+**Endret 6.12 (quiz):** En enkelt quiz kan slettes (ny FR-34, tilbakemelding fra Magnus). Det endrer AD-1, AD-3, AD-14, AD-16 og URL-konvensjonen, se [spec-slette-en-quiz.md](../../../implementation-artifacts/spec-slette-en-quiz.md).
 
 ## Designparadigme
 
@@ -68,9 +71,9 @@ flowchart TD
 
 ### AD-1 – Domeneskrivinger bor i tjenestelaget
 
-- **Binds:** FR-6–FR-8, FR-10, FR-12–FR-23, FR-28, FR-31
+- **Binds:** FR-6–FR-8, FR-10, FR-12–FR-23, FR-28, FR-31, FR-34
 - **Prevents:** At views, skjemaer og seed hver får sin egen versjon av reglene.
-- **Rule:** Bare funksjoner i `studier/services/` oppretter, endrer eller sletter `Notat` (via `last_opp`, `navn` via `services.notater.gi_nytt_navn`, og sletting via `services.sletting.slett_notat` og `services.emner.slett_emne`, AD-14), `Quiz`, `Okt`, `Svar`, `Feilbankrad`, `Genereringsjobb`, filer på disk, `Bruker.vilkar_godtatt` og `Sporsmal.meldt_tidspunkt`. Views og management-kommandoer kaller tjenestene. Bare `Emne` (opprette, gi nytt navn) kan lagres rett fra et skjema. Skjemaet får `eier` i konstruktøren og sjekker selv at navnet er unikt hos eieren, uten å skille mellom store og små bokstaver.
+- **Rule:** Bare funksjoner i `studier/services/` oppretter, endrer eller sletter `Notat` (via `last_opp`, `navn` via `services.notater.gi_nytt_navn`, og sletting via `services.sletting.slett_notat` og `services.emner.slett_emne`, AD-14), `Quiz` (sletting også via `services.sletting.slett_quiz`), `Okt`, `Svar`, `Feilbankrad`, `Genereringsjobb`, filer på disk, `Bruker.vilkar_godtatt` og `Sporsmal.meldt_tidspunkt`. Views og management-kommandoer kaller tjenestene. Bare `Emne` (opprette, gi nytt navn) kan lagres rett fra et skjema. Skjemaet får `eier` i konstruktøren og sjekker selv at navnet er unikt hos eieren, uten å skille mellom store og små bokstaver.
 - **Meldte spørsmål (FR-31):** Bare `services.sporsmal.meld_sporsmal(sporsmal)` skriver `meldt_tidspunkt`, og meldingen kan ikke angres. `Sporsmal.objects.ikke_meldt()` er eneste filter for meldte spørsmål og brukes i `apne_rader`, innholdet i nye økter (AD-16) og `services.dekningsgrad` (AD-4).
 
 ### AD-2 – Én funksjon registrerer et svar mot feilbanken
@@ -87,9 +90,9 @@ flowchart TD
 
 ### AD-3 – Feilbankrader slettes aldri, de merkes som lært
 
-- **Binds:** FR-10, FR-21, FR-23, FR-24, FR-31
+- **Binds:** FR-10, FR-21, FR-23, FR-24, FR-31, FR-34
 - **Prevents:** At én utvikler sletter rader ved «lært» mens en annen trenger dem til fasit og dekningsgrad.
-- **Rule:** Høyst én `Feilbankrad` per `Sporsmal` (unik). «I feilbanken» betyr `laert_tidspunkt IS NULL`. Rader forsvinner bare når emnet eller notatet slettes (AD-14, endret 3.12). Et meldt spørsmål er ikke i feilbanken, uansett raden, og raden slettes ikke.
+- **Rule:** Høyst én `Feilbankrad` per `Sporsmal` (unik). «I feilbanken» betyr `laert_tidspunkt IS NULL`. Rader forsvinner bare når emnet, notatet eller quizen slettes (AD-14, endret 3.12 og 6.12). Et meldt spørsmål er ikke i feilbanken, uansett raden, og raden slettes ikke.
 
 ### AD-4 – Dekningsgrad regnes ut, lagres aldri
 
@@ -216,16 +219,17 @@ stateDiagram-v2
 - **Prevents:** At deler av quizflyten krever JS mens andre ikke gjør det.
 - **Rule:** Neste, Forrige og Lever er POST-skjemaer mot `/okter/<id>/sporsmal/<nr>/` og `/okter/<id>/lever/`, og de virker uten JavaScript. HTMX kan legges på, men skal treffe de samme endepunktene, og en mislykket lagring viser feilmeldingen ved knappen. Bare genereringskjeden (AD-9) krever JavaScript. Opplastingsfremdriften (S6b) og fokusfellen i personvern-dialogen (S1b) er forbedringer. Uten JavaScript sendes skjemaene på vanlig måte.
 
-### AD-14 – Sletting skjer bare via emnet eller notatet
+### AD-14 – Sletting skjer bare via emnet, notatet eller quizen
 
-- **Binds:** FR-6, FR-8, FR-10, FR-32, FR-33, NFR-3
-- **Prevents:** Filer som blir liggende igjen på disken, filer som forsvinner mens notatet står igjen, og sletting av enkeltquizer eller andre enkeltdeler.
+- **Binds:** FR-6, FR-8, FR-10, FR-32, FR-33, FR-34, NFR-3
+- **Prevents:** Filer som blir liggende igjen på disken, filer som forsvinner mens notatet står igjen, og sletting av andre enkeltdeler, som et enkelt spørsmål eller forsøk.
 - **Rule:**
   - **Rekkefølge:** `slett_emne(emne)` samler filstiene og sletter emnet med cascade i `transaction.atomic`. Filene slettes i `transaction.on_commit`, og filer som mangler, ignoreres.
   - **Slette notat (endret 3.12):** `services.sletting.slett_notat(notat)` gjør det samme for ett notat i én `transaction.atomic`. Først fjernes notatets spørsmål fra øvingene for hele emnet (unntaket i AD-16), så slettes notatet med cascade (quizer, jobber, forsøk, notatøvinger, svar og feilbankrader), og fila slettes i `on_commit`. Loggmeldingen om slettingen skrives også i `on_commit`.
+  - **Slette quiz (endret 6.12, FR-34):** `services.sletting.slett_quiz(quiz)` gjør det i én `transaction.atomic`. Først fjernes quizens spørsmål fra øvingene for notatet og for hele emnet (unntaket i AD-16), så slettes quizen med cascade (spørsmål, alternativer, forsøk, svar og feilbankrader). Jobben som laget quizen, blir stående, men `raatt_svar` tømmes, fordi den har teksten til quizen. En ferdig jobb uten quiz gir `HX-Redirect` til notatet fra `/jobber/<id>/steg/`. Notatet og fila røres ikke.
   - **Filslettingen:** `services.sletting.slett_filer(filnavn)` brukes av `slett_notat`, `slett_emne` og `last_opp`, uten kopi.
-  - **Modulen:** `services/sletting.py` har `slett_notat` og `slett_filer`. Bare den og `services/emner.py` kan kalle `.delete()` på disse modellene, og en test sjekker det.
-  - **Bare her:** Ingen andre steder enn `slett_emne` og `slett_notat` sletter `Notat`, `Quiz`, `Okt` eller `Feilbankrad`. En quiz kan ikke slettes alene.
+  - **Modulen:** `services/sletting.py` har `slett_notat`, `slett_quiz` og `slett_filer`. Bare den og `services/emner.py` kan kalle `.delete()` på disse modellene, og en test sjekker det.
+  - **Bare her:** Ingen andre steder enn `slett_emne`, `slett_notat` og `slett_quiz` sletter `Notat`, `Quiz`, `Okt` eller `Feilbankrad`.
   - **Filfeltene på `Notat`:** `fil` (`FileField`, `notater/<eier-id>/<uuid4><endelse>`), `originalnavn`, `filtype` ∈ {`pdf`, `docx`, `txt`} og `storrelse` (maks 50 MB, endret 6.12).
   - **ZIP (endret 6.12, FR-33):** `last_opp_zip` pakker ut sikkert: bare filnavnet brukes, mapper, skjulte filer og `__MACOSX/` hoppes over, hver fil leses med en grense på 50 MB, ZIP i ZIP hoppes over, og ZIP-en avvises over 1000 oppføringer, 50 filer eller 500 MB utpakket. Feiler noe, rulles radene tilbake og filene som er skrevet, slettes med `slett_filer`. `Zipopplasting` (`emne`, `opprettet`, `vanskelighetsgrad`, `antall`, `overhoppet` som JSON) slettes med emnet (cascade). Jobbene får `zipopplasting` satt til null hvis den forsvinner.
   - **Navnet på `Notat` (endret 29.11):** `navn` settes av `last_opp` til `originalnavn` uten endelse, og kan endres med `services.notater.gi_nytt_navn(notat, navn)`, med samme rensing og lengde som for emner. Navnet trenger ikke være unikt. `originalnavn` endres aldri. Malene og sidetitlene viser alltid `navn`.
@@ -241,11 +245,12 @@ stateDiagram-v2
 
 ### AD-16 – Innholdet i en økt låses når den opprettes
 
-- **Binds:** FR-10, FR-17, FR-18, FR-22, FR-23, FR-31
+- **Binds:** FR-10, FR-17, FR-18, FR-22, FR-23, FR-31, FR-34
 - **Prevents:** At en øvingsøkt endrer seg når feilbanken endres i en annen fane, og at alternativene stokkes på nytt når brukeren kommer tilbake.
 - **Rule:**
   - **Format:** `Okt.innhold` er en `JSONField` med formatet `[{"sporsmal": <id>, "alternativer": [<id>, <id>, <id>]}, …]` i visningsrekkefølge, og listen endres aldri, med ett unntak under.
   - **Unntak ved sletting av notat (endret 3.12):** En øving for hele emnet kan ha spørsmål fra notatet som slettes. `slett_notat` fjerner dem fra `innhold`. En levert økt får `poengsum` og `antall` regnet på nytt fra svarene som er igjen, og en økt som blir tom, slettes. Øktene slettes ikke ellers, fordi riktige svar på spørsmål fra andre notater teller i dekningsgraden deres (AD-4, FR-6).
+  - **Unntak ved sletting av quiz (endret 6.12):** Det samme gjelder når en quiz slettes. `slett_quiz` fjerner quizens spørsmål fra øvingene for notatet og for hele emnet, med samme funksjon som `slett_notat`. Forsøkene på quizen slettes med quizen (FR-34).
   - **Forsøk:** inneholder quizens spørsmål i quizens rekkefølge, uten meldte spørsmål (FR-31). En quiz der alle spørsmålene er meldt, kan ikke startes.
   - **Øvingsøkt:** inneholder `apne_rader(omfang)` når økten opprettes, der omfanget er notatet eller emnet (AD-6). Det vil si spørsmålene med åpen `Feilbankrad`, uten meldte spørsmål, sortert på når raden ble opprettet.
   - **Telleren (endret 29.11):** Tallet N på «Øv på feil (N)» er `apne_rader(omfang).count()`, altså den samme kilden som innholdet i en ny økt. Knappen på resultatsiden har samme omfang som økten som ble levert.
@@ -311,7 +316,7 @@ stateDiagram-v2
 | Navn i kode | Norske identifikatorer uten æ, ø og å (`Sporsmal`, `Okt`, `Feilbankrad`, `vilkar_godtatt`). Ord fra PRD-ens ordliste brukes med samme betydning. |
 | Navn i grensesnitt | Norsk med æ, ø og å, ordene fra ordlisten, tone etter EXPERIENCE.md. |
 | Faste verdier | `vanskelighetsgrad` ∈ {`lett`, `middels`, `vanskelig`}. Andre faste verdier er definert i AD-ene. Alle lagres som `TextChoices`. |
-| URL-er | `/` (S3 Oversikt), `/emner/ny/` (S16), `/emner/<id>/`, `/emner/<id>/navn/`, `/emner/<id>/ov/` (øving på emnet), `/emner/<id>/last-opp/` (S5/S6), `/emner/<id>/slett/` (S13), `/notater/<id>/`, `/notater/<id>/navn/`, `/notater/<id>/slett/` (S13b, GET bekreftelse, POST sletter, FR-10), `/notater/<id>/ov/` (øving på notatet), `/quizer/<id>/start/`, `/jobber/<id>/` (S8), `/jobber/<id>/steg/`, `/zip/<id>/` (S8b, GET fremdrift, POST «Prøv igjen» med `notat`, FR-33), `/zip/<id>/steg/`, `/okter/<id>/sporsmal/<nr>/`, `/okter/<id>/lever/` (GET viser S10, POST leverer), `/okter/<id>/resultat/`, `/okter/<id>/meld/<nr>/` (GET bekreftelse, POST melder spørsmålet, FR-31), `/vilkar/` (S1b), `/personvern/` (S15). S-numrene viser til EXPERIENCE.md. Heltalls-pk. |
+| URL-er | `/` (S3 Oversikt), `/emner/ny/` (S16), `/emner/<id>/`, `/emner/<id>/navn/`, `/emner/<id>/ov/` (øving på emnet), `/emner/<id>/last-opp/` (S5/S6), `/emner/<id>/slett/` (S13), `/notater/<id>/`, `/notater/<id>/navn/`, `/notater/<id>/slett/` (S13b, GET bekreftelse, POST sletter, FR-10), `/notater/<id>/ov/` (øving på notatet), `/quizer/<id>/start/`, `/quizer/<id>/slett/` (S13c, GET bekreftelse, POST sletter, FR-34), `/jobber/<id>/` (S8), `/jobber/<id>/steg/`, `/zip/<id>/` (S8b, GET fremdrift, POST «Prøv igjen» med `notat`, FR-33), `/zip/<id>/steg/`, `/okter/<id>/sporsmal/<nr>/`, `/okter/<id>/lever/` (GET viser S10, POST leverer), `/okter/<id>/resultat/`, `/okter/<id>/meld/<nr>/` (GET bekreftelse, POST melder spørsmålet, FR-31), `/vilkar/` (S1b), `/personvern/` (S15). S-numrene viser til EXPERIENCE.md. Heltalls-pk. |
 | Tid og språk | Lagres i UTC (`USE_TZ=True`) og vises i `Europe/Oslo`. Sidens `lang="nb"`. Spørsmål og alternativer får `lang="{{ quiz.sprak }}"` når språket ikke er norsk. |
 | Brukerendringer | Skjema → tjeneste → redirect (POST/redirect/GET). HTMX-svar er fragmenter i `templates/<app>/_<navn>.html`. CSRF-token sendes i `hx-headers` på `<body>`. |
 | Feilmeldinger | Tekster i `farequiz/feilmeldinger.py`. Plassering og roller etter EXPERIENCE.md. |
@@ -404,7 +409,7 @@ flowchart LR
 | Bare egne data (FR-3) | `studier/tilgang.py` | AD-8 |
 | Emner (FR-4–FR-6) | `studier`, `services/emner` | AD-1, AD-14 |
 | Vilkår og opplasting (FR-7, FR-8, FR-33) | `services/vilkar`, `services/notater`, `services/zip` | AD-1, AD-14, AD-15, AD-23 |
-| Slette notat (FR-10) | `services/sletting` | AD-1, AD-3, AD-14, AD-16 |
+| Slette notat (FR-10) og quiz (FR-34) | `services/sletting` | AD-1, AD-3, AD-14, AD-16 |
 | Lese fil og generere (FR-9, FR-11–FR-16) | `services/generering`, `ki` | AD-9, AD-10, AD-11, AD-19 |
 | Ta quiz (FR-17–FR-20) | `services/okter` | AD-6, AD-7, AD-13, AD-16–AD-18, AD-20 |
 | Feilbank og Øv på feil (FR-21–FR-23) | `services/feilbank`, `services/okter` | AD-2, AD-3, AD-5, AD-16, AD-20 |

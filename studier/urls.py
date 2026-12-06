@@ -20,6 +20,7 @@ urlpatterns = [
     path("zip/<int:pk>/", views.zip_fremdrift, name="zip"),
     path("zip/<int:pk>/steg/", views.zip_steg, name="zip_steg"),
     path("quizer/<int:pk>/start/", views.start_quiz, name="start_quiz"),
+    path("quizer/<int:pk>/slett/", views.slett_quiz, name="slett_quiz"),
     path("okter/<int:pk>/sporsmal/<int:nr>/", views.sporsmal, name="sporsmal"),
     path("okter/<int:pk>/lever/", views.lever, name="lever"),
     path("okter/<int:pk>/resultat/", views.resultat, name="resultat"),

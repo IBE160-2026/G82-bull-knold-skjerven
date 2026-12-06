@@ -121,7 +121,7 @@ En bruker kan gi et emne nytt navn.
 En bruker kan slette et emne etter å ha bekreftet det.
 - Alle notater i emnet slettes, med filene, quizene, forsøkene, feilbankene og historikken deres.
 - Andre emner og dekningsgraden deres påvirkes ikke.
-- Et notat kan også slettes alene (FR-10). En quiz kan ikke slettes alene. *(Endret 3.12.2026, tilbakemelding fra Magnus.)*
+- Et notat kan også slettes alene (FR-10), og det kan en quiz også (FR-34). *(Endret 3.12.2026 og 6.12.2026, tilbakemelding fra Magnus.)*
 
 #### FR-32: Gi notat nytt navn
 En bruker kan gi et notat nytt navn. Realiserer UJ-2.
@@ -163,7 +163,7 @@ En bruker kan slette et notat etter å ha bekreftet det.
 - Etter slettingen kommer brukeren til emnesiden.
 - Spørsmålene fra notatet fjernes fra «Øv på feil» for hele emnet. Poengsummen for en levert øving regnes på nytt fra spørsmålene som er igjen. En øving som bare hadde spørsmål fra notatet, slettes.
 - Andre notater og dekningsgraden deres påvirkes ikke. Dekningsgraden for emnet regnes etterpå bare av de andre notatene (FR-25).
-- Quizer kan fortsatt ikke slettes alene.
+- En enkelt quiz kan slettes uten notatet (FR-34). *(Endret 6.12.2026.)*
 - *(Fjernet 11.11.2026, lagt inn igjen med samme ID 3.12.2026 etter tilbakemelding fra Magnus: et notat som er lastet opp feil eller ikke trengs, ble stående.)*
 
 #### FR-33: Laste opp flere notater som ZIP
@@ -211,7 +211,15 @@ Tar genereringen for lang tid, avbrytes den, og brukeren får knappen «Prøv ig
 En bruker kan lage flere quizer for samme notat, med samme eller ulike valg. Realiserer UJ-2.
 - Hver quiz vises for seg på notatsiden med vanskelighetsgrad, antall spørsmål og dato.
 - Spørsmål kan gå igjen på tvers av quizer om samme notat.
-- En quiz kan ikke slettes alene. Den slettes bare sammen med notatet (FR-10) eller emnet (FR-6).
+- En quiz kan slettes alene (FR-34), eller sammen med notatet (FR-10) eller emnet (FR-6). *(Endret 6.12.2026.)*
+
+#### FR-34: Slette en quiz
+En bruker kan slette en enkelt quiz etter å ha bekreftet det. *(Lagt til 6.12.2026, tilbakemelding fra Magnus: en quiz med dårlige spørsmål eller feil nivå ble stående. Var videre arbeid.)*
+- Quizen slettes med spørsmålene, forsøkene og historikken for quizen, og spørsmålene tas ut av feilbanken.
+- Bekreftelsessiden sier hva som slettes. Etter slettingen kommer brukeren til notatsiden, som sier at quizen er slettet.
+- Spørsmålene fra quizen fjernes fra «Øv på feil» for notatet og for hele emnet. Poengsummen for en levert øving regnes på nytt fra spørsmålene som er igjen. En øving som bare hadde spørsmål fra quizen, slettes.
+- Notatet, filen og de andre quizene påvirkes ikke, heller ikke dekningsgraden for spørsmålene deres. Dekningsgraden for notatet regnes etterpå bare av de andre quizene (FR-24).
+- Prioritet: bør.
 
 ### 4.5 Ta quiz
 
@@ -396,7 +404,6 @@ Alt i kap. 4: konto, emner, opplasting med vilkår, quizgenerering med formatsje
   - Feide/SSO
   - andre KI-leverandører enn Anthropic
   - samlet score på tvers av emner
-  - sletting av en enkelt quiz
 
 ## 8. Suksessmål
 

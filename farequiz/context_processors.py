@@ -15,7 +15,7 @@ def testmodus(request):
     return {"testmodus": er_testmodus()}
 
 
-# Sidene i navigasjonspanelet som gjelder et emne, et notat, en økt eller en jobb.
+# Sidene i navigasjonspanelet som gjelder et emne, et notat, en økt, en jobb eller en quiz.
 # Navnene er URL-navnene i `studier/urls.py`, og `pk` er ID-en i URL-en.
 _EMNESIDER = {
     "studier:emne",
@@ -37,6 +37,7 @@ _OKTSIDER = {
     "studier:meld",
 }
 _JOBBSIDER = {"studier:jobb"}
+_QUIZSIDER = {"studier:slett_quiz"}
 
 
 def navigasjon(request):
@@ -111,6 +112,15 @@ def _aktiv(request, bruker):
         # En jobb har alltid et notat.
         rad = (
             egne(Genereringsjobb, bruker)
+            .filter(pk=pk)
+            .values_list("notat__emne_id", "notat_id")
+            .first()
+        )
+        return rad if rad is not None else (None, None)
+    if side in _QUIZSIDER:
+        # S13c (FR-34): quizen står under notatet sitt.
+        rad = (
+            egne(Quiz, bruker)
             .filter(pk=pk)
             .values_list("notat__emne_id", "notat_id")
             .first()

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Slett quiz – {{ notat.navn }}{% endblock %}
+
+{% block brodsmuler %}
+{% include "partials/brodsmuler.html" with brodsmuler=brodsmuler %}
+{% endblock %}
+
+{% block innhold %}
+{% comment %}S13c (FR-34). Teksten nevner bare det som finnes (se viewet). Samme oppsett som S13b: egen side, ikke popup, og «Avbryt» før «Slett» (NFR-8).{% endcomment %}
+<section aria-labelledby="slett-tittel" class="rounded-lg border border-border-control border-l-4 border-l-error bg-surface p-5 shadow-md">
+<h1 id="slett-tittel" class="mb-2 text-2xl font-bold md:text-3xl">Slette quizen «{{ quiznavn }}»?</h1>
+<p class="mb-4 text-sm text-ink-secondary">Laget {{ laget }} fra notatet «{{ notat.navn }}»</p>
+
+<p class="mb-6">Dette sletter {{ hva_slettes }}.{% if i_feilbank_eller_oving %} Spørsmålene fjernes også fra feilbanken og fra «Øv på feil».{% endif %} Notatet og de andre quizene påvirkes ikke. Det kan ikke angres.</p>
+
+<div class="flex flex-wrap items-center gap-3">
+  <a href="{% url 'studier:notat' notat.pk %}" class="inline-flex min-h-11 items-center rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink no-underline">Avbryt</a>
+  <form method="post" action="{% url 'studier:slett_quiz' quiz.pk %}" class="m-0">
+    {% csrf_token %}
+    <button type="submit" class="min-h-11 rounded-md bg-error px-4 py-2 font-semibold text-surface hover:brightness-90">Slett quizen</button>
+  </form>
+</div>
+</section>
+{% endblock %}

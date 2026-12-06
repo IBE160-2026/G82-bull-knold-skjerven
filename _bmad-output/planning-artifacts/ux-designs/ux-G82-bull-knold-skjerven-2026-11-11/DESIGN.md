@@ -236,7 +236,8 @@ Etter navigasjonspanelet ble alle tilstandene gått gjennom på nytt, se [design
   - Handlinger som tar deg bort fra siden, for eksempel «Tilbake til notatet» og «Avslutt» på S11/S12, har `{colors.border-control}`-kant på `{colors.surface}`.
 - **Sletting:**
   - Inngangen på S4 og S7 er en boks med 2px `{colors.error}`-kant og rød tekst på `{colors.surface}`.
-  - Den fylte røde knappen brukes bare på bekreftelsessidene (S13, S13b) og «Meld som feil».
+  - «Slett quiz» på quizkortene (S7) er den samme boksen, men liten: 14 px tekst og smal luft, fortsatt minst `{spacing.tap-min}` høy. Den står etter «Ta quiz», så hovedhandlingen kommer først (lagt til 6.12.2026).
+  - Den fylte røde knappen brukes bare på bekreftelsessidene (S13, S13b, S13c) og «Meld som feil».
 - **Resultatlista (S11/S12):** Riktige svar er kompakte (14 px tekst, mindre luft, svak skygge). Feilene har full størrelse og 4px `{colors.error}`-kant.
 - **S9:** KI-merket, posisjonen og reiseruten er like brede som spørsmålet (560 px).
 

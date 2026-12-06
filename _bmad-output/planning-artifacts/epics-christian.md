@@ -41,7 +41,7 @@ FR-12: Appen lager en quiz med valgt antall og vanskelighetsgrad. Hvert spørsm�
 FR-13: Appen sjekker formatet fra KI-modellen (antall spørsmål, tre alternativer, ett riktig, ingen like alternativer eller spørsmål). Ved feil genereres det på nytt én gang. Feiler det igjen, får brukeren feilmelding og ingen quiz lagres.
 FR-14: Brukeren ser steget («Leser filen», «Lager spørsmål», «Sjekker quizen»). «Lag quiz» er låst fra trykk til ferdig eller feilet, og ny generering for samme notat kan ikke startes imens.
 FR-15: Generering som tar over 120 sekunder, avbrytes. Brukeren får «Prøv igjen», som bruker den lagrede filen og samme valg.
-FR-16: En bruker kan lage flere quizer per notat. Hver quiz vises på notatsiden med vanskelighetsgrad, antall og dato. En quiz kan ikke slettes alene.
+FR-16: En bruker kan lage flere quizer per notat. Hver quiz vises på notatsiden med vanskelighetsgrad, antall og dato. En quiz kan slettes alene (FR-34), eller sammen med notatet eller emnet.
 FR-17: Brukeren svarer og leverer. Levering krever at alle spørsmål er besvart, og appen viser hvilke som mangler. Svar kan endres før levering.
 FR-18: Svar lagres underveis, og et påbegynt forsøk kan fortsettes senere, også fra en annen enhet. Påbegynte forsøk vises som «påbegynt» og påvirker ikke feilbank, dekningsgrad eller historikk. Høyst ett påbegynt forsøk per quiz. Å starte quizen igjen fortsetter det påbegynte.
 FR-19: Etter levering ser brukeren poengsummen og om hvert svar var riktig eller galt. Fasiten vises ikke for feil svar. Forsøket lagres i historikken med dato og poengsum.
@@ -58,6 +58,7 @@ FR-29: API-nøkkel, modellnavn og testmodus settes i `.env`. Repoet har `.env.ex
 FR-30: README-en beskriver installasjon, lokal kjøring, innlogging som testbruker og hvordan man legger inn egen nøkkel. En ny klone kjører hele kjerneflyten i testmodus uten nøkkel.
 FR-31 (ny, fra TF-1, besluttet 16.11): En bruker kan melde et spørsmål som feil eller uklart. Spørsmålet tas ut av feilbanken, telles ikke i nevneren i dekningsgraden og kommer ikke med i nye økter. Meldingen lagres med tidspunkt. Krever en tilføyelse til AD-3, AD-4 og AD-16, og en oppdatering av PRD-en.
 FR-32 (ny, 30.11, D5): En bruker kan gi et notat nytt navn. Notatet får filnavnet uten endelse ved opplasting. Navnet kan ikke være tomt, men trenger ikke være unikt. Originalnavnet beholdes.
+FR-34 (ny, 6.12.2026): En bruker kan slette en enkelt quiz etter bekreftelse (S13c), med spørsmål, forsøk, historikk og feilbankrader. Se `spec-slette-en-quiz.md`.
 
 ### Ikke-funksjonelle krav (NFR)
 
@@ -140,7 +141,7 @@ Epics og stories ordnes slik at kjerneløpet er ferdig først. Hver story merkes
 | Gruppe | Krav |
 |---|---|
 | **Kjerne** | FR-1, FR-2, FR-3, FR-4, FR-7, FR-8, FR-9, FR-11, FR-12, FR-13, FR-17, FR-19, FR-20, FR-21, FR-23, FR-27, FR-28, FR-29, FR-30 |
-| **Bør** | FR-5, FR-6, FR-14, FR-15, FR-16, FR-18 (lagring underveis og fortsette), FR-22 (øving uten ny stokking), FR-24, FR-26, FR-32 |
+| **Bør** | FR-5, FR-6, FR-14, FR-15, FR-16, FR-18 (lagring underveis og fortsette), FR-22 (øving uten ny stokking), FR-24, FR-26, FR-32, FR-34 |
 | **Kan kuttes først** | FR-18 (fortsette fra annen enhet), FR-22 (ny stokking for hver økt), FR-22 (øving for et emne), FR-25, FR-31 |
 
 NFR-ene kuttes ikke. De bygges inn i hver story som akseptansekriterier. Merk at noen «bør»-krav i praksis følger med kjernen på grunn av arkitekturen: genereringskjeden i AD-9 gir fremdrift og timeout (FR-14, FR-15), og vanlige POST-skjemaer i AD-13 lagrer svar underveis (FR-18).
@@ -220,6 +221,7 @@ FR-29: Epic 1 (`.env` med standardverdier) og Epic 2 (API-nøkkel og modell)
 FR-30: Epic 6 – README for lokal kjøring
 FR-31: Epic 4 – Melde spørsmål som feil
 FR-32: Epic 7 (story 7.3) – Gi notat nytt navn
+FR-34: Epic 7 – Slette en quiz (lagt til 6.12.2026, `spec-slette-en-quiz.md`)
 
 NFR-1 til NFR-9 bygges inn som akseptansekriterier i alle stories med grensesnitt. NFR-5 og NFR-7 hører hjemme i Epic 2, NFR-9 i Epic 2 til 4. Sluttkontrollen av NFR-8 (SM-7) ligger i Epic 6.
 
@@ -259,7 +261,7 @@ Sensor kloner repoet, følger README-en, logger inn som testbrukeren med ferdige
 
 ### Epic 7: Rettinger etter den manuelle testen
 Studenten får endringene gruppa avgjorde etter den manuelle testen 26.–29.11: en dekningsgrad som bare måler det man har gjort, øving for et helt emne og notater med eget navn. Lagt til 30.11, se [sprint-change-proposal-2026-11-30-d2-d3-d5.md](sprint-change-proposal-2026-11-30-d2-d3-d5.md).
-**FR dekket:** FR-22 (øving for et emne), FR-24, FR-25, FR-32
+**FR dekket:** FR-22 (øving for et emne), FR-24, FR-25, FR-32, FR-34
 **Prioritet:** bør (øving for et emne: kan kuttes først)
 
 ## Epic 1: Konto og emner
@@ -727,8 +729,8 @@ slik at jeg kan øve på flere nivåer uten å laste opp filen igjen.
 **Så** står merknaden «Testmodus: denne quizen er laget fra et forhåndslagret testdokument, ikke fra filen din.» (`Quiz.forhandslagret`, FR-27)
 
 **Gitt** Notatsiden
-**Når** brukeren leter etter en måte å slette en enkelt quiz på
-**Så** finnes det ingen, og brødsmulestien viser emnet (FR-16)
+**Når** brukeren vil slette en enkelt quiz
+**Så** har hvert quizkort en liten lenke «Slett quiz» til bekreftelsessiden S13c, og brødsmulestien viser emnet (FR-16, FR-34)
 
 **Gitt** en quiz eller et notat som tilhører en annen bruker
 **Når** noen åpner `/notater/<id>/` eller starter «Lag ny quiz» for det

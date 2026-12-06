@@ -1,14 +1,16 @@
-"""Views for emner og notater: Nytt emne (S16), emnesiden (S4), Slett emne (S13),
+"""Views for emner og notater: Nytt emne (S16), emnesiden (S4), Slett emne (S13), Slett notat (S13b), Slett quiz (S13c),
 Last opp notat (S5/S6), quizer fra en ZIP (S8b), notatsiden (S7), generering (S8),
 Ta quiz (S9), Se over og lever (S10), Resultat (S11) og Meld som feil. Oversikt (S3) ligger i farequiz/views.py."""
 
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
-from django.db.models import Count, Exists, OuterRef, Prefetch
+from django.db.models import Count, Exists, OuterRef, Prefetch, Q
 from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import redirect, render
+from django.template.defaultfilters import date as datofilter
 from django.urls import reverse
+from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
 import ki
@@ -65,6 +67,7 @@ from studier.services.okter import (
     start_eller_fortsett_okt,
 )
 from studier.services.sletting import slett_notat as slett_notat_tjeneste
+from studier.services.sletting import slett_quiz as slett_quiz_tjeneste
 from studier.services.sporsmal import meld_sporsmal
 from studier.services.zip import MAKS_ZIP, last_opp_zip
 from studier.tilgang import egne, hent_egen, hent_egen_eller_none
@@ -393,6 +396,74 @@ def slett_notat(request, pk):
     )
 
 
+def _i_feilbank_eller_oving(quiz):
+    """Sann hvis et spørsmål i quizen har en åpen feilbankrad eller står i en øving."""
+    if Feilbankrad.objects.filter(
+        sporsmal__quiz=quiz, laert_tidspunkt__isnull=True
+    ).exists():
+        return True
+    ider = set(quiz.sporsmal.values_list("pk", flat=True))
+    ovinger = Okt.objects.filter(emne_id=quiz.notat.emne_id, type=Okttype.OVING).filter(
+        Q(notat__isnull=True) | Q(notat_id=quiz.notat_id)
+    )
+    return any(
+        rad["sporsmal"] in ider
+        for innhold in ovinger.values_list("innhold", flat=True)
+        for rad in innhold
+    )
+
+
+def _hva_slettes(antall_sporsmal, antall_levert, har_pabegynt):
+    """For eksempel «quizen med de 10 spørsmålene, historikken for quizen med 2 leverte forsøk og forsøket som er påbegynt»."""
+    deler = [f"quizen med de {antall_sporsmal} spørsmålene"]
+    if antall_levert:
+        forsok = "levert forsøk" if antall_levert == 1 else "leverte forsøk"
+        deler.append(f"historikken for quizen med {antall_levert} {forsok}")
+    if har_pabegynt:
+        deler.append("forsøket som er påbegynt")
+    if len(deler) == 1:
+        return deler[0]
+    return f"{', '.join(deler[:-1])} og {deler[-1]}"
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+def slett_quiz(request, pk):
+    """S13c: GET viser bekreftelsen, POST sletter quizen og sender til notatet (S7) (FR-34).
+
+    S7 viser da en statusmelding om at quizen er slettet. Teksten på S13c nevner
+    bare det som finnes: leverte og påbegynte forsøk, og feilbanken og øvingene.
+    """
+    objekt = hent_egen(Quiz, pk, request.user)
+    antall_sporsmal = objekt.sporsmal.count()
+    # Som overskriften på quizkortet, for eksempel «Lett, 10 spørsmål».
+    navn = f"{objekt.get_vanskelighetsgrad_display()}, {antall_sporsmal} spørsmål"
+    laget = datofilter(timezone.localtime(objekt.opprettet), "j. F Y")
+    notat_objekt = objekt.notat
+    if request.method == "POST":
+        slett_quiz_tjeneste(objekt)
+        # Statusmeldingen vises én gang på S7 (partials/meldinger.html).
+        messages.success(request, f"Quizen «{navn}» fra {laget} er slettet.")
+        return redirect("studier:notat", pk=notat_objekt.pk)
+    forsok = objekt.okter.filter(type=Okttype.FORSOK)
+    return render(
+        request,
+        "studier/slett_quiz.html",
+        {
+            "quiz": objekt,
+            "quiznavn": navn,
+            "laget": laget,
+            "notat": notat_objekt,
+            "hva_slettes": _hva_slettes(
+                antall_sporsmal,
+                forsok.filter(status=Oktstatus.LEVERT).count(),
+                forsok.filter(status=Oktstatus.PABEGYNT).exists(),
+            ),
+            "i_feilbank_eller_oving": _i_feilbank_eller_oving(objekt),
+            **_emne_kontekst(notat_objekt.emne, "Slett quiz", notat=notat_objekt),
+        },
+    )
+
+
 def _vis_notat(request, objekt, form, navn_form=None):
     """S7 med skjemaet for ny quiz og skjemaet for nytt navn (FR-32)."""
     if navn_form is None:
@@ -526,7 +597,8 @@ def _sluttfragment(request):
 
 @require_POST
 def steg(request, pk):
-    """Kjører ett steg og gir fremdriftsfragmentet. En ferdig jobb gir `HX-Redirect` til S9.
+    """Kjører ett steg og gir fremdriftsfragmentet. En ferdig jobb gir `HX-Redirect` til S9,
+    eller til S7 hvis quizen er slettet.
 
     `vist` er statusen siden sist viste. Er den uendret, byttes ikke #fremdrift.
     Finnes ikke jobben (aldri, eller slettet med notatet, også midt i et steg),
@@ -551,7 +623,12 @@ def steg(request, pk):
         {**_fremdrift_kontekst(objekt, vent=not kjort), "endret": endret},
     )
     if objekt.status == Jobbstatus.FERDIG:
-        quiz = objekt.quiz
+        quiz = Quiz.objects.filter(jobb=objekt).first()
+        if quiz is None:
+            # Quizen er slettet etterpå (FR-34): gammel S8-fane går til notatet.
+            messages.info(request, "Quizen er slettet.")
+            svar["HX-Redirect"] = reverse("studier:notat", args=[objekt.notat_id])
+            return svar
         forsok = Okt.objects.filter(quiz=quiz, type=Okttype.FORSOK)
         if (
             forsok.filter(status=Oktstatus.LEVERT).exists()
