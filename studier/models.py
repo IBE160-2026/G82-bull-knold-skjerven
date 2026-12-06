@@ -29,6 +29,9 @@ class Filtype(models.TextChoices):
 
 
 class Jobbstatus(models.TextChoices):
+    # Bare jobber fra en ZIP-opplasting venter på tur (FR-33, AD-9). Fristen
+    # gjelder fra jobben går videre til `leser`.
+    VENTER = "venter", "Venter"
     LESER = "leser", "Leser"
     LAGER = "lager", "Lager"
     SJEKKER = "sjekker", "Sjekker"
@@ -107,8 +110,40 @@ class Notat(models.Model):
         return self.navn
 
 
+class Zipopplasting(models.Model):
+    """Én opplastet ZIP-fil (FR-33). Notatene er vanlige notater, og jobbene peker hit.
+
+    `overhoppet` er filene som ble hoppet over: `[{"navn": ..., "grunn": ...}]`.
+    """
+
+    emne = models.ForeignKey(
+        Emne, on_delete=models.CASCADE, related_name="zipopplastinger"
+    )
+    opprettet = models.DateTimeField(auto_now_add=True)
+    vanskelighetsgrad = models.CharField(
+        max_length=9, choices=Vanskelighetsgrad.choices
+    )
+    antall = models.PositiveSmallIntegerField()
+    overhoppet = models.JSONField(default=list, blank=True)
+
+    class Meta:
+        verbose_name = "ZIP-opplasting"
+        verbose_name_plural = "ZIP-opplastinger"
+
+    def __str__(self):
+        return f"ZIP-opplasting {self.pk}"
+
+
 class Genereringsjobb(models.Model):
     notat = models.ForeignKey(Notat, on_delete=models.CASCADE, related_name="jobber")
+    # Satt for jobbene som fremdriftssiden for en ZIP driver (FR-33).
+    zipopplasting = models.ForeignKey(
+        Zipopplasting,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="jobber",
+    )
     vanskelighetsgrad = models.CharField(
         max_length=9, choices=Vanskelighetsgrad.choices
     )

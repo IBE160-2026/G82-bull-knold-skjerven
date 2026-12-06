@@ -15,6 +15,7 @@ from studier.models import (
     Quiz,
     Sporsmal,
     Svar,
+    Zipopplasting,
     notatfil_sti,
 )
 from studier.tests.fabrikk import lag_bruker, lag_kjede
@@ -175,8 +176,8 @@ class SvarOgFeilbankTest(IntegritetsTestCase):
 class CascadeTest(TestCase):
     def test_sletting_av_emne_sletter_alt_under_og_ikke_andre_emner(self):
         bruker = lag_bruker()
-        kjede = lag_kjede(bruker, "HTML")
-        annen = lag_kjede(bruker, "CSS")
+        kjede = lag_kjede(bruker, "HTML", zip=True)
+        annen = lag_kjede(bruker, "CSS", zip=True)
         kjede[Emne].delete()
         for modell in (
             Notat,
@@ -187,6 +188,7 @@ class CascadeTest(TestCase):
             Okt,
             Svar,
             Feilbankrad,
+            Zipopplasting,
         ):
             with self.subTest(modell=modell.__name__):
                 self.assertFalse(modell.objects.filter(pk=kjede[modell].pk).exists())

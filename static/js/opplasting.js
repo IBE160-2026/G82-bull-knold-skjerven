@@ -6,7 +6,8 @@
   var xhrTest = new XMLHttpRequest();
   if (!("upload" in xhrTest) || !("responseURL" in xhrTest)) return;
 
-  var ENDELSER = [".pdf", ".docx", ".txt"];
+  // En ZIP-fil gir ett notat per fil og én quiz per notat (FR-33).
+  var ENDELSER = [".pdf", ".docx", ".txt", ".zip"];
   var opptatt = false;
 
   function hent(id) {
@@ -50,11 +51,15 @@
     var felt = filfelt(skjema);
     var fil = felt.files && felt.files[0];
     if (!fil) return skjema.dataset.feilIngen;
-    if (fil.size > Number(skjema.dataset.maks)) return skjema.dataset.feilForStor;
     var navn = fil.name.toLowerCase();
     var punktum = navn.lastIndexOf(".");
     // Som på serveren: et navn som bare er «.txt», har ingen endelse.
     var endelse = punktum > 0 ? navn.slice(punktum) : "";
+    if (endelse === ".zip") {
+      if (fil.size > Number(skjema.dataset.maksZip)) return skjema.dataset.feilZipForStor;
+    } else if (fil.size > Number(skjema.dataset.maks)) {
+      return skjema.dataset.feilForStor;
+    }
     if (ENDELSER.indexOf(endelse) < 0) return skjema.dataset.feilFormat;
     if (fil.size === 0) return skjema.dataset.feilTom;
     return null;
@@ -152,7 +157,9 @@
     var data = new FormData(skjema);
     var xhr = new XMLHttpRequest();
     xhr.open("POST", skjema.action);
-    xhr.timeout = 300000;
+    // En stor ZIP-fil tar lang tid å laste opp og pakke ut på serveren. Uten
+    // tidsgrense vises ikke «avbrutt» mens serveren lagrer notatene (FR-33).
+    xhr.timeout = /\.zip$/i.test(fil.name) ? 0 : 300000;
     xhr.upload.addEventListener("progress", function (e) {
       if (e.lengthComputable && e.total > 0) {
         settFremdrift(skjema, fil.name, Math.min(100, Math.round((e.loaded / e.total) * 100)));

@@ -2,7 +2,7 @@
 title: "PRD: Foredragsnotater → Quiz"
 status: final
 created: 2026-11-11
-updated: 2026-12-03
+updated: 2026-12-06
 ---
 
 # PRD: Foredragsnotater → Quiz
@@ -44,14 +44,14 @@ Appen er laget for studenter generelt, men designes og testes med medstudenter. 
 Tore går 2. år på bachelor og har hørt at det er lurt å teste seg selv før eksamen. Han registrerer seg med e-post og passord og oppretter emnet «Webutvikling». Han laster opp PDF-en fra forelesningen om HTML. Første gang han laster opp, godtar han vilkårene. Han velger middels vanskelighetsgrad og 10 spørsmål og trykker «Lag quiz». Han ser hvilket steg genereringen er på, og knappen er låst så lenge den pågår. Han svarer på alle spørsmålene, leverer og får 7 av 10. Han ser hvilke spørsmål som var feil, men ikke hva som var riktig svar. De tre feilsvarene ligger nå i feilbanken. *(Realiserer FR-1, FR-4, FR-7, FR-8, FR-11 til FR-14, FR-17, FR-19, FR-21.)*
 
 **UJ-2. Tore lager quizer for resten av forelesningene og følger progresjonen.**
-Tore likte det og laster opp notatene fra forelesningene om CSS, JavaScript og UX-design under samme emne. For hvert notat lager han quizer på flere vanskelighetsgrader. På emnesiden ser han dekningsgraden for hvert notat og for hele emnet. Han ser også historikken med alle forsøk, dato og poengsum. Kvelden før eksamen åpner han «Øv på feil» på mobilen og jobber seg gjennom feilbanken. Når han har svart riktig på et spørsmål to ganger på rad, er det lært, og nå får han se fasiten. *(Realiserer FR-16, FR-22 til FR-26 og FR-32.)*
+Tore likte det og laster opp notatene fra forelesningene om CSS, JavaScript og UX-design under samme emne, samlet i én ZIP-fil som gir en quiz for hvert notat. For hvert notat lager han quizer på flere vanskelighetsgrader. På emnesiden ser han dekningsgraden for hvert notat og for hele emnet. Han ser også historikken med alle forsøk, dato og poengsum. Kvelden før eksamen åpner han «Øv på feil» på mobilen og jobber seg gjennom feilbanken. Når han har svart riktig på et spørsmål to ganger på rad, er det lært, og nå får han se fasiten. *(Realiserer FR-16, FR-22 til FR-26, FR-32 og FR-33.)*
 
 **UJ-3. Tore blir avbrutt midt i en quiz.**
 Tore har svart på halvparten av spørsmålene da han må gå. Han lukker fanen. Senere åpner han appen på mobilen og ser at quizen står som påbegynt. Han fortsetter fra spørsmålet han kom til, med de første svarene lagret, og leverer. *(Realiserer FR-18.)*
 **Feiltilfelle:** Hvis genereringen får timeout, ser Tore «Prøv igjen». Filen er allerede lagret, så han slipper å laste den opp på nytt. *(FR-15.)*
 
 **UJ-4. Tore laster opp en fil appen ikke kan lese.**
-Tore prøver å laste opp et opptak av forelesningen som MP4. Appen avviser filen med en melding om at bare PDF, DOCX og TXT på maks 5 MB støttes. *(Realiserer FR-8.)*
+Tore prøver å laste opp et opptak av forelesningen som MP4. Appen avviser filen med en melding om at bare PDF, DOCX og TXT på maks 50 MB støttes. *(Realiserer FR-8.)*
 
 **UJ-5. Sensor kjører appen uten API-nøkkel.**
 Sensor kloner repoet og følger README-en. Testmodus er på som standard. Sensor logger inn som testbrukeren, der det allerede finnes et emne med notater, quizer og historikk. Sensor laster opp et av testdokumentene og får en quiz fra mock-svarene. Sensor tar quizen, øver på feil og ser at dekningsgraden endrer seg. Hele flyten fungerer uten nøkkel. Vil sensor teste med ekte modell, legger hen inn sin egen Anthropic-nøkkel i `.env` og slår av testmodus. *(Realiserer FR-27 til FR-30.)*
@@ -61,7 +61,7 @@ Sensor kloner repoet og følger README-en. Testmodus er på som standard. Sensor
 - **Bruker:** En person med konto (e-post og passord). Ser bare sine egne data. I visjonen og brukerreisene kalles brukeren *studenten*.
 - **Emne:** En samling notater som brukeren har opprettet og navngitt, for eksempel «Webutvikling». En bruker har mange emner.
 - **Notat:** En opplastet fil og alt som hører til den. Har et navn som kan endres (FR-32). Hører til ett emne. Har mange quizer og én feilbank.
-- **Fil:** Originalfilen til et notat (PDF, DOCX eller TXT, maks 5 MB). Lagres slik at nye quizer kan lages uten ny opplasting.
+- **Fil:** Originalfilen til et notat (PDF, DOCX eller TXT, maks 50 MB). Lagres slik at nye quizer kan lages uten ny opplasting.
 - **Vilkår:** Teksten brukeren må godta før første opplasting.
 - **Generering:** Kallet til KI-modellen som lager en quiz fra filen.
 - **Quiz:** Et sett spørsmål laget fra ett notat med én vanskelighetsgrad og et valgt antall spørsmål (5–30). Et notat kan ha mange quizer.
@@ -144,8 +144,8 @@ En bruker må godta vilkårene før første opplasting. Realiserer UJ-1.
 - Tidspunktet for godkjenningen lagres på brukeren.
 
 #### FR-8: Laste opp fil
-En bruker kan laste opp en fil i formatet PDF, DOCX eller TXT, på maks 5 MB og uansett sideantall, under et emne. Realiserer UJ-1 og UJ-4.
-- En fil over 5 MB avvises med en melding som oppgir grensen.
+En bruker kan laste opp en fil i formatet PDF, DOCX eller TXT, på maks 50 MB og uansett sideantall, under et emne. Realiserer UJ-1 og UJ-4.
+- En fil over 50 MB avvises med en melding som oppgir grensen. *(Endret fra 5 MB 6.12.2026, tilbakemelding fra Magnus, sammen med FR-33.)*
 - En fil i et annet format, for eksempel MP4, PPTX eller et bilde, avvises med en melding som oppgir formatene som støttes.
 - Filen lagres, slik at nye quizer kan lages uten ny opplasting.
 - Opplastingssiden viser en kort melding om at innholdet sendes til en ekstern KI-tjeneste.
@@ -153,6 +153,7 @@ En bruker kan laste opp en fil i formatet PDF, DOCX eller TXT, på maks 5 MB og 
 #### FR-9: Lese innholdet i filen
 Appen sender innholdet i filen til KI-modellen.
 - En PDF sendes hel, slik at lysbilder og skannede sider kan brukes.
+- En PDF over 20 MB er for stor til å sendes hel. Fra den hentes teksten ut og sendes, som for DOCX og TXT. Skannede sider og bilder går da tapt, og en PDF uten tekst gir feilen «for lite innhold». Grensen gir margin under API-grensen på 32 MB per forespørsel, fordi filen blir en tredjedel større når den sendes. *(Lagt til 6.12.2026 sammen med FR-33.)*
 - Fra DOCX og TXT hentes teksten ut og sendes.
 - Alle de fem testdokumentene gir en quiz, også lysbilde-PDF-en og den skannede PDF-en.
 
@@ -164,6 +165,16 @@ En bruker kan slette et notat etter å ha bekreftet det.
 - Andre notater og dekningsgraden deres påvirkes ikke. Dekningsgraden for emnet regnes etterpå bare av de andre notatene (FR-25).
 - Quizer kan fortsatt ikke slettes alene.
 - *(Fjernet 11.11.2026, lagt inn igjen med samme ID 3.12.2026 etter tilbakemelding fra Magnus: et notat som er lastet opp feil eller ikke trengs, ble stående.)*
+
+#### FR-33: Laste opp flere notater som ZIP
+En bruker kan laste opp en ZIP-fil med flere notater under et emne, og få én quiz per notat. Realiserer UJ-2. *(Lagt til 6.12.2026, tilbakemelding fra Magnus: med mange forelesningsnotater tok det for lang tid å laste opp og lage quiz for hvert av dem.)*
+- På opplastingssiden velger brukeren ZIP-filen sammen med vanskelighetsgrad og antall spørsmål (FR-11), én gang for hele ZIP-en.
+- Hver gyldig fil i ZIP-en blir ett notat i emnet, nøyaktig som om den var lastet opp alene (FR-8). Mapper i ZIP-en flates ut, og bare filnavnet brukes.
+- Appen lager én quiz per notat, én etter én, på en fremdriftsside som viser status for hvert notat. En quiz som feiler, kan prøves på nytt (FR-15), og de andre lages videre. Når alle quizene er laget og ingen filer er hoppet over, kommer brukeren til emnesiden. Er filer hoppet over, blir fremdriftssiden stående med listen over dem og en lenke til emnet.
+- Ugyldige filer hoppes over og vises med grunnen: feil format, over 50 MB, tom fil eller fil som ikke kan leses. En ZIP inne i ZIP-en hoppes over.
+- ZIP-filen kan være på maks 500 MB utpakket og ha maks 50 filer (og maks 1000 filer og mapper i alt). En ZIP over grensene, en ZIP som ikke kan åpnes, og en ZIP uten gyldige filer avvises med en melding, og ingenting lagres.
+- Vilkårene må være godtatt (FR-7). Genereringen skjer mens brukeren venter, uten bakgrunnsjobb, som i FR-12.
+- Prioritet: bør.
 
 ### 4.4 Lage quiz
 
@@ -380,7 +391,7 @@ Alt i kap. 4: konto, emner, opplasting med vilkår, quizgenerering med formatsje
 - **Bakgrunnsjobb:** Genereringen fortsetter når fanen lukkes.
 - **Hosting:** Med bruksgrense (f.eks. 10 genereringer per døgn) og utgiftstak.
 - **Konto:** Glemt passord, endring av passord og sletting av konto.
-- **Flere formater:** PPTX, bilder og ZIP-opplasting. Studenten eksporterer til PDF.
+- **Flere formater:** PPTX og bilder. Studenten eksporterer til PDF. ZIP-opplasting er med i v1 fra 6.12.2026 (FR-33).
 - **Annet:**
   - Feide/SSO
   - andre KI-leverandører enn Anthropic

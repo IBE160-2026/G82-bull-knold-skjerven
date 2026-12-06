@@ -2,7 +2,7 @@
 name: FåreQuiz
 status: final
 created: 2026-11-11
-updated: 2026-12-03
+updated: 2026-12-06
 sources:
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/addendum.md
@@ -25,9 +25,10 @@ Utseendet står i [DESIGN.md](DESIGN.md). Begrepene følger ordlisten i PRD-en (
 | S3 | **Oversikt** (startside) | Innlogging, logoen «FåreQuiz» | Alle emner med dekningsgrad, «Nytt emne» | FR-4, FR-25 |
 | S4 | Emne | Kort på S3 | Notatene i emnet med dekningsgrad, «Last opp notat», «Gi nytt navn», «Slett emne» | FR-5, FR-6, FR-24, FR-25 |
 | S5 | Vilkår (kort) | «Last opp notat» første gang, det vil si når brukeren ikke har noen notater ennå | Bekrefter at vilkårene er godtatt ved innlogging, og lenke til S15 | FR-7, NFR-9 |
-| S6 | Last opp notat | «Last opp notat» på S4, eller etter S5 | Filvelger, formater og KI-varsel | FR-8 |
+| S6 | Last opp notat | «Last opp notat» på S4, eller etter S5 | Filvelger, formater og KI-varsel. Godtar også en ZIP-fil, med vanskelighetsgrad og antall for quizene i en egen gruppe «Quizer for en ZIP-fil» (endret 6.12.2026). | FR-8, FR-33 |
 | S7 | **Notat** | Kort på S4, eller etter opplasting | Dekningsgrad per nivå, «Øv på feil», «Lag ny quiz», quizlisten og historikken. Nederst «Slett notat» og «Endre notatnavn». | FR-10, FR-11, FR-16, FR-22, FR-24, FR-26, FR-32 |
 | S8 | Generering | «Lag quiz» på S7 | Stegene i fremdriften, timeout og «Prøv igjen» | FR-12 til FR-15 |
+| S8b | Lager quizer (ZIP) | «Last opp» med en ZIP-fil på S6 | «N av M quizer er klare», og et kort per notat: «Venter», stegene fra S8 for notatet som er i gang, «Quizen er klar», eller feilteksten og «Prøv igjen». Over listen står «Hoppet over: video.mp4 (formatet støttes ikke), …». Quizene lages én om gangen. Når alle er klare og ingen filer er hoppet over, kommer man til S4. Ellers står «Gå til <emne>» nederst. Lagt til 6.12.2026. | FR-33 |
 | S9 | **Ta quiz** | Quizkort på S7, eller etter S8 | Ett spørsmål om gangen | FR-17, FR-18, NFR-9 |
 | S10 | Se over og lever | Etter siste spørsmål på S9 | Oversikt over besvarte og ubesvarte spørsmål, «Lever» | FR-17 |
 | S11 | Resultat | Lever på S10 | Poengsum, riktig og feil uten fasit, videre til «Øv på feil» | FR-19, FR-21 |
@@ -60,7 +61,7 @@ Teksten i appen er på norsk bokmål og bruker «du». Den er kort og saklig, ut
 | «7 av 10 riktige» | «Supert! Du fikk 7 av 10! 🎉» |
 | «3 spørsmål er lagt i feilbanken.» | «Oops, du bommet på noen!» |
 | «Lært. Riktig svar var: …» | «Gratulerer, du har mestret spørsmålet!» |
-| «Filen er over 5 MB. Velg en mindre fil.» | «Feil ved opplasting» |
+| «Filen er over 50 MB. Velg en mindre fil.» | «Feil ved opplasting» |
 | «Formatet støttes ikke. Bruk PDF, DOCX eller TXT.» | «Ugyldig fil» |
 | «Genereringen tok for lang tid. Filen er lagret, så du kan prøve igjen.» | «Timeout (504)» |
 | «Du har ikke svart på spørsmål 4 og 7.» | «Skjemaet er ufullstendig» |
@@ -98,6 +99,8 @@ Her står hvordan komponentene oppfører seg. Utseendet står i DESIGN.md under 
 | Timeout | S8 | Feilmelding og knappen «Prøv igjen», som bruker samme fil og samme valg (FR-15). |
 | Feil format to ganger | S8 | «Klarte ikke å lage en gyldig quiz. Prøv igjen, eller velg færre spørsmål.» Ingen quiz lagres (FR-13). |
 | Avvist fil | S6 | Feilmeldingen står ved filvelgeren, og fokus flyttes dit (FR-8). |
+| Avvist ZIP | S6 | En ZIP som ikke kan åpnes, har over 50 filer, er over 500 MB utpakket eller ikke har noen gyldige filer, gir en feilmelding ved filvelgeren, som en avvist fil. Ingenting lagres (FR-33). |
+| Én quiz feiler | S8b | Kortet for notatet viser feilteksten fra S8 og «Prøv igjen». De andre quizene lages videre (FR-33). |
 | Påbegynt forsøk | S7, S9 | Quizkortet viser «Påbegynt» og knappen «Fortsett». S9 åpnes på første ubesvarte spørsmål (FR-18). |
 | Ikke alle besvart | S10 | «Lever» er låst, og en tekst sier hvilke spørsmål som mangler. |
 | Tom feilbank | S7, S11 | «Øv på feil» er låst og viser «Ingen spørsmål i feilbanken» (FR-22). |
@@ -148,6 +151,7 @@ Appen følger WCAG 2.2 nivå A og AA (NFR-8). Kontrastkravene står i DESIGN.md.
 | S6 Last opp | Filvelgeren har synlig etikett og hjelpetekst om formater og størrelse koblet med `aria-describedby`. Det er ingen dra-og-slipp (2.5.7). Feil meldes med `role="alert"` (4.1.3). |
 | S7 Notat | Radioknappene for vanskelighetsgrad ligger i `<fieldset>` med `<legend>`. Tallfeltet har `min` og `max` og en feilmelding i tekst. Historikken er en ekte `<table>` med `<th scope>` på store skjermer. Låste knapper har `aria-disabled` og en forklaring. |
 | S8 Generering | Fremdriften ligger i en `aria-live="polite"`-region, og hvert nytt steg leses opp. Timeout og feil leses opp med `role="alert"`, og fokus flyttes til «Prøv igjen» (4.1.3). |
+| S8b Lager quizer (ZIP) | Bare en kort statuslinje ligger i `aria-live="polite"`-regionen, for eksempel «css: Quizen er klar. 2 av 3 quizer er klare.» Kortene står utenfor regionen, og bare kortet som er endret, byttes. Hvert kort har notatnavnet som overskrift. Når en quiz feiler, leses feilen opp med `role="alert"`, og fokus flyttes til «Prøv igjen», som på S8. «Prøv igjen» har en skjult tekst med notatnavnet. «Hoppet over» står utenfor regionen (4.1.3). Forlates siden, stopper køen, og den fortsetter når siden åpnes igjen. «Lag quiz» og «Se fremdriften» på S7 går hit når notatets quiz lages fra en ZIP. |
 | S9 Ta quiz, S12 Øv på feil | Alternativene er ekte radioknapper i `<fieldset>`, og `<legend>` er spørsmålsteksten. Hvert spørsmål har `lang` satt til notatets språk når det ikke er norsk (3.1.2). «Spørsmål 3 av 10» er tekst og ikke bare en stolpe. Fokus flyttes til spørsmålet når studenten trykker «Neste». Quizen har ingen tidsgrense (2.2.1). KI-merket står i teksten og leses opp før spørsmålet (NFR-9). |
 | S10 Se over og lever | Ubesvarte spørsmål er lenker med teksten «Spørsmål 4 – ikke besvart». Låst «Lever» har en synlig forklaring. |
 | S11 Resultat | Poengsummen leses opp som tekst, for eksempel «7 av 10 riktige». Riktig og feil vises med ikon, ordet «Riktig» eller «Feil» og farge, aldri bare farge (1.4.1). Ikonene har `aria-hidden`, fordi ordet står ved siden av. |

@@ -1,7 +1,8 @@
 """Generering av quiz (FR-11–FR-14, AD-9). Eneste sted som lager `Genereringsjobb` og `Quiz` (AD-1).
 
 Jobben går gjennom stegene `leser` → `lager` → `sjekker` → `ferdig`, ett steg per
-kall på `kjor_steg`. Ingen `ki`-kall mens en transaksjon er åpen, og hver
+kall på `kjor_steg`. Jobbene fra en ZIP-opplasting starter i `venter` og går til
+`leser` når det blir deres tur, og fristen regnes fra da (FR-33). Ingen `ki`-kall mens en transaksjon er åpen, og hver
 statusovergang committes for seg (AD-19). Filinnhold lagres aldri på jobben og
 logges aldri.
 """
@@ -29,7 +30,7 @@ logger = logging.getLogger(__name__)
 TIDSFRIST = 120  # sekunder fra `startet` (FR-15)
 MIN_ANTALL = 5
 MAKS_ANTALL = 30
-MAKS_STEG = 5  # leser, lager, sjekker, og lager og sjekker i runde 2
+MAKS_STEG = 6  # (venter), leser, lager, sjekker, og lager og sjekker i runde 2
 SLUTTSTATUSER = (Jobbstatus.FERDIG, Jobbstatus.FEILET)
 
 
@@ -44,7 +45,13 @@ def aktiv_jobb(notat):
     `feilet`/`timeout` og regnes ikke som aktiv.
     """
     grense = timezone.now() - timedelta(seconds=TIDSFRIST)
-    gamle = list(_aktive(notat).filter(startet__lt=grense).values_list("pk", flat=True))
+    # En jobb som venter på tur (ZIP), har ikke startet, og fristen gjelder ikke ennå.
+    gamle = list(
+        _aktive(notat)
+        .filter(startet__lt=grense)
+        .exclude(status=Jobbstatus.VENTER)
+        .values_list("pk", flat=True)
+    )
     if gamle:
         Genereringsjobb.objects.filter(pk__in=gamle).exclude(
             status__in=SLUTTSTATUSER
@@ -56,8 +63,8 @@ def aktiv_jobb(notat):
     return _aktive(notat).order_by("-startet", "-pk").first()
 
 
-def opprett_jobb(notat, vanskelighetsgrad, antall):
-    """Notatets aktive jobb hvis den finnes, ellers en ny (FR-14). Hever `ValueError` ved ugyldig valg."""
+def sjekk_valg(vanskelighetsgrad, antall):
+    """Hever `ValueError` hvis vanskelighetsgraden eller antallet er ugyldig (FR-11)."""
     if vanskelighetsgrad not in Vanskelighetsgrad.values:
         raise ValueError(f"Ukjent vanskelighetsgrad: {vanskelighetsgrad!r}")
     if (
@@ -66,6 +73,15 @@ def opprett_jobb(notat, vanskelighetsgrad, antall):
         or not MIN_ANTALL <= antall <= MAKS_ANTALL
     ):
         raise ValueError(f"Antall må være {MIN_ANTALL}–{MAKS_ANTALL}, fikk {antall!r}")
+
+
+def opprett_jobb(notat, vanskelighetsgrad, antall, zipopplasting=None):
+    """Notatets aktive jobb hvis den finnes, ellers en ny (FR-14). Hever `ValueError` ved ugyldig valg.
+
+    Med `zipopplasting` hører en ny jobb til fremdriftssiden for ZIP-en og
+    venter på tur (`venter`), så den kjøres etter de andre (FR-33).
+    """
+    sjekk_valg(vanskelighetsgrad, antall)
     with transaction.atomic():
         # På SQLite er select_for_update uten virkning. Der serialiseres samtidige
         # kall av transaction_mode IMMEDIATE i settings, som tar skrivelåsen ved
@@ -74,8 +90,16 @@ def opprett_jobb(notat, vanskelighetsgrad, antall):
         jobb = aktiv_jobb(notat)
         if jobb is not None:
             return jobb
+        if zipopplasting is None:
+            return Genereringsjobb.objects.create(
+                notat=notat, vanskelighetsgrad=vanskelighetsgrad, antall=antall
+            )
         return Genereringsjobb.objects.create(
-            notat=notat, vanskelighetsgrad=vanskelighetsgrad, antall=antall
+            notat=notat,
+            vanskelighetsgrad=vanskelighetsgrad,
+            antall=antall,
+            zipopplasting=zipopplasting,
+            status=Jobbstatus.VENTER,
         )
 
 
@@ -86,6 +110,11 @@ def _gjenstaende_tid(jobb):
 def _overgang(jobb, fra, **felter):
     """Setter nye felt hvis jobben fortsatt har status `fra`. Gir antall endrede rader."""
     return Genereringsjobb.objects.filter(pk=jobb.pk, status=fra).update(**felter)
+
+
+def _start(jobb):
+    # Jobben fra en ZIP har fått tur. Fristen regnes fra nå (FR-15, FR-33).
+    _overgang(jobb, Jobbstatus.VENTER, status=Jobbstatus.LESER, startet=timezone.now())
 
 
 def _leser(jobb):
@@ -155,6 +184,7 @@ def _sjekker(jobb):
 
 
 _STEG = {
+    Jobbstatus.VENTER: _start,
     Jobbstatus.LESER: _leser,
     Jobbstatus.LAGER: _lager,
     Jobbstatus.SJEKKER: _sjekker,

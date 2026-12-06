@@ -1,6 +1,6 @@
 """Views for emner og notater: Nytt emne (S16), emnesiden (S4), Slett emne (S13),
-Last opp notat (S5/S6), notatsiden (S7), generering (S8), Ta quiz (S9), Se over og
-lever (S10), Resultat (S11) og Meld som feil. Oversikt (S3) ligger i farequiz/views.py."""
+Last opp notat (S5/S6), quizer fra en ZIP (S8b), notatsiden (S7), generering (S8),
+Ta quiz (S9), Se over og lever (S10), Resultat (S11) og Meld som feil. Oversikt (S3) ligger i farequiz/views.py."""
 
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
@@ -29,6 +29,7 @@ from studier.models import (
     Sporsmal,
     Svar,
     Vanskelighetsgrad,
+    Zipopplasting,
 )
 from studier.services import dekningsgrad
 from studier.services.emner import gi_nytt_navn, opprett_emne
@@ -39,7 +40,12 @@ from studier.services.feilbank import (
     apne_rader,
     fasit_synlig,
 )
-from studier.services.generering import aktiv_jobb, kjor_steg, opprett_jobb
+from studier.services.generering import (
+    SLUTTSTATUSER,
+    aktiv_jobb,
+    kjor_steg,
+    opprett_jobb,
+)
 from studier.services.notater import MAKS_STORRELSE
 from studier.services.notater import gi_nytt_navn as gi_notat_nytt_navn
 from studier.services.notater import last_opp as last_opp_tjeneste
@@ -59,6 +65,7 @@ from studier.services.okter import (
 )
 from studier.services.sletting import slett_notat as slett_notat_tjeneste
 from studier.services.sporsmal import meld_sporsmal
+from studier.services.zip import MAKS_ZIP, last_opp_zip
 from studier.tilgang import egne, hent_egen, hent_egen_eller_none
 
 
@@ -194,10 +201,19 @@ def last_opp(request, pk):
     if request.method == "POST":
         form = NotatForm(request.POST, request.FILES)
         if form.is_valid():
+            data = form.cleaned_data
             try:
-                notat = last_opp_tjeneste(
-                    objekt, form.cleaned_data["fil"], request.user
-                )
+                if form.er_zip():
+                    # Én quiz per notat, laget på fremdriftssiden (FR-33).
+                    opplasting = last_opp_zip(
+                        objekt,
+                        data["fil"],
+                        request.user,
+                        data["vanskelighetsgrad"],
+                        data["antall"],
+                    )
+                    return redirect("studier:zip", pk=opplasting.pk)
+                notat = last_opp_tjeneste(objekt, data["fil"], request.user)
             except ValidationError as feil:
                 form.add_error("fil", feil)
             else:
@@ -216,10 +232,13 @@ def last_opp(request, pk):
         {
             **_emne_kontekst(objekt, "Last opp notat"),
             "form": form,
+            "nivaer": Vanskelighetsgrad.choices,
             "maks_storrelse": MAKS_STORRELSE,
+            "maks_zip": MAKS_ZIP,
             "feil": {
                 "ingen": feilmeldinger.VELG_FIL,
                 "for_stor": feilmeldinger.FIL_FOR_STOR,
+                "zip_for_stor": feilmeldinger.ZIP_FOR_STOR,
                 "format": feilmeldinger.FIL_FEIL_FORMAT,
                 "tom": feilmeldinger.FIL_TOM,
                 "avbrutt": feilmeldinger.OPPLASTING_AVBRUTT,
@@ -328,6 +347,9 @@ def notat(request, pk):
                 form.cleaned_data["vanskelighetsgrad"],
                 form.cleaned_data["antall"],
             )
+            if jobb.zipopplasting_id is not None:
+                # Notatets quiz lages fra en ZIP: den køen drives bare av S8b (FR-33).
+                return redirect("studier:zip", pk=jobb.zipopplasting_id)
             return redirect("studier:jobb", pk=jobb.pk)
     else:
         form = NyQuizForm()
@@ -537,6 +559,170 @@ def steg(request, pk):
             svar["HX-Redirect"] = reverse("studier:notat", args=[quiz.notat_id])
             return svar
         svar["HX-Redirect"] = reverse("studier:sporsmal", args=[okt.pk, 1])
+    return svar
+
+
+def _zip_rader(opplasting):
+    """Ett element per notat fra ZIP-en, i rekkefølgen fra ZIP-en, med notatets siste jobb.
+
+    Notatene finnes via jobbene, så et notat som er slettet, er ikke med.
+    """
+    siste = {}
+    for jobb in opplasting.jobber.select_related("notat").order_by("pk"):
+        siste[jobb.notat_id] = jobb
+    rader = []
+    for jobb in siste.values():
+        if jobb.status in SLUTTSTATUSER:
+            tilstand = jobb.status
+        elif jobb.status == Jobbstatus.VENTER:
+            tilstand = "venter"
+        else:
+            tilstand = "pagar"
+        rader.append({"jobb": jobb, "notat": jobb.notat, "tilstand": tilstand})
+    return rader
+
+
+def _gjeldende(rader):
+    """Jobben som skal kjøres nå: en som alt er i gang, ellers den første som venter.
+
+    Slik kjøres jobbene én om gangen, også når en feilet jobb prøves igjen (FR-33).
+    """
+    for tilstand in ("pagar", "venter"):
+        for rad in rader:
+            if rad["tilstand"] == tilstand:
+                return rad["jobb"]
+    return None
+
+
+def _signatur(rad):
+    return f"{rad['jobb'].pk}:{rad['jobb'].status}"
+
+
+def _zip_kontekst(opplasting, rader, vent=False, vist=None):
+    """Konteksten til S8b. `vist` er signaturen siden viste før dette steget.
+
+    Med `vist` (fra `zip_steg`) får bare radene som er endret, `endret`, og en
+    rad som nettopp har feilet, får `varsle` (role="alert") og fokus på «Prøv
+    igjen», som S8. Statuslinjen i aria-live-regionen sier hva som er endret.
+    Uten `vist` (GET) varsles alle feilede rader, men fokus flyttes bare når
+    ingen jobber er igjen.
+    """
+    vist_sett = set((vist or "").split(",")) if vist is not None else None
+    endringer = []
+    for rad in rader:
+        if rad["tilstand"] == "pagar":
+            rad.update(_fremdrift_kontekst(rad["jobb"]))
+        elif rad["tilstand"] == Jobbstatus.FEILET:
+            rad["feilmelding"] = feilmeldinger.generering_feilet(rad["jobb"].feilkode)
+        rad["endret"] = vist_sett is None or _signatur(rad) not in vist_sett
+        rad["varsle"] = rad["endret"] and rad["tilstand"] == Jobbstatus.FEILET
+        if vist_sett is not None and rad["endret"]:
+            endringer.append(rad)
+    antall_ferdig = sum(rad["tilstand"] == Jobbstatus.FERDIG for rad in rader)
+    i_gang = any(rad["tilstand"] in ("pagar", "venter") for rad in rader)
+    varslet = [rad for rad in rader if rad["varsle"]]
+    if varslet and (vist_sett is not None or not i_gang):
+        varslet[0]["fokus"] = True
+    melding = ""
+    if endringer:
+        rad = endringer[-1]
+        if rad["tilstand"] == Jobbstatus.FERDIG:
+            tekst = "Quizen er klar"
+        elif rad["tilstand"] == Jobbstatus.FEILET:
+            tekst = "Quizen ble ikke laget"
+        elif rad["tilstand"] == "pagar":
+            tekst = next(
+                (steg["tekst"] for steg in rad["steg"] if steg["tilstand"] == "pågår"),
+                "Starter",
+            )
+        else:
+            tekst = "Venter"
+        melding = f"{rad['notat'].navn}: {tekst}."
+    return {
+        "opplasting": opplasting,
+        "rader": rader,
+        "antall_ferdig": antall_ferdig,
+        "i_gang": i_gang,
+        "vent": vent,
+        "melding": melding,
+        # Det siden sist viste. Bare endrede rader byttes (som på S8).
+        "signatur": ",".join(_signatur(rad) for rad in rader),
+    }
+
+
+def _alt_klart(opplasting, rader):
+    """Alle quizene er laget og ingen filer ble hoppet over: da går siden til emnet (S4)."""
+    return (
+        bool(rader)
+        and all(rad["tilstand"] == Jobbstatus.FERDIG for rad in rader)
+        and not opplasting.overhoppet
+    )
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+def zip_fremdrift(request, pk):
+    """S8b: quizene for notatene fra en ZIP, én jobb om gangen via `zip_steg` (FR-33).
+
+    POST med `notat` er «Prøv igjen» for en jobb som feilet, og virker uten
+    JavaScript. Er alle quizene laget og ingen filer hoppet over, sendes
+    brukeren til emnet (S4).
+    """
+    opplasting = hent_egen(Zipopplasting, pk, request.user)
+    if request.method == "POST":
+        notat_objekt = hent_egen(Notat, request.POST.get("notat"), request.user)
+        siste = opplasting.jobber.filter(notat=notat_objekt).order_by("-pk").first()
+        if siste is None:
+            raise Http404("Fant ikke siden.")
+        # Bare en jobb som har feilet, prøves igjen. Et gammelt skjema lager ingen ny jobb.
+        if siste.status == Jobbstatus.FEILET:
+            jobb = opprett_jobb(
+                notat_objekt,
+                opplasting.vanskelighetsgrad,
+                opplasting.antall,
+                zipopplasting=opplasting,
+            )
+            if jobb.zipopplasting_id != opplasting.pk:
+                # Notatet har alt en jobb startet fra S7: vis den på S8.
+                return redirect("studier:jobb", pk=jobb.pk)
+        return redirect("studier:zip", pk=opplasting.pk)
+    # Setter en jobb som har stått for lenge, til `feilet`/`timeout` (FR-15).
+    gjeldende = _gjeldende(_zip_rader(opplasting))
+    if gjeldende is not None:
+        aktiv_jobb(gjeldende.notat)
+    rader = _zip_rader(opplasting)
+    if _alt_klart(opplasting, rader):
+        return redirect("studier:emne", pk=opplasting.emne_id)
+    return render(
+        request,
+        "studier/zip.html",
+        {
+            **_zip_kontekst(opplasting, rader),
+            **_emne_kontekst(opplasting.emne, "Lager quizer"),
+            "ingen_serverkontakt": feilmeldinger.INGEN_SERVERKONTAKT,
+        },
+    )
+
+
+@require_POST
+def zip_steg(request, pk):
+    """Kjører ett steg av gjeldende jobb og gir fremdriftsfragmentet for ZIP-en (FR-33).
+
+    Bruker `kjor_steg`, som S8. Når ingen jobber er igjen og alt er klart, gis
+    `HX-Redirect` til emnet. Er ZIP-opplastingen slettet med emnet, gis
+    sluttfragmentet.
+    """
+    opplasting = hent_egen_eller_none(Zipopplasting, pk, request.user)
+    if opplasting is None:
+        return _sluttfragment(request)
+    gjeldende = _gjeldende(_zip_rader(opplasting))
+    kjort = kjor_steg(gjeldende.pk) if gjeldende is not None else False
+    rader = _zip_rader(opplasting)
+    vist = request.POST.get("vist", "")
+    kontekst = _zip_kontekst(opplasting, rader, vent=not kjort, vist=vist)
+    kontekst["endret"] = kontekst["signatur"] != vist
+    svar = render(request, "studier/_zip_fremdrift.html", kontekst)
+    if _alt_klart(opplasting, rader):
+        svar["HX-Redirect"] = reverse("studier:emne", args=[opplasting.emne_id])
     return svar
 
 

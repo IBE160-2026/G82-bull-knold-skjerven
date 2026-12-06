@@ -8,20 +8,24 @@ utenom den lokale testserveren. Resultatet står i
 """
 
 import importlib.util
+import io
 import os
 import shutil
 import sys
 import tempfile
+import zipfile
 from io import StringIO
 from pathlib import Path
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.test import override_settings, tag
 from django.utils import timezone
 
+from farequiz import feilmeldinger
 from kontoer import testbruker
 from studier.models import (
     Alternativ,
@@ -38,6 +42,7 @@ from studier.models import (
 from studier.services.emner import opprett_emne
 from studier.services.generering import generer_synkront
 from studier.services.okter import start_eller_fortsett_okt
+from studier.services.zip import last_opp_zip
 
 try:
     from playwright.sync_api import sync_playwright
@@ -306,6 +311,36 @@ class AxeTest(StaticLiveServerTestCase):
         self.side.wait_for_selector("#feil-fil")
         self.sjekk("S6 avvist fil (nettleseren)")
 
+    def _liten_zip(self):
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as arkiv:
+            arkiv.writestr("html.txt", "Et notat om HTML. " * 20)
+        return buffer.getvalue()
+
+    def test_s6_zip_over_grensen_avvises_i_nettleseren(self):
+        emne = self.emne_uten_notater()
+        self.gaa_til(f"/emner/{emne.pk}/last-opp/?videre=1")
+        self.side.evaluate(
+            "document.getElementById('opplasting').dataset.maksZip = '10'"
+        )
+        self._last_opp("notater.zip", self._liten_zip())
+        self.side.wait_for_selector("#feil-fil")
+        self.assertEqual(
+            self.side.text_content("#feil-fil"), feilmeldinger.ZIP_FOR_STOR
+        )
+        self.assertFalse(Notat.objects.exists())
+
+    def test_s6_zip_over_filgrensen_godtas_i_nettleseren(self):
+        emne = self.emne_uten_notater()
+        self.gaa_til(f"/emner/{emne.pk}/last-opp/?videre=1")
+        # Over grensen for én fil, men under grensen for en ZIP.
+        self.side.evaluate("document.getElementById('opplasting').dataset.maks = '10'")
+        self.side.route("**/steg/", lambda route: None)
+        self._last_opp("notater.zip", self._liten_zip())
+        self.side.wait_for_url("**/zip/*/")
+        self.assertEqual(self.side.locator("#feil-fil").count(), 0)
+        self.assertTrue(Notat.objects.filter(emne=emne).exists())
+
     def test_s6_avvist_fil_paa_serveren(self):
         emne = self.emne_uten_notater()
         self.gaa_til(f"/emner/{emne.pk}/last-opp/?videre=1")
@@ -376,6 +411,66 @@ class AxeTest(StaticLiveServerTestCase):
         self.gaa_til(f"/jobber/{jobb.pk}/")
         self.side.wait_for_selector("#fremdrift [role=alert]")
         self.sjekk("S8 ingen serverkontakt")
+
+    # S8b: quizer fra en ZIP-fil (FR-33)
+
+    def _zip_opplasting(self):
+        emne = self.emne_uten_notater()
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as arkiv:
+            arkiv.writestr("html.txt", "Et notat om HTML. " * 20)
+            arkiv.writestr("css.txt", "Et notat om CSS. " * 20)
+            arkiv.writestr("video.mp4", b"\x00\x00\x00\x18ftypmp42")
+        opplasting = last_opp_zip(
+            emne,
+            SimpleUploadedFile("notater.zip", buffer.getvalue()),
+            emne.eier,
+            "middels",
+            10,
+        )
+        return opplasting, list(opplasting.jobber.order_by("pk"))
+
+    def test_s8b_zip_pagar(self):
+        opplasting, jobber = self._zip_opplasting()
+        Genereringsjobb.objects.filter(pk=jobber[0].pk).update(status=Jobbstatus.LAGER)
+        # Steget holdes tilbake, så siden blir stående som den er.
+        self.side.route("**/steg/", lambda route: None)
+        self.gaa_til(f"/zip/{opplasting.pk}/")
+        self.side.wait_for_selector("#zip-liste li ol")
+        self.sjekk("S8b pågår")
+
+    def test_s8b_zip_feil_og_hoppet_over(self):
+        opplasting, jobber = self._zip_opplasting()
+        Genereringsjobb.objects.filter(pk=jobber[0].pk).update(
+            status=Jobbstatus.FEILET, feilkode=Feilkode.TIMEOUT
+        )
+        Genereringsjobb.objects.filter(pk=jobber[1].pk).update(status=Jobbstatus.FERDIG)
+        self.gaa_til(f"/zip/{opplasting.pk}/")
+        self.side.wait_for_selector("#hoppet-over")
+        self.sjekk("S8b feil og hoppet over")
+
+    def test_s6_zip_gir_quizer_og_s4(self):
+        emne = self.emne_uten_notater()
+        self.gaa_til(f"/emner/{emne.pk}/last-opp/?videre=1")
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as arkiv:
+            arkiv.writestr("html.txt", "Et notat om HTML. " * 20)
+            arkiv.writestr("css.txt", "Et notat om CSS. " * 20)
+        self.side.check("input[name=vanskelighetsgrad][value=lett]")
+        self.side.fill("#id_antall", "5")
+        self._last_opp("notater.zip", buffer.getvalue())
+        # Fremdriftssiden lager quizene én om gangen og sender til emnet (S4).
+        self.side.wait_for_url(f"**/emner/{emne.pk}/", timeout=30000)
+        self.assertEqual(
+            sorted(Notat.objects.filter(emne=emne).values_list("navn", flat=True)),
+            ["css", "html"],
+        )
+        for notat in Notat.objects.filter(emne=emne):
+            quiz = notat.quizer.get()
+            self.assertEqual(
+                (quiz.vanskelighetsgrad, quiz.sporsmal.count()), ("lett", 5)
+            )
+        self.sjekk("S4 etter ZIP")
 
     # S9, S10 og S11
 

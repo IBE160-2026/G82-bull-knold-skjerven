@@ -243,7 +243,9 @@ def _fra_modell(innhold, vanskelighetsgrad, antall, timeout):
     except anthropic.ContentTooLargeError as feil:
         raise KIFeil("for_stor", type(feil).__name__) from feil
     except anthropic.BadRequestError as feil:
-        if "page" in str(feil.message).lower():
+        # For mange sider, eller for mye tekst fra en stor PDF (FR-9).
+        melding = str(feil.message).lower()
+        if "page" in melding or "too long" in melding:
             raise KIFeil("for_stor", type(feil).__name__) from feil
         raise KIFeil("api_feil", type(feil).__name__) from feil
     except anthropic.AnthropicError as feil:
@@ -268,7 +270,8 @@ def _innhold_blokker(innhold, vanskelighetsgrad, antall):
         f"Lag nøyaktig {antall} spørsmål fra notatet.\n"
         f"Vanskelighetsgrad: {_NIVAER[vanskelighetsgrad]}"
     )
-    if innhold.type == "pdf":
+    # Bytes betyr en PDF som sendes hel. En stor PDF er alt gjort om til tekst (FR-9).
+    if isinstance(innhold.data, bytes):
         dokument = {
             "type": "document",
             "source": {

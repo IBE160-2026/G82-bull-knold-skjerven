@@ -18,10 +18,28 @@ NAVN_FOR_LANGT = "Navnet kan være høyst 100 tegn."
 
 # Opplasting av notat (FR-8).
 VELG_FIL = "Velg en fil først."
-FIL_FOR_STOR = "Filen er over 5 MB. Velg en mindre fil."
+FIL_FOR_STOR = "Filen er over 50 MB. Velg en mindre fil."
 FIL_FEIL_FORMAT = "Formatet støttes ikke. Bruk PDF, DOCX eller TXT."
 FIL_TOM = "Filen er tom. Velg en annen fil."
 OPPLASTING_AVBRUTT = "Opplastingen ble avbrutt. Filen er ikke lagret. Last opp på nytt."
+
+# Opplasting av en ZIP-fil med flere notater (FR-33). Ingenting lagres ved disse feilene.
+ZIP_FOR_STOR = "ZIP-filen er over 500 MB utpakket. Velg en mindre ZIP-fil."
+ZIP_FOR_MANGE = "ZIP-filen har mer enn 50 filer. Del den opp i flere ZIP-filer."
+ZIP_FOR_MANGE_OPPFORINGER = (
+    "ZIP-filen har mer enn 1000 filer og mapper. Del den opp i flere ZIP-filer."
+)
+ZIP_ODELAGT = "ZIP-filen kan ikke åpnes. Lag den på nytt og last opp igjen."
+ZIP_INGEN_GYLDIGE = (
+    "ZIP-filen har ingen filer som kan brukes. Bruk PDF, DOCX eller TXT på maks 50 MB."
+)
+# Grunnen ved hver fil som hoppes over (FR-33).
+ZIP_HOPPET_OVER = {
+    "format": "formatet støttes ikke",
+    "for_stor": "over 50 MB",
+    "tom": "filen er tom",
+    "ulesbar": "filen kan ikke leses",
+}
 
 # Lage quiz (FR-11–FR-14).
 ANTALL_UGYLDIG = "Velg et antall fra 5 til 30."

@@ -1,0 +1,5 @@
+{% comment %}
+  Innholdet i aria-live-regionen #fremdrift på S8b: en kort statuslinje, for eksempel
+  «css: Quizen er klar. 2 av 3 quizer er klare.» Hele listen leses ikke opp på nytt.
+{% endcomment %}
+<p class="mb-3 font-semibold">{% if melding %}{{ melding }} {% endif %}{{ antall_ferdig }} av {{ rader|length }} quizer er klare.</p>

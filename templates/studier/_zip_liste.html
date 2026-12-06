@@ -1,0 +1,9 @@
+{% comment %}
+  Listen over notatene fra ZIP-en på S8b, ett kort per notat (_zip_rad.html). Listen
+  ligger utenfor aria-live-regionen, og bare kort som er endret, byttes.
+{% endcomment %}
+<ol id="zip-liste" class="mb-4 flex flex-col gap-3">
+  {% for rad in rader %}
+  {% include "studier/_zip_rad.html" %}
+  {% endfor %}
+</ol>

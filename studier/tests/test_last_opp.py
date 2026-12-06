@@ -98,7 +98,7 @@ class GyldigFilTest(OpplastingTestCase):
     def test_txt_i_cp1252_godtas(self):
         self.assertEqual(valider_fil(_fil("a.txt", "Søt".encode("cp1252"))), "txt")
 
-    def test_noyaktig_5_mb_godtas(self):
+    def test_noyaktig_50_mb_godtas(self):
         fil = _fil("stor.pdf", b"%PDF-" + b"x" * (MAKS_STORRELSE - 5))
         self.assertEqual(valider_fil(fil), "pdf")
 
@@ -268,7 +268,7 @@ class SkjemaTest(OpplastingTestCase):
         self.assertIn(">Velg fil</label>", html)
         self.assertRegex(
             html,
-            r'<input id="id_fil" name="fil" type="file" accept="\.pdf,\.docx,\.txt"'
+            r'<input id="id_fil" name="fil" type="file" accept="\.pdf,\.docx,\.txt,\.zip"'
             r'[^>]*class="peer sr-only" aria-describedby="hjelp-fil valgt-fil"',
         )
         # MAG-04: etiketten er en brun «Velg fil»-boks med fokusmarkering, og filnavnet står ved siden av.
@@ -279,7 +279,10 @@ class SkjemaTest(OpplastingTestCase):
         self.assertIn('<span id="valgt-fil"', html)
         self.assertNotIn("Choose", html)
         self.assertIn('id="hjelp-fil"', html)
-        self.assertIn("PDF, DOCX eller TXT. Maks 5 MB.", html)
+        self.assertIn(
+            "PDF, DOCX eller TXT. Maks 50 MB. Eller en ZIP-fil med opptil 50 slike filer.",
+            html,
+        )
         self.assertIn('enctype="multipart/form-data"', html)
         self.assertIn(
             "Innholdet i filen sendes til en ekstern KI-tjeneste for å lage quiz.", html
@@ -298,7 +301,7 @@ class SkjemaTest(OpplastingTestCase):
 
     def test_data_attributter_til_skriptet(self):
         self.assertIn(f'data-maks="{MAKS_STORRELSE}"', self.html)
-        self.assertEqual(MAKS_STORRELSE, 5242880)
+        self.assertEqual(MAKS_STORRELSE, 52428800)  # 50 MB (FR-8, endret 6.12)
         for navn, tekst in (
             ("ingen", feilmeldinger.VELG_FIL),
             ("for-stor", feilmeldinger.FIL_FOR_STOR),

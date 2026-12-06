@@ -7,9 +7,9 @@ paradigm: 'Lagdelt Django-monolitt med tjenestelag (views → services → model
 scope: 'Hele FåreQuiz v1: konto, emner, opplasting, generering, quiz, feilbank, progresjon, testmodus og lokal kjøring'
 status: final
 created: '2026-11-15'
-updated: '2026-12-03'
+updated: '2026-12-06'
 author: Christian
-binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9]
+binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, FR-33, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9]
 sources:
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/addendum.md
@@ -21,6 +21,7 @@ sources:
   - ../../sprint-change-proposal-2026-11-30-d2-d3-d5.md
   - ../../../implementation-artifacts/manuell-test/test_feedback_samlet.md
   - ../../../implementation-artifacts/spec-slette-notat.md
+  - ../../../implementation-artifacts/spec-zip-opplasting.md
 companions: []
 ---
 
@@ -36,6 +37,8 @@ Christians individuelle versjon, laget med `bmad-architecture` på grunnlag av P
 PRD-en er oppdatert tilsvarende 30.11 (FR-22–FR-25 og den nye FR-32), se [sprint-change-proposal-2026-11-30-d2-d3-d5.md](../../sprint-change-proposal-2026-11-30-d2-d3-d5.md).
 
 **Endret 3.12:** Et notat kan slettes alene (FR-10 er tilbake i PRD-en, tilbakemelding fra Magnus). Det endrer AD-1, AD-3, AD-14, AD-16 og URL-konvensjonen, se [spec-slette-notat.md](../../../implementation-artifacts/spec-slette-notat.md).
+
+**Endret 6.12:** Flere notater kan lastes opp som én ZIP-fil, med én quiz per notat (ny FR-33, tilbakemelding fra Magnus). Grensen per fil er 50 MB (FR-8), og en PDF over 20 MB sendes som tekst (FR-9). Det endrer AD-9, AD-11, AD-14, datamodellen, URL-konvensjonen og stacken, se [spec-zip-opplasting.md](../../../implementation-artifacts/spec-zip-opplasting.md).
 
 ## Designparadigme
 
@@ -144,20 +147,25 @@ flowchart TD
 
 ### AD-9 – Generering er en stegvis HTMX-kjede med en jobbrad
 
-- **Binds:** FR-12–FR-15
+- **Binds:** FR-12–FR-15, FR-33
 - **Prevents:** Doble KI-kall ved ny innlasting av siden, to quizer fra én jobb, og jobber som henger.
 - **Rule:**
-  - **Jobben:** `Genereringsjobb` har `notat`, `vanskelighetsgrad`, `antall`, `startet`, `status`, `runde` (1 eller 2), `i_gang`, `feilkode`, `raatt_svar`, `forhandslagret`, `modell` og `prompt_versjon`.
+  - **Jobben:** `Genereringsjobb` har `notat`, `zipopplasting` (valgfri, endret 6.12), `vanskelighetsgrad`, `antall`, `startet`, `status`, `runde` (1 eller 2), `i_gang`, `feilkode`, `raatt_svar`, `forhandslagret`, `modell` og `prompt_versjon`.
   - **Aktiv jobb:** `services.generering.aktiv_jobb(notat)` er eneste definisjon. Den gjelder status som ikke er `ferdig` eller `feilet`. En jobb som har stått i over 120 s, settes til `feilet`/`timeout` når den leses.
   - **Opprettelse:** «Lag quiz» og «Prøv igjen» oppretter en ny jobb bare hvis det ikke finnes en aktiv jobb.
   - **Ett steg om gangen:** Hvert kall på `/jobber/<id>/steg/` tar jobben med `filter(pk, status=S, i_gang=False).update(i_gang=True)`. Endres 0 rader, returneres bare gjeldende fragment, som spør igjen.
   - **Stegene:** `leser` validerer filen. `lager` leser filen på nytt og kaller `generer`. `sjekker` kjører `sjekk` og lagrer quizen. Filinnholdet lagres aldri på jobben eller i sesjonen.
   - **Én quiz per jobb:** `Quiz.jobb` er en `OneToOneField`.
   - **Når notatet er borte:** Mangler jobben eller notatet, returneres et sluttfragment, ikke 404.
+  - **ZIP-opplasting (endret 6.12, FR-33):** `services.zip.last_opp_zip` lager notatene med `last_opp` og én jobb per notat med `opprett_jobb(..., zipopplasting=...)`, i én transaksjon og uten KI-kall (AD-19). Disse jobbene starter i status `venter`, som regnes som aktiv, men ikke får timeout. Steget `venter` → `leser` setter `startet` på nytt, så fristen på 120 s gjelder hver jobb fra den får tur. Fremdriftssiden `/zip/<id>/` (S8b) driver jobbene én om gangen via `/zip/<id>/steg/`, som kaller `kjor_steg` på gjeldende jobb: en jobb som alt er i gang, ellers den første som venter. «Prøv igjen» lager en ny ventende jobb for notatet, men bare når notatets siste jobb i ZIP-en har feilet. Gir `opprett_jobb` en aktiv jobb som ikke hører til ZIP-en (startet fra S7), sendes brukeren til S8 for den. Ingen bakgrunnsarbeider.
+  - **Køen drives bare av S8b:** Har notatet en aktiv jobb fra en ZIP, går «Lag quiz» og lenken «Se fremdriften» på S7 til S8b (`/zip/<id>/`), ikke til S8, så S8 aldri driver en ZIP-jobb mens S8b driver en annen. Forlates S8b, stopper køen. Ventende jobber får ikke timeout og fortsetter når S8b åpnes igjen. En jobb som var i gang, får timeout etter 120 s som før, og kan prøves igjen.
+  - **Utpakkingen skjer før transaksjonen:** `last_opp_zip` leser og sjekker alle filene først. Bare lagringen av filene og radene skjer i transaksjonen, så skrivelåsen i SQLite holdes kort.
 
 ```mermaid
 stateDiagram-v2
   [*] --> leser
+  [*] --> venter: fra ZIP
+  venter --> leser
   leser --> lager
   lager --> sjekker
   sjekker --> ferdig
@@ -181,7 +189,7 @@ stateDiagram-v2
 - **Prevents:** At den som lager mock-filene, den som skriver `sjekk` og den som lagrer quizen, lager hver sin form.
 - **Rule:**
   - **Funksjonene i `ki`:**
-    - `les_fil(sti) -> Innhold(sha256, type, data)`. PDF sendes hel. DOCX og TXT gir uttrukket tekst, med UTF-8 og cp1252 som reserve.
+    - `les_fil(sti) -> Innhold(sha256, type, data)`. PDF sendes hel. DOCX og TXT gir uttrukket tekst, med UTF-8 og cp1252 som reserve. En PDF over 20 MB (`GRENSE_PDF_HEL`) gir tekst hentet ut med pypdf. Uten tekst gir den `for_lite_innhold`, og kan den ikke leses (kryptert eller ødelagt), gir den `for_stor`, som ikke ber om et nytt forsøk (endret 6.12, FR-9). `data` er bytes bare for en PDF som sendes hel.
     - `generer(innhold, vanskelighetsgrad, antall, timeout) -> RaattSvar(tekst, forhandslagret, modell, prompt_versjon)`
     - `sjekk(raatt, antall) -> QuizUtkast`
   - **`QuizUtkast`:** `sprak` (BCP 47), `modell`, `prompt_versjon`, `forhandslagret` og `sporsmal: [{tekst, begrunnelse, alternativer: [{tekst, er_riktig}] × 3}]`.
@@ -210,7 +218,7 @@ stateDiagram-v2
 
 ### AD-14 – Sletting skjer bare via emnet eller notatet
 
-- **Binds:** FR-6, FR-8, FR-10, FR-32, NFR-3
+- **Binds:** FR-6, FR-8, FR-10, FR-32, FR-33, NFR-3
 - **Prevents:** Filer som blir liggende igjen på disken, filer som forsvinner mens notatet står igjen, og sletting av enkeltquizer eller andre enkeltdeler.
 - **Rule:**
   - **Rekkefølge:** `slett_emne(emne)` samler filstiene og sletter emnet med cascade i `transaction.atomic`. Filene slettes i `transaction.on_commit`, og filer som mangler, ignoreres.
@@ -218,7 +226,8 @@ stateDiagram-v2
   - **Filslettingen:** `services.sletting.slett_filer(filnavn)` brukes av `slett_notat`, `slett_emne` og `last_opp`, uten kopi.
   - **Modulen:** `services/sletting.py` har `slett_notat` og `slett_filer`. Bare den og `services/emner.py` kan kalle `.delete()` på disse modellene, og en test sjekker det.
   - **Bare her:** Ingen andre steder enn `slett_emne` og `slett_notat` sletter `Notat`, `Quiz`, `Okt` eller `Feilbankrad`. En quiz kan ikke slettes alene.
-  - **Filfeltene på `Notat`:** `fil` (`FileField`, `notater/<eier-id>/<uuid4><endelse>`), `originalnavn`, `filtype` ∈ {`pdf`, `docx`, `txt`} og `storrelse`.
+  - **Filfeltene på `Notat`:** `fil` (`FileField`, `notater/<eier-id>/<uuid4><endelse>`), `originalnavn`, `filtype` ∈ {`pdf`, `docx`, `txt`} og `storrelse` (maks 50 MB, endret 6.12).
+  - **ZIP (endret 6.12, FR-33):** `last_opp_zip` pakker ut sikkert: bare filnavnet brukes, mapper, skjulte filer og `__MACOSX/` hoppes over, hver fil leses med en grense på 50 MB, ZIP i ZIP hoppes over, og ZIP-en avvises over 1000 oppføringer, 50 filer eller 500 MB utpakket. Feiler noe, rulles radene tilbake og filene som er skrevet, slettes med `slett_filer`. `Zipopplasting` (`emne`, `opprettet`, `vanskelighetsgrad`, `antall`, `overhoppet` som JSON) slettes med emnet (cascade). Jobbene får `zipopplasting` satt til null hvis den forsvinner.
   - **Navnet på `Notat` (endret 29.11):** `navn` settes av `last_opp` til `originalnavn` uten endelse, og kan endres med `services.notater.gi_nytt_navn(notat, navn)`, med samme rensing og lengde som for emner. Navnet trenger ikke være unikt. `originalnavn` endres aldri. Malene og sidetitlene viser alltid `navn`.
 
 ### AD-15 – Egen brukermodell fra første migrering
@@ -302,7 +311,7 @@ stateDiagram-v2
 | Navn i kode | Norske identifikatorer uten æ, ø og å (`Sporsmal`, `Okt`, `Feilbankrad`, `vilkar_godtatt`). Ord fra PRD-ens ordliste brukes med samme betydning. |
 | Navn i grensesnitt | Norsk med æ, ø og å, ordene fra ordlisten, tone etter EXPERIENCE.md. |
 | Faste verdier | `vanskelighetsgrad` ∈ {`lett`, `middels`, `vanskelig`}. Andre faste verdier er definert i AD-ene. Alle lagres som `TextChoices`. |
-| URL-er | `/` (S3 Oversikt), `/emner/ny/` (S16), `/emner/<id>/`, `/emner/<id>/navn/`, `/emner/<id>/ov/` (øving på emnet), `/emner/<id>/last-opp/` (S5/S6), `/emner/<id>/slett/` (S13), `/notater/<id>/`, `/notater/<id>/navn/`, `/notater/<id>/slett/` (S13b, GET bekreftelse, POST sletter, FR-10), `/notater/<id>/ov/` (øving på notatet), `/quizer/<id>/start/`, `/jobber/<id>/` (S8), `/jobber/<id>/steg/`, `/okter/<id>/sporsmal/<nr>/`, `/okter/<id>/lever/` (GET viser S10, POST leverer), `/okter/<id>/resultat/`, `/okter/<id>/meld/<nr>/` (GET bekreftelse, POST melder spørsmålet, FR-31), `/vilkar/` (S1b), `/personvern/` (S15). S-numrene viser til EXPERIENCE.md. Heltalls-pk. |
+| URL-er | `/` (S3 Oversikt), `/emner/ny/` (S16), `/emner/<id>/`, `/emner/<id>/navn/`, `/emner/<id>/ov/` (øving på emnet), `/emner/<id>/last-opp/` (S5/S6), `/emner/<id>/slett/` (S13), `/notater/<id>/`, `/notater/<id>/navn/`, `/notater/<id>/slett/` (S13b, GET bekreftelse, POST sletter, FR-10), `/notater/<id>/ov/` (øving på notatet), `/quizer/<id>/start/`, `/jobber/<id>/` (S8), `/jobber/<id>/steg/`, `/zip/<id>/` (S8b, GET fremdrift, POST «Prøv igjen» med `notat`, FR-33), `/zip/<id>/steg/`, `/okter/<id>/sporsmal/<nr>/`, `/okter/<id>/lever/` (GET viser S10, POST leverer), `/okter/<id>/resultat/`, `/okter/<id>/meld/<nr>/` (GET bekreftelse, POST melder spørsmålet, FR-31), `/vilkar/` (S1b), `/personvern/` (S15). S-numrene viser til EXPERIENCE.md. Heltalls-pk. |
 | Tid og språk | Lagres i UTC (`USE_TZ=True`) og vises i `Europe/Oslo`. Sidens `lang="nb"`. Spørsmål og alternativer får `lang="{{ quiz.sprak }}"` når språket ikke er norsk. |
 | Brukerendringer | Skjema → tjeneste → redirect (POST/redirect/GET). HTMX-svar er fragmenter i `templates/<app>/_<navn>.html`. CSRF-token sendes i `hx-headers` på `<body>`. |
 | Feilmeldinger | Tekster i `farequiz/feilmeldinger.py`. Plassering og roller etter EXPERIENCE.md. |
@@ -323,6 +332,7 @@ stateDiagram-v2
 | anthropic (Python-SDK) | ≥ 2.8, < 3 |
 | Claude-modell | `claude-sonnet-5-5` |
 | python-docx | 1.2.0 |
+| pypdf | ≥ 7.2, < 8 |
 | python-dotenv | 1.2.4 |
 | htmx | 2.0.11 |
 | Tailwind CSS (frittstående CLI) | 4.3.x |
@@ -339,8 +349,8 @@ G82-bull-knold-skjerven/
   farequiz/            # settings, urls, feilmeldinger.py
   kontoer/             # Bruker, BrukerManager, innlogging, registrering
   studier/
-    models.py          # Emne, Notat, Quiz, Sporsmal, Alternativ, Okt, Svar, Feilbankrad, Genereringsjobb
-    services/          # notater, generering, okter, feilbank, dekningsgrad, emner, sletting, vilkar
+    models.py          # Emne, Notat, Quiz, Sporsmal, Alternativ, Okt, Svar, Feilbankrad, Genereringsjobb, Zipopplasting
+    services/          # notater, zip, generering, okter, feilbank, dekningsgrad, emner, sletting, vilkar
     tilgang.py
     management/commands/seed_testdata.py
   ki/
@@ -360,6 +370,9 @@ erDiagram
   Emne ||--o{ Notat : har
   Notat ||--o{ Quiz : har
   Notat ||--o{ Genereringsjobb : har
+  Emne ||--o{ Zipopplasting : har
+  Zipopplasting |o--o{ Genereringsjobb : "driver"
+
   Genereringsjobb ||--o| Quiz : gir
   Quiz ||--|{ Sporsmal : har
   Sporsmal ||--|{ Alternativ : "har 3"
@@ -390,7 +403,7 @@ flowchart LR
 | Konto og innlogging (FR-1, FR-2) | `kontoer` | AD-8, AD-15 |
 | Bare egne data (FR-3) | `studier/tilgang.py` | AD-8 |
 | Emner (FR-4–FR-6) | `studier`, `services/emner` | AD-1, AD-14 |
-| Vilkår og opplasting (FR-7, FR-8) | `services/vilkar`, `services/notater` | AD-1, AD-14, AD-15, AD-23 |
+| Vilkår og opplasting (FR-7, FR-8, FR-33) | `services/vilkar`, `services/notater`, `services/zip` | AD-1, AD-14, AD-15, AD-23 |
 | Slette notat (FR-10) | `services/sletting` | AD-1, AD-3, AD-14, AD-16 |
 | Lese fil og generere (FR-9, FR-11–FR-16) | `services/generering`, `ki` | AD-9, AD-10, AD-11, AD-19 |
 | Ta quiz (FR-17–FR-20) | `services/okter` | AD-6, AD-7, AD-13, AD-16–AD-18, AD-20 |
@@ -406,7 +419,7 @@ flowchart LR
 - **Hosting:** v1 kjøres bare lokalt (NFR-4).
 - **Bakgrunnsjobber og strømming:** Ikke i v1. AD-9 kan byttes ut uten å endre `ki`.
 - **Prompttekst:** Eies av `ki`. Feltene i skjemaet er låst i AD-11.
-- **PDF mot tekst, og Sonnet mot Haiku:** v1 sender PDF hel med Sonnet. Viser testfasen noe annet, endres bare `ki.les_fil` eller `KI_MODELL`, og `PROMPT_VERSJON` økes.
+- **PDF mot tekst, og Sonnet mot Haiku:** v1 sender PDF hel med Sonnet, unntatt PDF over 20 MB, som sendes som tekst (6.12). Viser testfasen noe annet, endres bare `ki.les_fil` eller `KI_MODELL`, og `PROMPT_VERSJON` økes.
 - **Verdien av `effort` og faktisk genereringstid:** Måles i testfasen mot fristen på 120 s.
 - **Generering uten JavaScript:** Ikke krevd. Tas opp hvis WCAG-testen viser behov.
 - **Melde spørsmål som feil (faglærer 4.1):** PRD-endring, sendt til gruppa.

@@ -13,8 +13,8 @@ class TilgangTest(TestCase):
     def setUpTestData(cls):
         cls.ola = lag_bruker("ola@eks.no")
         cls.kari = lag_bruker("kari@eks.no")
-        cls.olas = lag_kjede(cls.ola)
-        cls.karis = lag_kjede(cls.kari)
+        cls.olas = lag_kjede(cls.ola, zip=True)
+        cls.karis = lag_kjede(cls.kari, zip=True)
 
     def test_eiervei_dekker_alle_modellene_i_studier(self):
         self.assertEqual(set(EIERVEI), set(apps.get_app_config("studier").get_models()))

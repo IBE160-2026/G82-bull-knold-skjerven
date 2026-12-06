@@ -29,7 +29,7 @@
 <h1 class="mb-4 text-2xl font-bold md:text-3xl">{{ notat.navn }}</h1>
 
 {% if aktiv_jobb %}
-<p class="mb-4 rounded-md border border-accent bg-surface px-4 py-2">En quiz lages nå. <a href="{% url 'studier:jobb' aktiv_jobb.pk %}" class="font-semibold underline">Se fremdriften</a></p>
+<p class="mb-4 rounded-md border border-accent bg-surface px-4 py-2">En quiz lages nå. <a href="{% if aktiv_jobb.zipopplasting_id %}{% url 'studier:zip' aktiv_jobb.zipopplasting_id %}{% else %}{% url 'studier:jobb' aktiv_jobb.pk %}{% endif %}" class="font-semibold underline">Se fremdriften</a></p>
 {% endif %}
 
 {% if not quizer %}{% include "studier/_ny_quiz.html" %}{% endif %}

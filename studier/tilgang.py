@@ -18,6 +18,7 @@ from studier.models import (
     Quiz,
     Sporsmal,
     Svar,
+    Zipopplasting,
 )
 
 EIERVEI = {
@@ -30,6 +31,7 @@ EIERVEI = {
     Okt: "emne__eier",
     Svar: "okt__emne__eier",
     Feilbankrad: "sporsmal__quiz__notat__emne__eier",
+    Zipopplasting: "emne__eier",
 }
 
 

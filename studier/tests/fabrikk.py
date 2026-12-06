@@ -15,6 +15,7 @@ from studier.models import (
     Quiz,
     Sporsmal,
     Svar,
+    Zipopplasting,
 )
 
 
@@ -22,8 +23,11 @@ def lag_bruker(email="ola@eks.no"):
     return get_user_model().objects.create_user(email, "hemmelig-passord")
 
 
-def lag_kjede(bruker, emnenavn="HTML"):
-    """Én rad av hver modell i `studier`, alle eid av `bruker`."""
+def lag_kjede(bruker, emnenavn="HTML", zip=False):
+    """Én rad av hver modell i `studier`, alle eid av `bruker`.
+
+    Med `zip=True` hører jobben til en `Zipopplasting` (FR-33), som også er med i svaret.
+    """
     emne = Emne.objects.create(eier=bruker, navn=emnenavn)
     notat = Notat.objects.create(
         emne=emne,
@@ -33,8 +37,13 @@ def lag_kjede(bruker, emnenavn="HTML"):
         filtype="pdf",
         storrelse=1234,
     )
+    zipopplasting = (
+        Zipopplasting.objects.create(emne=emne, vanskelighetsgrad="middels", antall=3)
+        if zip
+        else None
+    )
     jobb = Genereringsjobb.objects.create(
-        notat=notat, vanskelighetsgrad="middels", antall=3
+        notat=notat, vanskelighetsgrad="middels", antall=3, zipopplasting=zipopplasting
     )
     quiz = Quiz.objects.create(
         notat=notat,
@@ -54,7 +63,7 @@ def lag_kjede(bruker, emnenavn="HTML"):
     okt = Okt.objects.create(notat=notat, quiz=quiz, type=Okttype.FORSOK)
     svar = Svar.objects.create(okt=okt, sporsmal=sporsmal, alternativ=riktig)
     feilbankrad = Feilbankrad.objects.create(sporsmal=sporsmal)
-    return {
+    kjede = {
         Emne: emne,
         Notat: notat,
         Genereringsjobb: jobb,
@@ -65,11 +74,14 @@ def lag_kjede(bruker, emnenavn="HTML"):
         Svar: svar,
         Feilbankrad: feilbankrad,
     }
+    if zip:
+        kjede[Zipopplasting] = zipopplasting
+    return kjede
 
 
-def lag_olas(bruker):
+def lag_olas(bruker, zip=False):
     """`lag_kjede` med innhold i økten, og et levert forsøk med ett feil svar."""
-    kjede = lag_kjede(bruker)
+    kjede = lag_kjede(bruker, zip=zip)
     sporsmal = kjede[Sporsmal]
     alternativer = list(
         sporsmal.alternativer.order_by("pk").values_list("pk", flat=True)

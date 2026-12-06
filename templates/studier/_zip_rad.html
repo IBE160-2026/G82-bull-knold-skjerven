@@ -1,0 +1,24 @@
+{% comment %}
+  Kortet for ett notat på S8b (FR-33). Med `oob` byttes kortet alene (hx-swap-oob),
+  og bare når statusen er endret, så fokus på andre kort ikke går tapt. Notatet som
+  er i gang, viser stegene og reiseruten fra S8 (_steg.html). En jobb som nettopp har
+  feilet, viser feilteksten med role="alert", og fokus flyttes til «Prøv igjen», som
+  på S8. «Prøv igjen» er et vanlig skjema som lager en ny jobb for notatet (FR-15).
+{% endcomment %}
+<li id="zip-rad-{{ rad.notat.pk }}"{% if oob %} hx-swap-oob="outerHTML"{% endif %} class="rounded-lg border border-border-subtle bg-surface p-4 shadow-md">
+  <h2 class="mb-2 text-lg font-semibold"><a href="{% url 'studier:notat' rad.notat.pk %}" class="underline">{{ rad.notat.navn }}</a></h2>
+  {% if rad.tilstand == "venter" %}
+  <p class="text-ink-secondary"><span aria-hidden="true" class="font-bold">○</span> Venter</p>
+  {% elif rad.tilstand == "pagar" %}
+  {% include "studier/_steg.html" with jobb=rad.jobb steg=rad.steg prosent=rad.prosent %}
+  {% elif rad.tilstand == "ferdig" %}
+  <p class="text-success"><span aria-hidden="true" class="font-bold">✓</span> Quizen er klar</p>
+  {% else %}
+  <p{% if rad.varsle %} role="alert"{% endif %} class="mb-2 font-semibold text-error">{{ rad.feilmelding }}</p>
+  <form method="post" action="{% url 'studier:zip' opplasting.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="notat" value="{{ rad.notat.pk }}">
+    <button type="submit"{% if rad.fokus %} autofocus{% endif %} class="min-h-11 rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover">Prøv igjen<span class="sr-only"> for {{ rad.notat.navn }}</span></button>
+  </form>
+  {% endif %}
+</li>

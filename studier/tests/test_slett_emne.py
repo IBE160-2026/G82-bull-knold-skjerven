@@ -21,6 +21,7 @@ from studier.models import (
     Quiz,
     Sporsmal,
     Svar,
+    Zipopplasting,
 )
 from studier.services.emner import slett_emne
 from studier.tests.fabrikk import lag_bruker, lag_kjede
@@ -48,6 +49,7 @@ def _rader_i(emne_pk):
         Feilbankrad: Feilbankrad.objects.filter(
             sporsmal__quiz__notat__emne_id=emne_pk
         ).count(),
+        Zipopplasting: Zipopplasting.objects.filter(emne_id=emne_pk).count(),
     }
 
 
@@ -152,7 +154,8 @@ class VisSlettesidenTest(MedFilerTestCase):
 
 class SlettTest(MedFilerTestCase):
     def test_post_sletter_alt_og_fila_og_sender_til_s3(self):
-        kjede = lag_kjede(self.bruker, "Webutvikling")
+        kjede = lag_kjede(self.bruker, "Webutvikling", zip=True)
+        self.assertNotIn(0, _rader_i(kjede[Emne].pk).values())
         emne = kjede[Emne]
         fil = self._lag_fil(kjede[Notat])
         with self.captureOnCommitCallbacks(execute=True) as tilbakekall:

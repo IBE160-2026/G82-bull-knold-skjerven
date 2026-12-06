@@ -361,6 +361,15 @@ class ModellGenereringTest(SimpleTestCase):
                 "A maximum of 600 PDF pages may be provided.",
             ),
         )
+        # For mye tekst fra en stor PDF (FR-9).
+        self.assertKIFeil(
+            "for_stor",
+            statusfeil(
+                anthropic.BadRequestError,
+                400,
+                "prompt is too long: 1200000 tokens > 1000000 maximum",
+            ),
+        )
 
     def test_annen_bad_request_er_api_feil(self):
         self.assertKIFeil(

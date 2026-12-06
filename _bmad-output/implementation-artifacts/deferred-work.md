@@ -100,3 +100,6 @@ Alle punktene er sjekket mot koden på `main` (`d74d358`). Hvert punkt har `reso
 - source_spec: `_bmad-output/implementation-artifacts/spec-slette-notat.md`
   summary: Ingen bekreftelse etter sletting av notat (S13b) eller emne (S13). Man havner på S4 eller S3 uten statusmelding, og skjermleserbrukere får ikke vite at slettingen gikk.
   evidence: Review av slette-notat (BH9). S13 har det samme mønsteret fra før, og EXPERIENCE.md sier ingenting om tilbakemelding etter sletting. Forslag: en statusmelding med `role="status"` på målsiden, for eksempel med Djangos messages.
+- source_spec: `_bmad-output/implementation-artifacts/spec-zip-opplasting.md`
+  summary: For en PDF over 20 MB trekkes teksten ut med pypdf både i steget `leser` og i steget `lager`, uten tidsgrense. En svært stor PDF kan bruke mye av fristen på 120 s.
+  evidence: Review av zip-opplasting (EC7), maybe-false. Tiden for uttrekket er ikke målt. Det avgjøres ved å måle `les_fil` på en ekte PDF på 40–50 MB. Er den treg, kan teksten trekkes ut én gang, eller fristen sjekkes etter `les_fil`.

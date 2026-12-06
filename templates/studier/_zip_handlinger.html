@@ -1,0 +1,9 @@
+{% comment %}
+  Innholdet i #handlinger på S8b: hjelpeteksten mens jobbene går, og lenken til
+  emnet når ingen jobber står igjen.
+{% endcomment %}
+{% if i_gang %}
+<p class="text-sm text-ink-secondary">Hver quiz kan ta opptil to minutter. Hold fanen åpen til quizene er klare.</p>
+{% else %}
+<a href="{% url 'studier:emne' opplasting.emne_id %}" class="inline-flex min-h-11 items-center rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink no-underline hover:bg-surface-muted">Gå til {{ opplasting.emne.navn }}</a>
+{% endif %}

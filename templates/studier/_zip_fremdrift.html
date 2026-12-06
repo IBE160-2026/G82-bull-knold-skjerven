@@ -1,0 +1,21 @@
+{% comment %}
+  Svaret fra /zip/<id>/steg/, og spørreelementet på S8b (FR-33). Når en status er
+  endret, byttes statuslinjen i aria-live-regionen #fremdrift, kortene som er endret
+  (hver for seg, hx-swap-oob="outerHTML") og #handlinger. Så lenge en jobb står igjen,
+  spør #spor etter neste steg med signaturen den sist viste: med en gang etter et
+  kjørt steg, ellers etter 1 s.
+{% endcomment %}
+{% if endret %}
+<div id="fremdrift" hx-swap-oob="innerHTML">
+{% include "studier/_zip_status.html" %}
+</div>
+{% for rad in rader %}{% if rad.endret %}
+{% include "studier/_zip_rad.html" with oob=True %}
+{% endif %}{% endfor %}
+<div id="handlinger" hx-swap-oob="innerHTML">
+{% include "studier/_zip_handlinger.html" %}
+</div>
+{% endif %}
+{% if i_gang %}
+<div id="spor" hx-post="{% url 'studier:zip_steg' opplasting.pk %}" hx-trigger="load{% if vent %} delay:1s{% endif %}" hx-vals='{"vist": "{{ signatur }}"}' hx-target="this" hx-swap="outerHTML"></div>
+{% endif %}

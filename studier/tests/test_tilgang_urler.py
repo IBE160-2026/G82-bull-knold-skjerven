@@ -15,7 +15,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import URLPattern, URLResolver, get_resolver, reverse
 
-from studier.models import Emne, Genereringsjobb, Notat, Okt, Quiz
+from studier.models import Emne, Genereringsjobb, Notat, Okt, Quiz, Zipopplasting
 from studier.tests.fabrikk import godta, lag_bruker, lag_olas
 
 # Sidene en utlogget bruker kan åpne. Alle andre sender til Logg inn med `next`.
@@ -83,6 +83,12 @@ OPPSETT = {
     "studier:jobb": Oppsett(_pk(Genereringsjobb), BARE_GET),
     "studier:steg": Oppsett(
         _pk(Genereringsjobb), BARE_POST, lambda kjede: {"vist": "leser"}
+    ),
+    "studier:zip": Oppsett(
+        _pk(Zipopplasting), GET_POST, lambda kjede: {"notat": kjede[Notat].pk}
+    ),
+    "studier:zip_steg": Oppsett(
+        _pk(Zipopplasting), BARE_POST, lambda kjede: {"vist": ""}
     ),
     "studier:start_quiz": Oppsett(_pk(Quiz), BARE_POST),
     "studier:sporsmal": Oppsett(
@@ -155,8 +161,8 @@ class UrlTilgangTest(MediaTestCase):
         cls.ola = lag_bruker("ola@eks.no")
         cls.kari = lag_bruker("kari@eks.no")
         godta(cls.ola, cls.kari)
-        cls.olas = lag_olas(cls.ola)
-        lag_olas(cls.kari)
+        cls.olas = lag_olas(cls.ola, zip=True)
+        lag_olas(cls.kari, zip=True)
 
     def setUp(self):
         self.client.force_login(self.kari)
@@ -224,7 +230,7 @@ class InnloggingTest(MediaTestCase):
     def setUpTestData(cls):
         cls.ola = lag_bruker("ola@eks.no")
         godta(cls.ola)
-        cls.olas = lag_olas(cls.ola)
+        cls.olas = lag_olas(cls.ola, zip=True)
 
     def _urler(self):
         urler = {navn: reverse(navn) for navn in ruter_uten_id()}

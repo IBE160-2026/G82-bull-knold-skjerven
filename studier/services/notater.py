@@ -18,7 +18,7 @@ from farequiz import feilmeldinger
 from studier.models import Emne, Filtype, Notat
 from studier.services.sletting import slett_filer
 
-MAKS_STORRELSE = 5 * 1024 * 1024
+MAKS_STORRELSE = 50 * 1024 * 1024  # FR-8, endret fra 5 MB 6.12 (FR-33)
 ENDELSER = {
     ".pdf": Filtype.PDF,
     ".docx": Filtype.DOCX,

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% comment %}
+  S8b. Quizene for notatene fra en ZIP-fil (FR-33), én jobb om gangen med de samme
+  stegene som S8. Regionen #fremdrift ligger fast, og HTMX bytter bare innholdet når
+  en status er endret (_zip_fremdrift.html). Regionen har bare en kort statuslinje.
+  Kortene står i #zip-liste utenfor regionen og byttes hver for seg. #spor driver ett
+  steg om gangen. Forlates siden, stopper køen, og den fortsetter når siden åpnes igjen.
+  Filene som ble hoppet over, står over listen og endres ikke. #handlinger ligger
+  utenfor aria-live-regionen. Som S8 krever siden JavaScript (AD-13), men «Prøv
+  igjen» er et vanlig skjema. fremdrift.js viser data-feil-server når spørringen feiler.
+{% endcomment %}
+
+{% block title %}Lager quizer – {{ emne.navn }}{% endblock %}
+
+{% block brodsmuler %}
+{% include "partials/brodsmuler.html" with brodsmuler=brodsmuler %}
+{% endblock %}
+
+{% block innhold %}
+<h1 class="mb-4 text-2xl font-bold md:text-3xl">Lager quizer</h1>
+
+<p class="mb-4">{{ opplasting.get_vanskelighetsgrad_display }}, {{ opplasting.antall }} spørsmål i hver quiz.</p>
+
+{% if opplasting.overhoppet %}
+<p id="hoppet-over" class="mb-4 border-l-4 border-ink-secondary bg-surface-sunken px-4 py-3 text-sm">Hoppet over: {% for fil in opplasting.overhoppet %}{{ fil.navn }} ({{ fil.grunn }}){% if not forloop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
+
+<div id="fremdrift" aria-live="polite" data-feil-server="{{ ingen_serverkontakt }}">
+{% include "studier/_zip_status.html" %}
+</div>
+{% include "studier/_zip_liste.html" %}
+{% include "studier/_zip_fremdrift.html" with endret=False %}
+
+<div id="handlinger">
+{% include "studier/_zip_handlinger.html" %}
+</div>
+
+{% if i_gang %}
+<noscript><p class="mt-4 font-semibold">JavaScript må være på for å lage quiz. Slå det på i nettleseren og last inn siden på nytt.</p></noscript>
+{% endif %}
+{% endblock %}
+
+{% block skript %}{{ block.super }}<script src="{% static 'js/htmx.min.js' %}" defer></script><script src="{% static 'js/fremdrift.js' %}" defer></script>{% endblock %}

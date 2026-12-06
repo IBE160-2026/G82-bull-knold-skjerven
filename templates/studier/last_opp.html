@@ -8,6 +8,8 @@
   Skriptet viser filnavnet ved siden av og fjerner feilen når en fil velges (MAG-05).
   «Last opp» er en hvit knapp rett under filvalget, og meldingen om KI-tjenesten (FR-8)
   står under knappen (SAM-05). Skjemaet står i et kort, som «Nytt emne» (designløkka, gruppe 3).
+  En ZIP-fil gir ett notat per gyldig fil og én quiz per notat (FR-33). Nivå og antall
+  for quizene står i en egen gruppe og brukes bare for en ZIP-fil.
 {% endcomment %}
 
 {% block title %}Last opp notat – {{ emne.navn }}{% endblock %}
@@ -23,16 +25,18 @@
 
 <form id="opplasting" class="rounded-lg border border-border-control bg-surface p-5 shadow-md" method="post" action="{% url 'studier:last_opp' emne.pk %}" enctype="multipart/form-data" novalidate
       data-maks="{{ maks_storrelse }}"
+      data-maks-zip="{{ maks_zip }}"
       data-feil-ingen="{{ feil.ingen }}"
       data-feil-for-stor="{{ feil.for_stor }}"
+      data-feil-zip-for-stor="{{ feil.zip_for_stor }}"
       data-feil-format="{{ feil.format }}"
       data-feil-tom="{{ feil.tom }}"
       data-feil-avbrutt="{{ feil.avbrutt }}">
   {% csrf_token %}
   <div class="mb-4">
-    <p id="hjelp-fil" class="mb-2 text-sm text-ink-secondary">PDF, DOCX eller TXT. Maks 5 MB.</p>
+    <p id="hjelp-fil" class="mb-2 text-sm text-ink-secondary">PDF, DOCX eller TXT. Maks 50 MB. Eller en ZIP-fil med opptil 50 slike filer.</p>
     <div id="filvelger" class="flex flex-wrap items-center gap-3">
-      <input id="{{ form.fil.id_for_label }}" name="{{ form.fil.html_name }}" type="file" accept=".pdf,.docx,.txt" class="peer sr-only" aria-describedby="hjelp-fil valgt-fil{% if form.fil.errors %} feil-fil{% endif %}"{% if form.fil.errors %} aria-invalid="true"{% endif %}>
+      <input id="{{ form.fil.id_for_label }}" name="{{ form.fil.html_name }}" type="file" accept=".pdf,.docx,.txt,.zip" class="peer sr-only" aria-describedby="hjelp-fil valgt-fil{% if form.fil.errors %} feil-fil{% endif %}"{% if form.fil.errors %} aria-invalid="true"{% endif %}>
       <label for="{{ form.fil.id_for_label }}" class="inline-flex min-h-11 cursor-pointer items-center rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-strong">Velg fil</label>
       <span id="valgt-fil" class="text-sm text-ink-secondary"></span>
     </div>
@@ -40,6 +44,30 @@
     <p id="feil-fil" role="alert" tabindex="-1" autofocus class="mt-2 font-semibold text-error">{{ form.fil.errors.0 }}</p>
     {% endif %}
   </div>
+
+  <fieldset id="zip-valg" aria-describedby="hjelp-zip" class="mb-4 rounded-md border border-border-subtle p-4">
+    <legend class="px-2 font-semibold">Quizer for en ZIP-fil</legend>
+    <p id="hjelp-zip" class="mb-3 text-sm text-ink-secondary">Hver fil i ZIP-filen blir et notat, og det lages én quiz per notat med dette valget.</p>
+    <fieldset class="mb-4">
+      <legend class="mb-2 font-semibold">Vanskelighetsgrad</legend>
+      <div class="grid gap-2 sm:grid-cols-3">
+      {% for verdi, tekst in nivaer %}
+      <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-border-control bg-surface px-3 py-2 hover:bg-surface-muted has-checked:border-2 has-checked:bg-surface-muted has-checked:font-semibold"><input type="radio" class="h-5 w-5 accent-accent-strong" name="{{ form.vanskelighetsgrad.html_name }}" value="{{ verdi }}"{% if form.vanskelighetsgrad.value == verdi %} checked{% endif %}> {{ tekst }}</label>
+      {% endfor %}
+      </div>
+      {% if form.vanskelighetsgrad.errors %}
+      <p role="alert" class="mt-2 font-semibold text-error">{{ form.vanskelighetsgrad.errors.0 }}</p>
+      {% endif %}
+    </fieldset>
+    <div>
+      <label for="{{ form.antall.id_for_label }}" class="mb-1 block font-semibold">Antall spørsmål</label>
+      <input id="{{ form.antall.id_for_label }}" name="{{ form.antall.html_name }}" type="number" min="5" max="30" class="w-full rounded-md border border-border-control bg-surface px-3 py-2 min-h-11" aria-describedby="hjelp-antall{% if form.antall.errors %} feil-antall{% endif %}"{% if form.antall.errors %} aria-invalid="true"{% endif %} value="{{ form.antall.value|default_if_none:'' }}">
+      <p id="hjelp-antall" class="mt-2 text-sm text-ink-secondary">Fra 5 til 30.</p>
+      {% if form.antall.errors %}
+      <p id="feil-antall" role="alert" tabindex="-1"{% if not form.fil.errors %} autofocus{% endif %} class="mt-2 font-semibold text-error">{{ form.antall.errors.0 }}</p>
+      {% endif %}
+    </div>
+  </fieldset>
 
   <button id="opplasting-knapp" type="submit" class="min-h-11 rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted aria-disabled:cursor-not-allowed aria-disabled:opacity-60">Last opp</button>
 
