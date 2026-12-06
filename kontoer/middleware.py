@@ -58,14 +58,20 @@ class HtmxOmdirigeringMiddleware:
 class VilkarMiddleware:
     """
     Sender en innlogget bruker som ikke har godtatt vilkårene, til `/vilkar/`
-    med `next`. Unntatt er `/vilkar/`, `/personvern/`, utlogging og statiske
-    filer.
+    med `next`. Unntatt er `/vilkar/`, `/personvern/`, utlogging, statiske
+    filer og `/konto/` og `/konto/slett/`, så kontoen alltid kan slettes (FR-38).
 
     Ligger etter `LoginRequiredMiddleware`. Sjekken skjer i `process_view`, slik
     at en utlogget bruker først sendes til innlogging.
     """
 
-    UNNTATTE_SIDER = ("kontoer:vilkar", "kontoer:personvern", "kontoer:logg_ut")
+    UNNTATTE_SIDER = (
+        "kontoer:vilkar",
+        "kontoer:personvern",
+        "kontoer:logg_ut",
+        "kontoer:konto",
+        "kontoer:slett_konto",
+    )
 
     def __init__(self, get_response):
         self.get_response = get_response

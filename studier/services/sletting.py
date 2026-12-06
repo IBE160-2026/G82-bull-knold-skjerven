@@ -1,16 +1,18 @@
-"""Sletting av et notat, en quiz og filer (FR-10, FR-34, AD-14).
+"""Sletting av et notat, en quiz, en konto og filer (FR-10, FR-34, FR-38, AD-14).
 
 Sammen med `services.emner.slett_emne` eneste sted som sletter `Notat`, `Quiz`,
-`Okt` eller `Feilbankrad`.
+`Okt`, `Feilbankrad` eller `Bruker`.
 """
 
 import logging
 
+from django.contrib.auth import get_user_model
 from django.core.files.storage import default_storage
 from django.db import transaction
 from django.db.models import Q
 
 from studier.models import (
+    Emne,
     Genereringsjobb,
     Notat,
     Okt,
@@ -127,3 +129,39 @@ def slett_quiz(quiz):
         Genereringsjobb.objects.filter(pk=rad["jobb_id"]).update(raatt_svar="")
         pk = quiz.pk
         transaction.on_commit(lambda: logger.info("Quiz %s slettet.", pk), robust=True)
+
+
+def slett_bruker(bruker):
+    """Sletter kontoen til `bruker` med alle emnene og alt innhold i dem (FR-38, AD-14).
+
+    Hvert emne slettes med `slett_emne`, så filene slettes etter commit, som ellers.
+    Så slettes brukeren. Alt skjer i én transaksjon, så ingenting slettes hvis noe
+    feiler. Andre brukeres data røres ikke.
+    """
+    # `emner` importerer `slett_filer` herfra, så importen må skje her.
+    from studier.services.emner import slett_emne
+
+    with transaction.atomic():
+        # Låser brukerraden først. SQLite låser hele databasen (IMMEDIATE, AD-19).
+        brukere = get_user_model().objects.select_for_update().filter(pk=bruker.pk)
+        if brukere.first() is None:
+            return
+        for emne in Emne.objects.filter(eier_id=bruker.pk):
+            slett_emne(emne)
+        # Et notat som er lagt til mens løkka kjørte, slettes med brukeren (cascade).
+        # Fila slettes etter commit, som de andre.
+        filnavn = [
+            navn
+            for navn in Notat.objects.filter(emne__eier_id=bruker.pk).values_list(
+                "fil", flat=True
+            )
+            if navn
+        ]
+        brukere.delete()
+        pk = bruker.pk
+
+        def etter_commit():
+            logger.info("Bruker %s slettet.", pk)
+            slett_filer(filnavn)
+
+        transaction.on_commit(etter_commit, robust=True)

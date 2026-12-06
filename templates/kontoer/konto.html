@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Konto{% endblock %}
+
+{% block brodsmuler %}
+{% include "partials/brodsmuler.html" with brodsmuler=brodsmuler %}
+{% endblock %}
+
+{% block innhold %}
+{% comment %}
+  S17 (FR-37, FR-38). E-posten, «Endre passord» i et skjemakort som S2, og «Slett konto» nederst
+  som rød boks, som «Slett emne» på S4. Feilene står i en rød ramme øverst i kortet og får fokus,
+  og hvert felt er koblet til feilen sin med `aria-describedby`. Etter at passordet er endret,
+  står statusmeldingen øverst (partials/meldinger.html).
+{% endcomment %}
+<h1 class="mb-2 text-2xl font-bold md:text-3xl">Konto</h1>
+<p class="mb-6">Du er logget inn som <strong>{{ user.email }}</strong>.</p>
+
+{% if er_testbruker %}
+{% comment %}Testbrukeren deles av alle som tester appen (FR-28), så skjemaene vises ikke.{% endcomment %}
+<p class="rounded-lg border border-border-subtle bg-surface p-4 shadow-md">Testbrukeren kan ikke endre passord eller slettes.</p>
+{% else %}
+<section aria-labelledby="passord-tittel" class="rounded-lg border border-border-control bg-surface p-5 shadow-md">
+<h2 id="passord-tittel" class="mb-4 text-xl font-semibold">Endre passord</h2>
+{% if form.errors %}
+<div id="feil" role="alert" tabindex="-1" autofocus class="mb-4 rounded-md border border-error p-3 font-semibold text-error">
+  <ul class="flex flex-col gap-1">
+    {% for feil in form.non_field_errors %}<li>{{ feil }}</li>{% endfor %}
+    {% if form.old_password.errors %}<li id="feil-navaerende">{{ form.old_password.errors|join:" " }}</li>{% endif %}
+    {% if form.new_password1.errors %}<li id="feil-nytt">{{ form.new_password1.errors|join:" " }}</li>{% endif %}
+    {% if form.new_password2.errors %}<li id="feil-gjenta">{{ form.new_password2.errors|join:" " }}</li>{% endif %}
+  </ul>
+</div>
+{% endif %}
+<form method="post" action="{% url 'kontoer:endre_passord' %}">
+  {% csrf_token %}
+  <div class="mb-4">
+    <label for="navaerende-passord" class="mb-1 block font-semibold">Nåværende passord</label>
+    <input id="navaerende-passord" type="password" name="{{ form.old_password.html_name }}" autocomplete="current-password" required
+           {% if form.old_password.errors %}aria-describedby="feil-navaerende" aria-invalid="true"{% endif %}
+           class="w-full rounded-md border border-border-control bg-surface px-3 py-2 min-h-11">
+  </div>
+  <div class="mb-4">
+    <label for="nytt-passord" class="mb-1 block font-semibold">Nytt passord</label>
+    <input id="nytt-passord" type="password" name="{{ form.new_password1.html_name }}" autocomplete="new-password" required
+           aria-describedby="{% if form.new_password1.errors %}feil-nytt {% endif %}hint-nytt"
+           {% if form.new_password1.errors %}aria-invalid="true"{% endif %}
+           class="w-full rounded-md border border-border-control bg-surface px-3 py-2 min-h-11">
+    <span id="hint-nytt" class="mt-1 block text-sm text-ink-secondary">Minst 8 tegn.</span>
+  </div>
+  <div class="mb-4">
+    <label for="gjenta-passord" class="mb-1 block font-semibold">Gjenta nytt passord</label>
+    <input id="gjenta-passord" type="password" name="{{ form.new_password2.html_name }}" autocomplete="new-password" required
+           {% if form.new_password2.errors %}aria-describedby="feil-gjenta" aria-invalid="true"{% endif %}
+           class="w-full rounded-md border border-border-control bg-surface px-3 py-2 min-h-11">
+  </div>
+  <button type="submit" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover md:w-64">Endre passord</button>
+</form>
+</section>
+
+<section aria-labelledby="slett-tittel" class="mt-8 flex flex-col gap-3">
+<h2 id="slett-tittel" class="text-xl font-semibold">Slett konto</h2>
+<p>Sletter alt innholdet ditt. Kan ikke angres.</p>
+<p><a href="{% url 'kontoer:slett_konto' %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md px-4 py-2 text-center font-semibold text-error no-underline md:w-64 border-2 border-error bg-surface hover:bg-surface-muted">Slett konto</a></p>
+</section>
+{% endif %}
+{% endblock %}

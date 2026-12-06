@@ -1,9 +1,10 @@
-"""Innlogging, registrering, utlogging, vilkår og personvernerklæring (FR-1, FR-2, FR-7)."""
+"""Innlogging, registrering, utlogging, vilkår, personvernerklæring og kontosiden (FR-1, FR-2, FR-7, FR-37, FR-38)."""
 
 from urllib.parse import urlsplit
 
 from django.conf import settings
-from django.contrib.auth import login
+from django.contrib import messages
+from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_not_required
 from django.contrib.auth.views import LoginView, LogoutView, RedirectURLMixin
 from django.db import IntegrityError
@@ -14,7 +15,8 @@ from django.views.generic import TemplateView
 
 from farequiz import feilmeldinger
 from kontoer import testbruker
-from kontoer.forms import LoggInnForm, RegistrerForm
+from kontoer.forms import EndrePassordForm, LoggInnForm, RegistrerForm, SlettKontoForm
+from studier.services.sletting import slett_bruker
 from studier.services.vilkar import godta_vilkar
 
 
@@ -100,3 +102,87 @@ class VilkarView(UtenUtloggingSomMalMixin, RedirectURLMixin, TemplateView):
 def personvern(request):
     """S15. Offentlig side."""
     return render(request, "kontoer/personvern.html")
+
+
+def _er_testbruker(bruker):
+    """Testbrukeren fra S1 deles av alle som tester appen. Den kan ikke endres eller slettes."""
+    return bruker.email == testbruker.EPOST
+
+
+def _avvis_testbruker(request):
+    messages.error(request, feilmeldinger.TESTBRUKER_LAST)
+    return redirect("kontoer:konto")
+
+
+def _konto_side(request, form, status=200):
+    return render(
+        request,
+        "kontoer/konto.html",
+        {
+            "form": form,
+            "er_testbruker": _er_testbruker(request.user),
+            "brodsmuler": [
+                {"tekst": "Oversikt", "url": reverse("startside")},
+                {"tekst": "Konto"},
+            ],
+            "tilbake_url": reverse("startside"),
+            "tilbake_tekst": "Tilbake til Oversikt",
+        },
+        status=status,
+    )
+
+
+@require_http_methods(["GET", "HEAD"])
+def konto(request):
+    """S17: e-posten, «Endre passord» og inngangen til «Slett konto»."""
+    return _konto_side(request, EndrePassordForm(request.user))
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+def endre_passord(request):
+    """POST endrer passordet (FR-37). Brukeren blir innlogget etter at passordet er byttet.
+
+    En feil vises på S17 under denne adressen. GET (for eksempel en ny innlasting
+    etter en feil) sender til `/konto/`.
+    """
+    if request.method != "POST":
+        return redirect("kontoer:konto")
+    if _er_testbruker(request.user):
+        return _avvis_testbruker(request)
+    form = EndrePassordForm(request.user, request.POST)
+    if not form.is_valid():
+        return _konto_side(request, form)
+    bruker = form.save()
+    update_session_auth_hash(request, bruker)
+    messages.success(request, feilmeldinger.PASSORD_ENDRET)
+    return redirect("kontoer:konto")
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+def slett_konto(request):
+    """S18 (FR-38). GET viser bekreftelsen, POST med riktig passord sletter kontoen."""
+    bruker = request.user
+    if _er_testbruker(bruker):
+        return _avvis_testbruker(request)
+    form = SlettKontoForm(bruker, request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        slett_bruker(bruker)
+        logout(request)
+        # Meldingen legges til etter utloggingen, som tømmer sesjonen.
+        messages.success(request, feilmeldinger.KONTO_SLETTET)
+        return redirect("kontoer:logg_inn")
+    konto_url = reverse("kontoer:konto")
+    return render(
+        request,
+        "kontoer/slett_konto.html",
+        {
+            "form": form,
+            "brodsmuler": [
+                {"tekst": "Oversikt", "url": reverse("startside")},
+                {"tekst": "Konto", "url": konto_url},
+                {"tekst": "Slett konto"},
+            ],
+            "tilbake_url": konto_url,
+            "tilbake_tekst": "Tilbake til Konto",
+        },
+    )

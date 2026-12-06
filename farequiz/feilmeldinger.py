@@ -11,6 +11,19 @@ FOR_KORT_PASSORD = "Passordet må ha minst 8 tegn."
 FEIL_INNLOGGING = "Feil e-post eller passord."
 OKT_UTLOPT = "Du er logget ut. Logg inn igjen for å fortsette."
 
+# Kontosiden S17 og S18 (FR-37, FR-38).
+SKRIV_PASSORDET = "Skriv inn det nåværende passordet."
+FEIL_NAVAERENDE_PASSORD = "Det nåværende passordet er feil."
+GJENTA_PASSORDET = "Skriv det nye passordet en gang til."
+SKRIV_NYTT_PASSORD = "Skriv inn et nytt passord."
+SAMME_PASSORD = "Det nye passordet må være forskjellig fra det nåværende."
+TESTBRUKER_LAST = "Testbrukeren kan ikke endre passord eller slettes."
+PASSORDENE_ULIKE = "De to nye passordene er ikke like."
+PASSORD_ENDRET = "Passordet er endret."
+SLETT_SKRIV_PASSORDET = "Skriv inn passordet ditt for å slette kontoen."
+SLETT_FEIL_PASSORD = "Passordet er feil. Kontoen er ikke slettet."
+KONTO_SLETTET = "Kontoen er slettet."
+
 # Emner (FR-4).
 NAVN_TOMT = "Navnet kan ikke være tomt."
 NAVN_TATT = "Du har allerede et emne med dette navnet."

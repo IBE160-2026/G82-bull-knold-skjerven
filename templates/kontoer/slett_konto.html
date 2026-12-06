@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Slett konto{% endblock %}
+
+{% block brodsmuler %}
+{% include "partials/brodsmuler.html" with brodsmuler=brodsmuler %}
+{% endblock %}
+
+{% block innhold %}
+{% comment %}
+  S18 (FR-38). Samme oppsett som S13: egen side, ikke popup, advarselskort og «Avbryt» før «Slett»
+  (NFR-8). Passordet bekrefter slettingen. En feil står over feltet, får fokus og er koblet til
+  feltet med `aria-describedby`.
+{% endcomment %}
+<section aria-labelledby="slett-tittel" class="rounded-lg border border-border-control border-l-4 border-l-error bg-surface p-5 shadow-md">
+<h1 id="slett-tittel" class="mb-4 text-2xl font-bold md:text-3xl">Slette kontoen din?</h1>
+
+<p class="mb-4">Dette sletter kontoen <strong>{{ user.email }}</strong> med alt innhold i FåreQuiz: alle emnene, notatene med filene, quizene, forsøkene og historikken, feilbanken, sammendragene og ZIP-opplastingene. Du blir logget ut. Det kan ikke angres.</p>
+
+{% if form.errors %}
+<div id="feil" role="alert" tabindex="-1" autofocus class="mb-4 rounded-md border border-error p-3 font-semibold text-error">
+  <p id="feil-passord">{{ form.passord.errors|join:" " }}</p>
+</div>
+{% endif %}
+
+<form method="post" action="{% url 'kontoer:slett_konto' %}" id="slett-konto" class="m-0">
+  {% csrf_token %}
+  <div class="mb-6">
+    <label for="passord" class="mb-1 block font-semibold">Skriv passordet ditt for å bekrefte</label>
+    <input id="passord" type="password" name="{{ form.passord.html_name }}" autocomplete="current-password" required
+           {% if form.passord.errors %}aria-describedby="feil-passord" aria-invalid="true"{% endif %}
+           class="w-full rounded-md border border-border-control bg-surface px-3 py-2 min-h-11">
+  </div>
+</form>
+
+<div class="flex flex-wrap items-center gap-3">
+  <a href="{% url 'kontoer:konto' %}" class="inline-flex min-h-11 items-center rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink no-underline">Avbryt</a>
+  <button type="submit" form="slett-konto" class="min-h-11 rounded-md bg-error px-4 py-2 font-semibold text-surface hover:brightness-90">Slett kontoen og alt innhold</button>
+</div>
+</section>
+{% endblock %}

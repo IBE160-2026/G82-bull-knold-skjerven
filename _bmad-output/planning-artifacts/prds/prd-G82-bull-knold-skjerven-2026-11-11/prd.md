@@ -87,7 +87,7 @@ Sensor kloner repoet og følger README-en. Testmodus er på som standard. Sensor
 
 ### 4.1 Konto og innlogging
 
-**Beskrivelse:** Brukeren registrerer seg med e-post og passord og logger inn. Alle data er knyttet til brukeren, og ingen kan se eller endre en annen brukers data. V1 har ikke glemt passord, endring av passord eller sletting av konto.
+**Beskrivelse:** Brukeren registrerer seg med e-post og passord og logger inn. Alle data er knyttet til brukeren, og ingen kan se eller endre en annen brukers data. Brukeren kan endre passordet sitt (FR-37) og slette kontoen sin (FR-38). V1 har ikke glemt passord. *(Endret 6.12.2026, tilbakemelding fra Magnus.)*
 
 #### FR-1: Registrere konto
 En besøkende kan registrere seg med e-post og passord. Realiserer UJ-1.
@@ -104,6 +104,24 @@ En bruker kan logge inn med e-post og passord og logge ut.
 En bruker kan bare se og endre sine egne emner, notater, quizer, forsøk og feilbanker.
 - Endrer en bruker en ID i URL-en til en annen brukers data, får hen «ikke funnet», ikke dataene.
 - Dette gjelder alle sider og alle handlinger som endrer data.
+
+#### FR-37: Endre passord
+En innlogget bruker kan endre passordet sitt på kontosiden. *(Lagt til 6.12.2026, tilbakemelding fra Magnus. Var videre arbeid.)*
+- Brukeren skriver det nåværende passordet og det nye passordet to ganger.
+- Feil nåværende passord, to ulike nye passord, et nytt passord som er likt det nåværende, eller et nytt passord som bryter passordreglene (de samme som ved registrering, i dag minst 8 tegn, FR-1) gir en feilmelding. Feilene står samlet øverst i skjemaet og er koblet til feltet de gjelder. Passordet endres ikke.
+- Brukeren blir innlogget etter endringen og får beskjed om at passordet er endret. Andre innlogginger med det gamle passordet logges ut.
+- Testbrukeren (FR-28) kan ikke endre passordet, fordi alle som tester appen, deler den. Kontosiden sier det i stedet for å vise skjemaet.
+- Prioritet: bør.
+
+#### FR-38: Slette konto
+En innlogget bruker kan slette kontoen sin etter å ha bekreftet det med passordet sitt. *(Lagt til 6.12.2026, tilbakemelding fra Magnus. Var videre arbeid.)*
+- Kontoen slettes med alle emnene, notatene med filene, quizene, forsøkene, historikken, feilbanken, sammendragene og ZIP-opplastingene.
+- Bekreftelsessiden sier hva som slettes. Feil passord gir en feilmelding, og ingenting slettes.
+- Etter slettingen er brukeren logget ut og kommer til innloggingssiden, som sier at kontoen er slettet.
+- Andre brukeres data påvirkes ikke.
+- Kontoen kan slettes også før vilkårene er godtatt (FR-7).
+- Testbrukeren (FR-28) kan ikke slettes.
+- Prioritet: bør.
 
 ### 4.2 Emner
 
@@ -414,7 +432,7 @@ Gruppa vurderer appen som et KI-system med *begrenset risiko* (nivå 3 av 4). De
 
 ### 7.1 Med i v1
 
-Alt i kap. 4: konto, emner, opplasting med vilkår, quizgenerering med formatsjekk, quiz med lagring underveis, feilbank og «Øv på feil», dekningsgrad og historikk, sammendrag og begrepsliste (fra 6.12.2026), testmodus og README. I tillegg kommer kravene i kap. 5, blant annet universell utforming etter WCAG 2.2 og merking av KI-innhold etter AI Act.
+Alt i kap. 4: konto (med endring av passord og sletting av konto fra 6.12.2026), emner, opplasting med vilkår, quizgenerering med formatsjekk, quiz med lagring underveis, feilbank og «Øv på feil», dekningsgrad og historikk, sammendrag og begrepsliste (fra 6.12.2026), testmodus og README. I tillegg kommer kravene i kap. 5, blant annet universell utforming etter WCAG 2.2 og merking av KI-innhold etter AI Act.
 
 ### 7.2 Ikke med i v1 (videre arbeid)
 
@@ -428,7 +446,7 @@ Alt i kap. 4: konto, emner, opplasting med vilkår, quizgenerering med formatsje
 - **Kvalitetskontroll:** En egen KI-modell som kontrollerer spørsmålene automatisk.
 - **Bakgrunnsjobb:** Genereringen fortsetter når fanen lukkes.
 - **Hosting:** Med bruksgrense (f.eks. 10 genereringer per døgn) og utgiftstak.
-- **Konto:** Glemt passord, endring av passord og sletting av konto.
+- **Konto:** Glemt passord. Endring av passord (FR-37) og sletting av konto (FR-38) er med i v1 fra 6.12.2026.
 - **Bilder i PPTX:** Bildene inne i lysbildene sendes ikke til modellen, bare teksten. Studenten kan eksportere til PDF. PPTX og bilder er med i v1 fra 6.12.2026 (FR-8, FR-9), og ZIP-opplasting fra samme dag (FR-33).
 - **Annet:**
   - Feide/SSO

@@ -23,6 +23,7 @@ class MenyTest(TestCase):
         for url, tekst in (
             ("/", "Oversikt"),
             ("/emner/ny/", "Nytt emne"),
+            ("/konto/", "Konto"),
             ("/personvern/", "Personvernerklæring"),
         ):
             with self.subTest(url=url):

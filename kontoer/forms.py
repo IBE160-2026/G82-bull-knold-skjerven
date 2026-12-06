@@ -1,11 +1,23 @@
-"""Skjemaer for registrering og innlogging (FR-1, FR-2)."""
+"""Skjemaer for registrering, innlogging, nytt passord og sletting av konto (FR-1, FR-2, FR-37, FR-38)."""
 
 from django import forms
 from django.contrib.auth import get_user_model, password_validation
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.core.exceptions import ValidationError
 
 from farequiz import feilmeldinger
+
+
+def _norske_passordfeil(feil):
+    """Feilene fra passordreglene, med vår tekst for et for kort passord (FR-1)."""
+    return ValidationError(
+        [
+            ValidationError(feilmeldinger.FOR_KORT_PASSORD, code=e.code)
+            if e.code == "password_too_short"
+            else e
+            for e in feil.error_list
+        ]
+    )
 
 
 class RegistrerForm(forms.Form):
@@ -38,14 +50,7 @@ class RegistrerForm(forms.Form):
         try:
             password_validation.validate_password(passord)
         except ValidationError as feil:
-            raise ValidationError(
-                [
-                    ValidationError(feilmeldinger.FOR_KORT_PASSORD, code=e.code)
-                    if e.code == "password_too_short"
-                    else e
-                    for e in feil.error_list
-                ]
-            ) from None
+            raise _norske_passordfeil(feil) from None
         return passord
 
     def lagre(self):
@@ -82,3 +87,74 @@ class LoggInnForm(AuthenticationForm):
     def feilmelding(self):
         """Meldingen som vises over skjemaet. Den er lik for alle feil."""
         return feilmeldinger.FEIL_INNLOGGING if self.errors else ""
+
+
+class EndrePassordForm(PasswordChangeForm):
+    """Nytt passord på S17 (FR-37). Djangos `PasswordChangeForm` med norske tekster.
+
+    Feilen for ulike passord står ved det andre feltet, og feilen fra
+    passordreglene ved det første, der passordet skrives. Et nytt passord som er
+    likt det nåværende, avvises.
+    """
+
+    error_messages = {
+        "password_mismatch": feilmeldinger.PASSORDENE_ULIKE,
+        "password_incorrect": feilmeldinger.FEIL_NAVAERENDE_PASSORD,
+    }
+    old_password = forms.CharField(
+        label="Nåværende passord",
+        strip=False,
+        widget=forms.PasswordInput,
+        error_messages={"required": feilmeldinger.SKRIV_PASSORDET},
+    )
+    new_password1 = forms.CharField(
+        label="Nytt passord",
+        strip=False,
+        widget=forms.PasswordInput,
+        error_messages={"required": feilmeldinger.SKRIV_NYTT_PASSORD},
+    )
+    new_password2 = forms.CharField(
+        label="Gjenta nytt passord",
+        strip=False,
+        widget=forms.PasswordInput,
+        error_messages={"required": feilmeldinger.GJENTA_PASSORDET},
+    )
+
+    def clean(self):
+        self.validate_passwords("new_password1", "new_password2")
+        passord = self.cleaned_data.get("new_password1")
+        if passord:
+            try:
+                password_validation.validate_password(passord, self.user)
+            except ValidationError as feil:
+                self.add_error("new_password1", _norske_passordfeil(feil))
+            else:
+                if self.user.check_password(passord):
+                    self.add_error(
+                        "new_password1",
+                        ValidationError(
+                            feilmeldinger.SAMME_PASSORD, code="samme_passord"
+                        ),
+                    )
+        return self.cleaned_data
+
+
+class SlettKontoForm(forms.Form):
+    """Passordet som bekrefter slettingen på S18 (FR-38)."""
+
+    passord = forms.CharField(
+        label="Passord",
+        strip=False,
+        widget=forms.PasswordInput,
+        error_messages={"required": feilmeldinger.SLETT_SKRIV_PASSORDET},
+    )
+
+    def __init__(self, bruker, *args, **kwargs):
+        self.bruker = bruker
+        super().__init__(*args, **kwargs)
+
+    def clean_passord(self):
+        passord = self.cleaned_data["passord"]
+        if not self.bruker.check_password(passord):
+            raise ValidationError(feilmeldinger.SLETT_FEIL_PASSORD, code="feil_passord")
+        return passord

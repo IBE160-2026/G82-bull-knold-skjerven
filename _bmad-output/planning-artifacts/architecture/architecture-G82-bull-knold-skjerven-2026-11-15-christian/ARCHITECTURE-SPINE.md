@@ -9,7 +9,7 @@ status: final
 created: '2026-11-15'
 updated: '2026-12-06'
 author: Christian
-binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, FR-33, FR-34, FR-36, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9]
+binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, FR-33, FR-34, FR-36, FR-37, FR-38, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9]
 sources:
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/addendum.md
@@ -24,6 +24,7 @@ sources:
   - ../../../implementation-artifacts/spec-zip-opplasting.md
   - ../../../implementation-artifacts/spec-slette-en-quiz.md
   - ../../../implementation-artifacts/spec-sammendrag-og-begrepsliste.md
+  - ../../../implementation-artifacts/spec-endre-passord-og-slette-konto.md
 companions: []
 ---
 
@@ -47,6 +48,8 @@ PRD-en er oppdatert tilsvarende 30.11 (FR-22–FR-25 og den nye FR-32), se [spri
 **Endret 6.12 (sammendrag):** Hvert notat får et sammendrag og en begrepsliste laget av KI (ny FR-36, tilbakemelding fra Magnus). Det endrer AD-1, AD-9, AD-10, AD-11, AD-12, AD-14, datamodellen og URL-konvensjonen, se [spec-sammendrag-og-begrepsliste.md](../../../implementation-artifacts/spec-sammendrag-og-begrepsliste.md).
 
 **Endret 6.12 (PPTX og bilder):** Et notat kan også være en PPTX-fil eller et bilde (JPG eller PNG), også i en ZIP (FR-8 og FR-9, tilbakemelding fra Magnus). Det endrer AD-11, AD-12, AD-14 og stacken, se [spec-pptx-og-bilder.md](../../../implementation-artifacts/spec-pptx-og-bilder.md).
+
+**Endret 6.12 (konto):** En bruker kan endre passordet sitt og slette kontoen sin på kontosiden (nye FR-37 og FR-38, tilbakemelding fra Magnus). Det endrer AD-1, AD-8, AD-14, AD-15, AD-23 og URL-konvensjonen, se [spec-endre-passord-og-slette-konto.md](../../../implementation-artifacts/spec-endre-passord-og-slette-konto.md).
 
 ## Designparadigme
 
@@ -76,9 +79,9 @@ flowchart TD
 
 ### AD-1 – Domeneskrivinger bor i tjenestelaget
 
-- **Binds:** FR-6–FR-8, FR-10, FR-12–FR-23, FR-28, FR-31, FR-34
+- **Binds:** FR-6–FR-8, FR-10, FR-12–FR-23, FR-28, FR-31, FR-34, FR-38
 - **Prevents:** At views, skjemaer og seed hver får sin egen versjon av reglene.
-- **Rule:** Bare funksjoner i `studier/services/` oppretter, endrer eller sletter `Notat` (via `last_opp`, `navn` via `services.notater.gi_nytt_navn`, og sletting via `services.sletting.slett_notat` og `services.emner.slett_emne`, AD-14), `Quiz` (sletting også via `services.sletting.slett_quiz`), `Okt`, `Svar`, `Feilbankrad`, `Genereringsjobb`, `Sammendrag` (bare `services.sammendrag`, og raden lages av `last_opp`, endret 6.12), filer på disk, `Bruker.vilkar_godtatt` og `Sporsmal.meldt_tidspunkt`. Views og management-kommandoer kaller tjenestene. Bare `Emne` (opprette, gi nytt navn) kan lagres rett fra et skjema. Skjemaet får `eier` i konstruktøren og sjekker selv at navnet er unikt hos eieren, uten å skille mellom store og små bokstaver.
+- **Rule:** Bare funksjoner i `studier/services/` oppretter, endrer eller sletter `Notat` (via `last_opp`, `navn` via `services.notater.gi_nytt_navn`, og sletting via `services.sletting.slett_notat` og `services.emner.slett_emne`, AD-14), `Quiz` (sletting også via `services.sletting.slett_quiz`), `Okt`, `Svar`, `Feilbankrad`, `Genereringsjobb`, `Sammendrag` (bare `services.sammendrag`, og raden lages av `last_opp`, endret 6.12), filer på disk, `Bruker.vilkar_godtatt` og `Sporsmal.meldt_tidspunkt`. `Bruker` slettes bare med `services.sletting.slett_bruker` (FR-38, endret 6.12). Passordet lagres av Djangos skjemaer, ved registrering og med `PasswordChangeForm` på kontosiden (FR-37). Views og management-kommandoer kaller tjenestene. Bare `Emne` (opprette, gi nytt navn) kan lagres rett fra et skjema. Skjemaet får `eier` i konstruktøren og sjekker selv at navnet er unikt hos eieren, uten å skille mellom store og små bokstaver.
 - **Meldte spørsmål (FR-31):** Bare `services.sporsmal.meld_sporsmal(sporsmal)` skriver `meldt_tidspunkt`, og meldingen kan ikke angres. `Sporsmal.objects.ikke_meldt()` er eneste filter for meldte spørsmål og brukes i `apne_rader`, innholdet i nye økter (AD-16) og `services.dekningsgrad` (AD-4).
 
 ### AD-2 – Én funksjon registrerer et svar mot feilbanken
@@ -151,6 +154,7 @@ flowchart TD
   - **Veien til eieren:** står bare her: `emne__eier` for `Okt` (endret 29.11, fordi `notat` kan være tom), `okt__emne__eier` for `Svar`, og tilsvarende for de andre modellene.
   - **Alle ID-er:** ID-er fra URL, GET og POST løses med hjelperne, eller valideres mot et objekt som allerede er hentet med dem. Querysets i skjemaer bygges med `egne`. Et rått oppslag på pk i views er forbudt.
   - **Innlogging:** håndheves med `LoginRequiredMiddleware`. Bare innlogging, registrering og personvernerklæringen (S15) har `@login_not_required`. Vilkårene håndheves i tillegg av AD-23.
+  - **Kontosiden (endret 6.12, FR-37, FR-38):** `/konto/`, `/konto/passord/` og `/konto/slett/` har ingen ID og gjelder alltid `request.user`.
   - **Originalfiler:** serveres aldri over HTTP. Det finnes ingen URL-rute til `MEDIA_ROOT`.
 
 ### AD-9 – Generering er en stegvis HTMX-kjede med en jobbrad
@@ -228,29 +232,31 @@ stateDiagram-v2
 - **Prevents:** At deler av quizflyten krever JS mens andre ikke gjør det.
 - **Rule:** Neste, Forrige og Lever er POST-skjemaer mot `/okter/<id>/sporsmal/<nr>/` og `/okter/<id>/lever/`, og de virker uten JavaScript. HTMX kan legges på, men skal treffe de samme endepunktene, og en mislykket lagring viser feilmeldingen ved knappen. Bare genereringskjeden (AD-9) krever JavaScript. Opplastingsfremdriften (S6b) og fokusfellen i personvern-dialogen (S1b) er forbedringer. Uten JavaScript sendes skjemaene på vanlig måte.
 
-### AD-14 – Sletting skjer bare via emnet, notatet eller quizen
+### AD-14 – Sletting skjer bare via emnet, notatet, quizen eller kontoen
 
-- **Binds:** FR-6, FR-8, FR-10, FR-32, FR-33, FR-34, NFR-3
+- **Binds:** FR-6, FR-8, FR-10, FR-32, FR-33, FR-34, FR-38, NFR-3
 - **Prevents:** Filer som blir liggende igjen på disken, filer som forsvinner mens notatet står igjen, og sletting av andre enkeltdeler, som et enkelt spørsmål eller forsøk.
 - **Rule:**
   - **Rekkefølge:** `slett_emne(emne)` samler filstiene og sletter emnet med cascade i `transaction.atomic`. Filene slettes i `transaction.on_commit`, og filer som mangler, ignoreres.
   - **Slette notat (endret 3.12):** `services.sletting.slett_notat(notat)` gjør det samme for ett notat i én `transaction.atomic`. Først fjernes notatets spørsmål fra øvingene for hele emnet (unntaket i AD-16), så slettes notatet med cascade (quizer, jobber, forsøk, notatøvinger, svar og feilbankrader), og fila slettes i `on_commit`. Loggmeldingen om slettingen skrives også i `on_commit`.
   - **Slette quiz (endret 6.12, FR-34):** `services.sletting.slett_quiz(quiz)` gjør det i én `transaction.atomic`. Først fjernes quizens spørsmål fra øvingene for notatet og for hele emnet (unntaket i AD-16), så slettes quizen med cascade (spørsmål, alternativer, forsøk, svar og feilbankrader). Jobben som laget quizen, blir stående, men `raatt_svar` tømmes, fordi den har teksten til quizen. En ferdig jobb uten quiz gir `HX-Redirect` til notatet fra `/jobber/<id>/steg/`. Notatet og fila røres ikke.
+  - **Slette konto (endret 6.12, FR-38):** `services.sletting.slett_bruker(bruker)` låser først brukerraden (`select_for_update`) og sletter så hvert av brukerens emner med `slett_emne` og til slutt brukeren, i én `transaction.atomic`. Filene til notater som er kommet til mens emnene ble slettet, samles før brukeren slettes. Alle filene slettes i `on_commit`, som for `slett_emne`. Feiler noe, rulles alt tilbake, og ingen fil slettes. Bare rader med brukeren som eier røres. Viewet logger brukeren ut etterpå.
   - **Filslettingen:** `services.sletting.slett_filer(filnavn)` brukes av `slett_notat`, `slett_emne` og `last_opp`, uten kopi.
-  - **Modulen:** `services/sletting.py` har `slett_notat`, `slett_quiz` og `slett_filer`. Bare den og `services/emner.py` kan kalle `.delete()` på disse modellene, og en test sjekker det.
-  - **Bare her:** Ingen andre steder enn `slett_emne`, `slett_notat` og `slett_quiz` sletter `Notat`, `Quiz`, `Okt` eller `Feilbankrad`.
+  - **Modulen:** `services/sletting.py` har `slett_notat`, `slett_quiz`, `slett_bruker` og `slett_filer`. Bare den og `services/emner.py` kan kalle `.delete()` på disse modellene og på `Bruker`, og en test sjekker det.
+  - **Bare her:** Ingen andre steder enn `slett_emne`, `slett_notat`, `slett_quiz` og `slett_bruker` sletter `Notat`, `Quiz`, `Okt`, `Feilbankrad` eller `Bruker`.
   - **Filfeltene på `Notat`:** `fil` (`FileField`, `notater/<eier-id>/<uuid4><endelse>`), `originalnavn`, `filtype` ∈ {`pdf`, `docx`, `txt`, `pptx`, `jpg`, `png`} (de tre siste fra 6.12, `.jpeg` lagres som `jpg`) og `storrelse` (maks 50 MB, endret 6.12).
   - **ZIP (endret 6.12, FR-33):** `last_opp_zip` pakker ut sikkert: bare filnavnet brukes, mapper, skjulte filer og `__MACOSX/` hoppes over, hver fil leses med en grense på 50 MB, ZIP i ZIP hoppes over, og ZIP-en avvises over 1000 oppføringer, 50 filer eller 500 MB utpakket. Feiler noe, rulles radene tilbake og filene som er skrevet, slettes med `slett_filer`. `Sammendrag` slettes med notatet (cascade) og har ingen filer (endret 6.12, FR-36). `Zipopplasting` (`emne`, `opprettet`, `vanskelighetsgrad`, `antall`, `overhoppet` som JSON) slettes med emnet (cascade). Jobbene får `zipopplasting` satt til null hvis den forsvinner.
   - **Navnet på `Notat` (endret 29.11):** `navn` settes av `last_opp` til `originalnavn` uten endelse, og kan endres med `services.notater.gi_nytt_navn(notat, navn)`, med samme rensing og lengde som for emner. Navnet trenger ikke være unikt. `originalnavn` endres aldri. Malene og sidetitlene viser alltid `navn`.
 
 ### AD-15 – Egen brukermodell fra første migrering
 
-- **Binds:** FR-1, FR-2, FR-7
+- **Binds:** FR-1, FR-2, FR-7, FR-37, FR-38
 - **Prevents:** At én utvikler bruker Djangos `User` med en profilmodell mens en annen lager en egen brukermodell.
 - **Rule:**
   - **Modellen:** `kontoer.Bruker` arver `AbstractUser`, med `username = None`, `email` som unik `USERNAME_FIELD`, `REQUIRED_FIELDS = []` og `vilkar_godtatt` (tidspunkt, kan være tomt).
   - **Manager:** `BrukerManager` har `create_user(email, password)`. E-post lagres alltid med små bokstaver.
   - **Oppsett:** `AUTH_USER_MODEL = "kontoer.Bruker"` settes før første `migrate`.
+  - **Passord og sletting (endret 6.12, FR-37, FR-38):** Passordet endres med Djangos `PasswordChangeForm` og de samme passordreglene som ved registrering. Etterpå kalles `update_session_auth_hash`, så brukeren blir innlogget, mens andre økter logges ut. Kontoen slettes med `slett_bruker` (AD-14) etter at passordet er bekreftet. Testbrukeren (`kontoer.testbruker.EPOST`) kan verken endre passord eller slettes, og viewene avviser det. Så kalles `logout`, og statusmeldingen legges til etter utloggingen, så den vises på S1.
 
 ### AD-16 – Innholdet i en økt låses når den opprettes
 
@@ -310,10 +316,10 @@ stateDiagram-v2
 
 ### AD-23 – Vilkår godtas ved første innlogging
 
-- **Binds:** FR-7, NFR-3, NFR-9
+- **Binds:** FR-7, FR-38, NFR-3, NFR-9
 - **Prevents:** At vilkårene sjekkes forskjellig på ulike sider, og at en fil lastes opp før vilkårene er godtatt.
 - **Rule:**
-  - **Mellomvare:** `VilkarMiddleware` ligger etter `LoginRequiredMiddleware`. En innlogget bruker med tom `vilkar_godtatt` sendes til `/vilkar/` (S1b) med `next`. Unntatt er `/vilkar/`, `/personvern/`, utlogging og statiske filer.
+  - **Mellomvare:** `VilkarMiddleware` ligger etter `LoginRequiredMiddleware`. En innlogget bruker med tom `vilkar_godtatt` sendes til `/vilkar/` (S1b) med `next`. Unntatt er `/vilkar/`, `/personvern/`, utlogging, statiske filer og `/konto/` og `/konto/slett/` (GET og POST), så kontoen alltid kan slettes (FR-38, GDPR art. 17, endret 6.12). `/konto/passord/` er ikke unntatt.
   - **Godta:** POST på `/vilkar/` kaller `studier.services.vilkar.godta_vilkar(bruker)`, som setter tidspunktet, og sender brukeren til `next`. Dette er eneste sted som skriver `vilkar_godtatt` (AD-1).
   - **Kontroll:** `services.notater.last_opp` avviser opplasting når `vilkar_godtatt` er tom, også når mellomvaren er omgått.
   - **Uten JavaScript:** `/vilkar/` er en vanlig side. JavaScript gjør den til en modal med `aria-modal` og fokusfelle.
@@ -325,7 +331,7 @@ stateDiagram-v2
 | Navn i kode | Norske identifikatorer uten æ, ø og å (`Sporsmal`, `Okt`, `Feilbankrad`, `vilkar_godtatt`). Ord fra PRD-ens ordliste brukes med samme betydning. |
 | Navn i grensesnitt | Norsk med æ, ø og å, ordene fra ordlisten, tone etter EXPERIENCE.md. |
 | Faste verdier | `vanskelighetsgrad` ∈ {`lett`, `middels`, `vanskelig`}. Andre faste verdier er definert i AD-ene. Alle lagres som `TextChoices`. |
-| URL-er | `/` (S3 Oversikt), `/emner/ny/` (S16), `/emner/<id>/`, `/emner/<id>/navn/`, `/emner/<id>/ov/` (øving på emnet), `/emner/<id>/last-opp/` (S5/S6), `/emner/<id>/slett/` (S13), `/notater/<id>/`, `/notater/<id>/navn/`, `/notater/<id>/slett/` (S13b, GET bekreftelse, POST sletter, FR-10), `/notater/<id>/ov/` (øving på notatet), `/notater/<id>/sammendrag/` (POST «Lag sammendrag» og «Prøv igjen», med valgfri `zip` for å gå tilbake til S8b, FR-36), `/notater/<id>/sammendrag/steg/` (POST, HTMX), `/quizer/<id>/start/`, `/quizer/<id>/slett/` (S13c, GET bekreftelse, POST sletter, FR-34), `/jobber/<id>/` (S8), `/jobber/<id>/steg/`, `/zip/<id>/` (S8b, GET fremdrift, POST «Prøv igjen» med `notat`, FR-33), `/zip/<id>/steg/`, `/okter/<id>/sporsmal/<nr>/`, `/okter/<id>/lever/` (GET viser S10, POST leverer), `/okter/<id>/resultat/`, `/okter/<id>/meld/<nr>/` (GET bekreftelse, POST melder spørsmålet, FR-31), `/vilkar/` (S1b), `/personvern/` (S15). S-numrene viser til EXPERIENCE.md. Heltalls-pk. |
+| URL-er | `/` (S3 Oversikt), `/emner/ny/` (S16), `/emner/<id>/`, `/emner/<id>/navn/`, `/emner/<id>/ov/` (øving på emnet), `/emner/<id>/last-opp/` (S5/S6), `/emner/<id>/slett/` (S13), `/notater/<id>/`, `/notater/<id>/navn/`, `/notater/<id>/slett/` (S13b, GET bekreftelse, POST sletter, FR-10), `/notater/<id>/ov/` (øving på notatet), `/notater/<id>/sammendrag/` (POST «Lag sammendrag» og «Prøv igjen», med valgfri `zip` for å gå tilbake til S8b, FR-36), `/notater/<id>/sammendrag/steg/` (POST, HTMX), `/quizer/<id>/start/`, `/quizer/<id>/slett/` (S13c, GET bekreftelse, POST sletter, FR-34), `/jobber/<id>/` (S8), `/jobber/<id>/steg/`, `/zip/<id>/` (S8b, GET fremdrift, POST «Prøv igjen» med `notat`, FR-33), `/zip/<id>/steg/`, `/okter/<id>/sporsmal/<nr>/`, `/okter/<id>/lever/` (GET viser S10, POST leverer), `/okter/<id>/resultat/`, `/okter/<id>/meld/<nr>/` (GET bekreftelse, POST melder spørsmålet, FR-31), `/vilkar/` (S1b), `/personvern/` (S15), `/konto/` (S17, FR-37 og FR-38), `/konto/passord/` (bare POST, FR-37), `/konto/slett/` (S18, GET bekreftelse, POST sletter, FR-38). S-numrene viser til EXPERIENCE.md. Heltalls-pk. |
 | Tid og språk | Lagres i UTC (`USE_TZ=True`) og vises i `Europe/Oslo`. Sidens `lang="nb"`. Spørsmål og alternativer får `lang="{{ quiz.sprak }}"` når språket ikke er norsk. |
 | Brukerendringer | Skjema → tjeneste → redirect (POST/redirect/GET). HTMX-svar er fragmenter i `templates/<app>/_<navn>.html`. CSRF-token sendes i `hx-headers` på `<body>`. |
 | Feilmeldinger | Tekster i `farequiz/feilmeldinger.py`. Plassering og roller etter EXPERIENCE.md. |
@@ -363,7 +369,7 @@ G82-bull-knold-skjerven/
   pyproject.toml, uv.lock, requirements.txt
   .env.example, .gitattributes      # testdokumenter/** binary, ki/mock/** -text
   farequiz/            # settings, urls, feilmeldinger.py
-  kontoer/             # Bruker, BrukerManager, innlogging, registrering
+  kontoer/             # Bruker, BrukerManager, innlogging, registrering, kontosiden
   studier/
     models.py          # Emne, Notat, Quiz, Sporsmal, Alternativ, Okt, Svar, Feilbankrad, Genereringsjobb, Zipopplasting, Sammendrag
     services/          # notater, zip, generering, sammendrag, okter, feilbank, dekningsgrad, emner, sletting, vilkar
@@ -417,7 +423,7 @@ flowchart LR
 
 | Område | Ligger i | Styres av |
 | --- | --- | --- |
-| Konto og innlogging (FR-1, FR-2) | `kontoer` | AD-8, AD-15 |
+| Konto og innlogging (FR-1, FR-2, FR-37, FR-38) | `kontoer`, `services/sletting` | AD-1, AD-8, AD-14, AD-15 |
 | Bare egne data (FR-3) | `studier/tilgang.py` | AD-8 |
 | Emner (FR-4–FR-6) | `studier`, `services/emner` | AD-1, AD-14 |
 | Vilkår og opplasting (FR-7, FR-8, FR-33) | `services/vilkar`, `services/notater`, `services/zip` | AD-1, AD-14, AD-15, AD-23 |

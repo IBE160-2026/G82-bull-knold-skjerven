@@ -785,6 +785,65 @@ class AxeTest(StaticLiveServerTestCase):
         self.side.wait_for_selector("[aria-invalid=true]")
         self.sjekk("S16 tomt navn")
 
+    # S17 Konto og S18 Slett konto (FR-37, FR-38)
+
+    def test_s17_konto(self):
+        self.logg_inn(self.bruker())
+        self.gaa_til("/konto/")
+        self.sjekk("S17 tom")
+
+    def test_s17_feil(self):
+        self.logg_inn(self.bruker())
+        self.gaa_til("/konto/")
+        self.side.fill("#navaerende-passord", "feil-passord")
+        self.side.fill("#nytt-passord", "kort")
+        self.side.fill("#gjenta-passord", "annet")
+        self.side.get_by_role("button", name="Endre passord").click()
+        self.side.wait_for_selector("[aria-invalid=true]")
+        self.sjekk("S17 feil")
+        self.assertEqual(self.side.evaluate("document.activeElement.id"), "feil")
+
+    def test_s17_passordet_er_endret(self):
+        self.logg_inn(self.bruker())
+        self.gaa_til("/konto/")
+        self.side.fill("#navaerende-passord", PASSORD)
+        self.side.fill("#nytt-passord", "et-nytt-passord")
+        self.side.fill("#gjenta-passord", "et-nytt-passord")
+        self.side.get_by_role("button", name="Endre passord").click()
+        self.side.wait_for_selector("main [role=status]")
+        self.sjekk("S17 passordet er endret")
+        self.assertIn(
+            feilmeldinger.PASSORD_ENDRET,
+            self.side.evaluate("document.activeElement.textContent"),
+        )
+
+    def test_s18_slett_konto(self):
+        self.seed()
+        self.gaa_til("/konto/slett/")
+        self.sjekk("S18")
+
+    def test_s18_feil_passord(self):
+        self.logg_inn(self.bruker())
+        self.gaa_til("/konto/slett/")
+        self.side.fill("#passord", "feil-passord")
+        self.side.get_by_role("button", name="Slett kontoen og alt innhold").click()
+        self.side.wait_for_selector("[aria-invalid=true]")
+        self.sjekk("S18 feil passord")
+        self.assertEqual(self.side.evaluate("document.activeElement.id"), "feil")
+
+    def test_s1_etter_sletting_av_konto(self):
+        self.logg_inn(self.bruker())
+        self.gaa_til("/konto/slett/")
+        self.side.fill("#passord", PASSORD)
+        self.side.get_by_role("button", name="Slett kontoen og alt innhold").click()
+        self.side.wait_for_selector("main [role=status]")
+        self.assertIn("/logg-inn/", self.side.url)
+        self.sjekk("S1 etter sletting av konto")
+        self.assertIn(
+            feilmeldinger.KONTO_SLETTET,
+            self.side.evaluate("document.activeElement.textContent"),
+        )
+
     # Søk i navigasjonspanelet (spec-sok-i-navigasjonspanelet). Standardvinduet er bredere
     # enn lg, så panelet vises.
 

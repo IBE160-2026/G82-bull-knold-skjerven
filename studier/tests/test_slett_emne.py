@@ -322,17 +322,18 @@ class TilgangTest(MedFilerTestCase):
         self.assertTrue(Emne.objects.filter(pk=emne.pk).exists())
 
 
-# En linje som nevner en av modellene (eller et navn som `notater`, `quizer`) og kaller
-# `.delete(`. Også modellene over dem, siden sletting der går videre med cascade.
+# En linje som nevner en av modellene (eller et navn som `notater`, `quizer` eller
+# `get_user_model()`) og kaller `.delete(`. Også modellene over dem, siden sletting der
+# går videre med cascade.
 SLETTEMONSTER = re.compile(
-    r"\b(notat|quiz|okt|feilbankrad|emne|genereringsjobb|jobb|sporsmal|bruker|user)"
-    r"\w*\b[^\n]*\.delete\(",
+    r"\b(notat|quiz|okt|feilbankrad|emne|genereringsjobb|jobb|sporsmal|bruker|user"
+    r"|\w*user_model)\w*\b[^\n]*\.delete\(",
     re.IGNORECASE,
 )
 
 
 class KildesjekkTest(TestCase):
-    """Bare `slett_emne`, `slett_notat` og `slett_quiz` sletter `Notat`, `Quiz`, `Okt` eller `Feilbankrad` (AD-14)."""
+    """Bare `slett_emne`, `slett_notat`, `slett_quiz` og `slett_bruker` sletter `Notat`, `Quiz`, `Okt`, `Feilbankrad` eller `Bruker` (AD-14)."""
 
     APPER = ("farequiz", "kontoer", "studier", "ki")
     TILLATT = (
@@ -376,6 +377,8 @@ class KildesjekkTest(TestCase):
             "sporsmal.delete()",
             "request.user.delete()",
             "Bruker.objects.filter(pk=1).delete()",
+            "get_user_model().objects.filter(pk=1).delete()",
+            "self.user_model.objects.all().delete()",
         ):
             with self.subTest(linje=linje):
                 self.assertTrue(SLETTEMONSTER.search(linje))
