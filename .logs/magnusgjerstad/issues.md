@@ -81,7 +81,7 @@
 - [x] 2026-12-03 [slette-notat](973-2026-12-03-19-23-18-slette-notat.md) — kjør axe-testen for S13b (`--tag nettleser`, krever Chromium for Playwright) (løst 2026-12-03: 46 axe-tester OK etter playwright install chromium)
 - [x] 2026-12-03 [slette-notat](973-2026-12-03-19-23-18-slette-notat.md) — personvernerklæringen nevner bare sletting av emner (`epics-christian.md` er rettet 2026-12-03) (løst 2026-12-03 i 3ceef2a)
 - [ ] 2026-12-03 [slette-notat](973-2026-12-03-19-23-18-slette-notat.md) — prøv S13b i nettleser med bare tastatur og ved 320 px
-- [ ] 2026-12-03 [tilbakemelding-og-ui-lokke](972-2026-12-03-20-12-56-tilbakemelding-og-ui-lokke.md) — gi Christian og Martin beskjed om at FR-10 (slette notat) er tilbake og snur beslutningen fra 11.11
-- [ ] 2026-12-03 [tilbakemelding-og-ui-lokke](972-2026-12-03-20-12-56-tilbakemelding-og-ui-lokke.md) — gruppa godkjenner avvikene i UI-løkka: SAM-03 («Tilbake»/«Avslutt» med kant) og SAM-04 («Slett emne» med rød kant)
+- [x] 2026-12-03 [tilbakemelding-og-ui-lokke](972-2026-12-03-20-12-56-tilbakemelding-og-ui-lokke.md) — gi Christian og Martin beskjed om at FR-10 (slette notat) er tilbake og snur beslutningen fra 11.11 (løst 2026-12-06: gruppa er orientert og beholder koden)
+- [x] 2026-12-03 [tilbakemelding-og-ui-lokke](972-2026-12-03-20-12-56-tilbakemelding-og-ui-lokke.md) — gruppa godkjenner avvikene i UI-løkka: SAM-03 («Tilbake»/«Avslutt» med kant) og SAM-04 («Slett emne» med rød kant) (løst 2026-12-06: gruppa er orientert og beholder koden)
 - [ ] 2026-12-03 [tilbakemelding-og-ui-lokke](972-2026-12-03-20-12-56-tilbakemelding-og-ui-lokke.md) — test navigasjonspanelet og S13b med bare tastatur og NVDA/VoiceOver
 - [ ] 2026-12-03 [tilbakemelding-og-ui-lokke](972-2026-12-03-20-12-56-tilbakemelding-og-ui-lokke.md) — ingen bekreftelse etter sletting av notat eller emne (deferred-work, BH9)
