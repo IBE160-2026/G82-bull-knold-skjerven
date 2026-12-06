@@ -101,7 +101,8 @@ def _grunn(navn, feil):
         return "format"
     if feil.code in ("for_stor", "tom"):
         return feil.code
-    # Riktig endelse, men innholdet kan ikke tolkes (ødelagt PDF, DOCX eller TXT).
+    # Riktig endelse, men innholdet kan ikke tolkes (ødelagt PDF, DOCX, TXT, PPTX
+    # eller bilde).
     return "ulesbar"
 
 

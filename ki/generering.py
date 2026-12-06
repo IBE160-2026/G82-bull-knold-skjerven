@@ -278,8 +278,18 @@ def _fra_modell(innhold, vanskelighetsgrad, antall, timeout):
 
 
 def notat_blokk(innhold):
-    """Notatet som innholdsblokk: en PDF som sendes hel, ellers tekst i `<notat>`."""
-    # Bytes betyr en PDF som sendes hel. En stor PDF er alt gjort om til tekst (FR-9).
+    """Notatet som innholdsblokk: et bilde, en PDF som sendes hel, ellers tekst i `<notat>`."""
+    # Et bilde er alt skalert ned og kodet på nytt av `les_fil` (FR-9).
+    if isinstance(innhold.data, bytes) and innhold.media_type.startswith("image/"):
+        return {
+            "type": "image",
+            "source": {
+                "type": "base64",
+                "media_type": innhold.media_type,
+                "data": base64.standard_b64encode(innhold.data).decode("ascii"),
+            },
+        }
+    # Andre bytes betyr en PDF som sendes hel. En stor PDF er alt gjort om til tekst (FR-9).
     if isinstance(innhold.data, bytes):
         return {
             "type": "document",

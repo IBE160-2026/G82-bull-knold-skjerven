@@ -14,6 +14,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.http import Http404
 
+import ki
 from farequiz import feilmeldinger
 from studier.models import Emne, Filtype, Notat
 from studier.services.sammendrag import opprett_sammendrag
@@ -24,6 +25,10 @@ ENDELSER = {
     ".pdf": Filtype.PDF,
     ".docx": Filtype.DOCX,
     ".txt": Filtype.TXT,
+    ".pptx": Filtype.PPTX,
+    ".jpg": Filtype.JPG,
+    ".jpeg": Filtype.JPG,
+    ".png": Filtype.PNG,
 }
 
 
@@ -106,6 +111,16 @@ def valider_fil(opplastet_fil):
         raise ValidationError(feilmeldinger.FIL_TOM, code="tom")
     if filtype == Filtype.PDF:
         if not raa.startswith(b"%PDF-"):
+            raise ValidationError(feilmeldinger.FIL_FEIL_FORMAT, code="format")
+        return filtype
+    # En PPTX uten tekst godtas her og gir «for lite innhold» ved generering.
+    if filtype == Filtype.PPTX:
+        # Samme uttrekk som ved generering, med grense for utpakket størrelse.
+        if not ki.pptx_ok(raa):
+            raise ValidationError(feilmeldinger.FIL_FEIL_FORMAT, code="format")
+        return filtype
+    if filtype in (Filtype.JPG, Filtype.PNG):
+        if not ki.bilde_ok(raa):
             raise ValidationError(feilmeldinger.FIL_FEIL_FORMAT, code="format")
         return filtype
 

@@ -8,7 +8,7 @@ KI-adapteren: fil inn, sjekket quizutkast eller sammendrag ut.
 from django.conf import settings
 
 from .feil import KIFeil
-from .fil import Innhold, les_fil
+from .fil import Innhold, bilde_ok, les_fil, pptx_ok
 from .format import QuizUtkast, sjekk
 from .generering import PROMPT_VERSJON, RaattSvar, generer, visningsnavn
 from .oppsummering import (
@@ -27,10 +27,12 @@ __all__ = [
     "QuizUtkast",
     "RaattSvar",
     "SammendragUtkast",
+    "bilde_ok",
     "er_testmodus",
     "generer",
     "les_fil",
     "oppsummer",
+    "pptx_ok",
     "sjekk",
     "testmodus_forsinkelse",
     "tving_testmodus",

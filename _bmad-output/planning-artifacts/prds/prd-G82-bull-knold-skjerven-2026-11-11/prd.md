@@ -51,7 +51,7 @@ Tore har svart på halvparten av spørsmålene da han må gå. Han lukker fanen.
 **Feiltilfelle:** Hvis genereringen får timeout, ser Tore «Prøv igjen». Filen er allerede lagret, så han slipper å laste den opp på nytt. *(FR-15.)*
 
 **UJ-4. Tore laster opp en fil appen ikke kan lese.**
-Tore prøver å laste opp et opptak av forelesningen som MP4. Appen avviser filen med en melding om at bare PDF, DOCX og TXT på maks 50 MB støttes. *(Realiserer FR-8.)*
+Tore prøver å laste opp et opptak av forelesningen som MP4. Appen avviser filen med en melding om at bare PDF, DOCX, TXT, PPTX, JPG og PNG på maks 50 MB støttes. *(Realiserer FR-8.)*
 
 **UJ-5. Sensor kjører appen uten API-nøkkel.**
 Sensor kloner repoet og følger README-en. Testmodus er på som standard. Sensor logger inn som testbrukeren, der det allerede finnes et emne med notater, quizer og historikk. Sensor laster opp et av testdokumentene og får en quiz fra mock-svarene. Sensor tar quizen, øver på feil og ser at dekningsgraden endrer seg. Hele flyten fungerer uten nøkkel. Vil sensor teste med ekte modell, legger hen inn sin egen Anthropic-nøkkel i `.env` og slår av testmodus. *(Realiserer FR-27 til FR-30.)*
@@ -61,7 +61,7 @@ Sensor kloner repoet og følger README-en. Testmodus er på som standard. Sensor
 - **Bruker:** En person med konto (e-post og passord). Ser bare sine egne data. I visjonen og brukerreisene kalles brukeren *studenten*.
 - **Emne:** En samling notater som brukeren har opprettet og navngitt, for eksempel «Webutvikling». En bruker har mange emner.
 - **Notat:** En opplastet fil og alt som hører til den. Har et navn som kan endres (FR-32). Hører til ett emne. Har mange quizer og én feilbank.
-- **Fil:** Originalfilen til et notat (PDF, DOCX eller TXT, maks 50 MB). Lagres slik at nye quizer kan lages uten ny opplasting.
+- **Fil:** Originalfilen til et notat (PDF, DOCX, TXT, PPTX, JPG eller PNG, maks 50 MB). Lagres slik at nye quizer kan lages uten ny opplasting.
 - **Vilkår:** Teksten brukeren må godta før første opplasting.
 - **Generering:** Kallet til KI-modellen som lager en quiz eller et sammendrag fra filen.
 - **Sammendrag:** En kort oppsummering av notatet i noen avsnitt, med en begrepsliste: de viktigste begrepene i notatet med en kort forklaring. Laget av KI, på notatets språk. Ett per notat (FR-36).
@@ -145,9 +145,10 @@ En bruker må godta vilkårene før første opplasting. Realiserer UJ-1.
 - Tidspunktet for godkjenningen lagres på brukeren.
 
 #### FR-8: Laste opp fil
-En bruker kan laste opp en fil i formatet PDF, DOCX eller TXT, på maks 50 MB og uansett sideantall, under et emne. Realiserer UJ-1 og UJ-4.
+En bruker kan laste opp en fil i formatet PDF, DOCX, TXT, PPTX, JPG eller PNG, på maks 50 MB og uansett sideantall, under et emne. Realiserer UJ-1 og UJ-4. *(PPTX og bilder lagt til 6.12.2026, tilbakemelding fra Magnus. Var videre arbeid.)*
 - En fil over 50 MB avvises med en melding som oppgir grensen. *(Endret fra 5 MB 6.12.2026, tilbakemelding fra Magnus, sammen med FR-33.)*
-- En fil i et annet format, for eksempel MP4, PPTX eller et bilde, avvises med en melding som oppgir formatene som støttes.
+- En fil i et annet format, for eksempel MP4, gammel PowerPoint (PPT) eller GIF, avvises med en melding som oppgir formatene som støttes.
+- Innholdet sjekkes, ikke bare endelsen. Et bilde som ikke kan leses, eller en fil som bare har fått endelsen .pptx, avvises på samme måte.
 - Filen lagres, slik at nye quizer kan lages uten ny opplasting.
 - Opplastingssiden viser en kort melding om at innholdet sendes til en ekstern KI-tjeneste.
 
@@ -156,6 +157,8 @@ Appen sender innholdet i filen til KI-modellen.
 - En PDF sendes hel, slik at lysbilder og skannede sider kan brukes.
 - En PDF over 20 MB er for stor til å sendes hel. Fra den hentes teksten ut og sendes, som for DOCX og TXT. Skannede sider og bilder går da tapt, og en PDF uten tekst gir feilen «for lite innhold». Grensen gir margin under API-grensen på 32 MB per forespørsel, fordi filen blir en tredjedel større når den sendes. *(Lagt til 6.12.2026 sammen med FR-33.)*
 - Fra DOCX og TXT hentes teksten ut og sendes.
+- Fra PPTX hentes teksten ut og sendes, lysbilde for lysbilde: tittel, tekstbokser, tabeller og notatene til foredragsholderen. Bare tekstbokser, tabeller og notater brukes, ikke bilder, diagrammer eller SmartArt, og det står på opplastingssiden. En PPTX uten tekst gir feilen «for lite innhold». *(Lagt til 6.12.2026.)*
+- Et bilde (JPG eller PNG) sendes som bilde, så modellen kan lese håndskrift, tavlebilder og skjermbilder av lysbilder. Bildet skaleres ned til høyst 1568 piksler på den lengste siden før det sendes. Er det likevel for stort for KI-tjenesten, får brukeren «Bildet er for stort eller detaljert. Prøv et mindre bilde.» Et bilde fra iPhone må være JPEG, ikke HEIC. *(Lagt til 6.12.2026.)*
 - Alle de fem testdokumentene gir en quiz, også lysbilde-PDF-en og den skannede PDF-en.
 
 #### FR-10: Slette notat
@@ -426,7 +429,7 @@ Alt i kap. 4: konto, emner, opplasting med vilkår, quizgenerering med formatsje
 - **Bakgrunnsjobb:** Genereringen fortsetter når fanen lukkes.
 - **Hosting:** Med bruksgrense (f.eks. 10 genereringer per døgn) og utgiftstak.
 - **Konto:** Glemt passord, endring av passord og sletting av konto.
-- **Flere formater:** PPTX og bilder. Studenten eksporterer til PDF. ZIP-opplasting er med i v1 fra 6.12.2026 (FR-33).
+- **Bilder i PPTX:** Bildene inne i lysbildene sendes ikke til modellen, bare teksten. Studenten kan eksportere til PDF. PPTX og bilder er med i v1 fra 6.12.2026 (FR-8, FR-9), og ZIP-opplasting fra samme dag (FR-33).
 - **Annet:**
   - Feide/SSO
   - andre KI-leverandører enn Anthropic

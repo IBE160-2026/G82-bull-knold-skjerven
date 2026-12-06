@@ -402,7 +402,9 @@ def _sammendrag_kontekst(notat_objekt, sammendrag, vent=False):
         kontekst["lang"] = _lang(sammendrag.sprak)
         kontekst["testmodus_tekst"] = feilmeldinger.TESTMODUS_SAMMENDRAG
     elif tilstand == "feilet":
-        kontekst["feilmelding"] = feilmeldinger.sammendrag_feilet(sammendrag.feilkode)
+        kontekst["feilmelding"] = feilmeldinger.sammendrag_feilet(
+            sammendrag.feilkode, sammendrag.notat.filtype
+        )
     return kontekst
 
 
@@ -640,7 +642,9 @@ def _fremdrift_kontekst(jobb, vent=False):
         steg.append({"tekst": tekst, "tilstand": tilstand, "ikon": _IKONER[tilstand]})
     kontekst = {"jobb": jobb, "steg": steg, "vent": vent, "prosent": _PROSENT[naa]}
     if jobb.status == Jobbstatus.FEILET:
-        kontekst["feilmelding"] = feilmeldinger.generering_feilet(jobb.feilkode)
+        kontekst["feilmelding"] = feilmeldinger.generering_feilet(
+            jobb.feilkode, jobb.notat.filtype
+        )
         # Ikke for timeout (teksten sier det selv) eller koder som ber om ny opplasting.
         if jobb.feilkode in _FIL_ER_LAGRET_KODER:
             kontekst["fil_er_lagret"] = feilmeldinger.FIL_ER_LAGRET
@@ -812,11 +816,13 @@ def _zip_kontekst(opplasting, rader, vent=False, vist=None):
         if rad["tilstand"] == "pagar":
             rad.update(_fremdrift_kontekst(rad["jobb"]))
         elif rad["tilstand"] == Jobbstatus.FEILET:
-            rad["feilmelding"] = feilmeldinger.generering_feilet(rad["jobb"].feilkode)
+            rad["feilmelding"] = feilmeldinger.generering_feilet(
+                rad["jobb"].feilkode, rad["jobb"].notat.filtype
+            )
         if rad["sammendrag_tilstand"] == "feilet":
             # Uten «Prøv igjen.» på slutten, fordi knappen står rett under.
             rad["sammendrag_feilmelding"] = feilmeldinger.sammendrag_feilet(
-                rad["sammendrag"].feilkode
+                rad["sammendrag"].feilkode, rad["sammendrag"].notat.filtype
             ).removesuffix(" Prøv igjen.")
         rad["endret"] = vist_sett is None or _signatur(rad) not in vist_sett
         gammel = forrige.get(str(rad["jobb"].pk))

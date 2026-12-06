@@ -27,7 +27,7 @@ MAKS_AVSNITT = 6
 MAKS_BEGREPER = 15
 # Et tekstnotat med færre tegn (uten mellomrom i serie) gir `for_lite_innhold`,
 # før noe KI-kall og også i testmodus. En PDF som sendes hel, sjekkes ikke her,
-# fordi modellen også leser skannede sider (FR-9).
+# fordi modellen også leser skannede sider (FR-9). Det gjør heller ikke et bilde.
 MIN_TEGN = 20
 _SPRAK = re.compile(r"[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*")
 STANDARD_SPRAK = "nb"
@@ -223,6 +223,10 @@ _STOPPORD = _NORSKE | _ENGELSKE | frozenset(
 TESTMODUS_INGEN_TEKST = (
     "Testmodus: fant ingen tekst i dokumentet å lage et lokalt sammendrag fra."
 )
+TESTMODUS_BILDE = (
+    "Testmodus: notatet er et bilde, og det har ingen tekst å lage et lokalt "
+    "sammendrag fra. Med KI leser modellen bildet."
+)
 _INGEN_BEGREPER = (Begrep("Testmodus", "Sammendraget er laget lokalt, uten KI."),)
 
 
@@ -233,8 +237,10 @@ def lokalt_sammendrag(innhold):
     står med stor forbokstav eller går igjen, og forklaringen er den første
     setningen de står i. Har teksten ingen vanlige setninger (uten . ! ? eller
     bare svært lange), brukes linjene, og lange biter kuttes. En PDF uten tekst
-    som kan hentes ut lokalt, gir et kort merket sammendrag.
+    som kan hentes ut lokalt, og et bilde, gir et kort merket sammendrag.
     """
+    if innhold.media_type.startswith("image/"):
+        return _merket(TESTMODUS_BILDE)
     raa = _tekst(innhold)
     tekst = " ".join(raa.split())
     setninger = [
@@ -246,20 +252,25 @@ def lokalt_sammendrag(innhold):
         biter = [" ".join(linje.split()) for linje in raa.splitlines()]
         setninger = [_kutt(b) for b in biter if b and _ORD.search(b)]
     if not setninger:
-        return SammendragUtkast(
-            sprak="nb",
-            avsnitt=(TESTMODUS_INGEN_TEKST,),
-            begreper=_INGEN_BEGREPER,
-            modell=TESTMODUS_MODELL,
-            prompt_versjon=OPPSUMMERING_VERSJON,
-            testmodus=True,
-        )
+        return _merket(TESTMODUS_INGEN_TEKST)
     valgte = setninger[:6]
     avsnitt = tuple(" ".join(valgte[i : i + 2]) for i in range(0, len(valgte), 2))
     return SammendragUtkast(
         sprak=_sprak(tekst),
         avsnitt=avsnitt,
         begreper=tuple(_begreper(setninger)) or _INGEN_BEGREPER,
+        modell=TESTMODUS_MODELL,
+        prompt_versjon=OPPSUMMERING_VERSJON,
+        testmodus=True,
+    )
+
+
+def _merket(tekst):
+    """Et kort sammendrag med bare `tekst`, merket testmodus."""
+    return SammendragUtkast(
+        sprak="nb",
+        avsnitt=(tekst,),
+        begreper=_INGEN_BEGREPER,
         modell=TESTMODUS_MODELL,
         prompt_versjon=OPPSUMMERING_VERSJON,
         testmodus=True,

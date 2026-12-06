@@ -343,6 +343,23 @@ class AxeTest(StaticLiveServerTestCase):
         self.assertEqual(self.side.locator("#feil-fil").count(), 0)
         self.assertTrue(Notat.objects.filter(emne=emne).exists())
 
+    def test_s6_bilde_og_pptx_godtas_i_nettleseren(self):
+        # spec-pptx-og-bilder: skriptet slipper gjennom de nye endelsene.
+        from ki.filfabrikk import lag_bilde, lag_pptx
+
+        emne = self.emne_uten_notater()
+        for navn, innhold in (
+            ("tavle.png", lag_bilde(40, 30)),
+            ("tavle.jpg", lag_bilde(40, 30, format="JPEG")),
+            ("mobil.jpeg", lag_bilde(40, 30, format="JPEG")),
+            ("forelesning.pptx", lag_pptx([("HTML", ["Elementer og attributter."])])),
+        ):
+            with self.subTest(navn=navn):
+                self.gaa_til(f"/emner/{emne.pk}/last-opp/?videre=1")
+                self._last_opp(navn, innhold)
+                self.side.wait_for_url("**/notater/*/")
+                self.assertTrue(Notat.objects.filter(originalnavn=navn).exists())
+
     def test_s6_avvist_fil_paa_serveren(self):
         emne = self.emne_uten_notater()
         self.gaa_til(f"/emner/{emne.pk}/last-opp/?videre=1")

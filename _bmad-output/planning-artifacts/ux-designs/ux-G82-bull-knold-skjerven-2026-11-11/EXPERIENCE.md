@@ -25,7 +25,7 @@ Utseendet står i [DESIGN.md](DESIGN.md). Begrepene følger ordlisten i PRD-en (
 | S3 | **Oversikt** (startside) | Innlogging, logoen «FåreQuiz» | Alle emner med dekningsgrad, «Nytt emne». Etter sletting av et emne står en statusmelding øverst, og den får fokus. | FR-4, FR-25 |
 | S4 | Emne | Kort på S3 | Notatene i emnet med dekningsgrad, «Last opp notat», «Gi nytt navn», «Slett emne». Etter sletting av et notat står en statusmelding øverst, og den får fokus. | FR-5, FR-6, FR-24, FR-25 |
 | S5 | Vilkår (kort) | «Last opp notat» første gang, det vil si når brukeren ikke har noen notater ennå | Bekrefter at vilkårene er godtatt ved innlogging, og lenke til S15 | FR-7, NFR-9 |
-| S6 | Last opp notat | «Last opp notat» på S4, eller etter S5 | Filvelger, formater og KI-varsel. Godtar også en ZIP-fil, med vanskelighetsgrad og antall for quizene i en egen gruppe «Quizer for en ZIP-fil» (endret 6.12.2026). | FR-8, FR-33 |
+| S6 | Last opp notat | «Last opp notat» på S4, eller etter S5 | Filvelger, formater og KI-varsel. Godtar også en ZIP-fil, med vanskelighetsgrad og antall for quizene i en egen gruppe «Quizer for en ZIP-fil» (endret 6.12.2026). Formatene er PDF, DOCX, TXT, PPTX, JPG og PNG, og hjelpeteksten sier «Fra PPTX brukes bare tekstbokser, tabeller og notater, ikke bilder, diagrammer eller SmartArt. Bilder fra iPhone må være JPEG, ikke HEIC.» `accept` har også `image/jpeg,image/png`, så iOS gjør om HEIC til JPEG (endret 6.12.2026). | FR-8, FR-33 |
 | S7 | **Notat** | Kort på S4, eller etter opplasting | Dekningsgrad per nivå, «Øv på feil», «Lag ny quiz», kortet «Sammendrag og begreper» rett over quizlisten (FR-36, lagt til 6.12.2026), quizlisten og historikken. Hvert quizkort har en liten lenke «Slett quiz» etter «Ta quiz». Nederst «Slett notat» og «Endre notatnavn». Etter sletting av en quiz står en statusmelding øverst, og den får fokus (endret 6.12.2026). | FR-10, FR-11, FR-16, FR-22, FR-24, FR-26, FR-32, FR-34, FR-36 |
 | S8 | Generering | «Lag quiz» på S7 | Stegene i fremdriften, timeout og «Prøv igjen» | FR-12 til FR-15 |
 | S8b | Lager quizer og sammendrag (ZIP) | «Last opp» med en ZIP-fil på S6 | «N av M quizer og K av L sammendrag er klare.», og et kort per notat: «Venter», stegene fra S8 for notatet som er i gang, «Quizen er klar», eller feilteksten og «Prøv igjen». Over listen står «Hoppet over: video.mp4 (formatet støttes ikke), …». Quizene lages én om gangen. Når alle er klare og ingen filer er hoppet over, kommer man til S4. Ellers står «Gå til <emne>» nederst. Lagt til 6.12.2026. Hvert kort viser også sammendraget: «Sammendrag: venter», «Sammendrag: lages nå», «Sammendraget er klart», «Sammendrag: lag det på notatsiden» (notat fra før FR-36), eller «Sammendrag:» med feilteksten uten «Prøv igjen.» og knappen «Prøv sammendraget igjen». Alle quizene lages først, så sammendragene, så et sammendrag som henger, aldri holder igjen quizene. Et notat uten sammendrag telles ikke i L. Man kommer til S4 først når også sammendragene er klare (FR-36, 6.12.2026). | FR-33, FR-36 |
@@ -63,7 +63,8 @@ Teksten i appen er på norsk bokmål og bruker «du». Den er kort og saklig, ut
 | «3 spørsmål er lagt i feilbanken.» | «Oops, du bommet på noen!» |
 | «Lært. Riktig svar var: …» | «Gratulerer, du har mestret spørsmålet!» |
 | «Filen er over 50 MB. Velg en mindre fil.» | «Feil ved opplasting» |
-| «Formatet støttes ikke. Bruk PDF, DOCX eller TXT.» | «Ugyldig fil» |
+| «Formatet støttes ikke. Bruk PDF, DOCX, TXT, PPTX, JPG eller PNG.» | «Ugyldig fil» |
+| «Bildet er for stort eller detaljert. Prøv et mindre bilde.» (et bilde som er for stort for KI-tjenesten, også etter nedskalering) | «Del opp notatet» for ett bilde |
 | «Genereringen tok for lang tid. Filen er lagret, så du kan prøve igjen.» | «Timeout (504)» |
 | «Du har ikke svart på spørsmål 4 og 7.» | «Skjemaet er ufullstendig» |
 | «Ingen notater ennå. Last opp det første.» | «Her var det tomt!» |
@@ -89,7 +90,7 @@ Her står hvordan komponentene oppfører seg. Utseendet står i DESIGN.md under 
 | KI-merke | S7, S9, S10, S11, S12 | I lister står den korte teksten «Laget av KI». På quizsidene (S9–S12) står den fulle teksten med modellnavn og advarsel øverst. Merket er tekst og ikke bare et ikon, og det kan ikke lukkes (NFR-9). Maskinlesbar merking: hver quiz lagres med feltet `ki_generert=true`, modellnavn og prompt-versjon (NFR-7). Det vises ikke i grensesnittet, men er del av dataene (KI-forordningen art. 50(2)). |
 | Dekningsvisning | S3, S4, S7 | Stolpe med prosent som tekst. På S7 står totalen øverst og lett, middels og vanskelig under, med vektingen forklart: «Vanskelige spørsmål teller mest (50 %)» (FR-24). |
 | Historikk | S7 | En tabell med dato, quiz (vanskelighetsgrad og antall) og poengsum, nyeste først. På mobil vises hver rad som et lite kort i stedet for en tabell (FR-26). |
-| Filvelger | S6 | En vanlig `<input type="file">` med etikett, og ingen dra-og-slipp (WCAG 2.5.7). Godkjente formater og maks størrelse står over feltet. Filen sjekkes i nettleseren før opplasting og alltid på serveren (FR-8). |
+| Filvelger | S6 | En vanlig `<input type="file">` med etikett, og ingen dra-og-slipp (WCAG 2.5.7). Godkjente formater og maks størrelse står over feltet, og at fra PPTX brukes bare tekstbokser, tabeller og notater, ikke bilder, diagrammer eller SmartArt. Filen sjekkes i nettleseren før opplasting (endelse og størrelse) og alltid på serveren, der også innholdet sjekkes: et bilde som ikke kan leses, eller en fil som bare har fått endelsen .pptx, får samme feil som feil format (FR-8, endret 6.12.2026). |
 
 ## Tilstander
 
@@ -200,7 +201,7 @@ Gruppa har ikke nevnt forbilder. Det som er valgt bort, følger av ordene «effe
 6. S9 åpnes på «Spørsmål 1 av 10». Han svarer og trykker «Neste» ti ganger. S10 viser at alle er besvart, og han trykker «Lever».
 7. **Høydepunkt:** S11 viser «7 av 10 riktige» og «3 spørsmål er lagt i feilbanken». Tilbake på S7 er dekningsgraden 21 % (middels 70 % × 30 %), og «Øv på feil (3)» er klar.
 
-**Feil:** Han velger først `forelesning.mp4`. S6 viser «Formatet støttes ikke. Bruk PDF, DOCX eller TXT.» ved filvelgeren (UJ-4).
+**Feil:** Han velger først `forelesning.mp4`. S6 viser «Formatet støttes ikke. Bruk PDF, DOCX, TXT, PPTX, JPG eller PNG.» ved filvelgeren (UJ-4).
 
 ### Flyt 2: Avbrutt og fortsatt på mobilen (Tore, mellom to forelesninger og senere på bussen). Realiserer UJ-3.
 

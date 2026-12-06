@@ -26,6 +26,10 @@ class Filtype(models.TextChoices):
     PDF = "pdf", "PDF"
     DOCX = "docx", "Word (DOCX)"
     TXT = "txt", "Tekst (TXT)"
+    # Lagt til 6.12 (spec-pptx-og-bilder). `.jpeg` lagres som `jpg`.
+    PPTX = "pptx", "PowerPoint (PPTX)"
+    JPG = "jpg", "Bilde (JPG)"
+    PNG = "png", "Bilde (PNG)"
 
 
 class Jobbstatus(models.TextChoices):

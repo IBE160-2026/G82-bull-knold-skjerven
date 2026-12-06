@@ -19,7 +19,7 @@ NAVN_FOR_LANGT = "Navnet kan være høyst 100 tegn."
 # Opplasting av notat (FR-8).
 VELG_FIL = "Velg en fil først."
 FIL_FOR_STOR = "Filen er over 50 MB. Velg en mindre fil."
-FIL_FEIL_FORMAT = "Formatet støttes ikke. Bruk PDF, DOCX eller TXT."
+FIL_FEIL_FORMAT = "Formatet støttes ikke. Bruk PDF, DOCX, TXT, PPTX, JPG eller PNG."
 FIL_TOM = "Filen er tom. Velg en annen fil."
 OPPLASTING_AVBRUTT = "Opplastingen ble avbrutt. Filen er ikke lagret. Last opp på nytt."
 
@@ -31,7 +31,8 @@ ZIP_FOR_MANGE_OPPFORINGER = (
 )
 ZIP_ODELAGT = "ZIP-filen kan ikke åpnes. Lag den på nytt og last opp igjen."
 ZIP_INGEN_GYLDIGE = (
-    "ZIP-filen har ingen filer som kan brukes. Bruk PDF, DOCX eller TXT på maks 50 MB."
+    "ZIP-filen har ingen filer som kan brukes. "
+    "Bruk PDF, DOCX, TXT, PPTX, JPG eller PNG på maks 50 MB."
 )
 # Grunnen ved hver fil som hoppes over (FR-33).
 ZIP_HOPPET_OVER = {
@@ -94,11 +95,20 @@ TESTMODUS_FORHANDSLAGRET = (
 )
 
 
-def generering_feilet(kode):
+# `for_stor` for et bilde (JPG eller PNG). «Del opp notatet» passer ikke for ett bilde.
+BILDE_FOR_STOR = "Bildet er for stort eller detaljert. Prøv et mindre bilde."
+_BILDETYPER = frozenset({"jpg", "png"})
+
+
+def generering_feilet(kode, filtype=""):
     """Teksten for feilkoden. Tom eller ukjent kode gir teksten for `api_feil`."""
+    if kode == "for_stor" and filtype in _BILDETYPER:
+        return BILDE_FOR_STOR
     return GENERERING_FEIL.get(kode or "", GENERERING_FEIL["api_feil"])
 
 
-def sammendrag_feilet(kode):
+def sammendrag_feilet(kode, filtype=""):
     """Teksten for feilkoden til et sammendrag. Tom eller ukjent kode gir teksten for `api_feil`."""
+    if kode == "for_stor" and filtype in _BILDETYPER:
+        return BILDE_FOR_STOR
     return SAMMENDRAG_FEIL.get(kode or "", SAMMENDRAG_FEIL["api_feil"])

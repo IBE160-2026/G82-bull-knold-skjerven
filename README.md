@@ -4,7 +4,7 @@ Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten
 
 ## Hva appen gjør
 
-FåreQuiz lager flervalgsquizer fra dine egne notater. Du laster opp et notat som PDF, DOCX eller TXT, velger nivå og antall spørsmål, og KI lager quizen. Spørsmål du svarer feil på, havner i en feilbank der du øver til de er lært, og du ser hvor godt du dekker hvert notat og emne.
+FåreQuiz lager flervalgsquizer fra dine egne notater. Du laster opp et notat som PDF, DOCX, TXT, PPTX eller bilde (JPG eller PNG), velger nivå og antall spørsmål, og KI lager quizen. Spørsmål du svarer feil på, havner i en feilbank der du øver til de er lært, og du ser hvor godt du dekker hvert notat og emne.
 
 ## Hva som trengs
 

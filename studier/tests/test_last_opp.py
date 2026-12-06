@@ -118,7 +118,7 @@ class AvvistFilTest(OpplastingTestCase):
         self._sjekk_avvist(self._send("stor.pdf", innhold), feilmeldinger.FIL_FOR_STOR)
 
     def test_feil_endelse(self):
-        for navn in ("video.mp4", "lysbilder.pptx", "bilde.png", "uten-endelse"):
+        for navn in ("video.mp4", "lysbilder.ppt", "bilde.gif", "uten-endelse"):
             with self.subTest(navn=navn):
                 self._sjekk_avvist(self._send(navn, PDF), feilmeldinger.FIL_FEIL_FORMAT)
 
@@ -268,7 +268,7 @@ class SkjemaTest(OpplastingTestCase):
         self.assertIn(">Velg fil</label>", html)
         self.assertRegex(
             html,
-            r'<input id="id_fil" name="fil" type="file" accept="\.pdf,\.docx,\.txt,\.zip"'
+            r'<input id="id_fil" name="fil" type="file" accept="\.pdf,\.docx,\.txt,\.pptx,\.jpg,\.jpeg,\.png,\.zip,image/jpeg,image/png"'
             r'[^>]*class="peer sr-only" aria-describedby="hjelp-fil valgt-fil"',
         )
         # MAG-04: etiketten er en brun «Velg fil»-boks med fokusmarkering, og filnavnet står ved siden av.
@@ -280,7 +280,9 @@ class SkjemaTest(OpplastingTestCase):
         self.assertNotIn("Choose", html)
         self.assertIn('id="hjelp-fil"', html)
         self.assertIn(
-            "PDF, DOCX eller TXT. Maks 50 MB. Eller en ZIP-fil med opptil 50 slike filer.",
+            "PDF, DOCX, TXT, PPTX, JPG eller PNG. Maks 50 MB. Eller en ZIP-fil med opptil 50 slike filer. "
+            "Fra PPTX brukes bare tekstbokser, tabeller og notater, ikke bilder, "
+            "diagrammer eller SmartArt. Bilder fra iPhone må være JPEG, ikke HEIC.",
             html,
         )
         self.assertIn('enctype="multipart/form-data"', html)

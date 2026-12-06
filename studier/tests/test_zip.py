@@ -608,7 +608,10 @@ class TilgangTest(ZipTestCase):
 class SkjemaTest(ZipTestCase):
     def test_s6_har_zip_valg_og_grensene_til_skriptet(self):
         html = self.client.get(self.url + "?videre=1").content.decode()
-        self.assertIn('accept=".pdf,.docx,.txt,.zip"', html)
+        self.assertIn(
+            'accept=".pdf,.docx,.txt,.pptx,.jpg,.jpeg,.png,.zip,image/jpeg,image/png"',
+            html,
+        )
         self.assertIn(f'data-maks-zip="{zip_tjeneste.MAKS_ZIP}"', html)
         self.assertIn("data-feil-zip-for-stor=", html)
         self.assertIn("Quizer for en ZIP-fil</legend>", html)
@@ -697,7 +700,7 @@ class GrunnerOgNavnTest(ZipTestCase):
         self._send(
             {
                 "ok.txt": b"Et notat.",
-                "lysbilder.pptx": b"PK",
+                "lysbilder.ppt": b"PK",
                 "odelagt.docx": b"ikke en docx",
                 "binaer.txt": b"\x00\x01",
                 "tom.pdf": b"",
@@ -706,7 +709,7 @@ class GrunnerOgNavnTest(ZipTestCase):
         self.assertEqual(
             Zipopplasting.objects.get().overhoppet,
             [
-                {"navn": "lysbilder.pptx", "grunn": "formatet støttes ikke"},
+                {"navn": "lysbilder.ppt", "grunn": "formatet støttes ikke"},
                 {"navn": "odelagt.docx", "grunn": "filen kan ikke leses"},
                 {"navn": "binaer.txt", "grunn": "filen kan ikke leses"},
                 {"navn": "tom.pdf", "grunn": "filen er tom"},

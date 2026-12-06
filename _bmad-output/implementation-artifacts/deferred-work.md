@@ -107,3 +107,6 @@ Alle punktene er sjekket mot koden på `main` (`d74d358`). Hvert punkt har `reso
 - source_spec: `_bmad-output/implementation-artifacts/spec-sammendrag-og-begrepsliste.md`
   summary: Ingen test av at S8b sender videre til S4 for en ZIP-opplasting fra før FR-36, der notatene mangler `Sammendrag`-rad (`mangler` regnes som ferdig i `_alt_klart`).
   evidence: Review av sammendrag (VG2). Alle ZIP-tester lager notatene med `last_opp`, som alltid lager raden. Det gjelder bare opplastinger fra før 6.12.2026, og S8b har lenken «Gå til emnet».
+- source_spec: `_bmad-output/implementation-artifacts/spec-pptx-og-bilder.md`
+  summary: `les_fil` kjøres både i `_leser` og i `_lager`, så et bilde dekodes, roteres, skaleres ned og kodes på nytt to ganger per jobb (og to ganger til for sammendraget).
+  evidence: Review av pptx-og-bilder (VG-annet). Det henger sammen med det utsatte punktet om PDF-er over 20 MB (spec-zip-opplasting, EC7). Én felles løsning er å la `_leser` bare sjekke at fila finnes og er gyldig, og la `_lager` lese den.

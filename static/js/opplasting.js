@@ -7,7 +7,8 @@
   if (!("upload" in xhrTest) || !("responseURL" in xhrTest)) return;
 
   // En ZIP-fil gir ett notat per fil og én quiz per notat (FR-33).
-  var ENDELSER = [".pdf", ".docx", ".txt", ".zip"];
+  // PPTX og bilder lagt til 6.12. Serveren sjekker også innholdet.
+  var ENDELSER = [".pdf", ".docx", ".txt", ".pptx", ".jpg", ".jpeg", ".png", ".zip"];
   var opptatt = false;
 
   function hent(id) {

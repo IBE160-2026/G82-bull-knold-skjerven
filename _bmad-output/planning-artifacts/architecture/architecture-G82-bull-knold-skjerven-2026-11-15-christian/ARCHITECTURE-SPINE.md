@@ -46,6 +46,8 @@ PRD-en er oppdatert tilsvarende 30.11 (FR-22–FR-25 og den nye FR-32), se [spri
 
 **Endret 6.12 (sammendrag):** Hvert notat får et sammendrag og en begrepsliste laget av KI (ny FR-36, tilbakemelding fra Magnus). Det endrer AD-1, AD-9, AD-10, AD-11, AD-12, AD-14, datamodellen og URL-konvensjonen, se [spec-sammendrag-og-begrepsliste.md](../../../implementation-artifacts/spec-sammendrag-og-begrepsliste.md).
 
+**Endret 6.12 (PPTX og bilder):** Et notat kan også være en PPTX-fil eller et bilde (JPG eller PNG), også i en ZIP (FR-8 og FR-9, tilbakemelding fra Magnus). Det endrer AD-11, AD-12, AD-14 og stacken, se [spec-pptx-og-bilder.md](../../../implementation-artifacts/spec-pptx-og-bilder.md).
+
 ## Designparadigme
 
 Lagdelt Django-monolitt med tjenestelag. Avhengigheter går bare nedover. `ki` importerer aldri fra `studier` eller `kontoer`.
@@ -196,7 +198,8 @@ stateDiagram-v2
 - **Prevents:** At den som lager mock-filene, den som skriver `sjekk` og den som lagrer quizen, lager hver sin form.
 - **Rule:**
   - **Funksjonene i `ki`:**
-    - `les_fil(sti) -> Innhold(sha256, type, data)`. PDF sendes hel. DOCX og TXT gir uttrukket tekst, med UTF-8 og cp1252 som reserve. En PDF over 20 MB (`GRENSE_PDF_HEL`) gir tekst hentet ut med pypdf. Uten tekst gir den `for_lite_innhold`, og kan den ikke leses (kryptert eller ødelagt), gir den `for_stor`, som ikke ber om et nytt forsøk (endret 6.12, FR-9). `data` er bytes bare for en PDF som sendes hel.
+    - `les_fil(sti) -> Innhold(sha256, type, data)`. PDF sendes hel. DOCX og TXT gir uttrukket tekst, med UTF-8 og cp1252 som reserve. En PDF over 20 MB (`GRENSE_PDF_HEL`) gir tekst hentet ut med pypdf. Uten tekst gir den `for_lite_innhold`, og kan den ikke leses (kryptert eller ødelagt), gir den `for_stor`, som ikke ber om et nytt forsøk (endret 6.12, FR-9). `data` er bytes bare for en PDF som sendes hel og for et bilde.
+    - **PPTX og bilder (endret 6.12, FR-8, FR-9):** Fra PPTX henter `les_fil` teksten med python-pptx, lysbilde for lysbilde under overskriften «Lysbilde N»: tittel, tekstbokser (også i grupper), tabeller med cellene skilt med « | », og notatene til foredragsholderen. Bilder, diagrammer og SmartArt sendes ikke, og en figur som ikke kan leses, hoppes over. Uten tekst gir den `for_lite_innhold`. En PPTX som ikke kan leses, eller er over 500 MB utpakket, gir `format`. `ki.pptx_ok(raa)` kjører det samme uttrekket og brukes av `valider_fil`. Et bilde (JPG, også MPO fra mobilkamera der bare første bilde brukes, eller PNG) dekodes én gang, en JPEG i redusert størrelse med `draft`, snus etter EXIF, skaleres ned med Pillow til høyst 1568 px på lengste side og kodes på nytt: JPEG med kvalitet 85, eller PNG når minst én piksel er gjennomsiktig (alfakanal eller fargenøkkel). 16-bits bilder skaleres til 8 bit først. Er det over 3 MB, skaleres det ned igjen, så base64 blir høyst 4 MB. Holder det ikke ved 200 px, gir det `for_stor`, som får teksten «Bildet er for stort eller detaljert. Prøv et mindre bilde.» for et bilde. Et bilde som ikke kan leses, gir `format`. `Innhold.media_type` er da `image/jpeg` eller `image/png`, og `sha256` er av originalfila. `notat_blokk` sender bildet som `image`-blokk (base64) i både `generer` og `oppsummer`. Prompten er uendret. `ki.bilde_ok(raa)` sjekker at et bilde er JPEG eller PNG, kan dekodes og har høyst 80 millioner piksler, og brukes av `valider_fil`.
     - `generer(innhold, vanskelighetsgrad, antall, timeout) -> RaattSvar(tekst, forhandslagret, modell, prompt_versjon)`
     - `sjekk(raatt, antall) -> QuizUtkast`
     - `oppsummer(innhold, timeout) -> SammendragUtkast(sprak, avsnitt, begreper: [Begrep(begrep, forklaring)], modell, prompt_versjon, testmodus)` (endret 6.12, FR-36). Den sjekker svaret selv og hever `KIFeil("format")` for et ugyldig eller avkuttet svar. Tomme avsnitt, tomme og like begreper tas bort, og det feiler bare når ingen er igjen. Det som er over grensene (opptil 6 avsnitt og 15 begreper), kuttes, og de første beholdes. Linjeskift inni et avsnitt slås sammen. Et `sprak` som ikke er en enkel BCP 47-kode (`[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*`, høyst 35 tegn), blir `nb`. Et tekstnotat under 20 tegn gir `for_lite_innhold` før noe kall, også i testmodus.
@@ -213,11 +216,11 @@ stateDiagram-v2
 - **Prevents:** Testmodus-sjekker spredt i koden, og ekte API-kall fra tester og seed.
 - **Rule:**
   - **Kilde:** `ki.er_testmodus()` er eneste kilde. Den er sann når `TESTMODUS` er `1`, `true`, `yes` eller `on`, eller når API-nøkkelen mangler. `ki.tving_testmodus()` slår testmodus på for tester og seed.
-  - **Mock-svar:** I testmodus slår `generer` opp `innhold.sha256` i `ki/mock/manifest.json` (`{sha256: dokument}` og `standard`). Den returnerer de første N spørsmålene fra `ki/mock/<dokument>/<vanskelighetsgrad>.json`, med `modell` og `prompt_versjon` fra filens metadata. En ukjent fil gir standarddokumentet med `forhandslagret=True`.
+  - **Mock-svar:** I testmodus slår `generer` opp `innhold.sha256` i `ki/mock/manifest.json` (`{sha256: dokument}` og `standard`). Den returnerer de første N spørsmålene fra `ki/mock/<dokument>/<vanskelighetsgrad>.json`, med `modell` og `prompt_versjon` fra filens metadata. En ukjent fil gir standarddokumentet med `forhandslagret=True`, også en PPTX eller et bilde.
   - **Lage mock-svarene:** `manage.py lag_mocksvar` kjører testdokumentene mot ekte modell med 30 spørsmål per nivå og skriver mock-filene og manifestet.
   - **Malene:** En context processor gir malene flagget til testmodus-stripen.
   - **Forsinkelse (endret 29.11):** I testmodus venter `generer` i `TESTMODUS_FORSINKELSE` sekunder (standard 10) før mock-svaret returneres, så S8 oppfører seg som med ekte modell. Bare steget `lager` venter. `ki.tving_testmodus()` setter forsinkelsen til 0, så tester, CI og seed ikke venter. Ingen kode utenfor `ki` leser innstillingen.
-  - **Sammendrag (endret 6.12, FR-36):** I testmodus kaller `oppsummer` aldri API-et. Sammendraget lages lokalt og likt hver gang fra teksten i notatet: de første setningene, to og to, og begreper som står med stor forbokstav eller går igjen, med den første setningen de står i som forklaring. En PDF som ellers sendes hel, får teksten hentet ut med pypdf. Har teksten ingen vanlige setninger, brukes linjene, og lange biter kuttes. En PDF uten tekst som kan hentes ut lokalt, gir et kort merket sammendrag, ikke en feil. Utkastet har `testmodus=True` og `modell="testmodus"`, og malen merker det «Testmodus» i stedet for «Laget av KI». Forsinkelsen er `TESTMODUS_FORSINKELSE`, men høyst 3 s, og 0 etter `tving_testmodus()`.
+  - **Sammendrag (endret 6.12, FR-36):** I testmodus kaller `oppsummer` aldri API-et. Sammendraget lages lokalt og likt hver gang fra teksten i notatet: de første setningene, to og to, og begreper som står med stor forbokstav eller går igjen, med den første setningen de står i som forklaring. En PDF som ellers sendes hel, får teksten hentet ut med pypdf. Har teksten ingen vanlige setninger, brukes linjene, og lange biter kuttes. En PDF uten tekst som kan hentes ut lokalt, og et bilde (endret 6.12), gir et kort merket sammendrag, ikke en feil. En PPTX gir sammendraget fra teksten. Utkastet har `testmodus=True` og `modell="testmodus"`, og malen merker det «Testmodus» i stedet for «Laget av KI». Forsinkelsen er `TESTMODUS_FORSINKELSE`, men høyst 3 s, og 0 etter `tving_testmodus()`.
 
 ### AD-13 – Svar lagres med vanlige skjemaer, HTMX bare som forbedring
 
@@ -236,7 +239,7 @@ stateDiagram-v2
   - **Filslettingen:** `services.sletting.slett_filer(filnavn)` brukes av `slett_notat`, `slett_emne` og `last_opp`, uten kopi.
   - **Modulen:** `services/sletting.py` har `slett_notat`, `slett_quiz` og `slett_filer`. Bare den og `services/emner.py` kan kalle `.delete()` på disse modellene, og en test sjekker det.
   - **Bare her:** Ingen andre steder enn `slett_emne`, `slett_notat` og `slett_quiz` sletter `Notat`, `Quiz`, `Okt` eller `Feilbankrad`.
-  - **Filfeltene på `Notat`:** `fil` (`FileField`, `notater/<eier-id>/<uuid4><endelse>`), `originalnavn`, `filtype` ∈ {`pdf`, `docx`, `txt`} og `storrelse` (maks 50 MB, endret 6.12).
+  - **Filfeltene på `Notat`:** `fil` (`FileField`, `notater/<eier-id>/<uuid4><endelse>`), `originalnavn`, `filtype` ∈ {`pdf`, `docx`, `txt`, `pptx`, `jpg`, `png`} (de tre siste fra 6.12, `.jpeg` lagres som `jpg`) og `storrelse` (maks 50 MB, endret 6.12).
   - **ZIP (endret 6.12, FR-33):** `last_opp_zip` pakker ut sikkert: bare filnavnet brukes, mapper, skjulte filer og `__MACOSX/` hoppes over, hver fil leses med en grense på 50 MB, ZIP i ZIP hoppes over, og ZIP-en avvises over 1000 oppføringer, 50 filer eller 500 MB utpakket. Feiler noe, rulles radene tilbake og filene som er skrevet, slettes med `slett_filer`. `Sammendrag` slettes med notatet (cascade) og har ingen filer (endret 6.12, FR-36). `Zipopplasting` (`emne`, `opprettet`, `vanskelighetsgrad`, `antall`, `overhoppet` som JSON) slettes med emnet (cascade). Jobbene får `zipopplasting` satt til null hvis den forsvinner.
   - **Navnet på `Notat` (endret 29.11):** `navn` settes av `last_opp` til `originalnavn` uten endelse, og kan endres med `services.notater.gi_nytt_navn(notat, navn)`, med samme rensing og lengde som for emner. Navnet trenger ikke være unikt. `originalnavn` endres aldri. Malene og sidetitlene viser alltid `navn`.
 
@@ -344,6 +347,8 @@ stateDiagram-v2
 | Claude-modell | `claude-sonnet-5-5` |
 | python-docx | 1.2.0 |
 | pypdf | ≥ 7.2, < 8 |
+| python-pptx | ≥ 1, < 2 |
+| Pillow | ≥ 12, < 13 |
 | python-dotenv | 1.2.4 |
 | htmx | 2.0.11 |
 | Tailwind CSS (frittstående CLI) | 4.3.x |

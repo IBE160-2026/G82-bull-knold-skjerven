@@ -118,7 +118,7 @@ class LesFilTest(SimpleTestCase):
         self.assertEqual(les_fil(sti).type, "txt")
 
     def test_ukjent_endelse_gir_api_feil(self):
-        for navn in ("notat.pptx", "notat.mp4", "notat"):
+        for navn in ("notat.ppt", "notat.mp4", "notat.gif", "notat"):
             sti = self.mappe / navn
             sti.write_bytes(b"innhold")
             with self.subTest(navn=navn):
