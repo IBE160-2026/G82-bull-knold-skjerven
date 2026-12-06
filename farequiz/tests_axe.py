@@ -41,7 +41,7 @@ from studier.models import (
 )
 from studier.services.emner import opprett_emne
 from studier.services.generering import generer_synkront
-from studier.services.okter import start_eller_fortsett_okt
+from studier.services.okter import lagre_svar, lever_okt, start_eller_fortsett_okt
 from studier.services.zip import last_opp_zip
 
 try:
@@ -551,6 +551,45 @@ class AxeTest(StaticLiveServerTestCase):
             self.side.evaluate("document.activeElement.getAttribute('role')"), "status"
         )
 
+    def apne_fasitboks(self, tast="Enter"):
+        """Åpner «Vis riktige svar» (FR-35) med tastaturet, så innholdet også sjekkes.
+
+        Boksen er lukket fra start. `tast` åpner den, lukker den og åpner den igjen.
+        """
+        boks = self.side.locator("details.fasitboks")
+        summary = boks.locator("summary")
+        innhold = boks.locator("ul")
+
+        def apen():
+            return boks.evaluate("b => b.hasAttribute('open')")
+
+        self.assertFalse(apen())
+        self.assertFalse(innhold.is_visible())
+        summary.focus()
+        self.side.keyboard.press(tast)
+        innhold.wait_for(state="visible")
+        self.assertTrue(apen())
+        self.side.keyboard.press(tast)
+        innhold.wait_for(state="hidden")
+        self.assertFalse(apen())
+        self.side.keyboard.press(tast)
+        innhold.wait_for(state="visible")
+        self.assertTrue(apen())
+
+    def test_s11_resultat_riktige_svar_apne(self):
+        self.seed()
+        okt, _ = self._levert_med_feil()
+        self.gaa_til(f"/okter/{okt.pk}/resultat/")
+        self.apne_fasitboks()
+        self.sjekk("S11 resultat med riktige svar åpne")
+
+    def test_s11_resultat_riktige_svar_apne_med_mellomrom(self):
+        self.seed()
+        okt, _ = self._levert_med_feil()
+        self.gaa_til(f"/okter/{okt.pk}/resultat/")
+        self.apne_fasitboks(tast=" ")
+        self.sjekk("S11 resultat med riktige svar åpne (mellomrom)")
+
     def test_meld_som_feil(self):
         self.seed()
         okt, nr = self._levert_med_feil()
@@ -570,6 +609,20 @@ class AxeTest(StaticLiveServerTestCase):
         okt = Okt.objects.get(type=Okttype.OVING, status=Oktstatus.LEVERT)
         self.gaa_til(f"/okter/{okt.pk}/resultat/")
         self.sjekk("S12 resultat")
+
+    def test_s12_resultat_riktige_svar_apne(self):
+        self.seed()
+        Okt.objects.filter(type=Okttype.OVING, status=Oktstatus.PABEGYNT).delete()
+        okt = start_eller_fortsett_okt(notat=self.notat(DOCX))
+        for rad in okt.innhold:
+            feil = Alternativ.objects.filter(
+                sporsmal_id=rad["sporsmal"], er_riktig=False
+            ).first()
+            lagre_svar(okt, feil.sporsmal, feil)
+        lever_okt(okt)
+        self.gaa_til(f"/okter/{okt.pk}/resultat/")
+        self.apne_fasitboks()
+        self.sjekk("S12 resultat med riktige svar åpne")
 
     # S13–S16
 
@@ -713,6 +766,19 @@ class AxeTest(StaticLiveServerTestCase):
         self.mobil()
         self.gaa_til(f"/okter/{okt.pk}/resultat/")
         self.sjekk("S11 resultat på 320 px")
+
+    def test_mobil_s11_resultat_riktige_svar_apne(self):
+        self.seed()
+        okt, _ = self._levert_med_feil()
+        self.mobil()
+        self.gaa_til(f"/okter/{okt.pk}/resultat/")
+        self.apne_fasitboks()
+        self.sjekk("S11 resultat med riktige svar åpne på 320 px")
+        self.assertFalse(
+            self.side.evaluate(
+                "document.documentElement.scrollWidth > document.documentElement.clientWidth"
+            )
+        )
 
     # Testen selv: et brudd gir feil med regel, selector og URL.
 

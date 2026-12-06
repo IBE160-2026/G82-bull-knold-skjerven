@@ -1,5 +1,7 @@
 """Lager testdata direkte med ORM-en. Bare for tester."""
 
+import re
+
 from django.contrib.auth import get_user_model
 from django.utils import timezone
 
@@ -110,3 +112,21 @@ def godta(*brukere):
     for bruker in brukere:
         bruker.vilkar_godtatt = timezone.now()
         bruker.save(update_fields=["vilkar_godtatt"])
+
+
+FASITBOKS = re.compile(
+    r'(<details\b[^>]*\bclass="fasitboks[^"]*"[^>]*>).*?</details>', re.DOTALL
+)
+
+
+def del_fasitboks(html):
+    """Deler resultatsiden i (siden uten «Vis riktige svar», boksen eller None) (FR-35, AD-20).
+
+    Det er høyst én boks, og den er aldri åpen fra start.
+    """
+    treff = list(FASITBOKS.finditer(html))
+    assert len(treff) <= 1, f"{len(treff)} fasitbokser"
+    if not treff:
+        return html, None
+    assert not re.search(r"\sopen\b", treff[0].group(1)), "boksen er åpen"
+    return FASITBOKS.sub("", html), treff[0].group()

@@ -17,6 +17,7 @@ from studier.models import (
 )
 from studier.services.okter import lagre_svar, lever_okt, start_eller_fortsett_okt
 from studier.services.sporsmal import meld_sporsmal
+from studier.tests.fabrikk import del_fasitboks
 from studier.tests.test_dekningsgrad import DekningTestCase, _nivaa_html
 from studier.tests.test_oving import OvingTestCase
 
@@ -256,8 +257,11 @@ class SideTest(MeldeTestCase):
     def test_fasit_vises_ikke_etter_melding(self):
         okt = self._levert()
         self.client.post(self._meld_url(okt, 2))
-        html = self._resultat(okt)
+        # FR-35: fasiten for det meldte spørsmålet står bare i den lukkede boksen.
+        html, boks = del_fasitboks(self._resultat(okt))
         s2 = self._sporsmal(okt, 2)
+        self.assertIn(s2.begrunnelse, boks)
+        self.assertIn("så fasiten kan være feil", boks)
         self.assertNotIn(s2.alternativer.get(er_riktig=True).tekst, html)
         self.assertNotIn(s2.begrunnelse, html)
         self.assertNotIn("Riktig svar", html)
@@ -369,7 +373,9 @@ class SideTest(MeldeTestCase):
         riktig = s2.alternativer.get(er_riktig=True).tekst
         for okt in (forsok, oving):
             with self.subTest(okt=okt.type):
-                html = self._resultat(okt)
+                # FR-35: i forsøket var svaret feil, så fasiten står i den lukkede boksen.
+                html, boks = del_fasitboks(self._resultat(okt))
+                self.assertEqual(boks is not None, okt is forsok)
                 self.assertIn("Meldt som feil", html)
                 self.assertNotIn("Riktig svar", html)
                 self.assertNotIn("Begrunnelse", html)

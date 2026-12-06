@@ -278,11 +278,11 @@ stateDiagram-v2
 - **Prevents:** At SQLite holder skrivelåsen i opptil 120 s, slik at resten av appen får «database is locked».
 - **Rule:** `ATOMIC_REQUESTS` er av. Ingen funksjon kaller `ki` mens en transaksjon er åpen. Statusoverganger i genereringen committes før og etter KI-kallet, hver for seg. SQLite kjører med `OPTIONS = {"transaction_mode": "IMMEDIATE", "timeout": 20}`.
 
-### AD-20 – Fasiten er skjult til spørsmålet er lært
+### AD-20 – Fasiten er skjult til spørsmålet er lært, eller studenten selv ber om den
 
-- **Binds:** FR-19, FR-22, FR-23
-- **Prevents:** At fasiten lekker via malen, for eksempel som en klasse, et dataattributt eller rekkefølgen.
-- **Rule:** `er_riktig` og `begrunnelse` sendes aldri til malene for Quiz og Øv på feil. Resultatsidene viser fasit og begrunnelse bare for svar med `hendelse=laert`, eller når `fasit_synlig(sporsmal)` er sann (`laert_tidspunkt` er satt). Rettingen skjer i tjenestelaget.
+- **Binds:** FR-19, FR-22, FR-23, FR-31, FR-35
+- **Prevents:** At fasiten lekker via malen, for eksempel som en klasse, et dataattributt eller rekkefølgen, og at studenten ser fasiten uten å ha bedt om den.
+- **Rule:** `er_riktig` og `begrunnelse` sendes aldri til malene for Quiz og Øv på feil (S9, S10 og spørsmålene på S12). Resultatsidene viser fasit og begrunnelse i resultatlista bare for svar med `hendelse=laert`, eller når `fasit_synlig(sporsmal)` er sann (`laert_tidspunkt` er satt), og aldri for et meldt spørsmål. Fasiten for de andre feil svarene i økten, også meldte (og et som er både lært og meldt, fordi raden da ikke har fasit), står bare i `skjult_fasit` fra viewet `resultat`, og malen legger den i en lukket `<details class="fasitboks">` «Vis riktige svar» (FR-35). Boksen er aldri `open` fra start, og å åpne den er ren visning: ingen forespørsel og ingen endring av feilbank, poengsum eller dekningsgrad. Rettingen skjer i tjenestelaget. *(Endret 6.12.2026, spec-vis-riktige-svar.)*
 
 ### AD-21 – Seed lager testdata gjennom de vanlige tjenestene
 
@@ -323,7 +323,7 @@ stateDiagram-v2
 | Konfigurasjon | `settings.py` leser `.env`: `ANTHROPIC_API_KEY`, `KI_MODELL` (standard `claude-sonnet-5-5`), `TESTMODUS`, `TESTMODUS_FORSINKELSE` (sekunder, standard 10), `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`. `.env.example` holdes oppdatert. |
 | Logging | Djangos standard logging til konsollen. Feilede jobber logges med jobb-ID og feilkode, aldri med filinnhold. |
 | Migreringer | Alle modeller i AD-6, AD-7, AD-9, AD-14 og AD-15 lages i første story. Migreringer committes. Ved konflikt lages din egen migrering som ikke er merget, på nytt etter rebase. `Okt.emne` og `Notat.navn` (29.11) lages hver med en datamigrering som fyller feltet for eksisterende rader, fra `notat.emne` og fra `originalnavn` uten endelse. |
-| Tester | `manage.py test` med testmodus tvunget på. Regneeksemplene i FR-24 og FR-25 er testtilfeller. En test sjekker at quizsiden ikke skiller ut det riktige alternativet (AD-20). |
+| Tester | `manage.py test` med testmodus tvunget på. Regneeksemplene i FR-24 og FR-25 er testtilfeller. En test sjekker at quizsiden ikke skiller ut det riktige alternativet (AD-20), og testene for resultatsiden sjekker at fasiten for feil svar bare står i den lukkede «Vis riktige svar» (`del_fasitboks` i `studier/tests/fabrikk.py`). |
 | CSS og JS | Tailwind v4: `static/src/app.css` (`@theme` med tokens fra Martins DESIGN.md) bygges med `tailwindcss -i static/src/app.css -o static/css/app.css --minify`, og resultatet committes. htmx ligger som `static/js/htmx.min.js`, aldri via CDN. `favicon.svg` og `kart.svg` fra prototypen ligger i `static/img/`. |
 | Avhengigheter | `uv add`, og `uv export --no-hashes -o requirements.txt` ved hver endring. |
 | CI og kodestil | `.github/workflows/test.yml` kjører `ruff check`, `ruff format --check` og `manage.py test` (testmodus, uten nøkkel) på hver pull request mot `main`. Rød CI merges ikke. Lages i første story. |
@@ -411,7 +411,7 @@ flowchart LR
 | Vilkår og opplasting (FR-7, FR-8, FR-33) | `services/vilkar`, `services/notater`, `services/zip` | AD-1, AD-14, AD-15, AD-23 |
 | Slette notat (FR-10) og quiz (FR-34) | `services/sletting` | AD-1, AD-3, AD-14, AD-16 |
 | Lese fil og generere (FR-9, FR-11–FR-16) | `services/generering`, `ki` | AD-9, AD-10, AD-11, AD-19 |
-| Ta quiz (FR-17–FR-20) | `services/okter` | AD-6, AD-7, AD-13, AD-16–AD-18, AD-20 |
+| Ta quiz (FR-17–FR-20, FR-35) | `services/okter` | AD-6, AD-7, AD-13, AD-16–AD-18, AD-20 |
 | Feilbank og Øv på feil (FR-21–FR-23) | `services/feilbank`, `services/okter` | AD-2, AD-3, AD-5, AD-16, AD-20 |
 | Progresjon (FR-24–FR-26) | `services/dekningsgrad` | AD-4, AD-5, AD-6 |
 | Testmodus og testbruker (FR-27, FR-28) | `ki`, `seed_testdata`, `lag_mocksvar` | AD-12, AD-21 |

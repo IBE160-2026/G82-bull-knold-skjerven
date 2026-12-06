@@ -11,7 +11,10 @@
   Øvingsgrenene står inne i taggene, så forsøk gir samme HTML som før story 4.2.
   FR-31: en ✕-rad der spørsmålet ikke er meldt, får lenken «Meld som feil eller uklart» til
   bekreftelsessiden (GET), beskrevet av spørsmålet. En meldt rad viser «Meldt som feil», på S12
-  i stedet for prikkene og telleren. Fasiten følger fortsatt bare `fasit_synlig`.
+  i stedet for prikkene og telleren. Fasiten i radene følger fortsatt bare `fasit_synlig`.
+  FR-35: fasiten for de andre feil svarene (`skjult_fasit`, også meldte) står bare i den
+  lukkede «Vis riktige svar» (<details>, uten JavaScript), etter svarlista. Den er skjult
+  på skjermen og for skjermlesere til studenten åpner den, og å åpne den endrer ingenting.
   Knappene under (D4, CHR-03), likt på S11 og S12: «Øv på feil (N)» når feilbanken ikke er
   tom, «Ta på nytt»/«Fortsett» bare etter en quiz, «Tilbake til notatet» (eller emnet) og
   «Avslutt» til Oversikt. Alle er brune bokser like brede ved siden av hverandre, to og to
@@ -75,6 +78,24 @@
   </li>
   {% endfor %}
 </ol>
+{% if skjult_fasit %}
+
+<details class="fasitboks mt-6">
+  <summary class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted"><span class="fasitboks-pil" aria-hidden="true">▸</span>Vis riktige svar ({{ skjult_fasit|length }})</summary>
+  <p class="mt-3 text-ink-secondary">Riktig svar og begrunnelse for spørsmålene du svarte feil på. Feilbanken endres ikke.</p>
+  <ul class="mt-3 flex flex-col gap-2">
+    {% for s in skjult_fasit %}
+    <li class="min-w-0 break-words rounded-lg border border-border-subtle bg-surface p-4 shadow-md">
+      <strong{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.nr }}. {{ s.tekst }}</strong><br>
+      <span class="text-ink-secondary">Ditt svar: <span{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.svar }}</span></span><br>
+      <span class="font-semibold">Riktig svar: <span{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.fasit.tekst }}</span></span><br>
+      <span class="text-ink-secondary">Begrunnelse: <span{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.fasit.begrunnelse }}</span></span>{% if s.meldt %}
+      <br><span class="text-ink-secondary">Du har meldt spørsmålet som feil eller uklart, så fasiten kan være feil.</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</details>
+{% endif %}
 
 {% if feilbank_tom %}
 <p class="mt-8 font-semibold">Alle spørsmålene er lært. Feilbanken er tom.</p>{% endif %}

@@ -17,6 +17,7 @@ from studier.models import (
     Svar,
 )
 from studier.services.okter import lagre_svar, lever_okt
+from studier.tests.fabrikk import del_fasitboks
 from studier.tests.test_oving import OvingTestCase
 
 
@@ -109,6 +110,9 @@ class OvingResultatTest(OvingResultatTestCase):
     def test_feil_svar(self):
         _, okt = self._levert_oving(k=(1,), riktig=False)
         svar, html = self._resultat(okt)
+        # FR-35: fasiten står bare i den lukkede «Vis riktige svar».
+        html, boks = del_fasitboks(html)
+        self.assertIn("Riktig svar:", boks)
         self.assertIn("0 av 1 riktige", html)
         self.assertIn('<strong class="text-error">Feil</strong>', html)
         self.assertIn(
@@ -253,6 +257,9 @@ class OvingResultatSideTest(OvingResultatTestCase):
         self._svar_med(okt, lambda s: s.pk == laert.pk)
         lever_okt(okt)
         svar, html = self._resultat(okt)
+        # FR-35: fasiten for det ikke lærte står bare i den lukkede «Vis riktige svar».
+        html, boks = del_fasitboks(html)
+        self.assertIn(ikke_laert.begrunnelse, boks)
         self.assertNotIn(ikke_laert.alternativer.get(er_riktig=True).tekst, html)
         self.assertNotIn(ikke_laert.begrunnelse, html)
         rader = {r["tekst"]: r for r in svar.context["rader"]}
@@ -285,6 +292,8 @@ class OvingResultatSideTest(OvingResultatTestCase):
         self._svar_med(okt, lambda s: s.pk == aapne[0].pk)
         lever_okt(okt)
         _, html = self._resultat(okt)
+        html, boks = del_fasitboks(html)
+        self.assertIn(aapne[1].alternativer.get(er_riktig=True).tekst, boks)
         self.assertIn(
             "Lært. Riktig svar var: <span>"
             f"{aapne[0].alternativer.get(er_riktig=True).tekst}</span>",

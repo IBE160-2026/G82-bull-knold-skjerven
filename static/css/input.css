@@ -53,6 +53,18 @@
   display: none;
 }
 
+/* «Vis riktige svar» på S11/S12 (FR-35): <summary> er en boks med en egen pil, som dreies ned
+   når boksen er åpen. Den innebygde markøren skjules (inline-flex skjuler den i Chrome). */
+.fasitboks > summary {
+  list-style: none;
+}
+.fasitboks > summary::-webkit-details-marker {
+  display: none;
+}
+.fasitboks[open] > summary .fasitboks-pil {
+  transform: rotate(90deg);
+}
+
 /* Toppfeltet er sticky, så et anker (for eksempel quizkortet `#quiz-<id>` fra panelet) skal
    ikke havne under det. Samme avstand som panelets `top`. */
 html {

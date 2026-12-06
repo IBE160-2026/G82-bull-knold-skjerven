@@ -975,6 +975,9 @@ def lever(request, pk):
 def resultat(request, pk):
     """S11 og S12-resultatet: poengsum og riktig/feil per spørsmål. Fasit bare for lærte spørsmål (AD-20).
 
+    Fasiten for de andre feil svarene står i `skjult_fasit`, som malen legger i en
+    lukket «Vis riktige svar» (FR-35). Den står ikke i radene.
+
     For øving står spørsmålene som ble lært i økten (`hendelse=laert` og fortsatt
     lært), øverst med fasit og begrunnelse. De andre radene får telleren fra
     `Feilbankrad.riktige_pa_rad` (FR-23, AD-18).
@@ -987,6 +990,7 @@ def resultat(request, pk):
         for svar in egne(Svar, request.user)
         .filter(okt=okt)
         .select_related("alternativ", "sporsmal", "sporsmal__quiz")
+        .prefetch_related("sporsmal__alternativer")
     }
     er_oving = okt.type == Okttype.OVING
     # Én spørring for alle radene i økten. Spørsmålene er alt eierkontrollert via svarene.
@@ -1001,6 +1005,7 @@ def resultat(request, pk):
     )
     rader = []
     laerte = []
+    skjult_fasit = []
     lagt_i = 0
     for nr, rad in enumerate(okt.innhold, start=1):
         svar = svar_per_sporsmal[rad["sporsmal"]]
@@ -1019,15 +1024,21 @@ def resultat(request, pk):
             "meldt": meldt,
             "kan_meldes": not meldt and not svar.alternativ.er_riktig,
         }
-        # Aldri fasit for et meldt spørsmål, heller ikke om det var lært (FR-31).
+        # Aldri fasit i raden for et meldt spørsmål, heller ikke om det var lært (FR-31).
         synlig = not meldt and fasit_synlig(sporsmal_objekt)
-        fasit = None
-        if synlig:
-            riktig = sporsmal_objekt.alternativer.get(er_riktig=True)
-            fasit = {
-                "tekst": riktig.tekst,
-                "begrunnelse": sporsmal_objekt.begrunnelse,
-            }
+        # Fasit trengs bare i raden (synlig) eller i «Vis riktige svar» (feil svar).
+        riktig_fasit = None
+        if synlig or not svar.alternativ.er_riktig:
+            # Alternativene er hentet på forhånd, så dette gir ingen ny spørring.
+            riktig = next(
+                (a for a in sporsmal_objekt.alternativer.all() if a.er_riktig), None
+            )
+            if riktig is not None:
+                riktig_fasit = {
+                    "tekst": riktig.tekst,
+                    "begrunnelse": sporsmal_objekt.begrunnelse,
+                }
+        fasit = riktig_fasit if synlig else None
         if er_oving:
             visning["laert"] = synlig
             if synlig and svar.hendelse == Hendelse.LAERT:
@@ -1048,6 +1059,23 @@ def resultat(request, pk):
                 visning["prikker"] = [i < riktige for i in range(RIKTIGE_FOR_LAERT)]
         else:
             visning["fasit"] = fasit
+        if (
+            not svar.alternativ.er_riktig
+            and visning["fasit"] is None
+            and riktig_fasit is not None
+        ):
+            # FR-35: bak «Vis riktige svar», også for et meldt spørsmål (merket i malen),
+            # og for et som er både lært og meldt, fordi raden da ikke har fasit.
+            skjult_fasit.append(
+                {
+                    "nr": nr,
+                    "tekst": sporsmal_objekt.tekst,
+                    "svar": svar.alternativ.tekst,
+                    "lang": lang,
+                    "fasit": riktig_fasit,
+                    "meldt": meldt,
+                }
+            )
         rader.append(visning)
     omfang = okt_omfang(okt)
     # Knappen har samme omfang som økten som ble levert (D4 C, AD-16).
@@ -1072,6 +1100,7 @@ def resultat(request, pk):
             "lagt_i_feilbanken": lagt_i,
             "er_oving": er_oving,
             "laerte": laerte,
+            "skjult_fasit": skjult_fasit,
             "antall_laert": len(laerte),
             "riktige_for_laert": RIKTIGE_FOR_LAERT,
             # Også meldte rader som ikke er lært, teller: da er ikke alt lært (FR-31).

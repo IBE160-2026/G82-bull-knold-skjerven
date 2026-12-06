@@ -29,6 +29,7 @@ from studier.services.okter import (
     lagre_svar,
     lever_okt,
 )
+from studier.tests.fabrikk import del_fasitboks
 from studier.tests.test_generering import _raatt
 from studier.tests.test_okter import OktTestCase
 
@@ -242,7 +243,9 @@ class S11Test(LeveringTestCase):
             html, r'<p role="status"[^>]*tabular-nums[^>]*>2 av 5 riktige</p>'
         )
         self.assertIn("3 spørsmål er lagt i feilbanken.", html)
-        self.assertEqual(html.count("Ditt svar:"), 5)
+        # Fem rader, og tre til i «Vis riktige svar» (FR-35).
+        self.assertEqual(del_fasitboks(html)[0].count("Ditt svar:"), 5)
+        self.assertEqual(html.count("Ditt svar:"), 8)
         self.assertEqual(html.count(">Riktig</strong>"), 2)
         self.assertEqual(html.count(">Feil</strong>"), 3)
         self.assertIn('aria-hidden="true">✓</span>', html)
@@ -264,8 +267,10 @@ class S11Test(LeveringTestCase):
         self.assertNotIn("feilbanken", html)
 
     def test_fasit_skjult_for_feil_svar(self):
+        """FR-35: fasiten står bare i den lukkede «Vis riktige svar», aldri ellers på siden."""
         self._levert(set())
-        html = self._html()
+        html, boks = del_fasitboks(self._html())
+        self.assertIsNotNone(boks)
         self.assertNotIn("Riktig svar", html)
         self.assertNotIn("Begrunnelse", html)
         for rad in self.okt.innhold:
