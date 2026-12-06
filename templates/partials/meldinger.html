@@ -1,0 +1,18 @@
+{% comment %}
+  Statusmeldinger fra Djangos messages, for eksempel «Notatet «X» er slettet.» på S4 etter S13b
+  og «Emnet «X» er slettet.» på S3 etter S13 (spec-bekreftelse-etter-sletting).
+  Meldingen vises én gang: den leses ut av lageret her og er borte ved neste visning.
+  En skjermleser leser ikke opp `role="status"` som står på siden fra start, så den første
+  meldingen får fokus med `autofocus` (fokus.js), slik som på S11 og S1.
+  Suksess og info: samme kort som «Lært» på S12, hvit flate med grønn stripe og `role="status"`.
+  Feil og advarsel: terrakotta stripe og `role="alert"`. I dag lager bare slettesidene meldinger.
+{% endcomment %}
+{% if messages %}
+{% for melding in messages %}
+{% if melding.level_tag == "error" or melding.level_tag == "warning" %}
+<p role="alert" tabindex="-1"{% if forloop.first %} autofocus{% endif %} class="mb-4 rounded-lg border border-border-subtle border-l-4 border-l-error bg-surface p-4 font-semibold shadow-md">{{ melding }}</p>
+{% else %}
+<p role="status" tabindex="-1"{% if forloop.first %} autofocus{% endif %} class="mb-4 rounded-lg border border-border-subtle border-l-4 border-l-success bg-surface p-4 font-semibold shadow-md">{{ melding }}</p>
+{% endif %}
+{% endfor %}
+{% endif %}

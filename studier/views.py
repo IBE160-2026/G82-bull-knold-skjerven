@@ -2,6 +2,7 @@
 Last opp notat (S5/S6), quizer fra en ZIP (S8b), notatsiden (S7), generering (S8),
 Ta quiz (S9), Se over og lever (S10), Resultat (S11) og Meld som feil. Oversikt (S3) ligger i farequiz/views.py."""
 
+from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
 from django.db.models import Count, Exists, OuterRef, Prefetch
@@ -150,6 +151,8 @@ def slett_emne(request, pk):
     objekt = hent_egen(Emne, pk, request.user)
     if request.method == "POST":
         slett_emne_tjeneste(objekt)
+        # Statusmeldingen vises én gang på S3 (partials/meldinger.html).
+        messages.success(request, f"Emnet «{objekt.navn}» er slettet.")
         return redirect("startside")
     emne_url = reverse("studier:emne", args=[objekt.pk])
     return render(
@@ -369,10 +372,15 @@ def endre_notatnavn(request, pk):
 
 @require_http_methods(["GET", "HEAD", "POST"])
 def slett_notat(request, pk):
-    """S13b: GET viser bekreftelsen, POST sletter notatet og sender til emnet (S4) (FR-10)."""
+    """S13b: GET viser bekreftelsen, POST sletter notatet og sender til emnet (S4) (FR-10).
+
+    S4 viser da en statusmelding om at notatet er slettet.
+    """
     objekt = hent_egen(Notat, pk, request.user)
     if request.method == "POST":
         slett_notat_tjeneste(objekt)
+        # Statusmeldingen vises én gang på S4 (partials/meldinger.html).
+        messages.success(request, f"Notatet «{objekt.navn}» er slettet.")
         return redirect("studier:emne", pk=objekt.emne_id)
     return render(
         request,

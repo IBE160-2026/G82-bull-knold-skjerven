@@ -3,7 +3,7 @@ name: FåreQuiz
 description: Quizapp for studenter som lager quiz av forelesningsnotater. Tailwind CSS i Django-maler. Dokumentet beskriver bare det som avviker fra Tailwinds standarder.
 status: final
 created: 2026-11-11
-updated: 2026-12-03
+updated: 2026-12-06
 sources:
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/addendum.md
@@ -192,6 +192,7 @@ Hjørnene er avrundet, men forsiktig. Inndatafelt har `{rounded.sm}`, knapper `{
 - **Kort (`card`):** For emner, notater og quizer i lister. Hele kortet er én lenke. Hvit bakgrunn, `{colors.border-subtle}`-kant og skyggen `0 4px 12px` med lav opasitet.
 - **Skjemakort:** Skjemaene står i et kort med `{colors.border-control}`-kant og skygge: S1, S2, S6, S16 og «Lag ny quiz» på S7. Feltene er like brede som kortet, og hovedknappen er like bred som skjermen på mobil (designløkka 1.12.2026).
 - **Tomt kort:** Tomme tilstander står i et lyst kort uten skygge, med tilstanden i halvfet og en setning under om hva man gjør videre, for eksempel «Ingen notater ennå. Last opp det første.» (S3, S4, historikken på S7).
+- **Statusmelding (lagt til 6.12.2026):** Et kremhvitt kort øverst i innholdet med `{colors.border-subtle}`-kant, 4px `{colors.success}`-kant til venstre, skygge og halvfet tekst, som «Lært» på S12. Brukes for bekreftelser etter en handling, for eksempel «Notatet «HTML-forelesning» er slettet.» på S4 og «Emnet «Webutvikling» er slettet.» på S3. Den har `role="status"`, får fokus og vises bare én gang. En feil eller advarsel får 4px `{colors.error}`-kant og `role="alert"`. Malen er `templates/partials/meldinger.html`.
 - **Advarselskort:** Et kort med 4px `{colors.error}`-kant til venstre, for handlinger som ikke kan angres: S13 Slett emne og «Meld som feil». «Avbryt» er sekundærknapp, og handlingen er fareknapp.
 - **Svarkort (S11, S12):** Poengsummen står i et kort øverst, og hvert svar i sitt eget kort. Feil svar har 4px `{colors.error}`-kant til venstre, og lærte spørsmål på S12 har 4px `{colors.success}`-kant. Ikon og tekst står som før, så fargen er aldri eneste informasjon.
 - **Lengre tekst (`.tekst`):** Klassen i `static/css/input.css` gir overskrifter, avsnitt, lister og lenker stil uten klasser på hvert element. Brukes på S1b og S15.

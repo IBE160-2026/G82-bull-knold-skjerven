@@ -164,6 +164,10 @@ class SlettTest(MedFilerTestCase):
         self.assertRedirects(svar, "/", fetch_redirect_response=False)
         self.assertEqual(set(_rader_i(emne.pk).values()), {0})
         self.assertFalse(fil.exists())
+        # Første visning har statusmeldingen med navnet (spec-bekreftelse-etter-sletting).
+        self.assertIn(
+            "Emnet «Webutvikling» er slettet.", self.client.get("/").content.decode()
+        )
         oversikt = self.client.get("/").content.decode()
         self.assertNotIn("Webutvikling", oversikt)
 

@@ -584,6 +584,36 @@ class AxeTest(StaticLiveServerTestCase):
         self.gaa_til(f"/notater/{self.notat(HTML).pk}/slett/")
         self.sjekk("S13b")
 
+    def _slett_og_sjekk_melding(self, sti, tilstand, melding):
+        """Sletter fra S13 eller S13b. Målsiden har statusmeldingen, og den har fokus."""
+        self.gaa_til(sti)
+        self.side.locator("main form button[type=submit]").click()
+        self.side.wait_for_selector("main [role=status]")
+        self.sjekk(tilstand)
+        self.assertEqual(
+            self.side.evaluate("document.activeElement.getAttribute('role')"),
+            "status",
+        )
+        self.assertIn(melding, self.side.evaluate("document.activeElement.textContent"))
+
+    def test_s4_etter_sletting_av_notat(self):
+        self.seed()
+        notat = self.notat(HTML)
+        self._slett_og_sjekk_melding(
+            f"/notater/{notat.pk}/slett/",
+            "S4 etter sletting av notat",
+            f"Notatet «{notat.navn}» er slettet.",
+        )
+
+    def test_s3_etter_sletting_av_emne(self):
+        self.seed()
+        emne = Emne.objects.get(navn="Webutvikling")
+        self._slett_og_sjekk_melding(
+            f"/emner/{emne.pk}/slett/",
+            "S3 etter sletting av emne",
+            "Emnet «Webutvikling» er slettet.",
+        )
+
     def test_s14_fant_ikke_siden(self):
         self.logg_inn(self.bruker())
         self.gaa_til("/emner/999999/")

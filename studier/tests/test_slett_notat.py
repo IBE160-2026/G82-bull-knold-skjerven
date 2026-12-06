@@ -209,6 +209,9 @@ class SlettTest(SlettNotatTestCase):
         Notat.objects.filter(pk=self.notat.pk).update(navn="Slettes")
         dekning_b = dekningsgrad.for_notat(self.notat_b)
         self._slett()
+        # Første visning har statusmeldingen med navnet (spec-bekreftelse-etter-sletting).
+        emneside = self.client.get(f"/emner/{self.emne.pk}/").content.decode()
+        self.assertIn("Notatet «Slettes» er slettet.", emneside)
         emneside = self.client.get(f"/emner/{self.emne.pk}/").content.decode()
         self.assertNotIn("Slettes", emneside)
         self.assertNotIn(f"/notater/{self.notat.pk}/", emneside)

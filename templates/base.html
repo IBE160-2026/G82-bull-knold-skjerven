@@ -28,6 +28,7 @@
 </div>
 
 <main id="innhold" class="mx-auto w-full max-w-3xl px-4 md:px-6 py-6 pb-12">
+{% include "partials/meldinger.html" %}
 {% block innhold %}{% endblock %}
 </main>
 {% block skript %}<script src="{% static 'js/meny.js' %}" defer></script><script src="{% static 'js/fokus.js' %}" defer></script>{% endblock %}

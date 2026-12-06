@@ -22,8 +22,8 @@ Utseendet står i [DESIGN.md](DESIGN.md). Begrepene følger ordlisten i PRD-en (
 |---|---|---|---|---|
 | S1 | Forside og logg inn | Åpne appen uten å være innlogget | Hero med «Registrer deg», tre informasjonskort, og e-post og passord under | FR-2 |
 | S2 | Registrer | Lenke på S1 | Ny konto | FR-1 |
-| S3 | **Oversikt** (startside) | Innlogging, logoen «FåreQuiz» | Alle emner med dekningsgrad, «Nytt emne» | FR-4, FR-25 |
-| S4 | Emne | Kort på S3 | Notatene i emnet med dekningsgrad, «Last opp notat», «Gi nytt navn», «Slett emne» | FR-5, FR-6, FR-24, FR-25 |
+| S3 | **Oversikt** (startside) | Innlogging, logoen «FåreQuiz» | Alle emner med dekningsgrad, «Nytt emne». Etter sletting av et emne står en statusmelding øverst, og den får fokus. | FR-4, FR-25 |
+| S4 | Emne | Kort på S3 | Notatene i emnet med dekningsgrad, «Last opp notat», «Gi nytt navn», «Slett emne». Etter sletting av et notat står en statusmelding øverst, og den får fokus. | FR-5, FR-6, FR-24, FR-25 |
 | S5 | Vilkår (kort) | «Last opp notat» første gang, det vil si når brukeren ikke har noen notater ennå | Bekrefter at vilkårene er godtatt ved innlogging, og lenke til S15 | FR-7, NFR-9 |
 | S6 | Last opp notat | «Last opp notat» på S4, eller etter S5 | Filvelger, formater og KI-varsel. Godtar også en ZIP-fil, med vanskelighetsgrad og antall for quizene i en egen gruppe «Quizer for en ZIP-fil» (endret 6.12.2026). | FR-8, FR-33 |
 | S7 | **Notat** | Kort på S4, eller etter opplasting | Dekningsgrad per nivå, «Øv på feil», «Lag ny quiz», quizlisten og historikken. Nederst «Slett notat» og «Endre notatnavn». | FR-10, FR-11, FR-16, FR-22, FR-24, FR-26, FR-32 |
@@ -33,8 +33,8 @@ Utseendet står i [DESIGN.md](DESIGN.md). Begrepene følger ordlisten i PRD-en (
 | S10 | Se over og lever | Etter siste spørsmål på S9 | Oversikt over besvarte og ubesvarte spørsmål, «Lever» | FR-17 |
 | S11 | Resultat | Lever på S10 | Poengsum, riktig og feil uten fasit, videre til «Øv på feil» | FR-19, FR-21 |
 | S12 | Øv på feil | Knapp på S7 eller S11 | Samme flyt som S9–S11 med spørsmålene i feilbanken. Resultatet viser fasiten for spørsmål som er lært. | FR-22, FR-23 |
-| S13 | Slett emne | «Slett emne» på S4 | Bekreftelsesside som viser hva som slettes | FR-6 |
-| S13b | Slett notat | «Slett notat» på S7 | Bekreftelsesside som S13: notatet med fila, quizene, forsøkene, feilbanken og historikken. Etter sletting kommer man til S4. Lagt til 3.12.2026. | FR-10 |
+| S13 | Slett emne | «Slett emne» på S4 | Bekreftelsesside som viser hva som slettes. Etter sletting kommer man til S3, som viser «Emnet «Webutvikling» er slettet.» én gang (endret 6.12.2026). | FR-6 |
+| S13b | Slett notat | «Slett notat» på S7 | Bekreftelsesside som S13: notatet med fila, quizene, forsøkene, feilbanken og historikken. Etter sletting kommer man til S4, som viser «Notatet «HTML-forelesning» er slettet.» én gang. Lagt til 3.12.2026, meldingen 6.12.2026. | FR-10 |
 | S14 | Ikke funnet | Ukjent eller annen brukers ID | «Fant ikke siden», «Sjekk adressen, eller gå tilbake til Oversikt.» og knappen «Gå til Oversikt» | FR-3 |
 | S1b | Personvern ved innlogging | Vises én gang, første gang brukeren logger inn og ikke har godtatt personvern | Egen side (ikke dialog, endret 1.12.2026): notater går til KI-tjenesten, ansvar for personopplysninger, lenke til S15. Knappen «Jeg har forstått og godtar» lagrer tidspunktet. | FR-7, NFR-3 |
 | S6b | Opplasting pågår | «Last opp» på S6 | Filnavn, fremdrift som reiserute og beskjed om å ikke lukke fanen | FR-8 |
@@ -124,7 +124,7 @@ Her står hvordan komponentene oppfører seg. Utseendet står i DESIGN.md under 
 - Studenten klikker eller trykker for å gjøre noe. Alle handlinger er vanlige lenker, knapper eller skjemaer.
 - **Quiz med tastatur:** Tab flytter til alternativgruppen. Piltastene velger alternativ, og et alternativ kan også velges med mellomrom. Enter eller Tab til «Neste» går videre. Det er ingen egne hurtigtaster, så det er ingenting å lære.
 - **Lagring:** Et svar lagres når studenten går til et annet spørsmål. Det finnes ingen egen «Lagre»-knapp. Lukker studenten fanen, er alle svar fram til forrige spørsmål lagret, og det siste valget også hvis HTMX rakk å sende det.
-- **Sletting** skjer bare via bekreftelsessidene S13 og S13b, der studenten trykker «Slett emnet og alt innhold» eller «Slett notatet og alt innhold». Det er ingen popup og ingen angring. En quiz kan ikke slettes alene. *(Endret 3.12.2026: S13b for å slette et notat.)*
+- **Sletting** skjer bare via bekreftelsessidene S13 og S13b, der studenten trykker «Slett emnet og alt innhold» eller «Slett notatet og alt innhold». Det er ingen popup og ingen angring. En quiz kan ikke slettes alene. Siden man kommer til etterpå (S3 eller S4), viser en statusmelding øverst, for eksempel «Notatet «HTML-forelesning» er slettet.». Meldingen står i et hvitt kort med grønn stripe, som «Lært» på S12, og vises bare én gang. *(Endret 3.12.2026: S13b for å slette et notat. Endret 6.12.2026: statusmeldingen etter sletting.)*
 - **Forbudt:** dra-og-slipp som eneste måte å gjøre noe på, informasjon som bare vises når man holder musepekeren over, tidsgrenser i quizen, automatiske popup-vinduer, karuseller og animasjoner som ikke kan slås av.
 
 ## Tilgjengelighet
@@ -146,7 +146,7 @@ Appen følger WCAG 2.2 nivå A og AA (NFR-8). Kontrastkravene står i DESIGN.md.
 | Skjermbilde | Krav som må sjekkes |
 |---|---|
 | S1 Logg inn, S2 Registrer | Feltene har `<label>` og `autocomplete="email"` / `current-password` / `new-password`. Innliming og passordbehandlere er tillatt, og det er ingen CAPTCHA (3.3.8). Feilmeldinger står over skjemaet, er koblet til feltet med `aria-describedby`, og fokus flyttes til dem (3.3.1). |
-| S3 Oversikt, S4 Emne | Kortene er lenker med tydelig tekst, for eksempel «Webutvikling, 4 notater, dekningsgrad 62 %». Dekningsstolpen har `role="img"` med prosent i `aria-label`, eller er skjult for skjermleser når prosenten allerede står som tekst (1.1.1). |
+| S3 Oversikt, S4 Emne | Kortene er lenker med tydelig tekst, for eksempel «Webutvikling, 4 notater, dekningsgrad 62 %». Dekningsstolpen har `role="img"` med prosent i `aria-label`, eller er skjult for skjermleser når prosenten allerede står som tekst (1.1.1). Etter sletting (S13 eller S13b) står en statusmelding øverst i innholdet, med `role="status"`, og den får fokus, så skjermleseren leser den opp (4.1.3). Meldingen vises bare én gang. |
 | S5 Vilkår | Bekreftelsen er vanlig tekst på siden. Vilkårsteksten står i S1b og i S15, ikke i en rulleboks, og nevner KI-tjenesten (Anthropic), ansvaret for personopplysninger og at quizene kan inneholde feil (FR-7, NFR-9). |
 | S6 Last opp | Filvelgeren har synlig etikett og hjelpetekst om formater og størrelse koblet med `aria-describedby`. Det er ingen dra-og-slipp (2.5.7). Feil meldes med `role="alert"` (4.1.3). |
 | S7 Notat | Radioknappene for vanskelighetsgrad ligger i `<fieldset>` med `<legend>`. Tallfeltet har `min` og `max` og en feilmelding i tekst. Historikken er en ekte `<table>` med `<th scope>` på store skjermer. Låste knapper har `aria-disabled` og en forklaring. |
@@ -155,8 +155,8 @@ Appen følger WCAG 2.2 nivå A og AA (NFR-8). Kontrastkravene står i DESIGN.md.
 | S9 Ta quiz, S12 Øv på feil | Alternativene er ekte radioknapper i `<fieldset>`, og `<legend>` er spørsmålsteksten. Hvert spørsmål har `lang` satt til notatets språk når det ikke er norsk (3.1.2). «Spørsmål 3 av 10» er tekst og ikke bare en stolpe. Fokus flyttes til spørsmålet når studenten trykker «Neste». Quizen har ingen tidsgrense (2.2.1). KI-merket står i teksten og leses opp før spørsmålet (NFR-9). |
 | S10 Se over og lever | Ubesvarte spørsmål er lenker med teksten «Spørsmål 4 – ikke besvart». Låst «Lever» har en synlig forklaring. |
 | S11 Resultat | Poengsummen leses opp som tekst, for eksempel «7 av 10 riktige». Riktig og feil vises med ikon, ordet «Riktig» eller «Feil» og farge, aldri bare farge (1.4.1). Ikonene har `aria-hidden`, fordi ordet står ved siden av. |
-| S13 Slett emne | Siden sier nøyaktig hva som slettes, for eksempel «4 notater, 9 quizer og all historikk». «Avbryt» kommer før «Slett» i tab-rekkefølgen. |
-| S13b Slett notat | Som S13. Siden sier hva som slettes, for eksempel «notatet med fila, 2 quizer, forsøkene, feilbanken og all historikk for notatet». «Avbryt» kommer før «Slett» i tab-rekkefølgen. |
+| S13 Slett emne | Siden sier nøyaktig hva som slettes, for eksempel «4 notater, 9 quizer og all historikk». «Avbryt» kommer før «Slett» i tab-rekkefølgen. Etter sletting har meldingen på S3 `role="status"` og får fokus, så skjermleseren leser den opp (4.1.3). |
+| S13b Slett notat | Som S13. Siden sier hva som slettes, for eksempel «notatet med fila, 2 quizer, forsøkene, feilbanken og all historikk for notatet». «Avbryt» kommer før «Slett» i tab-rekkefølgen. Etter sletting har meldingen på S4 `role="status"` og får fokus, som for S13. |
 | S14 Ikke funnet | Siden har en h1 «Fant ikke siden» og knappen «Gå til Oversikt». Den sier ikke om dataene finnes (FR-3). |
 | Navigasjonspanelet (fra `lg`) | Panelet er en `<nav aria-label="Emner og notater">` som står før `main`, etter toppfeltet. «Hopp til innhold» er fortsatt første fokus og hopper over panelet (2.4.1). Navnet er en lenke foran `<details>`, ikke inne i `<summary>`, så det ikke blir et interaktivt element inni et annet (4.1.2). `<summary>` har pilen og teksten «Notater i …» eller «Quizer i …» for skjermleser, og sier om lista er åpen. Pilen er et tegn i en `<span aria-hidden="true">`, ikke generert innhold, så den leses aldri opp. Lenken til siden man står på (S4 eller S7), har `aria-current="page"`. Et emne eller notat man står under, men ikke på, har `aria-current="location"`. Begge vises med kant og halvfet skrift, ikke bare farge (1.4.1). Pilen er 24px bred, og radene er omtrent 32px høye (2.5.8). Et anker som `#quiz-<id>` havner ikke under toppfeltet, fordi `scroll-padding-top` er satt på `html` (2.4.11). |
 
