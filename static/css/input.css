@@ -159,6 +159,20 @@ details[open] > .navpanel-rad .navpanel-pil {
   font-weight: 600;
 }
 
+/* Søk i navigasjonspanelet (spec-sok-i-navigasjonspanelet). Feltet har `hidden` til navsok.js
+   viser det. Linja under sier antall treff eller «Ingen treff» (aria-live), og tar ingen
+   plass når den er tom. */
+.navsok {
+  padding: 0 0.5rem 0.5rem;
+}
+.navsok-status {
+  padding-top: 0.25rem;
+  color: var(--color-ink-secondary);
+}
+.navsok-status:empty {
+  padding-top: 0;
+}
+
 /* Fokusring: 2 px, og i toppfeltet en lys variant */
 :focus-visible {
   outline: 2px solid var(--color-accent-strong);

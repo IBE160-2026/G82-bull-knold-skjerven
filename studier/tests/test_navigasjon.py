@@ -4,6 +4,7 @@ import re
 
 from django.contrib.auth.models import AnonymousUser
 from django.db import connection
+from django.templatetags.static import static
 from django.test import RequestFactory, TestCase
 from django.test.utils import CaptureQueriesContext
 from django.urls import resolve
@@ -365,3 +366,45 @@ class SporringerTest(TestCase):
         request.resolver_match = resolve("/")
         with self.assertNumQueries(0):
             self.assertEqual(navigasjon(request), {"vis_navigasjon": False})
+
+
+class SokTest(PanelTestCase):
+    """Søkefeltet i panelet (spec-sok-i-navigasjonspanelet). Filtreringen testes i nettleseren."""
+
+    @property
+    def skript(self):
+        return f'<script src="{static("js/navsok.js")}" defer></script>'
+
+    def test_feltet_er_skjult_til_skriptet_viser_det(self):
+        lag_kjede(self.bruker, "HTML")
+        panel = self.panel("/")
+        self.assertRegex(panel, r'<div class="navsok" data-navsok-boks hidden>')
+        self.assertRegex(
+            panel,
+            r'<label for="navsok"[^>]*>Søk i emner og notater</label>\s*'
+            r'<input id="navsok" type="search"',
+        )
+        self.assertIn(
+            '<p id="navsok-status" class="navsok-status" aria-live="polite">', panel
+        )
+        # Feltet står over emnelista.
+        self.assertLess(panel.index('id="navsok"'), panel.index('data-navsok="emne"'))
+
+    def test_emner_notater_og_quizer_er_merket_for_skriptet(self):
+        lag_kjede(self.bruker, "HTML")
+        panel = self.panel("/")
+        for type_ in ("emne", "notat", "quiz"):
+            with self.subTest(type_=type_):
+                self.assertIn(f'data-navsok="{type_}"', panel)
+
+    def test_ingen_emner_gir_ikke_sokefelt(self):
+        panel = self.panel("/")
+        self.assertNotIn('id="navsok"', panel)
+        self.assertIn("Ingen emner ennå", panel)
+
+    def test_skriptet_lastes_bare_med_panelet(self):
+        self.assertIn(self.skript, self.client.get("/").content.decode())
+        self.client.logout()
+        self.assertNotIn(self.skript, self.client.get("/logg-inn/").content.decode())
+        self.client.force_login(lag_bruker("ny@eks.no"))
+        self.assertNotIn(self.skript, self.client.get("/vilkar/").content.decode())

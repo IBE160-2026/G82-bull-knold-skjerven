@@ -11,14 +11,23 @@
   aria-hidden, dreid ned når raden er åpen), en tekst for skjermleser («Notater i …»)
   og en usynlig kopi av navnet, så raden blir like høy som lenken.
   Dataene kommer fra den late context processoren `navigasjon` (bare egne data, AD-8).
+  Søkefeltet (spec-sok-i-navigasjonspanelet) rendres med `hidden`, og navsok.js viser det
+  og filtrerer på `data-navsok`. Uten JavaScript vises det ikke, og panelet er som før.
 {% endcomment %}
 <nav aria-label="Emner og notater" class="navpanel hidden lg:block">
   <div class="rounded-lg border border-border-subtle bg-surface p-2 text-sm shadow-md">
+    {% if navigasjon.emner %}
+    <div class="navsok" data-navsok-boks hidden>
+      <label for="navsok" class="block pt-1 pb-1 font-semibold text-ink-secondary">Søk i emner og notater</label>
+      <input id="navsok" type="search" autocomplete="off" spellcheck="false" class="block w-full rounded-md border border-border-control bg-surface px-2 py-1.5 text-ink">
+      <p id="navsok-status" class="navsok-status" aria-live="polite"></p>
+    </div>
+    {% endif %}
     <p class="px-2 pt-1 pb-2 font-semibold text-ink-secondary">Emner</p>
     {% if navigasjon.emner %}
     <ul class="flex flex-col gap-0.5">
       {% for emne in navigasjon.emner %}
-      <li class="navpanel-punkt">
+      <li class="navpanel-punkt" data-navsok="emne">
         <a href="{% url 'studier:emne' emne.pk %}" class="navpanel-lenke{% if emne.aktiv %} navpanel-aktiv{% endif %}"{% if emne.aria_current %} aria-current="{{ emne.aria_current }}"{% endif %}>{{ emne.navn }}</a>
         <details{% if emne.aktiv %} open{% endif %}>
           <summary class="navpanel-rad"><span class="navpanel-pil" aria-hidden="true">▸</span><span class="sr-only">Notater i {{ emne.navn }}</span><span class="navpanel-lenke navpanel-plass{% if emne.aktiv %} navpanel-aktiv{% endif %}" aria-hidden="true">{{ emne.navn }}</span></summary>
@@ -26,7 +35,7 @@
           {% if notater %}
           <ul class="ml-3 flex flex-col gap-0.5 border-l border-border-subtle pl-2">
             {% for notat in notater %}
-            <li class="navpanel-punkt">
+            <li class="navpanel-punkt" data-navsok="notat">
               <a href="{% url 'studier:notat' notat.pk %}" class="navpanel-lenke{% if notat.aktiv %} navpanel-aktiv{% endif %}"{% if notat.aria_current %} aria-current="{{ notat.aria_current }}"{% endif %}>{{ notat.navn }}</a>
               <details{% if notat.aktiv %} open{% endif %}>
                 <summary class="navpanel-rad"><span class="navpanel-pil" aria-hidden="true">▸</span><span class="sr-only">Quizer i {{ notat.navn }}</span><span class="navpanel-lenke navpanel-plass{% if notat.aktiv %} navpanel-aktiv{% endif %}" aria-hidden="true">{{ notat.navn }}</span></summary>
@@ -34,7 +43,7 @@
                 {% if quizer %}
                 <ul class="ml-3 flex flex-col border-l border-border-subtle pl-2">
                   {% for quiz in quizer %}
-                  <li><a href="{% url 'studier:notat' notat.pk %}#quiz-{{ quiz.pk }}" class="block rounded-md px-2 py-1.5 text-ink-secondary no-underline hover:bg-surface-muted hover:underline">{{ quiz.get_vanskelighetsgrad_display }}, {{ quiz.antall_sporsmal }} spørsmål</a></li>
+                  <li data-navsok="quiz"><a href="{% url 'studier:notat' notat.pk %}#quiz-{{ quiz.pk }}" class="block rounded-md px-2 py-1.5 text-ink-secondary no-underline hover:bg-surface-muted hover:underline">{{ quiz.get_vanskelighetsgrad_display }}, {{ quiz.antall_sporsmal }} spørsmål</a></li>
                   {% endfor %}
                 </ul>
                 {% else %}

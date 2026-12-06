@@ -711,6 +711,143 @@ class AxeTest(StaticLiveServerTestCase):
         self.side.wait_for_selector("[aria-invalid=true]")
         self.sjekk("S16 tomt navn")
 
+    # Søk i navigasjonspanelet (spec-sok-i-navigasjonspanelet). Standardvinduet er bredere
+    # enn lg, så panelet vises.
+
+    def _synlig(self, selector):
+        return self.side.locator(selector).is_visible()
+
+    def _apen(self, selector):
+        return self.side.locator(selector).evaluate(
+            "li => li.querySelector(':scope > details').open"
+        )
+
+    def _emne(self, emne):
+        return f'[data-navsok="emne"]:has(> a[href="/emner/{emne.pk}/"])'
+
+    def _notat(self, notat):
+        return f'[data-navsok="notat"]:has(> a[href="/notater/{notat.pk}/"])'
+
+    def _vent_pa_status(self, tekst):
+        """Statuslinja oppdateres litt etter siste tastetrykk (aria-live)."""
+        self.side.wait_for_function(
+            "tekst => document.getElementById('navsok-status').textContent === tekst",
+            arg=tekst,
+        )
+
+    def test_sok_i_navigasjonspanelet(self):
+        bruker = self.seed()
+        notat = self.notat(HTML)
+        annet = self.notat(DOCX)
+        emnet = self._emne(notat.emne)
+        okonomi = self._emne(opprett_emne(bruker, "Økonomi og årsregnskap"))
+        ovelser = self._emne(opprett_emne(bruker, "Øvelser i læring"))
+        notatet = self._notat(notat)
+        andre = self._notat(annet)
+        self.gaa_til("/")
+        felt = self.side.get_by_label("Søk i emner og notater")
+        self.assertTrue(felt.is_visible())
+        self.assertEqual(felt.get_attribute("type"), "search")
+        status = self.side.locator("#navsok-status")
+        self.assertEqual(status.get_attribute("aria-live"), "polite")
+        innhold = self.side.locator("main").bounding_box()
+
+        # Notatnavnet med store bokstaver: bare emnet og notatet vises, og de er åpne.
+        felt.fill(notat.navn.upper())
+        self.assertTrue(self._synlig(emnet))
+        self.assertFalse(self._synlig(okonomi))
+        self.assertTrue(self._synlig(notatet))
+        self.assertFalse(self._synlig(andre))
+        self.assertTrue(self._apen(emnet))
+        self.assertTrue(self._apen(notatet))
+        self._vent_pa_status("1 treff")
+        self.assertEqual(self.side.locator("main").bounding_box(), innhold)
+        self.sjekk("Navigasjonspanelet med søk")
+
+        # Esc tømmer feltet, og alt er som før: synlig og lukket (S3).
+        felt.press("Escape")
+        self.assertEqual(felt.input_value(), "")
+        self.assertEqual(self.side.locator("[data-navsok][hidden]").count(), 0)
+        self.assertEqual(self.side.locator(".navpanel details[open]").count(), 0)
+        self._vent_pa_status("")
+
+        # «N treff» er antall emne- og notatrader som selv passer. «-og-» står i to av de
+        # tre notatnavnene i Webutvikling, men i ingen emnenavn.
+        felt.fill("-og-")
+        self._vent_pa_status("2 treff")
+        self.assertTrue(self._synlig(notatet))
+        self.assertFalse(self._synlig(andre))
+        self.assertFalse(self._synlig(okonomi))
+
+        # Æ, ø og å, med og uten norske bokstaver.
+        for sok, emne, ikke in (
+            ("okonomi og arsregnskap", okonomi, ovelser),
+            ("Oekonomi", okonomi, ovelser),
+            ("Aarsregnskap", okonomi, ovelser),
+            ("ovelse", ovelser, okonomi),
+            ("laering", ovelser, okonomi),
+        ):
+            with self.subTest(sok=sok):
+                felt.fill(sok)
+                self.assertTrue(self._synlig(emne))
+                self.assertTrue(self._apen(emne))
+                self.assertFalse(self._synlig(ikke))
+                self.assertFalse(self._synlig(emnet))
+
+        # Quiztekstene søkes ikke i.
+        felt.fill("lett")
+        self._vent_pa_status("Ingen treff")
+        self.assertFalse(self._synlig(emnet))
+
+        # Ingen treff.
+        felt.fill("finnes ikke")
+        self.assertFalse(self._synlig(emnet))
+        self.assertFalse(self._synlig(okonomi))
+        self._vent_pa_status("Ingen treff")
+        self.sjekk("Navigasjonspanelet uten treff")
+
+    def test_sok_pa_s7_gir_tilbake_det_som_var_apent(self):
+        bruker = self.seed()
+        notat = self.notat(HTML)
+        emnet = self._emne(notat.emne)
+        notatet = self._notat(notat)
+        opprett_emne(bruker, "Økonomi og årsregnskap")
+        self.gaa_til(f"/notater/{notat.pk}/")
+        lenker = self.side.locator(".navpanel [aria-current]")
+        for_sok = lenker.evaluate_all(
+            "ls => ls.map(l => [l.getAttribute('href'), l.getAttribute('aria-current')])"
+        )
+        self.assertTrue(self._apen(emnet))
+        self.assertTrue(self._apen(notatet))
+
+        felt = self.side.get_by_label("Søk i emner og notater")
+        felt.fill("okonomi")
+        self.assertFalse(self._synlig(emnet))
+        self.assertFalse(self._apen(emnet))
+
+        felt.press("Escape")
+        self.assertTrue(self._synlig(emnet))
+        self.assertTrue(self._apen(emnet))
+        self.assertTrue(self._apen(notatet))
+        self.assertEqual(
+            lenker.evaluate_all(
+                "ls => ls.map(l => [l.getAttribute('href'), l.getAttribute('aria-current')])"
+            ),
+            for_sok,
+        )
+        self.sjekk("S7 etter søk i panelet")
+
+    def test_sokefeltet_vises_ikke_uten_javascript(self):
+        self.kontekst.close()
+        self.kontekst = self.nettleser.new_context(
+            locale="nb-NO", java_script_enabled=False
+        )
+        self.side = self.kontekst.new_page()
+        self.seed()
+        self.gaa_til("/")
+        self.assertTrue(self._synlig('nav[aria-label="Emner og notater"]'))
+        self.assertFalse(self._synlig("#navsok"))
+
     # Menyen åpen, så lenkene i den også sjekkes.
 
     def test_meny_apen(self):
