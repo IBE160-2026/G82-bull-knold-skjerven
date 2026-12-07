@@ -30,10 +30,16 @@ Magnus ba om dette før innleveringen:
   - Teksten om mock-svarene var utdatert og er rettet. De er ekte genereringer fra 1.12.
 - **Rydding:** Strukturen var allerede ryddig. Det er ingen hemmeligheter, byggefiler eller løse filer i roten. Det som manglet, var oversikten, og den står nå i README-en. Ingen filer er slettet eller gitt nytt navn, fordi mange specs og logger lenker til dem.
 - **Tester:** ruff er grønn, og 918 tester besto. Alle 26 relative lenker i README-en finnes.
+- **CI:** CI på `main` hadde feilet siden 6.12 (`415489e` og senere). Én axe-test, `test_mobil_s11_resultat_riktige_svar_apne`, meldte target-size for en «Meld som feil»-lenke.
+  - Årsaken: lenken lå delvis under det sticky toppfeltet etter at tastaturet rullet ned til «Vis riktige svar». Lokalt var 6 px synlig.
+  - Testen feilet på Linux, men ikke på Windows, fordi skriftene gir ulik layout. Det er ikke en feil i appen.
+  - Rettet i `11b337c`: axe sjekker fra toppen av siden etter at boksen er åpnet. Alle 74 nettlesertester besto lokalt, og det gjorde også requirements, migreringer, ruff og 918 tester.
+  - GitHub startet ingen CI-kjøring for pushene 7.12 kveld, selv om workflowen er aktiv. Grunnen er ukjent.
 - **Lærdom:** tekst med æøå i en bash-heredoc ble skrevet som Windows-1252 og måtte konverteres. Bruk Write-verktøyet eller Python med `encoding="utf-8"`.
 
 ### Åpne punkter
 - Fyll ut `brukertest-6-5.md` med deltakere og funn, og sett 6.5 til `done` (obligatorisk).
 - Dokumenter klonetesten på macOS/Linux i 6.2, og sett 6.2 til `done` (obligatorisk).
 - Skriv refleksjonsrapporten, del 2 (obligatorisk).
+- Sjekk at CI kjører og er grønn på siste commit før fristen. GitHub startet ingen kjøring for pushene 7.12 kveld (obligatorisk).
 - Gruppa går over og godkjenner Claudes vurdering i avsnitt 8 av `ki-kvalitet-6-4.md`.

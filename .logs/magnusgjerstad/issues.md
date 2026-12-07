@@ -97,3 +97,4 @@
 - [x] 2026-12-07 [for-innlevering](969-2026-12-07-20-08-21-for-innlevering.md) — README: prosess og KI-bruk, testkommando, mappeoversikt og skjermbilde (løst 2026-12-07, se [readme-prosess-og-modelltest](968-2026-12-07-20-34-52-readme-prosess-og-modelltest.md))
 - [ ] 2026-12-07 [for-innlevering](969-2026-12-07-20-08-21-for-innlevering.md) — refleksjonsrapporten (del 2, 30 %) skrives og leveres
 - [ ] 2026-12-07 [readme-prosess-og-modelltest](968-2026-12-07-20-34-52-readme-prosess-og-modelltest.md) — gruppa går over og godkjenner Claudes vurdering i avsnitt 8 av ki-kvalitet-6-4.md (148 av 150)
+- [ ] 2026-12-07 [readme-prosess-og-modelltest](968-2026-12-07-20-34-52-readme-prosess-og-modelltest.md) — sjekk at CI kjører og er grønn på siste commit før 15.12 kl. 15. Den var rød fra 6.12 til 11b337c, og GitHub startet ingen kjøring for pushene 7.12 kveld
