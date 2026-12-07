@@ -166,7 +166,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 |---|---|---|---|---|---|
 | **S1: Innlogging** | | | | | |
 | [MAG-01](test_feedback_magnus.md), [MAR-01](test_feedback_martin.md), [MAR-02](test_feedback_martin.md) | S1 | Skjemaet lå nederst, og felt og knapp var vanskelige å se. Se sammenslåtte funn | feil | alvorlig | rettet i `744667a` (PR #18), må sjekkes i nettleser |
-| [MAR-07](test_feedback_martin.md) | S1 | Feilmeldingen ved feil innlogging leses ikke opp | UU | alvorlig | rettet i `a04bed1`: fokus flyttes til meldingen med fokus.js, må sjekkes med VoiceOver (Martin) |
+| [MAR-07](test_feedback_martin.md) | S1 | Feilmeldingen ved feil innlogging leses ikke opp | UU | alvorlig | rettet i `a04bed1`: fokus flyttes til meldingen med fokus.js. OK med NVDA 7.12 (sluttkontroll-6-3.md, avsnitt 6) |
 | **S3 og S4: Oversikt og emne** | | | | | |
 | [CHR-01](test_feedback_christian.md) | S3 | «Fortsett der du slapp» blir rotete og skyver emnene ned. Avgjort: emnene først, «Fortsett der du slapp» under. Sammenslåing med `<details>` står fortsatt som forslag | forbedring | mindre | rettet i `36360cd`: emnene først, siste forsøk vises, resten i `<details>` |
 | [CHR-02](test_feedback_christian.md) | S4 | «I feilbanken» → «Spørsmål i feilbanken» i flisen og på notatkortene | forbedring | kosmetisk | rettet i `36360cd` |
@@ -182,10 +182,10 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | [MAR-05](test_feedback_martin.md) | S8 | I testmodus går S8 for fort til å følge stegene med VoiceOver | observasjon | mindre | rettet i `a9c27bd`: 10 s i «Lager spørsmål» (`TESTMODUS_FORSINKELSE`), må sjekkes med VoiceOver |
 | **S9–S12: Quiz, levering, resultat og øving** | | | | | |
 | [MAG-11](test_feedback_magnus.md) | S9 | Man må rulle for å trykke «Neste» på hvert spørsmål | forbedring | alvorlig | rettet i `89aeef7`: Neste har 75 px klaring på 1366×657 og 150 px på mobil (målt med Playwright) |
-| [MAR-04](test_feedback_martin.md) | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten | UU | alvorlig | rettet i `a04bed1`: radiogroup med spørsmålet som navn, må sjekkes med VoiceOver (Martin) |
-| [MAR-08](test_feedback_martin.md) | S9 | KI-merket «Laget av KI» leses ikke før spørsmålet | UU | alvorlig | rettet i `a04bed1`: KI-merket får fokus først, må sjekkes med VoiceOver (Martin) |
+| [MAR-04](test_feedback_martin.md) | S9 | VoiceOver leser quizens navn, men ikke spørsmålsteksten | UU | alvorlig | rettet i `a04bed1`: radiogroup med spørsmålet som navn. OK med NVDA 7.12 (sluttkontroll-6-3.md, avsnitt 6) |
+| [MAR-08](test_feedback_martin.md) | S9 | KI-merket «Laget av KI» leses ikke før spørsmålet | UU | alvorlig | rettet i `a04bed1`: KI-merket får fokus først. OK med NVDA 7.12 (sluttkontroll-6-3.md, avsnitt 6) |
 | [MAG-07](test_feedback_magnus.md) | S10 | Meldingen om ubesvarte spørsmål lenker ikke til dem | forbedring | alvorlig | rettet i `02d9129` (D4 A), må sjekkes i nettleser |
-| [MAR-06](test_feedback_martin.md) | S11 | Poengsummen leses ikke opp når resultatet åpnes | UU | alvorlig | rettet i `a04bed1`: poengsummen får fokus, må sjekkes med VoiceOver (Martin) |
+| [MAR-06](test_feedback_martin.md) | S11 | Poengsummen leses ikke opp når resultatet åpnes | UU | alvorlig | rettet i `a04bed1`: poengsummen får fokus. OK med NVDA 7.12 (sluttkontroll-6-3.md, avsnitt 6) |
 | [MAG-09](test_feedback_magnus.md) | S12 | «Øv på feil (1)», men neste økt har alle tre spørsmålene | feil | alvorlig | kunne ikke gjenskapes 30.11. Telleren og den nye økten gir samme tall i testene (regresjonstest lagt til). Magnus prøver igjen og noterer stegene hvis det skjer |
 | [CHR-03](test_feedback_christian.md) | S12 | Tre tydelige valg når «Øv på feil» er ferdig | forbedring | mindre | rettet: B i `02d9129`, C i `f028d1e` (story 7.2) |
 | [CHR-06](test_feedback_christian.md) | S7, S12 | Skal «Øv på feil» samle alle feilene i notatet, eller være per quiz? | observasjon | mindre | avvist i D2: øving per notat og per emne, ikke per quiz |

@@ -95,7 +95,7 @@ Gjøres av en i gruppa, i testmodus med testbrukeren (`sensor@farequiz.no` / `se
 | # | Sjekk | OK / funn | Merknad |
 |---|---|---|---|
 | 1 | Hele kjerneflyten kan gjøres med bare tastatur (Tab, Shift+Tab, Enter, mellomrom, piltaster i radiogruppen), uten mus | OK | Gjennomført med tastatur: S3, emne, quiz, lever og resultat. Fokusringen var synlig. |
-| 2 | Hele kjerneflyten med NVDA (Windows) eller VoiceOver (macOS eller iOS) | | |
+| 2 | Hele kjerneflyten med NVDA (Windows) eller VoiceOver (macOS eller iOS) | OK | Kjørt med NVDA 2026.3 av Christian 7.12. Se avsnitt 6. |
 | 3 | Synlig fokus på alle lenker, knapper, felt og menyen, også i toppfeltet (mørk bakgrunn) | OK | Fokusringen var synlig på toppfeltet, innlogging, svaralternativer og meny. |
 | 4 | «Hopp til innhold» vises ved første Tab og flytter fokus til innholdet | OK | Hopp til innhold vises ved første Tab og flytter fokus til innholdet. |
 | 5 | S8: hvert steg («Leser filen», «Lager spørsmål», «Sjekker quizen») leses opp som statusmelding, uten at de samme stegene leses på nytt | OK | VoiceOver leste opp stegene. Genereringen var kort, og gjentakelse ble ikke observert. |
@@ -140,3 +140,32 @@ Etter designløkka og rettingene i `a04bed1` og `115bc7f` er det som kan sjekkes
 Resultatsiden viser ikke fasit eller begrunnelse for feil svar som ikke er lært. Det er riktig etter AD-20 (`fasit_synlig`), ikke en feil.
 
 **Gjenstår manuelt:** punkt 2 (hele kjerneflyten med NVDA eller VoiceOver), at MAR-06, MAR-07 og MAR-08 faktisk leses opp, og punkt 6, 7 og 12. Fokusflyttingen over viser bare at fokus havner på riktig element, ikke hva skjermleseren sier.
+
+## 6. Skjermlesertest med NVDA 7.12.2026
+
+Etter Magnus' sju nye funksjoner (`5595598`) er punkt 2 og MAR-04, MAR-06, MAR-07 og MAR-08 kjørt med skjermleser.
+
+| | |
+|---|---|
+| Utført av | Christian Rogne Bull |
+| Dato | 7.12.2026 |
+| Skjermleser | NVDA 2026.3 med Microsoft Jon (norsk bokmål) |
+| Enhet og operativsystem | Windows 10 |
+| Oppsett | Testmodus, testbrukeren etter `seed_testdata`, `runserver` på `main` (`5595598`) |
+
+| # | Sjekk | Resultat |
+|---|---|---|
+| 1 / MAR-07 | S1: feil passord | OK. Feilmeldingen leses opp |
+| 2 | S3: «Hopp til innhold», overskrifter og landemerker | OK |
+| 3 | Navigasjonspanelet: åpne, lukke og søke | OK |
+| 4 | S6: «Last opp» uten fil og med testdokument | OK. Feilmeldingen leses opp og får fokus |
+| 5 | S8: stegene mens quizen lages | OK. Hvert steg leses opp |
+| 6 / MAR-04 / MAR-08 | S9: når quizen åpnes og etter «Neste» | OK. «Laget av KI» leses før spørsmålet, og piltastene velger svar |
+| 7 | S10: levere med manglende svar | OK. Feilmeldingen leses opp |
+| 8 / MAR-06 | S11 og S12-resultatet: poengsummen når siden åpnes, og «Vis riktige svar» | OK. Poengsummen leses opp |
+| 9 | S17: endre passord med feil nåværende passord | OK. Feilmeldingen leses opp |
+| 10 | Sammendrag på et notat | OK |
+
+Ingen funn. Brukeren rapporterte samlet at alt fungerte med skjermleser. Det er ikke ført egne merknader per rad.
+
+**Fortsatt hoppet over:** punkt 6 (timeout og feil på S8) og punkt 12 (engelsk uttale), fordi de krever ekte modell, og punkt 7 (S6b og S6c), fordi opplastingen i testmodus er for rask. Begrunnelsen er den samme som i avsnitt 4.

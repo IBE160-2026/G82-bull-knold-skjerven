@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 12:26
-last_updated: 2026-12-02
+last_updated: 2026-12-07
 project: G82-bull-knold-skjerven
 project_key: NOKEY
 tracking_system: file-system
@@ -83,9 +83,9 @@ development_status:
   # skrev README-en.
   6-2-readme-og-test-med-ny-klone: review
   # 6.3: tastatur er kontrollert av Martin 29.11, feilfargen er #963D1C (D6.3), og reflow, 200 %
-  # og fokusflytting er kjørt automatisk 2.12 (avsnitt 5 i sluttkontroll-6-3.md). Venter på
-  # skjermleser: punkt 2 og MAR-06/07/08 med VoiceOver eller NVDA.
-  6-3-sluttkontroll-av-tilgang-og-universell-utforming: review
+  # og fokusflytting er kjørt automatisk 2.12 (avsnitt 5 i sluttkontroll-6-3.md). Skjermleser:
+  # punkt 2 og MAR-04/06/07/08 er OK med NVDA 7.12 (avsnitt 6). Punkt 6, 7 og 12 er hoppet over.
+  6-3-sluttkontroll-av-tilgang-og-universell-utforming: done
   # 6.4: kjørt mot ekte modell 1.12. 30 spørsmål feilet (28–29 av 30), rettet med
   # PROMPT_VERSJON 2 (ekstra spørsmål som kuttes). ki-kvalitet-6-4.md er fylt ut, og SM-2
   # (149 av 150, 99,3 %) er godkjent av Christian 1.12.
