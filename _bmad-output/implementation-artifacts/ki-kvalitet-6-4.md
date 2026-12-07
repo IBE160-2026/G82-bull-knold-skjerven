@@ -108,3 +108,37 @@ Haiku er ikke kjørt. Sonnet når målet med god margin, med 99,3 % gode spørsm
 | PRD-endring | Ingen. Maks 30 spørsmål (FR-11) beholdes etter rettingen. |
 | Ny `PROMPT_VERSJON` og mock-svar | Ja: `PROMPT_VERSJON` 2 med ekstra spørsmål som kuttes til valgt antall, og nye mock-svar (commit `93128d0`). `seed_testdata` og testen med ny klone fra 6.2 bør kjøres igjen. |
 
+## 8. Tillegg 7.12: ekte forelesningsnotater
+
+Målingen over brukte gruppas egne testdokumenter. 7.12 kjørte Magnus og Claude appens KI-funksjoner på tre ekte forelesninger fra andre emner, for å se om quiz og sammendrag (FR-36) holder på notater gruppa ikke har laget selv. PDF-ene og spørsmålene er ikke committet, fordi forelesningene tilhører emnene de kommer fra.
+
+**Oppsett:**
+- **Kommando:** `uv run python scripts/test_ekte_modell.py ut.json <pdf> ...`
+- **Funksjonene:** de samme som jobben bruker: `les_fil`, `generer` + `sjekk` og `oppsummer`.
+- **Frist:** 120 s, som `TIDSFRIST`.
+- **Versjoner:** `claude-sonnet-5-5`, `PROMPT_VERSJON` 2 og `OPPSUMMERING_VERSJON` 1.
+- **Kall per dokument:** sammendrag, quiz med 30 spørsmål på middels og quiz med 10 spørsmål på lett og vanskelig.
+
+| Dokument | Størrelse | Språk | Sammendrag | 30 middels | 10 lett | 10 vanskelig |
+|---|---|---|---|---|---|---|
+| AIKI100, tilstandsrom (lysbilder, mest bilder) | 1,5 MB | nynorsk | OK, 18 s | OK, 60 s | OK, 18 s | OK, 24 s |
+| IBE430, forelesning 2 (lysbilder) | 3,1 MB | bokmål | OK, 21 s | OK, 53 s | OK, 21 s | OK, 31 s |
+| IBE430, forelesning 4, innkjøp (lysbilder) | 3,7 MB | bokmål | OK, 28 s | OK, 49 s | OK, 21 s | OK, 31 s |
+
+**Resultat:**
+- **Kallene:** alle 12 besto `sjekk`, stoppet med `end_turn` og brukte under halve fristen. Det lengste kallet tok 60 s.
+- **Sammendragene:** hvert sammendrag har 6 avsnitt og 15 begreper, som er taket i `sjekk_sammendrag`.
+- **Språk:** quiz og sammendrag for AIKI100 kom på nynorsk (`nn`), samme språk som notatet.
+- **Lysbilder:** AIKI100-PDF-en har bare 5 800 tegn uttrekkbar tekst. Likevel brukte spørsmålene tall som bare står i figurene, for eksempel kostnadene i søkegrafen. Det støtter valget om å sende PDF-en hel (avsnitt 6).
+
+**Manuell vurdering:** laget av Claude 7.12, og ikke godkjent av gruppa ennå. 148 av 150 spørsmål er gode (98,7 %). Målet er 90 %, og alle spørsmålene har ett riktig svar. To spørsmål er underkjent:
+- IBE430-4, middels: «Hvem lager purchase requisition-dokumentet, og hvilken informasjon fylles ut av innkjøp?» spør om to ting, men alternativene svarer bare på den andre. Spørsmålet blander også norsk og engelsk.
+- IBE430-2, vanskelig: spørsmålet viser til «definisjonen i spørsmål 6», som er en oppgave i forelesningen. Studenten har ikke den sammenhengen.
+
+**Merknader som ikke underkjenner:**
+- **«Tim» og «Tom»:** quizen kaller lagerarbeideren i SSB «Tim», mens sammendraget sier «Tom». Kilden er selv inkonsistent, fordi lærebokteksten sier Tim og lysbildene Tom. Lysbilde 32 lar også lagerarbeideren lage rekvisisjonen, mens boka sier lagersjef David, som quizen følger.
+- **«A» og «A*»:** AIKI100-quizen spør hva best-først med heuristikk «ofte blir kalla», og svaret er «A». Det stemmer med fagterminologien, men er lett å forveksle med A*.
+- **Upresis formulering:** ett spørsmål sier at heuristikken i A* må være «mindre enn» reell kostnad. Det riktige er «ikke større enn», og vanskelig-quizen formulerer det slik.
+- **Blandet språk:** ett alternativ i IBE430-2 står på engelsk, fordi det er sitert fra boka.
+
+**Konklusjon:** appen holder kvaliteten og tidsfristen også på ekte forelesningsnotater fra andre fag. Ingen endring i prompt, modell eller `effort`.
