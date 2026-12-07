@@ -31,6 +31,10 @@ SEKSJONER = (
     "Testmodus",
     "Ekte modell",
     "Mobil på samme nett",
+    "Kjøre testene",
+    "Mappestruktur",
+    "Prosess og KI-bruk",
+    "Kjente begrensninger",
     "For gruppa",
     "Medlemmer",
 )
