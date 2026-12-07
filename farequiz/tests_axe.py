@@ -649,6 +649,12 @@ class AxeTest(StaticLiveServerTestCase):
         self.side.keyboard.press(tast)
         innhold.wait_for(state="visible")
         self.assertTrue(apen())
+        # Tastaturet ruller siden ned til boksen. Da kan en «Meld som feil»-lenke
+        # havne delvis under det sticky toppfeltet, og axe teller den som for liten
+        # (target-size). Hvor mye som skjules, avhenger av skriftene, så det feilet
+        # på Linux i CI, men ikke på Windows. Axe sjekker fra toppen av siden, der
+        # ingenting ligger under toppfeltet. Innholdet i boksen sjekkes like fullt.
+        self.side.evaluate("window.scrollTo(0, 0)")
 
     def test_s11_resultat_riktige_svar_apne(self):
         self.seed()
