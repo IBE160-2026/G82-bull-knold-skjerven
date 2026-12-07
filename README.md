@@ -121,5 +121,3 @@ Nettlesertesten med axe (universell utforming) kjøres med `uv run playwright in
 - Christian R Bull
 - Martin Skjerven
 - Magnus Gjerstad
-
-Changelog: Fjernet Henrik L Knold ettersom han fortsatt ikke har gitt en lyd fra seg :/
