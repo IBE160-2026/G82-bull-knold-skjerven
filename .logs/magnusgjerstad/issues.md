@@ -91,3 +91,9 @@
 - [x] 2026-12-06 [sju-nye-funksjoner](970-2026-12-06-21-31-38-sju-nye-funksjoner.md) — test sammendrag, bilder (mobilbilder, håndskrift) og PPTX med ekte modell. Alt er testet med mock og testmodus (løst 2026-12-07: testet med ekte modell, fungerer ifølge Magnus)
 - [x] 2026-12-06 [sju-nye-funksjoner](970-2026-12-06-21-31-38-sju-nye-funksjoner.md) — ingen grense på gjentatte passordforsøk på S1, S17 og S18. Kjent begrensning, må løses samlet om den skal løses (strøket 2026-12-07 av Magnus: kjent begrensning)
 - [x] 2026-12-06 [sju-nye-funksjoner](970-2026-12-06-21-31-38-sju-nye-funksjoner.md) — DESIGN.md: komponentlistene (advarselskort, fareknapp, skjemakort) nevner ikke S17 og S18 (strøket 2026-12-07 av Magnus)
+- [ ] 2026-12-07 [for-innlevering](969-2026-12-07-20-08-21-for-innlevering.md) — fyll ut brukertest-6-5.md med deltakere (D1–D5), observasjoner og funn med alvorlighet, og sett 6.5 til done
+- [ ] 2026-12-07 [for-innlevering](969-2026-12-07-20-08-21-for-innlevering.md) — dokumenter klonetesten på macOS/Linux (hvem, OS, dato) i 6.2, og sett 6.2 til done
+- [x] 2026-12-07 [for-innlevering](969-2026-12-07-20-08-21-for-innlevering.md) — dokumenter testen med ekte modell (sammendrag, bilder, PPTX, ZIP) (løst 2026-12-07: tre forelesnings-PDF-er, avsnitt 8 i ki-kvalitet-6-4.md. Bilder, PPTX og ZIP er testet av Magnus, men ikke dokumentert)
+- [x] 2026-12-07 [for-innlevering](969-2026-12-07-20-08-21-for-innlevering.md) — README: prosess og KI-bruk, testkommando, mappeoversikt og skjermbilde (løst 2026-12-07, se [readme-prosess-og-modelltest](968-2026-12-07-20-34-52-readme-prosess-og-modelltest.md))
+- [ ] 2026-12-07 [for-innlevering](969-2026-12-07-20-08-21-for-innlevering.md) — refleksjonsrapporten (del 2, 30 %) skrives og leveres
+- [ ] 2026-12-07 [readme-prosess-og-modelltest](968-2026-12-07-20-34-52-readme-prosess-og-modelltest.md) — gruppa går over og godkjenner Claudes vurdering i avsnitt 8 av ki-kvalitet-6-4.md (148 av 150)
