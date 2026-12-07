@@ -6,10 +6,11 @@
 {% comment %}
   S15. Teksten står i et kort, og `.tekst` gir overskrifter, avsnitt, lister og lenker stil
   (designløkka, gruppe 1). Punktet om sletting av brukerkonto er endret 6.12.2026 (FR-38).
+  Løftene om feilmeldinger og varsel er endret 7.12.2026 så de stemmer med v1 (deferred-work 1.2).
 {% endcomment %}
 <article aria-labelledby="personvern-tittel" class="tekst rounded-lg border border-border-control bg-surface p-5 shadow-md md:p-8">
 <h1 id="personvern-tittel">Personvernerklæring for FåreQuiz</h1>
-<p>Sist oppdatert: 06.12.2026</p>
+<p>Sist oppdatert: 07.12.2026</p>
 <p>Denne personvernerklæringen beskriver hvordan FåreQuiz («vi», «oss» eller «behandlingsansvarlig») behandler personopplysninger når du bruker tjenesten <strong>FåreQuiz</strong>. Behandlingen skjer i samsvar med personopplysningsloven og EUs personvernforordning (GDPR).</p>
 
 <h2>1. Behandlingsansvarlig og virkeområde</h2>
@@ -25,7 +26,7 @@
 <ul>
   <li><strong>Kontoinformasjon:</strong> E-postadresse og kryptografisk hashet passord for autentisering og kontroll av eierskap. Vi samler ikke inn navn, fødselsdato, adresse, profilbilde eller øvrige profilopplysninger.</li>
   <li><strong>Brukergenerert innhold (notater og quizer):</strong> Tekst og notater du laster opp, samt emner og quizer som genereres i tjenesten.</li>
-  <li><strong>Dokumentasjons- og driftsdata:</strong> Tidspunkt for når du godtok brukervilkårene, samt nødvendige tekniske logger for drift, feilsøking og informasjonssikkerhet. Vi lagrer ikke IP-adresser eller tekst fra notatene i driftslogger. Feilmeldinger lagres med feiltype og tidspunkt, og slettes automatisk etter 30 dager.</li>
+  <li><strong>Dokumentasjons- og driftsdata:</strong> Tidspunkt for når du godtok brukervilkårene, samt nødvendige tekniske logger for drift, feilsøking og informasjonssikkerhet. Vi lagrer ikke IP-adresser eller tekst fra notatene i driftslogger. Feilmeldinger skrives med feiltype og tidspunkt til konsollen på maskinen som kjører tjenesten, og lagres ikke i en fil eller database. Når en quiz eller et sammendrag ikke kan lages, lagres feiltypen sammen med notatet og slettes når notatet slettes.</li>
 </ul>
 <p><strong>Forbud mot personopplysninger i notater:</strong> FåreQuiz er utelukkende beregnet for faglige notater og pensumtekst. Det er <strong>ikke tillatt</strong> å laste opp særlige kategorier av personopplysninger (sensitive opplysninger, jf. GDPR art. 9), taushetsbelagt informasjon eller personopplysninger om deg selv eller tredjeparter (slik som navn på medstudenter, forelesere eller andre enkeltpersoner). Du er selv ansvarlig for at materialet du laster opp ikke inneholder slike opplysninger i strid med våre brukervilkår. Dersom vi blir kjent med at slikt materiale er lastet opp i strid med vilkårene, forbeholder vi oss retten til å slette innholdet uten forvarsel.</p>
 
@@ -61,7 +62,7 @@
 <h2>6. Lagringstid og sletting</h2>
 <ul>
   <li><strong>Sletting av innhold:</strong> Du kan når som helst slette enkeltstående emner eller notater og tilhørende innhold direkte i tjenesten. Opplastede notater lagres sammen med emnet, slik at nye quizer kan lages uten ny opplasting. Når et emne slettes, slettes alle notater, quizer og historikk i emnet. Når et notat slettes, slettes fila, quizene og historikken for notatet.</li>
-  <li><strong>Sletting av brukerkonto:</strong> Du kan når som helst slette brukerkontoen din selv under «Konto» i menyen. Da slettes alt som er lagret om deg i FåreQuiz: kontoen med e-postadressen og passord-hashen, og alle emner, notater med filer, quizer, sammendrag og all historikk. Tekst som allerede er sendt til Anthropic, slettes etter reglene i punkt 4.1, og driftslogger slettes etter lagringstiden i punkt 2. Slettingen kan ikke angres.</li>
+  <li><strong>Sletting av brukerkonto:</strong> Du kan når som helst slette brukerkontoen din selv under «Konto» i menyen. Da slettes alt som er lagret om deg i FåreQuiz: kontoen med e-postadressen og passord-hashen, og alle emner, notater med filer, quizer, sammendrag og all historikk. Tekst som allerede er sendt til Anthropic, slettes etter reglene i punkt 4.1, og driftslogger følger punkt 2. Slettingen kan ikke angres.</li>
 </ul>
 
 <h2>7. Informasjonskapsler (cookies) og lokal lagring</h2>
@@ -79,7 +80,7 @@
 <p>Forespørsler om utøvelse av rettigheter sendes til <strong>ola@normann.no</strong>. Vi vil besvare henvendelsen uten ugrunnet opphold og senest innen én måned, forutsatt at vi kan bekrefte identiteten din. Dersom du mener at vår behandling av personopplysninger er i strid med personvernregelverket, har du rett til å klage til <strong>Datatilsynet</strong> (datatilsynet.no).</p>
 
 <h2>9. Endringer i personvernerklæringen</h2>
-<p>Vi forbeholder oss retten til å oppdatere denne personvernerklæringen ved endringer i tjenesten, underleverandører eller gjeldende regelverk. Den til enhver tid gjeldende versjonen vil være tilgjengelig i tjenesten. Ved vesentlige endringer vil du bli varslet ved innlogging eller per e-post.</p>
+<p>Vi forbeholder oss retten til å oppdatere denne personvernerklæringen ved endringer i tjenesten, underleverandører eller gjeldende regelverk. Den til enhver tid gjeldende versjonen er tilgjengelig i tjenesten, og datoen øverst viser når den sist ble endret.</p>
 
 <h2>10. Opphavsrett og bruk av innhold</h2>
 <p>FåreQuiz er laget for egen læring av pensum og forelesninger, ikke for undervisning eller vurdering. Opphavsretten til koden, designet og teksten i tjenesten tilhører rettighetshaverne Christian Rogne Bull, Magnus Gjerstad og Martin Gomnæs Skjerven. Det er kun det vi selv har produsert i tjenesten vi har opphavsrett til. Quizer som lages for en bruker, er bare tilgjengelige for den brukeren, og vi gjør ikke krav på opphavsrett til dem. Alle som får tilgang til tjenesten, kan bruke den til det den er laget for. De har ikke rett til å ta ut, kopiere, publisere, distribuere eller bruke deler av innholdet, herunder denne personvernerklæringen, utenfor tjenesten uten skriftlig avtale med rettighetshaverne. Notater og andre dokumenter som brukere laster opp, tilhører brukeren eller den som har rettighetene til dokumentet, ikke FåreQuiz.</p>

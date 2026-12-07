@@ -323,7 +323,7 @@ class OffentligeSiderTest(TestCase):
         self.assertEqual(svar.status_code, 200)
         self.assertContains(svar, "Ola Normann")
         self.assertContains(svar, "ola@normann.no")
-        self.assertContains(svar, "Sist oppdatert: 06.12.2026")
+        self.assertContains(svar, "Sist oppdatert: 07.12.2026")
         self.assertNotContains(svar, "[")
         # FR-38: kontoen slettes på kontosiden, ikke ved å ta kontakt.
         self.assertContains(
@@ -332,6 +332,9 @@ class OffentligeSiderTest(TestCase):
         )
         self.assertNotContains(svar, "Ta kontakt på Ola Normann")
         self.assertNotContains(svar, "ikke mulig å slette brukerkontoen")
+        # v1 lagrer ikke feilmeldinger i 30 dager og sender ingen e-post (deferred-work 1.2).
+        self.assertNotContains(svar, "slettes automatisk etter 30 dager")
+        self.assertNotContains(svar, "per e-post")
 
     def test_bare_tre_sider_er_offentlige(self):
         for sti in ("/logg-inn/", "/registrer/", "/personvern/"):
