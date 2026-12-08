@@ -448,7 +448,8 @@ class AnnensJobbTest(GenereringTestCase):
                 {"vanskelighetsgrad": "lett", "antall": "5"},
             )
         self.assertEqual(svar_s8.status_code, 404)
-        self.assertEqual(svar_steg.status_code, 404)
+        # Steg-svaret er det samme som for en jobb som ikke finnes (8.12).
+        self.assertContains(svar_steg, feilmeldinger.NOTAT_FINNES_IKKE)
         self.assertEqual(svar_s7.status_code, 404)
         les_fil.assert_not_called()
         jobb.refresh_from_db()

@@ -47,6 +47,18 @@ class FeilTestCase(GenereringTestCase):
                 return svar
         self.fail(f"Jobben ble ikke ferdig, status {jobb.status}.")
 
+    def assertSluttfragment(self, svar):
+        self.assertEqual(svar.status_code, 200)
+        html = svar.content.decode()
+        self.assertIn('<div id="fremdrift" hx-swap-oob="innerHTML">', html)
+        self.assertIn(_varsel(feilmeldinger.NOTAT_FINNES_IKKE), html)
+        self.assertIn('<a href="/" class="underline">Gå til Oversikt</a>', html)
+        self.assertIn('<div id="handlinger" hx-swap-oob="innerHTML"></div>', html)
+        self.assertNotIn('id="spor"', html)
+        self.assertNotIn("hx-post", html)
+        self.assertNotIn("HX-Redirect", svar.headers)
+        self.assertFalse(Quiz.objects.exists())
+
     def assertProvIgjen(self, html, jobb):
         """«Prøv igjen» med autofocus i et vanlig POST-skjema mot S7 med jobbens valg."""
         skjema = re.search(
@@ -232,18 +244,6 @@ class ProvIgjenTest(FeilTestCase):
 
 
 class NotatSlettetTest(FeilTestCase):
-    def assertSluttfragment(self, svar):
-        self.assertEqual(svar.status_code, 200)
-        html = svar.content.decode()
-        self.assertIn('<div id="fremdrift" hx-swap-oob="innerHTML">', html)
-        self.assertIn(_varsel(feilmeldinger.NOTAT_FINNES_IKKE), html)
-        self.assertIn('<a href="/" class="underline">Gå til Oversikt</a>', html)
-        self.assertIn('<div id="handlinger" hx-swap-oob="innerHTML"></div>', html)
-        self.assertNotIn('id="spor"', html)
-        self.assertNotIn("hx-post", html)
-        self.assertNotIn("HX-Redirect", svar.headers)
-        self.assertFalse(Quiz.objects.exists())
-
     def test_emnet_slettes_mens_steget_kjorer(self):
         jobb = opprett_jobb(self.notat, "middels", 10)
         self._steg(jobb)  # leser
@@ -283,7 +283,8 @@ class NotatSlettetTest(FeilTestCase):
 
 
 class AnnensJobbTest(FeilTestCase):
-    def test_annens_jobb_gir_404_ved_steg_og_s8(self):
+    def test_annens_jobb_gir_sluttfragment_ved_steg_og_404_ved_s8(self):
+        """Steg-svaret er det samme som for en jobb som ikke finnes (sluttkontrollen 6.3, 8.12)."""
         annen = _innlogget(lag_bruker("annen@eks.no"))
         annens_emne = Emne.objects.create(eier=annen, navn="Annet")
         annens_notat = last_opp(
@@ -299,10 +300,13 @@ class AnnensJobbTest(FeilTestCase):
         Genereringsjobb.objects.filter(pk=aktiv.pk).update(
             startet=timezone.now() - timedelta(seconds=10)
         )
+        ukjent = self.client.post("/jobber/999999/steg/", headers=HTMX)
         with mock.patch.object(ki, "les_fil") as les_fil:
             for jobb in (aktiv, gammel):
                 with self.subTest(jobb=jobb.pk):
-                    self.assertEqual(self._steg(jobb).status_code, 404)
+                    steg = self._steg(jobb)
+                    self.assertSluttfragment(steg)
+                    self.assertEqual(steg.content, ukjent.content)
                     svar = self.client.get(f"/jobber/{jobb.pk}/")
                     self.assertEqual(svar.status_code, 404)
         les_fil.assert_not_called()

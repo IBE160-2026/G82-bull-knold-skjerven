@@ -1,0 +1,20 @@
+# Samler hver persons commits under ett navn i `git log` og `git shortlog`.
+# Format: Riktig navn <riktig e-post> Navn i commiten <e-post i commiten>
+
+# Christian. «Your Name» er hans commits 15.–16.09 før git-navnet var satt
+# (BMAD-konfigurasjonen i 1b20358 har user_name: Chbul).
+Christian R Bull <chbul5469@himolde.no> crbull <chbul5469@himolde.no>
+Christian R Bull <chbul5469@himolde.no> Your Name <you@example.com>
+
+# Martin
+Martin Skjerven <maskj9635@himolde.no> MAGSKJ <maskj9635@himolde.no>
+
+# Magnus, med tre e-poster og to skrivemåter
+Magnus Gjerstad <magnus.gjerstad@himolde.no> magnusgjerstad <magnus.gjerstad@himolde.no>
+Magnus Gjerstad <magnus.gjerstad@himolde.no> magnusgjerstad <magnusgjerstad00@hotmail.no>
+Magnus Gjerstad <magnus.gjerstad@himolde.no> MagnusGjerstad <magnusgjerstad00@hotmail.no>
+
+# Emnestaben, ikke medlemmer av gruppa. TesAgi-HiMolde oppdaterte medlemslista
+# i README-en 19.09, som i flere andre gruppers repoer.
+Bård Pettersen (emnestab) <bard.i.a.pettersen@himolde.no> Bård Pettersen <bard.i.a.pettersen@himolde.no>
+TesAgi (emnestab) <jocitokja@gmail.com> TesAgi <jocitokja@gmail.com>

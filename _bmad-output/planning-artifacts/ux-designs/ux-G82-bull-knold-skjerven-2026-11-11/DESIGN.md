@@ -3,7 +3,7 @@ name: FåreQuiz
 description: Quizapp for studenter som lager quiz av forelesningsnotater. Tailwind CSS i Django-maler. Dokumentet beskriver bare det som avviker fra Tailwinds standarder.
 status: final
 created: 2026-11-11
-updated: 2026-12-06
+updated: 2026-12-08
 sources:
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/addendum.md
@@ -137,7 +137,7 @@ Appen bruker Tailwind CSS i Django-maler og arver Tailwinds standarder for farge
 
 ## Farger
 
-Paletten er varm og holder seg til sand, krem og brunt. Kaffebrun er hovedfargen, latte er detaljen, og terrakotta og salvie brukes bare til tilbakemelding om svar. Den erstatter den kalde grå-, svarte og grønne fargen, og den er valgt for å være varm og innbydende.
+Paletten er varm og holder seg til sand, krem og brunt. Kaffebrun er hovedfargen, latte er detaljen, og terrakotta og salvie brukes bare til tilbakemelding om svar. Paletten erstatter de kalde grå, svarte og grønne fargene og er valgt for å være varm og innbydende.
 
 - **Tonet bakgrunn (`{colors.page-bg}`)** er bakgrunnen for siden, fra topp til bunn. Den har svake høydekoter i `{colors.border-subtle}` (`kart.svg`), en stiplet rute i `{colors.accent}` og en diskret kompassrose. Kartlinjene gir tekstur og dybde, men de skal ikke konkurrere med kortene.
 - **Krem (`{colors.surface}`)** er bakgrunnen for kort og flashcard. Kortene har en brunlig skygge (`rgba(62, 39, 35, 0.12)`), slik at de løfter seg frem.
@@ -162,7 +162,7 @@ Appen bruker systemfonter (Tailwinds `font-sans`). De er raske, ser kjente ut p�
 - `{typography.meta}`: dato, antall, vanskelighetsgrad og KI-merket.
 - `{typography.score}`: poengsum og dekningsgrad i prosent. Tallene bruker `tabular-nums`, slik at de står på linje.
 
-All tekst angis i `rem`, slik at 200 % tekstforstørrelse virker (WCAG 1.4.4). Teksten skrives aldri i store bokstaver, og den er aldri smalere enn 16px på mobil.
+All tekst angis i `rem`, slik at 200 % tekstforstørrelse virker (WCAG 1.4.4). Teksten skrives aldri i store bokstaver, og brødteksten er aldri mindre enn 16px på mobil.
 
 ## Layout og avstand
 
@@ -172,7 +172,7 @@ Knapper og svaralternativer er minst `{spacing.tap-min}` (44px) høye. Det er go
 
 ## Høyde og dybde
 
-Kort skal løftes fra bakgrunnen. De hvite kortene har en tydelig, men lett skygge (`card`), og flashcardet i quizen har en litt tyngre skygge (`flashcard`). Skyggen er mørk nok til å se, men den er ikke tung. Kort som kan klikkes, løftes 2px når musepekeren er over, med mykere skygge. Bevegelsen slås av hvis brukeren har valgt redusert bevegelse. Toppfeltet har ingen skygge, siden det er mørkt.
+Kort skal løftes fra bakgrunnen. De kremhvite kortene har en tydelig, men lett skygge (`card`), og flashcardet i quizen har en litt tyngre skygge (`flashcard`). Skyggen er mørk nok til å se, men den er ikke tung. Kort som kan klikkes, løftes 2px når musepekeren er over, med mykere skygge. Bevegelsen slås av hvis brukeren har valgt redusert bevegelse. Toppfeltet har ingen skygge, siden det er mørkt.
 
 ## Hjørner
 
@@ -212,20 +212,20 @@ Hjørnene er avrundet, men forsiktig. Inndatafelt har `{rounded.sm}`, knapper `{
 
 | Gjør | Ikke gjør |
 |---|---|
-| Bruk `{colors.accent-strong}` til tekst, knapper og fokus | Bruk `{colors.accent-strong}` til tekst og knapper, og `{colors.accent}` bare til dekor eller hover |
+| Bruk `{colors.accent-strong}` til tekst, knapper og fokus, og `{colors.accent}` bare til dekor eller hover | Bruk `{colors.accent}` (latte) til tekst, kanter, ikoner eller fremdrift som må synes |
 | Vis prosent som tekst ved siden av hver stolpe | La farge eller stolpelengde være eneste informasjon |
 | Vis riktig og feil med ikon, tekst og farge | Vis riktig og feil bare med grønt og rødt |
-| Ha høyst én hovedknapp per skjermbilde | Ha flere farget knapper som konkurrerer |
+| Ha høyst én hovedknapp per skjermbilde | Ha flere fargede knapper som konkurrerer |
 | Gi knapper og alternativer minst 44px høyde | Bruk små tekstlenker som eneste handling på mobil |
 | Hold deg til sand, krem og brunt, med latte som detalj | Bruk gradienter, konfetti eller flere figurer. Fåret i ballongen er den eneste figuren. |
 
 ## Designløkka (1.12.2026)
 
-Alle skjermbildene ble gått gjennom i fem grupper etter D1 i møtet 29.11, med poeng på hierarki, lesbarhet, knapper og felt, plass, riktig info og konsistens. Komponentene over som er merket med designløkka, kom derfra. Poeng før og etter, bilder og hver endring står i [designloggen](../../../implementation-artifacts/designlokke/designlogg.md). Alle sidene endte på minst 4 av 5, og UU-kravene (axe, 320 px, 200 % zoom og 44 px trykkflate) holder.
+Alle skjermbildene ble gjennomgått i fem grupper etter D1 i møtet 29.11, med poeng på hierarki, lesbarhet, knapper og felt, plass, riktig info og konsistens. Komponentene over som er merket med designløkka, kom derfra. Poeng før og etter, bilder og hver endring står i [designloggen](../../../implementation-artifacts/designlokke/designlogg.md). Alle sidene endte på minst 4 av 5, og UU-kravene (axe, 320 px, 200 % zoom og 44 px trykkflate) holder.
 
 ## UI-løkka (3.12.2026)
 
-Etter navigasjonspanelet ble alle tilstandene gått gjennom på nytt, se [designlogg.md](../../../implementation-artifacts/designlokke/designlogg.md). Fargene og tokenene er de samme som før. Endringene:
+Etter navigasjonspanelet ble alle tilstandene gjennomgått på nytt, se [designlogg.md](../../../implementation-artifacts/designlokke/designlogg.md). Fargene og tokenene er de samme som før. Endringene:
 
 - **Sideoppsett:** Fra `lg` står panelet (16rem) og innholdet (48rem) som én sentrert gruppe med 2rem mellomrom. Bunnteksten følger innholdet.
 - **H1:** fet, 24 px på mobil og 30 px fra `md`. Seksjonsoverskriftene (h2) er fortsatt 18 px, halvfet.
@@ -245,4 +245,4 @@ Etter navigasjonspanelet ble alle tilstandene gått gjennom på nytt, se [design
 
 ## Forside (S1)
 
-Forsiden for besøkende har en hero: overskrift og kort intro til venstre med knappen «Registrer deg», og en stabel med tre flashcards til høyre. Under hero er tre kremhvite informasjonskort (last opp, ta quizen, øv på feilene), og så innloggingsskjemaet. Flashcardene er dekorative (`aria-hidden`), og informasjonen står i teksten.
+Forsiden for besøkende har en hero: overskrift og kort intro til venstre med knappen «Registrer deg», og en stabel med tre flashcards til høyre. Under heroen står tre kremhvite informasjonskort (last opp, ta quizen, øv på feilene), og så innloggingsskjemaet. Flashcardene er dekorative (`aria-hidden`), og informasjonen står i teksten.

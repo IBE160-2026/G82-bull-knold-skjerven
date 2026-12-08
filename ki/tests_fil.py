@@ -77,6 +77,42 @@ class LesFilTest(SimpleTestCase):
         )
         self.assertIn("\nWCAG\n", innhold.data)
 
+    def test_docx_tabeller_kommer_med_i_rekkefolge(self):
+        sti = self.mappe / "tabell.docx"
+        dokument = docx.Document()
+        dokument.add_paragraph("Før tabellen")
+        tabell = dokument.add_table(rows=4, cols=3)
+        for rad, celler in enumerate(
+            [("Begrep", "Betydning", "Eksempel"), ("WCAG", "Retningslinjer", "1.4.3")]
+        ):
+            for kolonne, tekst in enumerate(celler):
+                tabell.cell(rad, kolonne).text = tekst
+        # Rad 3 står tom, og rad 4 har en celle slått sammen over to kolonner.
+        tabell.cell(3, 0).merge(tabell.cell(3, 1)).text = "Sammenslått  celle"
+        tabell.cell(3, 2).text = "Siste"
+        # En tabell inne i en celle blir en del av cellens tekst.
+        tabell.cell(1, 2).add_table(rows=1, cols=1).cell(0, 0).text = "Nøstet"
+        dokument.add_paragraph("Etter tabellen")
+        dokument.save(str(sti))
+
+        self.assertEqual(
+            les_fil(sti).data.split("\n"),
+            [
+                "Før tabellen",
+                "Begrep | Betydning | Eksempel",
+                "WCAG | Retningslinjer | 1.4.3 Nøstet",
+                "Sammenslått celle | Siste",
+                "Etter tabellen",
+            ],
+        )
+
+    def test_docx_med_bare_en_tabell_har_innhold(self):
+        sti = self.mappe / "bare-tabell.docx"
+        dokument = docx.Document()
+        dokument.add_table(rows=1, cols=2).cell(0, 1).text = "Pensum"
+        dokument.save(str(sti))
+        self.assertEqual(les_fil(sti).data.strip(), "| Pensum")
+
     def test_txt_utf8_med_og_uten_bom(self):
         for koding in ("utf-8", "utf-8-sig"):
             sti = self.mappe / f"{koding}.txt"

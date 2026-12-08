@@ -64,3 +64,6 @@ Thumbs.db
 db.sqlite3
 media/
 /staticfiles/
+
+# Lokale filer som ikke skal i repoet, for eksempel forelesninger brukt til testing med ekte modell
+/lokalt/
