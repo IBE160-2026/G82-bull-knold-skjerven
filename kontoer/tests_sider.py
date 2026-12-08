@@ -357,6 +357,9 @@ class OffentligeSiderTest(TestCase):
         for tekst in (
             "Øv på forelesningene dine",
             "Registrer deg",
+            # Brukertest 6.5, F4: registreringen står også øverst i kortet.
+            "Første gang her? Du må lage en bruker før du kan logge inn.",
+            "Har du ikke konto?",
             "Last opp notatet",
             "Ta quizen",
             "Øv på feilene",

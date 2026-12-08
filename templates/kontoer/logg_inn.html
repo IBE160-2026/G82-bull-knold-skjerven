@@ -9,6 +9,14 @@
 
 <section aria-labelledby="logg-inn-tittel" class="mb-8 rounded-lg border border-border-control bg-surface p-5 shadow-md">
   <h2 id="logg-inn-tittel" class="mb-4 text-xl font-semibold">Logg inn</h2>
+  {% comment %}
+  Brukertest 6.5, F4: D2 prøvde å logge inn før hun hadde laget en bruker. Registreringen
+  står derfor også øverst i kortet, som en knapp. Den lille lenken nederst er beholdt.
+  {% endcomment %}
+  <div class="mb-4 border-l-4 border-accent-strong bg-surface-sunken px-3 py-3">
+    <p class="font-semibold">Første gang her? Du må lage en bruker før du kan logge inn.</p>
+    <a href="{% url 'kontoer:registrer' %}" class="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink no-underline hover:bg-surface-muted">Registrer deg</a>
+  </div>
   {% if testmodus %}
   <section aria-labelledby="testbruker-overskrift" class="mb-4 rounded-lg border border-border-subtle bg-surface-muted p-4">
     <h3 id="testbruker-overskrift" class="font-semibold">Testbruker</h3>

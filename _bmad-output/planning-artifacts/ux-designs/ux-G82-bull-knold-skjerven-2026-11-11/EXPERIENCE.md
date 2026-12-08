@@ -20,7 +20,7 @@ Utseendet står i [DESIGN.md](DESIGN.md). Begrepene følger ordlisten i PRD-en (
 
 | # | Skjermbilde | Nås fra | Formål | Krav |
 |---|---|---|---|---|
-| S1 | Forside og logg inn | Åpne appen uten å være innlogget | Hero med «Registrer deg», tre informasjonskort, og e-post og passord under. Etter sletting av kontoen står «Kontoen er slettet.» øverst, og den får fokus (lagt til 6.12.2026). | FR-2, FR-38 |
+| S1 | Forside og logg inn | Åpne appen uten å være innlogget | Hero med «Registrer deg», tre informasjonskort, og e-post og passord under. Etter sletting av kontoen står «Kontoen er slettet.» øverst, og den får fokus (lagt til 6.12.2026). Øverst i innloggingskortet står «Første gang her? Du må lage en bruker før du kan logge inn.» med knappen «Registrer deg», og lenken «Har du ikke konto? Registrer deg» står fortsatt under skjemaet (lagt til 8.12.2026 etter brukertest 6.5, F4). | FR-2, FR-38 |
 | S2 | Registrer | Lenke på S1 | Ny konto | FR-1 |
 | S3 | **Oversikt** (startside) | Innlogging, logoen «FåreQuiz» | Alle emner med dekningsgrad, «Nytt emne». Etter sletting av et emne står en statusmelding øverst, og den får fokus. | FR-4, FR-25 |
 | S4 | Emne | Kort på S3 | Notatene i emnet med dekningsgrad, «Last opp notat», «Gi nytt navn», «Slett emne». Etter sletting av et notat står en statusmelding øverst, og den får fokus. | FR-5, FR-6, FR-24, FR-25 |

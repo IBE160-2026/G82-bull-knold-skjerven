@@ -245,4 +245,4 @@ Etter navigasjonspanelet ble alle tilstandene gjennomgått på nytt, se [designl
 
 ## Forside (S1)
 
-Forsiden for besøkende har en hero: overskrift og kort intro til venstre med knappen «Registrer deg», og en stabel med tre flashcards til høyre. Under heroen står tre kremhvite informasjonskort (last opp, ta quizen, øv på feilene), og så innloggingsskjemaet. Flashcardene er dekorative (`aria-hidden`), og informasjonen står i teksten.
+Forsiden for besøkende har en hero: overskrift og kort intro til venstre med knappen «Registrer deg», og en stabel med tre flashcards til høyre. Under heroen står tre kremhvite informasjonskort (last opp, ta quizen, øv på feilene), og så innloggingsskjemaet. Flashcardene er dekorative (`aria-hidden`), og informasjonen står i teksten. *(Lagt til 8.12.2026 etter brukertest 6.5, F4:)* Øverst i innloggingskortet står en boks med 4px `{colors.accent-strong}`-kant til venstre på `{colors.surface-sunken}`, med halvfet tekst «Første gang her? Du må lage en bruker før du kan logge inn.» og «Registrer deg» som sekundærknapp i full bredde.
