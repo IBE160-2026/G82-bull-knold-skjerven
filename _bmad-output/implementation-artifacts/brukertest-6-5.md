@@ -33,7 +33,7 @@ Dokumentet har tre deler: forberedelse, gjennomføring og funn. Kopier observasj
 
 | Deltaker | Studieprogram og år | Har brukt quiz-apper før | Enhet for mobiloppgaven | Dato |
 |---|---|---|---|---|
-| D1 | | | | |
+| D1 | Ikke medstudent, kjenner lederen. *(Fyll inn hva D1 studerer eller jobber med, og om D1 har sett appen før)* | | Mobil | 8.12.2026 |
 | D2 | | | | |
 | D3 | | | | |
 | D4 | | | | |
@@ -111,6 +111,37 @@ Svar på spørsmålene etterpå:
 4.
 5.
 
+## Observasjoner
+
+### D1
+
+Deltaker: D1 · Dato: 8.12.2026 · Leder: Christian · Observatør: Christian (samme person: testen kjøres alene hjemme, så lederen skriver notatene selv) · Enhet i oppgave 7: mobil (modell og nettleser: iPhone, Safari)
+
+Oppsett: PC-en på hjemmenettet, `runserver 0.0.0.0:8000`, testmodus, `main` på `90d8411`.
+
+| # | Løst? (ja / med nøling / gav opp) | Tid (ca.) | Hvor stoppet de? | Hva misforstod de? | Hva sa de? (sitat) |
+|---|---|---|---|---|---|
+| 1 | ja | | – | – | |
+| 2 | ja | | – | – | |
+| 3 | ja | | – | – | |
+| 4 | med nøling | | Notatsiden etter opplastingen, der nivå og antall måtte velges på nytt | Trodde nivået og antallet på opplastingssiden gjaldt notatet. De gjelder bare ZIP-filer (F1) | |
+| 5 | ja | | «Vis riktige svar» under resultatet | Trodde knappen viste svarene som var riktige, men den viste fasiten for de feil svarene (F2) | |
+| 6 | ja | | – | – | |
+| 7 | ja | | Ingen steder. Fortsatte forsøket på mobil og leverte uten problemer | Ingenting | |
+| 8 | med nøling | | «Øv på feil» etter første øving: 1 av 3 riktige, men de samme tre spørsmålene kom igjen | Forventet at spørsmålet D1 svarte riktig på, var ute av feilbanken. Forstod ikke regelen om to riktige på rad (F3) | |
+| 9 | ja | | – | – | |
+| 10 | ja | | – | – | |
+| 11 | ja | | – | – | |
+| 12 | ja | | – | – | |
+
+Svar på spørsmålene etterpå:
+
+1.
+2.
+3.
+4.
+5.
+
 ## 3. Funn
 
 Samle funnene etter alle testene. Ett funn per problem. Skriv hvor mange deltakere som møtte det.
@@ -124,9 +155,9 @@ Alvorlighet:
 
 | # | Skjermbilde og oppgave | Funn | Deltakere (av N) | Alvorlighet | Rettet (commit) eller åpent punkt med begrunnelse |
 |---|---|---|---|---|---|
-| F1 | | | | | |
-| F2 | | | | | |
-| F3 | | | | | |
+| F1 | S6 opplasting, oppgave 3–4 | Feltene for nivå og antall vises for alle filer, men brukes bare for en ZIP-fil. Ved én vanlig fil må nivå og antall velges en gang til på notatsiden. Overskriften «Quizer for en ZIP-fil» blir oversett. | 1 (D1) | Alvorlig | Rettet i `f4f8a7a`: feltene vises bare når en ZIP-fil er valgt. |
+| F2 | S11 resultat, oppgave 5 | «Vis riktige svar (N)» blir lest som «vis svarene jeg hadde riktig», men den viser fasiten for de feil svarene. | 1 (D1) | Mindre | Rettet i `f4f8a7a`: navnet er beholdt, og boksen viser nå spørsmålene som ble besvart riktig, med begrunnelse. Fasiten for feil svar vises først når spørsmålet er lært (FR-35 og AD-20 endret). |
+| F3 | S12 øvingsresultat, oppgave 8 | Et spørsmål blir lært først etter to riktige på rad (FR-23). Etter ett riktig svar kommer spørsmålet igjen, og D1 trodde det var en feil. Telleren «1 av 2 riktige på rad» forklarte det ikke godt nok. | 1 (D1) | Alvorlig | Rettet i `f4f8a7a`: regelen er beholdt, og poengkortet sier «Et spørsmål forsvinner fra feilbanken først når du har svart riktig på det to ganger på rad.» så lenge noe ligger i feilbanken. |
 
 Åpne punkter føres også i `.logs/<bruker>/issues.md` med lenke til dette dokumentet.
 
@@ -134,10 +165,10 @@ Alvorlighet:
 
 | | |
 |---|---|
-| Antall deltakere | *(3–5)* |
-| Datoer | |
-| Påbegynt forsøk videreført på mobil | *(hvilke deltakere, enhet)* |
-| Antall funn per alvorlighet | *(kritisk / alvorlig / mindre / kosmetisk)* |
-| Rettet | *(antall, commits)* |
-| Åpne punkter | *(antall, med begrunnelse i tabellen over)* |
+| Antall deltakere | 1 så langt (D1). *(3–5)* |
+| Datoer | 8.12.2026 (D1) |
+| Påbegynt forsøk videreført på mobil | D1, iPhone med Safari. Gikk uten problemer. |
+| Antall funn per alvorlighet | 0 kritiske / 2 alvorlige (F1, F3) / 1 mindre (F2) / 0 kosmetiske |
+| Rettet | 3 (F1, F2, F3) i `f4f8a7a` |
+| Åpne punkter | 0 så langt |
 | Konklusjon | *(er kjerneflyten forståelig uten hjelp, og hva er viktigst å rette)* |
