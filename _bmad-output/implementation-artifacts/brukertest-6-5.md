@@ -35,7 +35,7 @@ Dokumentet har tre deler: forberedelse, gjennomføring og funn. Kopier observasj
 |---|---|---|---|---|
 | D1 | Byggingeniør, NTNU Gjøvik. Ikke medstudent, kjenner lederen. Har ikke sett eller brukt appen før. | Ja, Kahoot | Mobil | 8.12.2026 |
 | D2 | Tidligere medisinstudent. Ikke medstudent, søster av lederen. Har ikke sett appen før. | Ja, Kahoot | PC | 8.12.2026 |
-| D3 | | | | |
+| D3 | Har studert finans og jobber i finans. Ikke student og ikke medstudent, kjæresten til søsteren til lederen. Tatt med for å få en deltaker som er i jobb. Har ikke sett appen før. | Ja, Kahoot og et quizverktøy på jobben | Mobil (hele testen) | 8.12.2026 |
 | D4 | | | | |
 | D5 | | | | |
 
@@ -171,6 +171,35 @@ Svar på spørsmålene etterpå:
 4. Ja, absolutt. Både sammendragene og å teste seg selv er alltid smart, mener hun, og brukervennligheten var grei.
 5. Det samme som i svar 1 og 2: å gjøre registreringen tydeligere for nye brukere.
 
+### D3
+
+Deltaker: D3 · Dato: 8.12.2026 · Leder: Christian · Observatør: Christian (samme person: testen kjøres alene hjemme, så lederen skriver notatene selv) · Enhet i oppgave 7: mobil (modell og nettleser: iPhone, Safari)
+
+Oppsett: PC-en på hjemmenettet, `runserver 0.0.0.0:8000`, testmodus, `main` på `ee09c93` (F1–F4 er rettet). D3 gjorde hele testen på telefonen, ikke bare oppgave 7.
+
+| # | Løst? (ja / med nøling / gav opp) | Tid (ca.) | Hvor stoppet de? | Hva misforstod de? | Hva sa de? (sitat) |
+|---|---|---|---|---|---|
+| 1 | ja | | – | – | |
+| 2 | ja | | – | – | |
+| 3 | ja | | – | – | Lastet opp en ZIP-fil fra telefonen, og det virket |
+| 4 | ja | | – | – | |
+| 5 | ja | | – | – | |
+| 6 | ja | | – | – | |
+| 7 | ja | | Ingen steder. Hele testen ble gjort på telefonen | Ingenting | |
+| 8 | ja | | – | – | |
+| 9 | ja | | – | – | |
+| 10 | ja | | – | – | |
+| 11 | ja | | – | – | |
+| 12 | ja | | – | – | |
+
+Svar på spørsmålene etterpå:
+
+1. Det letteste var at appen fungerte, og ingenting var vanskelig. Med mange quizer i samme notat blir notatsiden uoversiktlig, fordi quizene havner langt nede på siden (F5).
+2. Nei, det var ingenting han ikke skjønte.
+3. Han tenkte ikke over merket «Laget av KI».
+4. Ja, en smart app som han også kunne brukt i jobben. Han påpekte at han like gjerne kunne lastet opp dokumentet rett i en KI-tjeneste.
+5. Ingenting han ville endret.
+
 ## 3. Funn
 
 Samle funnene etter alle testene. Ett funn per problem. Skriv hvor mange deltakere som møtte det.
@@ -188,6 +217,7 @@ Alvorlighet:
 | F2 | S11 resultat, oppgave 5 | «Vis riktige svar (N)» blir lest som «vis svarene jeg hadde riktig», men den viser fasiten for de feil svarene. | 1 (D1) | Mindre | Rettet i `f4f8a7a` og etterpå: navnet er beholdt, og boksen viser nå spørsmålene som ble besvart riktig, med begrunnelse. Fasiten for feil svar står i en egen boks, «Se fasit for feil svar (N)», under den (FR-35 og AD-20 endret). |
 | F3 | S12 øvingsresultat, oppgave 8 | Et spørsmål blir lært først etter to riktige på rad (FR-23). Etter ett riktig svar kommer spørsmålet igjen, og D1 trodde det var en feil. Telleren «1 av 2 riktige på rad» forklarte det ikke godt nok. | 1 (D1) | Alvorlig | Rettet i `f4f8a7a`: regelen er beholdt, og poengkortet sier «Et spørsmål forsvinner fra feilbanken først når du har svart riktig på det to ganger på rad.» så lenge noe ligger i feilbanken. |
 | F4 | S1 logg inn, oppgave 1 | En ny bruker prøver å logge inn før hen har registrert seg. «Registrer deg» er en liten lenke under «Logg inn»-knappen, og i testmodus står testbrukeren øverst i kortet, så det ser ut som man kan logge inn med en gang. | 1 (D2) | Mindre | Rettet i `1ac33ed`: øverst i innloggingskortet står «Første gang her? Du må lage en bruker før du kan logge inn.» med knappen «Registrer deg». Lenken under skjemaet er beholdt. |
+| F5 | S7 notatside, oppgave 4 og 9 | Med mange quizer i samme notat blir notatsiden lang. Quizlista står under dekningsgraden, «Øv på feil» og sammendraget, og «Lag ny quiz» og historikken kommer etter alle quizene. På mobil må man rulle langt. | 1 (D3) | Mindre | Åpent. |
 
 Åpne punkter føres også i `.logs/<bruker>/issues.md` med lenke til dette dokumentet.
 
@@ -195,10 +225,10 @@ Alvorlighet:
 
 | | |
 |---|---|
-| Antall deltakere | 2 så langt (D1, D2). *(3–5)* |
-| Datoer | 8.12.2026 (D1 og D2) |
-| Påbegynt forsøk videreført på mobil | D1, iPhone med Safari. Gikk uten problemer. |
-| Antall funn per alvorlighet | 0 kritiske / 2 alvorlige (F1, F3) / 2 mindre (F2, F4) / 0 kosmetiske |
+| Antall deltakere | 3 (D1, D2, D3). D1 og D2 er ikke medstudenter, og D3 er ikke student, men i jobb. Det står i Hvem-tabellen. *(3–5)* |
+| Datoer | 8.12.2026 (D1, D2 og D3) |
+| Påbegynt forsøk videreført på mobil | D1 og D3, begge iPhone med Safari. Gikk uten problemer. D3 gjorde hele testen på telefonen, også opplasting av en ZIP-fil. |
+| Antall funn per alvorlighet | 0 kritiske / 2 alvorlige (F1, F3) / 3 mindre (F2, F4, F5) / 0 kosmetiske |
 | Rettet | 4: F1, F2 og F3 i `f4f8a7a` (F2 endret igjen i `2978381`), F4 i `1ac33ed` |
-| Åpne punkter | 0 så langt |
+| Åpne punkter | 1 (F5) |
 | Konklusjon | *(er kjerneflyten forståelig uten hjelp, og hva er viktigst å rette)* |
