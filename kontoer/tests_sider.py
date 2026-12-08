@@ -321,16 +321,25 @@ class OffentligeSiderTest(TestCase):
     def test_personvern_uten_innlogging(self):
         svar = self.client.get("/personvern/")
         self.assertEqual(svar.status_code, 200)
-        self.assertContains(svar, "Ola Normann")
-        self.assertContains(svar, "ola@normann.no")
-        self.assertContains(svar, "Sist oppdatert: 07.12.2026")
+        for tekst in (
+            "Christian Rogne Bull",
+            "Magnus Gjerstad",
+            "Martin Gomnæs Skjerven",
+            "chbul5469@himolde.no",
+            "magnus.gjerstad@himolde.no",
+            "maskj9635@himolde.no",
+        ):
+            self.assertContains(svar, tekst)
+        # Plassholderen fra prototypen er byttet med gruppas medlemmer (8.12).
+        self.assertNotContains(svar, "Ola Normann")
+        self.assertNotContains(svar, "normann.no")
+        self.assertContains(svar, "Sist oppdatert: 08.12.2026")
         self.assertNotContains(svar, "[")
         # FR-38: kontoen slettes på kontosiden, ikke ved å ta kontakt.
         self.assertContains(
             svar,
             "Du kan når som helst slette brukerkontoen din selv under «Konto» i menyen.",
         )
-        self.assertNotContains(svar, "Ta kontakt på Ola Normann")
         self.assertNotContains(svar, "ikke mulig å slette brukerkontoen")
         # v1 lagrer ikke feilmeldinger i 30 dager og sender ingen e-post (deferred-work 1.2).
         self.assertNotContains(svar, "slettes automatisk etter 30 dager")
