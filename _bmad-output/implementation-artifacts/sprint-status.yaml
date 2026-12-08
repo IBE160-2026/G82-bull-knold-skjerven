@@ -90,9 +90,10 @@ development_status:
   # PROMPT_VERSJON 2 (ekstra spørsmål som kuttes). ki-kvalitet-6-4.md er fylt ut, og SM-2
   # (149 av 150, 99,3 %) er godkjent av Christian 1.12.
   6-4-ki-kvalitet-og-genereringstid: done
-  # 6.5: opplegget i brukertest-6-5.md er oppdatert etter epic 7 og prøvekjørt 2.12. Selve testen
-  # med 3–5 medstudenter gjøres av gruppa, senest 9.12.
-  6-5-brukertest-med-medstudenter: in-progress
+  # 6.5: opplegget i brukertest-6-5.md er oppdatert etter epic 7 og prøvekjørt 2.12. Testet 8.12
+  # med tre deltakere (D1–D3, Christian som leder), to av dem på mobil. Fem funn (F1–F5),
+  # alle rettet, ingen åpne punkter. Deltakerne er ikke medstudenter, se brukertest-6-5.md.
+  6-5-brukertest-med-medstudenter: done
   epic-6-retrospective: optional
   # Epic 7 kom til 30.11 etter den manuelle testen (D2, D3, D5),
   # se planning-artifacts/sprint-change-proposal-2026-11-30-d2-d3-d5.md. Byggerekkefølge: 7.1, 7.3, 7.2.

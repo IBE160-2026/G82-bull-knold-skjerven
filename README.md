@@ -114,7 +114,7 @@ Brannmuren kan spørre om tilgang første gang.
 
 ## Kjøre testene
 
-    uv run python manage.py test            # 918 tester, under ett minutt
+    uv run python manage.py test            # 933 tester, et par minutter
     uv run ruff check .                     # linter
     uv run ruff format --check .            # formatering
 
@@ -122,7 +122,7 @@ Med pip bruker du `python manage.py test`. Ruff er bare med i uv-oppsettet.
 
 Testene dekker modellene, tjenestene i `studier/services/`, sidene og skjemaene, KI-adapteren med mock-svar og at denne README-en stemmer med koden (`farequiz/tests_readme.py`). De kaller aldri KI.
 
-Nettlesertestene med axe (universell utforming, 74 tester) trenger Chromium. Installer den én gang og kjør testene slik:
+Nettlesertestene med axe (universell utforming, 75 tester) trenger Chromium. Installer den én gang og kjør testene slik:
 
     uv run playwright install chromium      # på Linux: --with-deps chromium
     uv run python manage.py test --tag nettleser
