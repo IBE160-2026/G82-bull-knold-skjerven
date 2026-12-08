@@ -131,14 +131,28 @@ FASITBOKS = re.compile(
 )
 
 
-def del_fasitboks(html):
-    """Deler resultatsiden i (siden uten «Vis riktige svar», boksen eller None) (FR-35, AD-20).
+def _del_boks(html, navn):
+    """Deler resultatsiden i (siden uten begge boksene, boksen `navn` eller None).
 
-    Det er høyst én boks, og den er aldri åpen fra start.
+    Resultatsiden har høyst én «Se fasit for feil svar» (`data-boks="feil"`, eller uten
+    `data-boks`) og høyst én «Vis riktige svar» (`data-boks="riktige"`). Ingen av dem er
+    åpne fra start.
     """
     treff = list(FASITBOKS.finditer(html))
-    assert len(treff) <= 1, f"{len(treff)} fasitbokser"
-    if not treff:
-        return html, None
-    assert not re.search(r"\sopen\b", treff[0].group(1)), "boksen er åpen"
-    return FASITBOKS.sub("", html), treff[0].group()
+    for t in treff:
+        assert not re.search(r"\sopen\b", t.group(1)), "boksen er åpen"
+    valgt = [
+        t for t in treff if ('data-boks="riktige"' in t.group(1)) == (navn == "riktige")
+    ]
+    assert len(valgt) <= 1, f"{len(valgt)} bokser av typen {navn}"
+    return FASITBOKS.sub("", html), (valgt[0].group() if valgt else None)
+
+
+def del_fasitboks(html):
+    """(siden uten boksene, «Se fasit for feil svar» eller None) (FR-35, AD-20)."""
+    return _del_boks(html, "feil")
+
+
+def del_riktigboks(html):
+    """(siden uten boksene, «Vis riktige svar» eller None) (brukertest 6.5, F2)."""
+    return _del_boks(html, "riktige")

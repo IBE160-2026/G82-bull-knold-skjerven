@@ -249,11 +249,9 @@ class S11Test(LeveringTestCase):
             " på det to ganger på rad.",
             html,
         )
-        # Fem rader, og de to riktige står også i «Vis riktige svar» (FR-35, brukertest 6.5 F2).
-        resten, boks = del_fasitboks(html)
-        self.assertEqual(resten.count("Ditt svar:"), 5)
-        self.assertIn("Vis riktige svar (2)</summary>", boks)
-        self.assertEqual(boks.count("Ditt svar var riktig:"), 2)
+        # Fem rader, og tre til i «Vis riktige svar» (FR-35).
+        self.assertEqual(del_fasitboks(html)[0].count("Ditt svar:"), 5)
+        self.assertEqual(html.count("Ditt svar:"), 8)
         self.assertEqual(html.count(">Riktig</strong>"), 2)
         self.assertEqual(html.count(">Feil</strong>"), 3)
         self.assertIn('aria-hidden="true">✓</span>', html)
@@ -275,13 +273,10 @@ class S11Test(LeveringTestCase):
         self.assertNotIn("feilbanken", html)
 
     def test_fasit_skjult_for_feil_svar(self):
-        """Fasiten for feil svar står ingen steder på siden (AD-20, FR-35 endret etter brukertest 6.5).
-
-        Alle svarene er feil, så det er heller ingen «Vis riktige svar».
-        """
+        """FR-35: fasiten står bare i den lukkede «Vis riktige svar», aldri ellers på siden."""
         self._levert(set())
         html, boks = del_fasitboks(self._html())
-        self.assertIsNone(boks)
+        self.assertIsNotNone(boks)
         self.assertNotIn("Riktig svar", html)
         self.assertNotIn("Begrunnelse", html)
         for rad in self.okt.innhold:

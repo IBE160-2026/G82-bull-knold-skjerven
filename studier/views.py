@@ -1148,9 +1148,10 @@ def lever(request, pk):
 def resultat(request, pk):
     """S11 og S12-resultatet: poengsum og riktig/feil per spørsmål. Fasit bare for lærte spørsmål (AD-20).
 
-    Spørsmålene som ble besvart riktig, står i `riktige_svar`, som malen legger i en
-    lukket «Vis riktige svar» med begrunnelse (FR-35, endret etter brukertest 6.5, F2).
-    Fasiten for feil svar vises ikke før spørsmålet er lært.
+    Fasiten for de andre feil svarene står i `skjult_fasit`, som malen legger i en
+    lukket «Se fasit for feil svar» (FR-35). Den står ikke i radene. Spørsmålene som
+    ble besvart riktig, står i `riktige_svar`, som malen legger i en lukket
+    «Vis riktige svar» med begrunnelse (brukertest 6.5, F2).
 
     For øving står spørsmålene som ble lært i økten (`hendelse=laert` og fortsatt
     lært), øverst med fasit og begrunnelse. De andre radene får telleren fra
@@ -1179,6 +1180,7 @@ def resultat(request, pk):
     )
     rader = []
     laerte = []
+    skjult_fasit = []
     riktige_svar = []
     lagt_i = 0
     for nr, rad in enumerate(okt.innhold, start=1):
@@ -1200,9 +1202,9 @@ def resultat(request, pk):
         }
         # Aldri fasit i raden for et meldt spørsmål, heller ikke om det var lært (FR-31).
         synlig = not meldt and fasit_synlig(sporsmal_objekt)
-        # Fasit trengs bare i raden, når spørsmålet er lært (AD-20).
+        # Fasit trengs bare i raden (synlig) eller i «Vis riktige svar» (feil svar).
         riktig_fasit = None
-        if synlig:
+        if synlig or not svar.alternativ.er_riktig:
             # Alternativene er hentet på forhånd, så dette gir ingen ny spørring.
             riktig = next(
                 (a for a in sporsmal_objekt.alternativer.all() if a.er_riktig), None
@@ -1233,10 +1235,26 @@ def resultat(request, pk):
                 visning["prikker"] = [i < riktige for i in range(RIKTIGE_FOR_LAERT)]
         else:
             visning["fasit"] = fasit
+        if (
+            not svar.alternativ.er_riktig
+            and visning["fasit"] is None
+            and riktig_fasit is not None
+        ):
+            # FR-35: bak «Se fasit for feil svar», også for et meldt spørsmål (merket i
+            # malen), og for et som er både lært og meldt, fordi raden da ikke har fasit.
+            skjult_fasit.append(
+                {
+                    "nr": nr,
+                    "tekst": sporsmal_objekt.tekst,
+                    "svar": svar.alternativ.tekst,
+                    "lang": lang,
+                    "fasit": riktig_fasit,
+                    "meldt": meldt,
+                }
+            )
         if svar.alternativ.er_riktig:
-            # FR-35, endret etter brukertest 6.5 (F2): «Vis riktige svar» viser
-            # spørsmålene som ble besvart riktig, med begrunnelse. Et meldt
-            # spørsmål er merket i malen.
+            # Brukertest 6.5 (F2): «Vis riktige svar» viser spørsmålene som ble besvart
+            # riktig, med begrunnelse. Et meldt spørsmål er merket i malen.
             riktige_svar.append(
                 {
                     "nr": nr,
@@ -1271,6 +1289,7 @@ def resultat(request, pk):
             "lagt_i_feilbanken": lagt_i,
             "er_oving": er_oving,
             "laerte": laerte,
+            "skjult_fasit": skjult_fasit,
             "riktige_svar": riktige_svar,
             "antall_laert": len(laerte),
             "riktige_for_laert": RIKTIGE_FOR_LAERT,

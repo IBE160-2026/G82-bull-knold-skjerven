@@ -640,29 +640,34 @@ class AxeTest(StaticLiveServerTestCase):
         )
 
     def apne_fasitboks(self, tast="Enter"):
-        """Åpner «Vis riktige svar» (FR-35) med tastaturet, så innholdet også sjekkes.
+        """Åpner «Vis riktige svar» og «Se fasit for feil svar» (FR-35) med tastaturet,
+        så innholdet også sjekkes.
 
-        Boksen er lukket fra start. `tast` åpner den, lukker den og åpner den igjen.
+        Boksene er lukket fra start. `tast` åpner hver av dem, lukker den og åpner den
+        igjen.
         """
-        boks = self.side.locator("details.fasitboks")
-        summary = boks.locator("summary")
-        innhold = boks.locator("ul")
+        bokser = self.side.locator("details.fasitboks")
+        self.assertGreater(bokser.count(), 0)
+        for i in range(bokser.count()):
+            boks = bokser.nth(i)
+            summary = boks.locator("summary")
+            innhold = boks.locator("ul")
 
-        def apen():
-            return boks.evaluate("b => b.hasAttribute('open')")
+            def apen(boks=boks):
+                return boks.evaluate("b => b.hasAttribute('open')")
 
-        self.assertFalse(apen())
-        self.assertFalse(innhold.is_visible())
-        summary.focus()
-        self.side.keyboard.press(tast)
-        innhold.wait_for(state="visible")
-        self.assertTrue(apen())
-        self.side.keyboard.press(tast)
-        innhold.wait_for(state="hidden")
-        self.assertFalse(apen())
-        self.side.keyboard.press(tast)
-        innhold.wait_for(state="visible")
-        self.assertTrue(apen())
+            self.assertFalse(apen())
+            self.assertFalse(innhold.is_visible())
+            summary.focus()
+            self.side.keyboard.press(tast)
+            innhold.wait_for(state="visible")
+            self.assertTrue(apen())
+            self.side.keyboard.press(tast)
+            innhold.wait_for(state="hidden")
+            self.assertFalse(apen())
+            self.side.keyboard.press(tast)
+            innhold.wait_for(state="visible")
+            self.assertTrue(apen())
         # Tastaturet ruller siden ned til boksen. Da kan en «Meld som feil»-lenke
         # havne delvis under det sticky toppfeltet, og axe teller den som for liten
         # (target-size). Hvor mye som skjules, avhenger av skriftene, så det feilet
@@ -708,12 +713,11 @@ class AxeTest(StaticLiveServerTestCase):
         self.seed()
         Okt.objects.filter(type=Okttype.OVING, status=Oktstatus.PABEGYNT).delete()
         okt = start_eller_fortsett_okt(notat=self.notat(DOCX))
-        # Brukertest 6.5 (F2): boksen viser de riktige svarene, så øvingen besvares riktig.
         for rad in okt.innhold:
-            riktig = Alternativ.objects.filter(
-                sporsmal_id=rad["sporsmal"], er_riktig=True
+            feil = Alternativ.objects.filter(
+                sporsmal_id=rad["sporsmal"], er_riktig=False
             ).first()
-            lagre_svar(okt, riktig.sporsmal, riktig)
+            lagre_svar(okt, feil.sporsmal, feil)
         lever_okt(okt)
         self.gaa_til(f"/okter/{okt.pk}/resultat/")
         self.apne_fasitboks()

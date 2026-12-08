@@ -246,7 +246,7 @@ En bruker kan slette en enkelt quiz etter å ha bekreftet det. *(Lagt til 6.12.2
 
 ### 4.5 Ta quiz
 
-**Beskrivelse:** Brukeren tar quizen i appen. Svarene lagres underveis, så et forsøk kan fortsettes senere. Ved levering får brukeren poengsum og ser hvilke svar som var riktige og gale. Bak «Vis riktige svar» står spørsmålene som ble besvart riktig, med begrunnelse (FR-35). Fasiten for feil svar vises ikke før spørsmålet er lært (FR-23).
+**Beskrivelse:** Brukeren tar quizen i appen. Svarene lagres underveis, så et forsøk kan fortsettes senere. Ved levering får brukeren poengsum og ser hvilke svar som var riktige og gale. Bak «Vis riktige svar» står spørsmålene som ble besvart riktig, med begrunnelse, og bak «Se fasit for feil svar» står fasiten for de feil svarene (FR-35).
 
 #### FR-17: Svare og levere
 En bruker kan svare på spørsmålene i en quiz og levere. Realiserer UJ-1.
@@ -262,22 +262,23 @@ Svarene i et forsøk lagres underveis, og brukeren kan fortsette et påbegynt fo
 
 #### FR-19: Se resultat med fasiten skjult
 Etter levering ser brukeren poengsummen og om hvert svar var riktig eller galt. Realiserer UJ-1.
-- Fasiten vises ikke for spørsmål som er besvart feil, før spørsmålet er lært (FR-23). *(Endret 6.12.2026 og 8.12.2026, brukertest 6.5.)*
+- Fasiten vises ikke for spørsmål som er besvart feil, med mindre brukeren selv åpner «Se fasit for feil svar» (FR-35). *(Endret 6.12.2026 og 8.12.2026, brukertest 6.5.)*
 - Forsøket lagres i historikken med dato og poengsum.
 
 #### FR-20: Ta en quiz på nytt
 En bruker kan ta en quiz hen har levert, på nytt. Det gir et nytt forsøk.
 - Alle leverte forsøk vises i historikken.
 
-#### FR-35: Vise riktige svar på resultatet
-Resultatet av et forsøk eller en øving har en lukket boks «Vis riktige svar». Når brukeren åpner den, ser hen hvert spørsmål som ble besvart riktig i økten, med svaret og begrunnelsen. Realiserer UJ-1 og UJ-2.
-- Boksen er lukket når resultatet åpnes. Har brukeren ingen riktige svar, vises ikke boksen.
-- Fasiten for spørsmål som ble besvart feil, står verken i boksen eller andre steder på siden før spørsmålet er lært (FR-23).
-- Å åpne boksen endrer ikke feilbanken, telleren for riktige på rad, poengsummen eller dekningsgraden.
-- Boksen viser antallet, for eksempel «Vis riktige svar (3)», som er det samme som antall riktige.
-- Et meldt spørsmål (FR-31) som ble besvart riktig, står i boksen med en merknad om at begrunnelsen kan være feil.
+#### FR-35: Vise riktige svar og fasit på resultatet
+Resultatet av et forsøk eller en øving har to lukkede bokser etter svarlista. Realiserer UJ-1 og UJ-2.
+- «Vis riktige svar (N)» viser hvert spørsmål som ble besvart riktig i økten, med svaret og begrunnelsen. N er antall riktige. Uten riktige svar vises ikke boksen.
+- «Se fasit for feil svar (N)» viser spørsmålet, brukerens eget svar, riktig svar og begrunnelse for hvert spørsmål som ble besvart feil i økten. Uten feil svar vises ikke boksen.
+- Begge boksene er lukket når resultatet åpnes, og fasiten for feil svar står ikke andre steder på siden.
+- Å åpne en boks endrer ikke feilbanken, telleren for riktige på rad, poengsummen eller dekningsgraden. Et spørsmål er fortsatt lært først etter to riktige på rad (FR-23).
+- Spørsmål som er lært, viser fasiten i resultatlista som før og står ikke i fasitboksen. Et spørsmål som er både lært og meldt, har ingen fasit i lista (FR-31) og står derfor i fasitboksen med merknaden.
+- Et meldt spørsmål (FR-31) står i boksen med en merknad om at fasiten eller begrunnelsen kan være feil.
 - Fasiten vises aldri mens brukeren tar quizen eller øver (FR-22).
-- Prioritet: bør. *(Lagt til 6.12.2026, tilbakemelding fra Magnus. Endret 8.12.2026 etter brukertest 6.5, funn F2: boksen viste fasiten for feil svar, men navnet ble lest som svarene som var riktige.)*
+- Prioritet: bør. *(Lagt til 6.12.2026, tilbakemelding fra Magnus. Endret 8.12.2026 etter brukertest 6.5, funn F2: «Vis riktige svar» viste fasiten for feil svar, men navnet ble lest som svarene som var riktige. Den boksen viser nå de riktige svarene, og fasiten for feil svar har fått sin egen boks.)*
 
 ### 4.6 Feilbank og «Øv på feil»
 
@@ -301,7 +302,7 @@ En bruker kan starte «Øv på feil» for et notat eller for et emne. For et not
 #### FR-23: Lært etter to riktige på rad
 Et spørsmål er lært når det er besvart riktig to ganger på rad etter at det kom i feilbanken. Det tas da ut av feilbanken, og fasiten vises. Realiserer UJ-2.
 - Et nytt feilsvar nullstiller telleren.
-- Fasiten vises ikke før spørsmålet er lært. *(Endret 8.12.2026, brukertest 6.5.)*
+- Fasiten vises ikke før spørsmålet er lært, med mindre brukeren selv åpner «Se fasit for feil svar» på resultatet (FR-35).
 - Resultatsiden forklarer regelen så lenge noe ligger i feilbanken: «Et spørsmål forsvinner fra feilbanken først når du har svart riktig på det to ganger på rad.» *(Lagt til 8.12.2026, brukertest 6.5, funn F3.)*
 - Svar i «Øv på feil», enten den gjelder notatet eller emnet, og i nye forsøk på den opprinnelige quizen teller alle.
 
@@ -309,7 +310,7 @@ Et spørsmål er lært når det er besvart riktig to ganger på rad etter at det
 En bruker kan melde et spørsmål som feil eller uklart fra resultatet av et forsøk eller en øvingsøkt. Meldingen lagres med tidspunkt og kan ikke angres. Realiserer UJ-2.
 - Et meldt spørsmål er ikke i feilbanken og kommer ikke med i nye forsøk eller øvingsøkter.
 - Et meldt spørsmål telles ikke i dekningsgraden, verken som dekket eller i nevneren.
-- Fasiten vises ikke i resultatlista. Ble spørsmålet besvart riktig, står det bak «Vis riktige svar» med en merknad om at begrunnelsen kan være feil (FR-35). *(Endret 6.12.2026 og 8.12.2026.)*
+- Fasiten vises fortsatt ikke i resultatlista. Bak «Se fasit for feil svar» eller «Vis riktige svar» står den med en merknad om at den kan være feil (FR-35). *(Endret 6.12.2026 og 8.12.2026.)*
 - Står spørsmålet i en påbegynt økt, vises det der som før, men svaret påvirker ikke feilbanken.
 - Prioritet: kan kuttes. *(Lagt til 25.11.2026 etter faglærers tilbakemelding, § 4.1.)*
 
