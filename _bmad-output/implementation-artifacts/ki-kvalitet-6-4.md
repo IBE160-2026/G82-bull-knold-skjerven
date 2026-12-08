@@ -131,7 +131,7 @@ Målingen over brukte gruppas egne testdokumenter. 7.12 kjørte Magnus og Claude
 - **Språk:** quiz og sammendrag for AIKI100 kom på nynorsk (`nn`), samme språk som notatet.
 - **Lysbilder:** AIKI100-PDF-en har bare 5 800 tegn uttrekkbar tekst. Likevel brukte spørsmålene tall som bare står i figurene, for eksempel kostnadene i søkegrafen. Det støtter valget om å sende PDF-en hel (avsnitt 6).
 
-**Manuell vurdering:** laget av Claude 7.12, og ikke godkjent av gruppa ennå. 148 av 150 spørsmål er gode (98,7 %). Målet er 90 %, og alle spørsmålene har ett riktig svar. To spørsmål er underkjent:
+**Manuell vurdering:** laget av Claude 7.12, gått over og godkjent av Magnus 8.12. 148 av 150 spørsmål er gode (98,7 %). Målet er 90 %, og alle spørsmålene har ett riktig svar. To spørsmål er underkjent:
 - IBE430-4, middels: «Hvem lager purchase requisition-dokumentet, og hvilken informasjon fylles ut av innkjøp?» spør om to ting, men alternativene svarer bare på den andre. Spørsmålet blander også norsk og engelsk.
 - IBE430-2, vanskelig: spørsmålet viser til «definisjonen i spørsmål 6», som er en oppgave i forelesningen. Studenten har ikke den sammenhengen.
 
