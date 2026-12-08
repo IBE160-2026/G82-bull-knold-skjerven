@@ -33,7 +33,7 @@ Dokumentet har tre deler: forberedelse, gjennomføring og funn. Kopier observasj
 
 | Deltaker | Studieprogram og år | Har brukt quiz-apper før | Enhet for mobiloppgaven | Dato |
 |---|---|---|---|---|
-| D1 | Ikke medstudent, kjenner lederen. *(Fyll inn hva D1 studerer eller jobber med, og om D1 har sett appen før)* | | Mobil | 8.12.2026 |
+| D1 | Byggingeniør, NTNU Gjøvik. Ikke medstudent, kjenner lederen. Har ikke sett eller brukt appen før. | Ja, Kahoot | Mobil | 8.12.2026 |
 | D2 | | | | |
 | D3 | | | | |
 | D4 | | | | |
