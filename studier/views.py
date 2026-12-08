@@ -76,6 +76,9 @@ from studier.services.sporsmal import meld_sporsmal
 from studier.services.zip import MAKS_ZIP, last_opp_zip
 from studier.tilgang import egne, hent_egen, hent_egen_eller_none, hent_egen_uten_404
 
+# Så mange quizer vises på notatsiden før resten legges bak «Vis eldre quizer» (F5).
+QUIZER_SYNLIGE = 3
+
 
 def _oversikt_brodsmule():
     return [{"tekst": "Oversikt", "url": reverse("startside")}]
@@ -578,6 +581,11 @@ def _vis_notat(request, objekt, form, navn_form=None):
                 pabegynt.innhold, {svar.sporsmal_id for svar in pabegynt.svar.all()}
             )
         quiz.alle_meldt = not quiz.har_ikke_meldt and pabegynt is None
+    # Brukertest 6.5, F5: de eldste quizene står bak en lukket «Vis eldre quizer», så siden
+    # ikke blir lang. Den er lukket også når en av dem er påbegynt: en ny quiz starter av seg
+    # selv, så nesten alle har et påbegynt forsøk, og S3 har «Fortsett der du slapp».
+    quizer_nye = quizer[:QUIZER_SYNLIGE]
+    quizer_eldre = quizer[QUIZER_SYNLIGE:]
     # Historikken: bare leverte forsøk, nyeste først. Aldri påbegynte eller øving (FR-26, AD-6).
     historikk = list(
         egne(Okt, request.user)
@@ -601,6 +609,8 @@ def _vis_notat(request, objekt, form, navn_form=None):
             "form": form,
             "nivaer": NyQuizForm.base_fields["vanskelighetsgrad"].choices,
             "quizer": quizer,
+            "quizer_nye": quizer_nye,
+            "quizer_eldre": quizer_eldre,
             "testmodus_forhandslagret": feilmeldinger.TESTMODUS_FORHANDSLAGRET,
             "aktiv_jobb": aktiv_jobb(objekt),
             "ov": _ov_knapp(objekt, request.user),

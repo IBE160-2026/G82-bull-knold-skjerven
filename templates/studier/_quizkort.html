@@ -1,0 +1,29 @@
+{% comment %}
+  Ett quizkort på S7 (notat.html). Brukes både for de nyeste quizene og for de eldre bak
+  «Vis eldre quizer» (brukertest 6.5, F5).
+{% endcomment %}
+<li class="rounded-lg border border-border-subtle bg-surface p-4 shadow-md">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h3 id="quiz-{{ quiz.pk }}" class="text-lg font-semibold">{{ quiz.get_vanskelighetsgrad_display }}, {{ quiz.antall_sporsmal }} spørsmål</h3>
+    <span class="rounded-md bg-surface-sunken px-2 py-1 text-sm font-semibold">Laget av KI</span>
+  </div>
+  <p class="text-sm text-ink-secondary">{{ quiz.opprettet|date:"j. F Y" }} · {{ quiz.modellnavn }}</p>
+  {% if quiz.forhandslagret %}
+  <p class="mt-2 text-sm">{{ testmodus_forhandslagret }}</p>
+  {% endif %}
+  {% if quiz.fremdrift %}
+  <p id="fremdrift-{{ quiz.pk }}" class="mt-2 font-semibold">Påbegynt – {{ quiz.fremdrift }}</p>
+  {% endif %}
+  <div class="mt-3 flex flex-wrap items-end justify-between gap-3">
+  <form method="post" action="{% url 'studier:start_quiz' quiz.pk %}" class="w-full md:w-auto">
+    {% csrf_token %}
+    {% if quiz.alle_meldt %}
+    <p id="meldt-{{ quiz.pk }}" class="mb-2 text-sm text-ink-secondary">Alle spørsmålene er meldt som feil</p>
+    <button type="submit" aria-disabled="true" aria-describedby="quiz-{{ quiz.pk }} meldt-{{ quiz.pk }}" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface aria-disabled:cursor-not-allowed aria-disabled:opacity-60 md:w-auto">{% if quiz.har_levert %}Ta på nytt{% else %}Ta quiz{% endif %}</button>
+    {% else %}
+    <button type="submit" aria-describedby="quiz-{{ quiz.pk }}{% if quiz.fremdrift %} fremdrift-{{ quiz.pk }}{% endif %}" class="min-h-11 w-full rounded-md bg-accent-strong px-4 py-2 font-semibold text-surface hover:bg-accent-hover md:w-auto">{% if quiz.fremdrift %}Fortsett{% elif quiz.har_levert %}Ta på nytt{% else %}Ta quiz{% endif %}</button>
+    {% endif %}
+  </form>
+  <a href="{% url 'studier:slett_quiz' quiz.pk %}" class="inline-flex min-h-11 items-center rounded-md border-2 border-error bg-surface px-3 py-1 text-sm font-semibold text-error no-underline hover:bg-surface-muted">Slett quiz<span class="sr-only"> {{ quiz.get_vanskelighetsgrad_display }}, {{ quiz.antall_sporsmal }} spørsmål, laget {{ quiz.opprettet|date:"j. F Y" }}</span></a>
+  </div>
+</li>

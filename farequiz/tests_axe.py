@@ -398,6 +398,27 @@ class AxeTest(StaticLiveServerTestCase):
         self.side.wait_for_selector("text=Påbegynt")
         self.sjekk("S7 med quizer og påbegynt forsøk")
 
+    def test_s7_eldre_quizer_apne(self):
+        """Brukertest 6.5, F5: over tre quizer gir «Vis eldre quizer», som åpnes med Enter."""
+        self.seed()
+        notat = self.notat(HTML)
+        while notat.quizer.count() <= 3:
+            generer_synkront(notat, "lett", 5)
+        self.gaa_til(f"/notater/{notat.pk}/")
+        boks = self.side.locator("#eldre-quizer")
+        self.assertFalse(boks.evaluate("b => b.open"))
+        boks.locator("summary").focus()
+        self.side.keyboard.press("Enter")
+        boks.locator("ul").wait_for(state="visible")
+        self.side.evaluate("window.scrollTo(0, 0)")
+        self.sjekk("S7 med eldre quizer åpne")
+        # En lenke til en quiz i boksen (som fra navigasjonspanelet) åpner den.
+        eldst = boks.locator("h3").last.get_attribute("id")
+        self.side.reload()
+        self.assertFalse(boks.evaluate("b => b.open"))
+        self.gaa_til(f"/notater/{notat.pk}/#{eldst}")
+        self.side.wait_for_function("document.getElementById('eldre-quizer').open")
+
     # Kortet «Sammendrag og begreper» på S7 (FR-36)
 
     def _sammendrag(self, **felt):
