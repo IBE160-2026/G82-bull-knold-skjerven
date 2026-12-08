@@ -204,7 +204,7 @@ Dette er bevisst holdt utenfor v1 (PRD-en, avsnitt 7.2) eller kjent og ikke rett
 - **Lokal kjøring:** Appen er ikke hostet og har ingen bruksgrense for KI-kall.
 - **Konto:** Det finnes ikke «glemt passord», og ingen grense på gjentatte passordforsøk.
 - **Generering:** Den stopper hvis du lukker fanen, fordi det ikke er noen bakgrunnsjobb.
-- **Filer:** Bilder inne i en PPTX og tekst i tabeller og topptekster i DOCX kommer ikke med.
+- **Filer:** Bilder inne i en PPTX og topptekst og bunntekst i DOCX kommer ikke med.
 - **Nytt emne:** Du kan ikke laste opp filer i samme steg som du lager emnet.
 - **CSS:** Endringer i CSS krever Tailwind-binæren (`scripts/bygg-css.sh`). Den ferdige `app.css` er committet, så appen kjører uten.
 - **Fra product brief:** Kurs-FAQ-chatboten var et strekkmål i den første briefen og ble tatt ut av v1.

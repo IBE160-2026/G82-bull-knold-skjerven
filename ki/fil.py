@@ -5,6 +5,9 @@ En PDF over `GRENSE_PDF_HEL` (20 MB) er for stor til å sendes hel. Da hentes
 teksten ut med pypdf og sendes som tekst, som for DOCX og TXT. Skannede sider
 og bilder går da tapt, og en PDF uten tekst gir `for_lite_innhold` (FR-9).
 
+Fra en DOCX hentes avsnitt og tabeller i rekkefølgen de står i dokumentet,
+med én linje per tabellrad. Topptekst og bunntekst kommer ikke med.
+
 Fra en PPTX hentes tittel, tekstbokser, tabeller og notater for
 foredragsholderen, lysbilde for lysbilde. Bilder i lysbildene sendes ikke.
 Et bilde (JPG eller PNG) skaleres ned til høyst `MAKS_KANT` px på lengste side
@@ -21,6 +24,7 @@ from pathlib import Path
 import docx
 import pptx
 import pypdf
+from docx.table import Table
 from PIL import Image, ImageOps
 from pptx.shapes.group import GroupShape
 
@@ -118,7 +122,41 @@ def _docx_tekst(raa):
     except Exception as feil:
         # python-docx kan feile på mange måter med en ødelagt fil (zip, XML, deler).
         raise KIFeil("api_feil", "DOCX-filen kunne ikke åpnes") from feil
-    return "\n".join(avsnitt.text for avsnitt in dokument.paragraphs)
+    return "\n".join(_docx_linjer(dokument))
+
+
+def _docx_linjer(beholder):
+    """Avsnitt og tabeller i rekkefølgen de står i dokumentet eller cellen.
+
+    En tabell blir én linje per rad med ` | ` mellom cellene, som i en PPTX.
+    Topptekst, bunntekst og fotnoter kommer ikke med.
+    """
+    for blokk in beholder.iter_inner_content():
+        if isinstance(blokk, Table):
+            yield from _docx_tabell(blokk)
+        else:
+            yield blokk.text
+
+
+def _docx_tabell(tabell):
+    """Radene i tabellen. En tabell python-docx ikke klarer å lese, hoppes over,
+    så resten av dokumentet blir med."""
+    try:
+        rader = []
+        for rad in tabell.rows:
+            celler = []
+            forrige = None
+            for celle in rad.cells:
+                # En celle som er slått sammen over flere kolonner, gjentas i `rad.cells`.
+                if celle._tc is forrige:
+                    continue
+                forrige = celle._tc
+                celler.append(" ".join(" ".join(_docx_linjer(celle)).split()))
+            if any(celler):
+                rader.append(" | ".join(celler))
+    except NotImplementedError, AttributeError, IndexError, KeyError, ValueError:
+        return []
+    return rader
 
 
 def _txt_tekst(raa):
