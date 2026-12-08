@@ -187,7 +187,7 @@ Alvorlighet:
 | F1 | S6 opplasting, oppgave 3–4 | Feltene for nivå og antall vises for alle filer, men brukes bare for en ZIP-fil. Ved én vanlig fil må nivå og antall velges en gang til på notatsiden. Overskriften «Quizer for en ZIP-fil» blir oversett. | 1 (D1) | Alvorlig | Rettet i `f4f8a7a`: feltene vises bare når en ZIP-fil er valgt. |
 | F2 | S11 resultat, oppgave 5 | «Vis riktige svar (N)» blir lest som «vis svarene jeg hadde riktig», men den viser fasiten for de feil svarene. | 1 (D1) | Mindre | Rettet i `f4f8a7a` og etterpå: navnet er beholdt, og boksen viser nå spørsmålene som ble besvart riktig, med begrunnelse. Fasiten for feil svar står i en egen boks, «Se fasit for feil svar (N)», under den (FR-35 og AD-20 endret). |
 | F3 | S12 øvingsresultat, oppgave 8 | Et spørsmål blir lært først etter to riktige på rad (FR-23). Etter ett riktig svar kommer spørsmålet igjen, og D1 trodde det var en feil. Telleren «1 av 2 riktige på rad» forklarte det ikke godt nok. | 1 (D1) | Alvorlig | Rettet i `f4f8a7a`: regelen er beholdt, og poengkortet sier «Et spørsmål forsvinner fra feilbanken først når du har svart riktig på det to ganger på rad.» så lenge noe ligger i feilbanken. |
-| F4 | S1 logg inn, oppgave 1 | En ny bruker prøver å logge inn før hen har registrert seg. «Registrer deg» er en liten lenke under «Logg inn»-knappen, og i testmodus står testbrukeren øverst i kortet, så det ser ut som man kan logge inn med en gang. | 1 (D2) | Mindre | Åpent. |
+| F4 | S1 logg inn, oppgave 1 | En ny bruker prøver å logge inn før hen har registrert seg. «Registrer deg» er en liten lenke under «Logg inn»-knappen, og i testmodus står testbrukeren øverst i kortet, så det ser ut som man kan logge inn med en gang. | 1 (D2) | Mindre | Rettet i `1ac33ed`: øverst i innloggingskortet står «Første gang her? Du må lage en bruker før du kan logge inn.» med knappen «Registrer deg». Lenken under skjemaet er beholdt. |
 
 Åpne punkter føres også i `.logs/<bruker>/issues.md` med lenke til dette dokumentet.
 
@@ -199,6 +199,6 @@ Alvorlighet:
 | Datoer | 8.12.2026 (D1 og D2) |
 | Påbegynt forsøk videreført på mobil | D1, iPhone med Safari. Gikk uten problemer. |
 | Antall funn per alvorlighet | 0 kritiske / 2 alvorlige (F1, F3) / 2 mindre (F2, F4) / 0 kosmetiske |
-| Rettet | 3 (F1, F2, F3) i `f4f8a7a` |
-| Åpne punkter | 1 (F4) |
+| Rettet | 4: F1, F2 og F3 i `f4f8a7a` (F2 endret igjen i `2978381`), F4 i `1ac33ed` |
+| Åpne punkter | 0 så langt |
 | Konklusjon | *(er kjerneflyten forståelig uten hjelp, og hva er viktigst å rette)* |
