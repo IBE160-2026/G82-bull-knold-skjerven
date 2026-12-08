@@ -136,11 +136,11 @@ Oppsett: PC-en på hjemmenettet, `runserver 0.0.0.0:8000`, testmodus, `main` på
 
 Svar på spørsmålene etterpå:
 
-1.
-2.
-3.
-4.
-5.
+1. Lettest var innloggingen. Appen var oversiktlig helt til hun hadde lastet opp og kom til det som ble funnene F1–F3. Det var det vanskeligste.
+2. Nei, alt var forståelig.
+3. Merket «Laget av KI» var som forventet. At spørsmålene kan inneholde feil, gjorde henne litt usikker på om hun lærer det riktige. Etter noen runder var hun overbevist.
+4. Ja. Hun ville kanskje brukt sammendraget vel så mye som quizene.
+5. Det hun ville endret, er de tre funnene hun fant (F1–F3).
 
 ## 3. Funn
 
