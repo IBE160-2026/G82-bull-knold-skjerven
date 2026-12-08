@@ -12,22 +12,22 @@ Dokumentet har tre deler: forberedelse, gjennomføring og funn. Kopier observasj
 
 ### Planlegging
 
-- [ ] 3–5 deltakere er spurt. Sett av **40 minutter per deltaker**: cirka 30 minutter til oppgavene og 10 minutter til spørsmålene etterpå og til å nullstille.
-- [ ] Testen er ferdig senest **9.12**, så det er tid til å rette kritiske funn før fristen 15.12 kl. 15:00.
-- [ ] Et rolig rom med strøm. Minst én i gruppa kjenner oppsettet og kan rette det hvis serveren stopper.
+- [x] 3–5 deltakere er spurt. Sett av **40 minutter per deltaker**: cirka 30 minutter til oppgavene og 10 minutter til spørsmålene etterpå og til å nullstille.
+- [x] Testen er ferdig senest **9.12**, så det er tid til å rette kritiske funn før fristen 15.12 kl. 15:00.
+- [x] Et rolig rom med strøm. Minst én i gruppa kjenner oppsettet og kan rette det hvis serveren stopper.
 
 ### Sjekkliste før første deltaker
 
-- [ ] Appen er klonet fra `main` og startet etter README-en, med `migrate`. Testmodus er nok, og banneret vises. Med ekte modell må `.env` ha nøkkelen og `TESTMODUS=0`. `seed_testdata` trengs ikke, fordi deltakerne lager egne kontoer.
-- [ ] Hver deltaker lager sin egen konto, så det blir ingen spor etter forrige deltaker.
-- [ ] Et lappeark per deltaker med e-post og passord de skal bruke, for eksempel `d1@test.no` og `fare-d1-2026`. Passordet må ha minst 8 tegn. Da kan de logge inn på mobilen i oppgave 7 uten å huske noe, og ingen ekte e-post blir lagret.
-- [ ] Testdokumentene ligger klare på skrivebordet: `html-struktur-og-semantikk.pdf`, `css-layout-lysbilder.pdf` og `javascript-og-dom.txt` fra `testdokumenter/`.
-- [ ] Mobilen er satt opp etter README-avsnittet «Mobil på samme nett». Maskinens IP-adresse står i `ALLOWED_HOSTS`, og serveren kjører med `runserver 0.0.0.0:8000`. Prøv adressen på mobilen **i rommet der testen skal være**, før første deltaker.
+- [x] Appen er klonet fra `main` og startet etter README-en, med `migrate`. Testmodus er nok, og banneret vises. Med ekte modell må `.env` ha nøkkelen og `TESTMODUS=0`. `seed_testdata` trengs ikke, fordi deltakerne lager egne kontoer.
+- [x] Hver deltaker lager sin egen konto, så det blir ingen spor etter forrige deltaker.
+- [x] Et lappeark per deltaker med e-post og passord de skal bruke, for eksempel `d1@test.no` og `fare-d1-2026`. Passordet må ha minst 8 tegn. Da kan de logge inn på mobilen i oppgave 7 uten å huske noe, og ingen ekte e-post blir lagret.
+- [x] Testdokumentene ligger klare på skrivebordet: `html-struktur-og-semantikk.pdf`, `css-layout-lysbilder.pdf` og `javascript-og-dom.txt` fra `testdokumenter/`.
+- [x] Mobilen er satt opp etter README-avsnittet «Mobil på samme nett». Maskinens IP-adresse står i `ALLOWED_HOSTS`, og serveren kjører med `runserver 0.0.0.0:8000`. Prøv adressen på mobilen **i rommet der testen skal være**, før første deltaker.
   - Skolenett som eduroam stenger ofte for trafikk mellom enheter, og da får ikke mobilen kontakt med maskinen. Bruk i så fall et delt nett fra en mobil (hotspot) og koble både PC-en og testmobilen til det. IP-adressen endrer seg da, så legg den nye inn i `ALLOWED_HOSTS` og start serveren på nytt.
   - Windows spør om brannmuren første gang. Tillat på private nett.
-- [ ] Nettleseren på PC-en er i vanlig vindu, med zoom 100 % og ingen lagrede innlogginger for appen. Logg ut på PC-en og mobilen etter hver deltaker.
-- [ ] Rollene er fordelt: én **leder** som leser opp og gir oppgavene, og én eller to **observatører** som skriver. Lederen hjelper ikke. Svaret på spørsmål er «Hva ville du gjort hvis du var alene?»
-- [ ] Hver deltaker har sagt ja til å være med. Navn skrives ikke ned. Deltakerne kalles D1–D5.
+- [x] Nettleseren på PC-en er i vanlig vindu, med zoom 100 % og ingen lagrede innlogginger for appen. Logg ut på PC-en og mobilen etter hver deltaker.
+- [x] Rollene er fordelt: én **leder** som leser opp og gir oppgavene, og én eller to **observatører** som skriver. Lederen hjelper ikke. Svaret på spørsmål er «Hva ville du gjort hvis du var alene?» *(D1–D3: Christian var både leder og observatør, fordi testene ble kjørt hjemme. Det står i hvert skjema.)*
+- [x] Hver deltaker har sagt ja til å være med. Navn skrives ikke ned. Deltakerne kalles D1–D5.
 
 ### Hvem
 
