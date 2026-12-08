@@ -34,12 +34,12 @@ Magnus ba om dette før innleveringen:
   - Årsaken: lenken lå delvis under det sticky toppfeltet etter at tastaturet rullet ned til «Vis riktige svar». Lokalt var 6 px synlig.
   - Testen feilet på Linux, men ikke på Windows, fordi skriftene gir ulik layout. Det er ikke en feil i appen.
   - Rettet i `11b337c`: axe sjekker fra toppen av siden etter at boksen er åpnet. Alle 74 nettlesertester besto lokalt, og det gjorde også requirements, migreringer, ruff og 918 tester.
-  - GitHub startet ingen CI-kjøring for pushene 7.12 kveld, selv om workflowen er aktiv. Grunnen er ukjent.
+  - Ved første sjekk så det ut som GitHub ikke startet noen kjøring for pushene 7.12 kveld. Det stemte ikke: «Tester» kjørte og ble grønn på både `11b337c` og loggcommiten etter den (sjekket 8.12 med `gh run list`).
 - **Lærdom:** tekst med æøå i en bash-heredoc ble skrevet som Windows-1252 og måtte konverteres. Bruk Write-verktøyet eller Python med `encoding="utf-8"`.
 
 ### Åpne punkter
 - Fyll ut `brukertest-6-5.md` med deltakere og funn, og sett 6.5 til `done` (obligatorisk).
 - Dokumenter klonetesten på macOS/Linux i 6.2, og sett 6.2 til `done` (obligatorisk).
 - Skriv refleksjonsrapporten, del 2 (obligatorisk).
-- Sjekk at CI kjører og er grønn på siste commit før fristen. GitHub startet ingen kjøring for pushene 7.12 kveld (obligatorisk).
+- Sjekk at CI er grønn på siste commit før fristen (obligatorisk). Den er grønn per 8.12.
 - Gruppa går over og godkjenner Claudes vurdering i avsnitt 8 av `ki-kvalitet-6-4.md`.
