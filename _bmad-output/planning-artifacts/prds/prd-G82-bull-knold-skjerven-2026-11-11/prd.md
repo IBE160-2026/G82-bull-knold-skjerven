@@ -2,7 +2,7 @@
 title: "PRD: Foredragsnotater → Quiz"
 status: final
 created: 2026-11-11
-updated: 2026-12-06
+updated: 2026-12-08
 ---
 
 # PRD: Foredragsnotater → Quiz
@@ -48,6 +48,7 @@ Tore likte det og laster opp notatene fra forelesningene om CSS, JavaScript og U
 
 **UJ-3. Tore blir avbrutt midt i en quiz.**
 Tore har svart på halvparten av spørsmålene da han må gå. Han lukker fanen. Senere åpner han appen på mobilen og ser at quizen står som påbegynt. Han fortsetter fra spørsmålet han kom til, med de første svarene lagret, og leverer. *(Realiserer FR-18.)*
+
 **Feiltilfelle:** Hvis genereringen får timeout, ser Tore «Prøv igjen». Filen er allerede lagret, så han slipper å laste den opp på nytt. *(FR-15.)*
 
 **UJ-4. Tore laster opp en fil appen ikke kan lese.**
@@ -174,7 +175,7 @@ En bruker kan laste opp en fil i formatet PDF, DOCX, TXT, PPTX, JPG eller PNG, p
 Appen sender innholdet i filen til KI-modellen.
 - En PDF sendes hel, slik at lysbilder og skannede sider kan brukes.
 - En PDF over 20 MB er for stor til å sendes hel. Fra den hentes teksten ut og sendes, som for DOCX og TXT. Skannede sider og bilder går da tapt, og en PDF uten tekst gir feilen «for lite innhold». Grensen gir margin under API-grensen på 32 MB per forespørsel, fordi filen blir en tredjedel større når den sendes. *(Lagt til 6.12.2026 sammen med FR-33.)*
-- Fra DOCX og TXT hentes teksten ut og sendes.
+- Fra DOCX og TXT hentes teksten ut og sendes. Fra en DOCX kommer også tabellene med, én linje per rad, men ikke topptekst og bunntekst. *(Tabellene lagt til 8.12.2026.)*
 - Fra PPTX hentes teksten ut og sendes, lysbilde for lysbilde: tittel, tekstbokser, tabeller og notatene til foredragsholderen. Bare tekstbokser, tabeller og notater brukes, ikke bilder, diagrammer eller SmartArt, og det står på opplastingssiden. En PPTX uten tekst gir feilen «for lite innhold». *(Lagt til 6.12.2026.)*
 - Et bilde (JPG eller PNG) sendes som bilde, så modellen kan lese håndskrift, tavlebilder og skjermbilder av lysbilder. Bildet skaleres ned til høyst 1568 piksler på den lengste siden før det sendes. Er det likevel for stort for KI-tjenesten, får brukeren «Bildet er for stort eller detaljert. Prøv et mindre bilde.» Et bilde fra iPhone må være JPEG, ikke HEIC. *(Lagt til 6.12.2026.)*
 - Alle de fem testdokumentene gir en quiz, også lysbilde-PDF-en og den skannede PDF-en.
@@ -374,7 +375,7 @@ Appen lager et sammendrag og en begrepsliste for hvert notat når det lastes opp
 - Notatsiden viser dem i kortet «Sammendrag og begreper» over quizene. Kortet er merket «Laget av KI» med modellen og at innholdet kan inneholde feil (NFR-9).
 - Sammendraget lages mens brukeren venter, uten bakgrunnsjobb, som i FR-12. Etter vanlig opplasting lages det på notatsiden, og ved ZIP-opplasting på fremdriftssiden, etter at alle quizene er laget. Forlater brukeren siden før det er ferdig, fortsetter det når notatsiden åpnes igjen.
 - Feiler det, eller tar det mer enn 120 sekunder, vises feilen og «Prøv igjen» (FR-15). Det stopper aldri quizene.
-- Et notat med for lite tekst gir feilen «for lite innhold» (FR-13), uten kall til KI-modellen.
+- Et notat med for lite tekst gir feilen «for lite innhold» (FR-9), uten kall til KI-modellen.
 - Et notat som ble lastet opp før funksjonen kom, får knappen «Lag sammendrag».
 - I testmodus kalles ikke KI-modellen. Sammendraget lages av appen fra de første setningene i notatet, og det er merket «Testmodus» (FR-27).
 - Sammendraget slettes med notatet og emnet (FR-6, FR-10). Det kan ikke redigeres eller slettes alene.
@@ -441,8 +442,8 @@ Alt i kap. 4: konto (med endring av passord og sletting av konto fra 6.12.2026),
 - **Videre læring:**
   - KI-genererte oppfølgingsquizer om temaene studenten bommet på
   - flagg der studenten markerer et tema som vanskelig
-  - samlet øving per emne
   - intervall-repetisjon
+  - Samlet øving per emne er med i v1 fra 30.11.2026 (FR-22).
 - **Kvalitetskontroll:** En egen KI-modell som kontrollerer spørsmålene automatisk.
 - **Bakgrunnsjobb:** Genereringen fortsetter når fanen lukkes.
 - **Hosting:** Med bruksgrense (f.eks. 10 genereringer per døgn) og utgiftstak.
@@ -479,6 +480,11 @@ Spørsmålene blokkerer ikke arkitektur eller stories. Gruppa avgjør dem i test
 1. Hva er billigst og best: å sende hele PDF-en eller å hente ut teksten? Og holder Haiku 5.5 kvaliteten mot Sonnet 5.5? Begge deler avgjøres i testfasen.
 2. Hvilke testdokumenter kan brukes uten å bryte opphavsretten?
 3. Hvor lang er en typisk generering av 30 spørsmål? Svaret avgjør om grensen i FR-15 holder.
+
+**Status 8.12.2026:**
+1. PDF-en sendes hel (FR-9). Lysbilde-PDF-en og den skannede PDF-en ga like gode spørsmål som tekst-PDF-en, og den skannede hadde ikke gitt noe med uttrukket tekst. Haiku er ikke prøvd, fordi Sonnet nådde SM-2 med god margin. Se [ki-kvalitet-6-4.md](../../../implementation-artifacts/ki-kvalitet-6-4.md).
+2. Gruppa lager testdokumentene selv og lisensierer dem med CC BY 4.0 (avklart 25.11.2026, story 2.1).
+3. En generering av 30 spørsmål tar typisk 57 s og høyst rundt 65 s. Grensen på 120 sekunder i FR-15 holder (ki-kvalitet-6-4.md, avsnitt 5 og 8).
 
 **Avklart i møtet 11.11:** Fristen er 15.12.2026 kl. 15:00. Dekningsgraden for et emne er snittet av notatene.
 

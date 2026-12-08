@@ -2,7 +2,7 @@
 name: FåreQuiz
 status: final
 created: 2026-11-11
-updated: 2026-12-06
+updated: 2026-12-08
 sources:
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/prd.md
   - ../../prds/prd-G82-bull-knold-skjerven-2026-11-11/addendum.md
@@ -32,7 +32,7 @@ Utseendet står i [DESIGN.md](DESIGN.md). Begrepene følger ordlisten i PRD-en (
 | S9 | **Ta quiz** | Quizkort på S7, eller etter S8 | Ett spørsmål om gangen | FR-17, FR-18, NFR-9 |
 | S10 | Se over og lever | Etter siste spørsmål på S9 | Oversikt over besvarte og ubesvarte spørsmål, «Lever» | FR-17 |
 | S11 | Resultat | Lever på S10 | Poengsum, riktig og feil uten fasit, en lukket «Vis riktige svar» med fasiten for feil svar, videre til «Øv på feil» | FR-19, FR-21, FR-35 |
-| S12 | Øv på feil | Knapp på S7 eller S11 | Samme flyt som S9–S11 med spørsmålene i feilbanken. Resultatet viser fasiten for spørsmål som er lært, og har den samme lukkede «Vis riktige svar» som S11. | FR-22, FR-23, FR-35 |
+| S12 | Øv på feil | Knapp på S4 (hele emnet), S7 eller S11 | Samme flyt som S9–S11 med spørsmålene i feilbanken. Resultatet viser fasiten for spørsmål som er lært, og har den samme lukkede «Vis riktige svar» som S11. | FR-22, FR-23, FR-35 |
 | S13 | Slett emne | «Slett emne» på S4 | Bekreftelsesside som viser hva som slettes. Etter sletting kommer man til S3, som viser «Emnet «Webutvikling» er slettet.» én gang (endret 6.12.2026). | FR-6 |
 | S13b | Slett notat | «Slett notat» på S7 | Bekreftelsesside som S13: notatet med fila, quizene, forsøkene, feilbanken og historikken. Etter sletting kommer man til S4, som viser «Notatet «HTML-forelesning» er slettet.» én gang. Lagt til 3.12.2026, meldingen 6.12.2026. | FR-10 |
 | S13c | Slett quiz | «Slett quiz» på et quizkort på S7 | Bekreftelsesside som S13b: quizen med spørsmålene, og bare det som finnes av historikk (leverte forsøk), påbegynt forsøk og spørsmål i feilbanken og «Øv på feil». Notatet og de andre quizene påvirkes ikke. Etter sletting kommer man til S7, som viser «Quizen «Lett, 10 spørsmål» fra 3. desember 2026 er slettet.» én gang. En gammel S8-fane for quizen går til S7 med «Quizen er slettet.». Lagt til 6.12.2026. | FR-34 |
@@ -40,14 +40,14 @@ Utseendet står i [DESIGN.md](DESIGN.md). Begrepene følger ordlisten i PRD-en (
 | S1b | Personvern ved innlogging | Vises én gang, første gang brukeren logger inn og ikke har godtatt personvern | Egen side (ikke dialog, endret 1.12.2026): notater går til KI-tjenesten, ansvar for personopplysninger, lenke til S15. Knappen «Jeg har forstått og godtar» lagrer tidspunktet. | FR-7, NFR-3 |
 | S6b | Opplasting pågår | «Last opp» på S6 | Filnavn, fremdrift som reiserute og beskjed om å ikke lukke fanen | FR-8 |
 | S6c | Opplasting avbrutt | Fanen lukket eller nettet brutt under opplasting | «Opplastingen ble avbrutt. Filen er ikke lagret.» Ingen notat lagres. | FR-8 |
-| S15 | Personvernserklæring | Lenke på S1 og i S1b | Hva vi lagrer, hvorfor, hvem vi deler med, hvor lenge, og hvilke rettigheter du har | NFR-3 |
+| S15 | Personvernerklæring | Lenke på S1 og i S1b | Hva vi lagrer, hvorfor, hvem vi deler med, hvor lenge, og hvilke rettigheter du har | NFR-3 |
 | S16 | Nytt emne | «Nytt emne»-boksen på S3 | Emnenavn, valgfrie notater (som S6) og «Opprett emne». Tomt navn gir feilmelding. | FR-4, FR-8 |
 | S17 | Konto | «Konto» i «Meny» | E-posten man er logget inn med, skjemaet «Endre passord» (nåværende passord, nytt passord og gjenta nytt passord) og nederst overskriften «Slett konto» med «Sletter alt innholdet ditt. Kan ikke angres.» og «Slett konto» som rød boks. For testbrukeren (FR-28) står bare «Testbrukeren kan ikke endre passord eller slettes.» i stedet for skjemaet og boksen. S17 og S18 kan åpnes før vilkårene er godtatt. Etter at passordet er endret, står «Passordet er endret.» øverst, og den får fokus. Brukeren er fortsatt innlogget. Lagt til 6.12.2026. | FR-37, FR-38 |
 | S18 | Slett konto | «Slett konto» på S17 | Bekreftelsesside som S13: kontoen med alt innhold i FåreQuiz, det vil si alle emnene, notatene med filene, quizene, forsøkene og historikken, feilbanken, sammendragene og ZIP-opplastingene. Brukeren skriver passordet sitt for å bekrefte. Feil passord gir en feilmelding, og ingenting slettes. Etter sletting er brukeren logget ut og kommer til S1, som viser «Kontoen er slettet.» én gang. Lagt til 6.12.2026. | FR-38 |
 
 **Navigasjon:** Toppfeltet er mørkt og viser «FåreQuiz» (lenke til S3) til venstre. Til høyre står «‹ Tilbake», «Meny» og «Logg ut». «Tilbake» er en vanlig lenke til forelderen i hierarkiet (Emne → Oversikt, Notat og Last opp → emnet, Quiz, Se over og lever, Resultat, Øv på feil, Slett notat og Slett quiz → notatet, Konto → Oversikt, Slett konto → Konto), med `aria-label` som sier hvor, for eksempel «Tilbake til Webutvikling». Den virker uten JavaScript og vises ikke på S3. «Meny» er en rullgardinmeny (`<details>`, uten JavaScript) med Oversikt, Nytt emne, Konto og Personvernerklæring (Konto lagt til 6.12.2026). Siden man står på, er markert og har `aria-current="page"`. Tilbake, Meny og Logg ut vises på alle sider etter innlogging, men ikke for en utlogget besøkende på S1, S2 og S15. Under toppfeltet står en brødsmulesti, for eksempel «Emner › Webutvikling › HTML-forelesning». Når testmodus er på, ligger testmodus-banneret mellom toppfeltet og brødsmulestien på alle sider.
 
-**Endret 23.11.2026:** Tidligere sto det at appen ikke skulle ha sidemeny eller hamburgermeny, fordi strukturen bare er tre nivåer dyp. Den beslutningen er reversert etter ønske fra gruppa. «Øv på feil» står ikke i menyen, fordi feilbanken hører til hvert notat og øving startes fra notatet (se «Valgt bort»). «Tilbake» går til forelderen og ikke til forrige side i nettleserhistorikken, slik at den virker uten JavaScript og sier hvor den fører. Prototypen bruker `history.back()` fordi toppfeltet der er felles for alle skjermbildene.
+**Endret 23.11.2026:** Tidligere sto det at appen ikke skulle ha sidemeny eller hamburgermeny, fordi strukturen bare er tre nivåer dyp. Den beslutningen er reversert etter ønske fra gruppa. «Øv på feil» står ikke i menyen, fordi feilbanken hører til hvert notat, og øving startes fra notatet eller emnet (se «Valgt bort»). «Tilbake» går til forelderen og ikke til forrige side i nettleserhistorikken, slik at den virker uten JavaScript og sier hvor den fører. Prototypen bruker `history.back()` fordi toppfeltet der er felles for alle skjermbildene.
 
 **Navigasjonspanel (lagt til 3.12.2026, tilbakemelding fra Magnus):** På brede skjermer (fra `lg`, 1024px) har alle sider for innloggede brukere et panel til venstre med emnene. Under hvert emne står notatene, og under hvert notat quizene, med samme tekst som quizkortene på S7 («Lett, 10 spørsmål»). Emnenavnet lenker til S4, notatnavnet til S7, og en quiz til quizkortet på S7 (`/notater/<id>/#quiz-<id>`). Slik kan studenten hoppe rett til et notat i et annet emne uten å gå via Oversikt og emnesiden. Emner og notater kan åpnes og lukkes med en pil (`<details>`, uten JavaScript). Emnet og notatet man står i, er åpne og markert, og alt annet er lukket. Lenken til siden man står på (S4 eller S7) har `aria-current="page"`. Et emne eller notat man står under, men ikke på, for eksempel emnet på S7 eller notatet på S9, har `aria-current="location"` (endret av Magnus 3.12 etter review). En quizlenke tar studenten til quizkortet, og kortet havner ikke under toppfeltet, fordi `scroll-padding-top` er satt. På S8–S12 avgjør omfanget hva som er åpent: notatet og emnet, eller bare emnet ved øving for hele emnet. Hva som er åpent, lagres ikke. Uten emner står «Ingen emner ennå» og en lenke til «Nytt emne». *Søk (lagt til 6.12.2026):* Over emnelista står feltet «Søk i emner og notater». Søket gjelder emnenavn og notatnavn, ikke quiztekstene. Mens studenten skriver, vises bare emnene og notatene som passer. Søket skiller ikke mellom store og små bokstaver og ser bort fra aksenter. Æ, ø og å kan også skrives «ae», «o» eller «oe» og «a» eller «aa», så «ovelse» og «oevelse» finner «Øvelse», og «aarsregnskap» finner «årsregnskap». Et emne vises hvis emnet selv eller et av notatene passer, og et emne eller notat som passer, vises med alt under seg, også quizene. Det som passer, åpnes. Under feltet står «N treff», der N er antall emne- og notatrader som selv passer (et emne som vises bare fordi et notat passer, telles ikke), eller «Ingen treff». Linja oppdateres litt etter siste tastetrykk, mens filtreringen skjer med en gang. Når feltet tømmes, med Esc eller ved å slette teksten, vises alt igjen, og det som var åpent før søket, er åpent igjen. Det man åpnet eller lukket selv under søket, blir ikke tatt vare på. Uten JavaScript vises ikke feltet, og panelet er som før. Uten emner er det ikke noe søkefelt. Panelet vises ikke for utloggede, på S1b eller under `lg`, der siden er som før. Menyen i toppfeltet er uendret, og det er ingen hamburgermeny. Sorteringen er den samme som ellers.
 
@@ -74,7 +74,7 @@ Teksten i appen er på norsk bokmål og bruker «du». Den er kort og saklig, ut
 
 ## Komponentmønstre
 
-Her står hvordan komponentene oppfører seg. Utseendet står i DESIGN.md under Components.
+Her står hvordan komponentene oppfører seg. Utseendet står i DESIGN.md under «Komponenter».
 
 | Komponent | Brukes på | Regler |
 |---|---|---|
@@ -112,7 +112,7 @@ Her står hvordan komponentene oppfører seg. Utseendet står i DESIGN.md under 
 | Notat uten sammendrag | S7 | Et notat fra før sammendragene kom: «Notatet har ikke sammendrag ennå.» og knappen «Lag sammendrag» (FR-36). |
 | Påbegynt forsøk | S7, S9 | Quizkortet viser «Påbegynt» og knappen «Fortsett». S9 åpnes på første ubesvarte spørsmål (FR-18). |
 | Ikke alle besvart | S10 | «Lever» er låst, og en tekst sier hvilke spørsmål som mangler. |
-| Tom feilbank | S7, S11 | «Øv på feil» er låst og viser «Ingen spørsmål i feilbanken» (FR-22). |
+| Tom feilbank | S4, S7, S11 | «Øv på feil» er låst og viser «Ingen spørsmål i feilbanken» (FR-22). |
 | Alt lært i en økt | S12 resultat | «Alle spørsmålene er lært. Feilbanken er tom.» og lenke tilbake til notatet. |
 | Feil innlogging | S1 | «Feil e-post eller passord.» Teksten er den samme uansett hva som var feil (FR-2). |
 | Økt utløpt | S1 | «Du er logget ut. Logg inn igjen for å fortsette.» Etter innlogging åpnes spørsmålet du var på, med de lagrede svarene (UJ-3, FR-18). Det er ingen egen side for dette i v1. |
@@ -191,19 +191,19 @@ Gruppa har ikke nevnt forbilder. Det som er valgt bort, følger av ordene «effe
 - **Valgt bort: konfetti, lyder og maskoter.** Fremgangen vises med markører som peker mot «lært» (FR-23), ikke med belønninger som ikke har med læringen å gjøre. Designet er ikke begrunnet i PRD-en, men er en designbeslutning, og den kan endres av gruppa.
 - **Valgt bort: tidsgrense per spørsmål.** Den gir stress, er et WCAG-problem (2.2.1) og passer ikke med at Tore skal kunne bli avbrutt.
 - **Valgt bort: alle spørsmål på én side.** Gruppa valgte ett spørsmål om gangen, fordi det passer bedre på mobil.
-- **Valgt bort i v1: «Øv på feil»-kort på S3.** Feilbanken hører til hvert notat (PRD og arkitekturen, AD-16), og en øvingsøkt gjelder ett notat. «Øv på feil» startes derfor fra notatet (S7) og fra resultatet (S11). Avgjort 23.11.2026.
+- **Valgt bort i v1: «Øv på feil»-kort på S3.** Feilbanken hører til hvert notat (PRD og arkitekturen, AD-16), og en øvingsøkt gjelder ett notat. «Øv på feil» startes derfor fra notatet (S7) og fra resultatet (S11). Avgjort 23.11.2026. *(Endret 30.11.2026, gruppemøtet 29.11, D2: øving for hele emnet startes fra emnesiden (S4), med feilbankene til alle notatene i emnet, FR-22. Oversikten (S3) har fortsatt ikke noe «Øv på feil»-kort.)*
 
 ## Nøkkelflyter
 
 ### Flyt 1: Første quiz (Tore, 2. år, på PC kvelden etter forelesningen). Realiserer UJ-1.
 
-1. Tore registrerer seg på S2 og kommer til S3: «Ingen emner ennå».
+1. Tore registrerer seg på S2. S1b viser vilkårene, og han trykker «Jeg har forstått og godtar». Han kommer til S3: «Ingen emner ennå».
 2. Han oppretter «Webutvikling», åpner emnet (S4) og trykker «Last opp notat».
-3. Det er første opplasting, så S5 viser vilkårene. Han trykker «Godta og fortsett».
+3. Det er første opplasting, så S5 bekrefter at vilkårene er godtatt. Han trykker «Gå videre til opplasting».
 4. På S6 velger han `html-forelesning.pdf` (2 MB) og laster opp. Han kommer til S7.
 5. Han lar middels og 10 spørsmål stå og trykker «Lag quiz». S8 viser stegene «Leser filen ✓ → Lager spørsmål … → Sjekker quizen».
 6. S9 åpnes på «Spørsmål 1 av 10». Han svarer og trykker «Neste» ti ganger. S10 viser at alle er besvart, og han trykker «Lever».
-7. **Høydepunkt:** S11 viser «7 av 10 riktige» og «3 spørsmål er lagt i feilbanken». Tilbake på S7 er dekningsgraden 21 % (middels 70 % × 30 %), og «Øv på feil (3)» er klar.
+7. **Høydepunkt:** S11 viser «7 av 10 riktige» og «3 spørsmål er lagt i feilbanken». Tilbake på S7 er dekningsgraden 70 %, fordi bare middels er gjort, og nivåer som ikke er gjort, trekker ikke ned (FR-24). «Øv på feil (3)» er klar.
 
 **Feil:** Han velger først `forelesning.mp4`. S6 viser «Formatet støttes ikke. Bruk PDF, DOCX, TXT, PPTX, JPG eller PNG.» ved filvelgeren (UJ-4).
 
