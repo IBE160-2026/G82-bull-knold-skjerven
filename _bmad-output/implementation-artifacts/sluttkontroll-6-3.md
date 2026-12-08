@@ -15,6 +15,8 @@ Testene står i `studier/tests/test_tilgang_urler.py` og kjøres med vanlig `uv 
 
 **Merknad, ikke endret:** `/jobber/<id>/steg/` gir 200 med et sluttfragment når jobben ikke finnes (for eksempel slettet med notatet), og 404 når den finnes og er en annens (`hent_egen_eller_none`). Forskjellen viser at en jobb-ID finnes, men ingen data fra jobben. ID-ene er fortløpende tall, så det sier ikke mer enn ID-en selv. Tilgangsmodellen er derfor ikke endret (spec: «Ikke endre tilgangsmodellen med mindre testen avslører et hull»).
 
+**Endret 8.12.2026:** Svarene er nå like. `/jobber/<id>/steg/`, `/zip/<id>/steg/` og `/notater/<id>/sammendrag/steg/` gir det samme sluttfragmentet med status 200 for en annens ID som for en ID som ikke finnes (`hent_egen_uten_404` i `studier/tilgang.py`). Ingenting kjøres for den andres rad. Alternativet var 404 for begge, men da ville en åpen S8-fane vist «Fikk ikke kontakt med serveren» etter at notatet ble slettet. Sidene selv (S8, S8b og S7) gir fortsatt 404 for en annens ID. `UrlTilgangTest` sjekker at svaret er byte for byte likt for de tre endepunktene (`FREMDRIFT`).
+
 ## 2. KI-merket (SM-8, NFR-9)
 
 `studier/tests/test_ki_merke.py`: en quiz med `modell="claude-haiku-5-5"` viser «Laget av KI» og «Claude Haiku 5.5» på S7 (notatsiden), S9 (Ta quiz) og S12 (Øv på feil), i testmodus og med testmodus-banneret. På S9 og S12 står hele teksten «Laget av KI (Claude Haiku 5.5)».

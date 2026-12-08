@@ -389,12 +389,16 @@ class TilgangTest(SammendragTestCase):
             status=Sammendragstatus.FEILET, feilkode="timeout"
         )
         for_ = list(Sammendrag.objects.values())
-        for url in (
-            f"/notater/{karis.pk}/sammendrag/",
-            f"/notater/{karis.pk}/sammendrag/steg/",
-        ):
+        lag = f"/notater/{karis.pk}/sammendrag/"
+        steg = f"/notater/{karis.pk}/sammendrag/steg/"
+        self.assertEqual(self.client.post(lag).status_code, 404)
+        # Steg-svaret er det samme som for et notat som ikke finnes (8.12).
+        svar = self.client.post(steg)
+        self.assertContains(svar, feilmeldinger.SAMMENDRAG_FINNES_IKKE)
+        ukjent = self.client.post("/notater/999999/sammendrag/steg/")
+        self.assertEqual(svar.content, ukjent.content)
+        for url in (lag, steg):
             with self.subTest(url=url):
-                self.assertEqual(self.client.post(url).status_code, 404)
                 self.assertEqual(self.client.get(url).status_code, 405)
         self.assertEqual(list(Sammendrag.objects.values()), for_)
 

@@ -574,12 +574,16 @@ class TilgangTest(ZipTestCase):
             last_opp_zip(self.emne, _opplastet(TRE_GYLDIGE), self.bruker, "ekstrem", 5)
         self.assertEqual(Notat.objects.count(), 0)
 
-    def test_andres_zip_side_og_steg_gir_404(self):
+    def test_andres_zip_side_gir_404_og_steg_sluttfragment(self):
         self._send(TRE_GYLDIGE)
         opplasting = Zipopplasting.objects.get()
         self.client.force_login(_innlogget(lag_bruker("annen@eks.no")))
         self.assertEqual(self.client.get(f"/zip/{opplasting.pk}/").status_code, 404)
-        self.assertEqual(self._steg(opplasting).status_code, 404)
+        # Steg-svaret er det samme som for en ZIP som ikke finnes (8.12).
+        steg = self._steg(opplasting)
+        self.assertContains(steg, feilmeldinger.NOTAT_FINNES_IKKE)
+        ukjent = self.client.post("/zip/999999/steg/", {"vist": ""})
+        self.assertEqual(steg.content, ukjent.content)
         notat = Notat.objects.first()
         svar = self.client.post(f"/zip/{opplasting.pk}/", {"notat": notat.pk})
         self.assertEqual(svar.status_code, 404)

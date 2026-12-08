@@ -65,6 +65,20 @@ def hent_egen(modell, pk, bruker):
         raise Http404("Fant ikke siden.") from None
 
 
+def hent_egen_uten_404(modell, pk, bruker):
+    """Brukerens objekt med denne pk-en, eller `None` for en ID brukeren ikke har.
+
+    En ID som ikke finnes, og en annens ID gir det samme, så svaret ikke viser om
+    ID-en finnes. Brukes av fremdriftsendepunktene (`steg`, `zip_steg` og
+    `sammendrag_steg`), der en rad som er slettet midt i genereringen, skal gi et
+    sluttfragment og ikke en feil (sluttkontrollen 6.3, endret 8.12.2026).
+    """
+    try:
+        return hent_egen(modell, pk, bruker)
+    except Http404:
+        return None
+
+
 def hent_egen_eller_none(modell, pk, bruker):
     """Som `hent_egen`, men gir `None` når objektet ikke finnes i det hele tatt.
 

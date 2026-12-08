@@ -74,7 +74,7 @@ from studier.services.sletting import slett_notat as slett_notat_tjeneste
 from studier.services.sletting import slett_quiz as slett_quiz_tjeneste
 from studier.services.sporsmal import meld_sporsmal
 from studier.services.zip import MAKS_ZIP, last_opp_zip
-from studier.tilgang import egne, hent_egen, hent_egen_eller_none
+from studier.tilgang import egne, hent_egen, hent_egen_eller_none, hent_egen_uten_404
 
 
 def _oversikt_brodsmule():
@@ -436,9 +436,9 @@ def sammendrag_steg(request, pk):
 
     `vist` er tilstanden kortet sist viste. Er den uendret, byttes bare
     spørreelementet. Er notatet slettet, gis et sluttfragment med status 200.
-    Et annens notat gir 404.
+    Et annens notat gir det samme, så svaret ikke viser om notatet finnes.
     """
-    objekt = hent_egen_eller_none(Notat, pk, request.user)
+    objekt = hent_egen_uten_404(Notat, pk, request.user)
     if objekt is None:
         return render(
             request,
@@ -691,9 +691,10 @@ def steg(request, pk):
 
     `vist` er statusen siden sist viste. Er den uendret, byttes ikke #fremdrift.
     Finnes ikke jobben (aldri, eller slettet med notatet, også midt i et steg),
-    gis et sluttfragment med status 200. En annens jobb gir 404.
+    gis et sluttfragment med status 200. En annens jobb gir det samme, så svaret
+    ikke viser om jobben finnes.
     """
-    objekt = hent_egen_eller_none(Genereringsjobb, pk, request.user)
+    objekt = hent_egen_uten_404(Genereringsjobb, pk, request.user)
     if objekt is None:
         return _sluttfragment(request)
     kjort = kjor_steg(objekt.pk)
@@ -967,9 +968,9 @@ def zip_steg(request, pk):
 
     Bruker `kjor_steg` og `kjor_sammendrag`, som S8 og S7. Når ingenting er
     igjen og alt er klart, gis `HX-Redirect` til emnet. Er ZIP-opplastingen
-    slettet med emnet, gis sluttfragmentet.
+    slettet med emnet, eller er den en annens, gis sluttfragmentet.
     """
-    opplasting = hent_egen_eller_none(Zipopplasting, pk, request.user)
+    opplasting = hent_egen_uten_404(Zipopplasting, pk, request.user)
     if opplasting is None:
         return _sluttfragment(request)
     kjort = _kjor_gjeldende(_gjeldende(_zip_rader(opplasting)))

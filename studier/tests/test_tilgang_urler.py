@@ -24,6 +24,11 @@ OFFENTLIGE = {"kontoer:logg_inn", "kontoer:registrer", "kontoer:personvern"}
 FANT_IKKE = "Fant ikke siden"
 FINNES_IKKE = 999_999
 
+# Fremdriftsendepunktene som siden spør mens noe lages. En annens ID gir samme
+# svar (200 med sluttfragmentet) som en ID som ikke finnes, så svaret ikke viser
+# om ID-en finnes (sluttkontrollen 6.3, endret 8.12.2026).
+FREMDRIFT = {"studier:steg", "studier:zip_steg", "studier:sammendrag_steg"}
+
 GET_POST = frozenset({"GET", "POST"})
 BARE_GET = frozenset({"GET"})
 BARE_POST = frozenset({"POST"})
@@ -200,13 +205,21 @@ class UrlTilgangTest(MediaTestCase):
         )
 
     def test_andres_id_gir_404_og_endrer_ingenting(self):
+        """Andres ID gir 404, unntatt i `FREMDRIFT`, der svaret er det samme som for en ID som ikke finnes."""
         for navn, oppsett in OPPSETT.items():
             for metode in ("GET", "POST"):
                 with self.subTest(navn=navn, metode=metode):
                     for_ = hele_databasen()
                     svar = self._send(metode, navn, self._url(navn, self.olas))
                     self.assertEqual(hele_databasen(), for_)
-                    if metode in oppsett.metoder:
+                    if metode in oppsett.metoder and navn in FREMDRIFT:
+                        finnes_ikke = self._send(
+                            metode, navn, self._url(navn, self.olas, finnes_ikke=True)
+                        )
+                        self.assertEqual(svar.status_code, 200)
+                        self.assertContains(svar, "finnes ikke lenger")
+                        self.assertEqual(svar.content, finnes_ikke.content)
+                    elif metode in oppsett.metoder:
                         self.assertEqual(svar.status_code, 404)
                         self.assertContains(svar, FANT_IKKE, status_code=404)
                     else:
