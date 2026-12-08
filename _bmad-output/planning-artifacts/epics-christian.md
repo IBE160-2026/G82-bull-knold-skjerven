@@ -44,7 +44,7 @@ FR-15: Generering som tar over 120 sekunder, avbrytes. Brukeren får «Prøv igj
 FR-16: En bruker kan lage flere quizer per notat. Hver quiz vises på notatsiden med vanskelighetsgrad, antall og dato. En quiz kan slettes alene (FR-34), eller sammen med notatet eller emnet.
 FR-17: Brukeren svarer og leverer. Levering krever at alle spørsmål er besvart, og appen viser hvilke som mangler. Svar kan endres før levering.
 FR-18: Svar lagres underveis, og et påbegynt forsøk kan fortsettes senere, også fra en annen enhet. Påbegynte forsøk vises som «påbegynt» og påvirker ikke feilbank, dekningsgrad eller historikk. Høyst ett påbegynt forsøk per quiz. Å starte quizen igjen fortsetter det påbegynte.
-FR-19: Etter levering ser brukeren poengsummen og om hvert svar var riktig eller galt. Fasiten vises ikke for feil svar, med mindre brukeren åpner «Vis riktige svar» (FR-35, endret 6.12). Forsøket lagres i historikken med dato og poengsum.
+FR-19: Etter levering ser brukeren poengsummen og om hvert svar var riktig eller galt. Fasiten vises ikke for feil svar før spørsmålet er lært. «Vis riktige svar» viser spørsmålene som ble besvart riktig (FR-35, endret 6.12 og 8.12). Forsøket lagres i historikken med dato og poengsum.
 FR-20: En levert quiz kan tas på nytt som et nytt forsøk. Alle leverte forsøk vises i historikken.
 FR-21: Ved levering legges hvert feilbesvarte spørsmål i notatets feilbank, høyst én gang. Feil svar på et spørsmål som alt ligger der, nullstiller telleren.
 FR-22: «Øv på feil» for et notat eller et emne (endret 30.11, D2) gir spørsmålene i feilbanken til notatet eller alle notatene i emnet, med alternativene stokket på nytt for hver økt og uten fasit. Tom feilbank gir låst knapp. Alle spørsmål må besvares før levering, og svar lagres underveis. Økten vises ikke i historikken.
@@ -59,7 +59,7 @@ FR-30: README-en beskriver installasjon, lokal kjøring, innlogging som testbruk
 FR-31 (ny, fra TF-1, besluttet 16.11): En bruker kan melde et spørsmål som feil eller uklart. Spørsmålet tas ut av feilbanken, telles ikke i nevneren i dekningsgraden og kommer ikke med i nye økter. Meldingen lagres med tidspunkt. Krever en tilføyelse til AD-3, AD-4 og AD-16, og en oppdatering av PRD-en.
 FR-32 (ny, 30.11, D5): En bruker kan gi et notat nytt navn. Notatet får filnavnet uten endelse ved opplasting. Navnet kan ikke være tomt, men trenger ikke være unikt. Originalnavnet beholdes.
 FR-34 (ny, 6.12.2026): En bruker kan slette en enkelt quiz etter bekreftelse (S13c), med spørsmål, forsøk, historikk og feilbankrader. Se `spec-slette-en-quiz.md`.
-FR-35 (ny, 6.12.2026): Resultatet (S11 og S12) har en lukket boks «Vis riktige svar» med riktig svar og begrunnelse for hvert feil svar i økten. Å åpne den endrer ikke feilbanken. Se `spec-vis-riktige-svar.md`.
+FR-35 (ny, 6.12.2026): Resultatet (S11 og S12) har en lukket boks «Vis riktige svar» med svar og begrunnelse for hvert spørsmål som ble besvart riktig i økten. Å åpne den endrer ikke feilbanken. Se `spec-vis-riktige-svar.md`. *(Endret 8.12.2026 etter brukertest 6.5, F2: boksen viste fasiten for feil svar.)*
 
 ### Ikke-funksjonelle krav (NFR)
 
@@ -208,7 +208,7 @@ FR-15: Epic 2 – Timeout og «Prøv igjen»
 FR-16: Epic 2 – Flere quizer per notat
 FR-17: Epic 3 – Svare og levere
 FR-18: Epic 3 – Fortsette et påbegynt forsøk, med «Fortsett der du slapp»
-FR-19: Epic 3 – Se resultat med fasiten skjult (vises bak «Vis riktige svar», FR-35)
+FR-19: Epic 3 – Se resultat med fasiten skjult
 FR-20: Epic 3 – Ta en quiz på nytt
 FR-21: Epic 3 – Feilsvar havner i feilbanken
 FR-22: Epic 4 – Øv på feil for et notat. Epic 7 (story 7.2) – øving for et emne
@@ -242,7 +242,7 @@ Studenten laster opp et notat, velger nivå og antall på notatsiden, og får en
 **Prioritet:** kjerne (FR-14, FR-15 og FR-16: bør)
 
 ### Epic 3: Ta quiz, se resultat og fyll feilbanken
-Studenten tar quizen med svar som lagres underveis, kan fortsette der hen slapp, leverer, ser poengsummen med fasiten skjult (den vises bare bak «Vis riktige svar», FR-35), og feilsvarene havner i feilbanken. En levert quiz kan tas på nytt.
+Studenten tar quizen med svar som lagres underveis, kan fortsette der hen slapp, leverer, ser poengsummen med fasiten skjult og de riktige svarene bak «Vis riktige svar» (FR-35), og feilsvarene havner i feilbanken. En levert quiz kan tas på nytt.
 **FR dekket:** FR-17, FR-18, FR-19, FR-20, FR-21, FR-23, FR-35
 **Prioritet:** kjerne (fortsette fra annen enhet: kan kuttes)
 
@@ -740,7 +740,7 @@ slik at jeg kan øve på flere nivåer uten å laste opp filen igjen.
 
 ## Epic 3: Ta quiz, se resultat og fyll feilbanken
 
-Studenten tar quizen med svar som lagres underveis, kan fortsette der hen slapp, leverer, ser poengsummen med fasiten skjult (den vises bare bak «Vis riktige svar», FR-35), og feilsvarene havner i feilbanken. En levert quiz kan tas på nytt. Etter denne epicen er kjerneløpet notat → quiz → feilbank → lært ferdig.
+Studenten tar quizen med svar som lagres underveis, kan fortsette der hen slapp, leverer, ser poengsummen med fasiten skjult og de riktige svarene bak «Vis riktige svar» (FR-35), og feilsvarene havner i feilbanken. En levert quiz kan tas på nytt. Etter denne epicen er kjerneløpet notat → quiz → feilbank → lært ferdig.
 
 ### Story 3.1: Starte og svare på en quiz
 
@@ -853,10 +853,10 @@ slik at jeg vet hvor jeg står uten at fasiten gjør det for lett.
 **Og** hendelsene leses fra `Svar.hendelse`, ikke regnet ut på nytt, og teksten er «N spørsmål er lagt i feilbanken.» når N > 0
 **Og** brødsmulestien viser notatet
 
-**Gitt** et levert forsøk eller en levert øving med minst ett feil svar (FR-35, lagt til 6.12.2026)
+**Gitt** et levert forsøk eller en levert øving med minst ett riktig svar (FR-35, lagt til 6.12.2026, endret 8.12.2026 etter brukertest 6.5)
 **Når** resultatsiden vises
-**Så** står en lukket `<details>` «Vis riktige svar (N)» etter svarlista, der N er antall feil svar uten fasit i raden, og fasiten for dem står ikke andre steder på siden
-**Og** når studenten åpner den med klikk, Enter eller mellomrom, ser hen spørsmålet, sitt eget svar, riktig svar og begrunnelse for hvert av dem, og et meldt spørsmål har en merknad om at fasiten kan være feil
+**Så** står en lukket `<details>` «Vis riktige svar (N)» etter svarlista, der N er antall riktige svar, og fasiten for feil svar står verken der eller andre steder på siden før spørsmålet er lært
+**Og** når studenten åpner den med klikk, Enter eller mellomrom, ser hen spørsmålet, svaret og begrunnelsen for hvert av dem, og et meldt spørsmål har en merknad om at begrunnelsen kan være feil
 **Og** å åpne den endrer ikke feilbanken, poengsummen eller dekningsgraden, og quiz- og øvingssidene viser fortsatt aldri fasiten (AD-20)
 
 **Gitt** et levert forsøk

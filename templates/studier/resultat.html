@@ -12,9 +12,10 @@
   FR-31: en ✕-rad der spørsmålet ikke er meldt, får lenken «Meld som feil eller uklart» til
   bekreftelsessiden (GET), beskrevet av spørsmålet. En meldt rad viser «Meldt som feil», på S12
   i stedet for prikkene og telleren. Fasiten i radene følger fortsatt bare `fasit_synlig`.
-  FR-35: fasiten for de andre feil svarene (`skjult_fasit`, også meldte) står bare i den
+  FR-35: spørsmålene som ble besvart riktig (`riktige_svar`), står med begrunnelse i den
   lukkede «Vis riktige svar» (<details>, uten JavaScript), etter svarlista. Den er skjult
   på skjermen og for skjermlesere til studenten åpner den, og å åpne den endrer ingenting.
+  Fasiten for feil svar vises ikke før spørsmålet er lært (AD-20).
   Knappene under (D4, CHR-03), likt på S11 og S12: «Øv på feil (N)» når feilbanken ikke er
   tom, «Ta på nytt»/«Fortsett» bare etter en quiz, «Tilbake til notatet» (eller emnet) og
   «Avslutt» til Oversikt. Alle er brune bokser like brede ved siden av hverandre, to og to
@@ -22,6 +23,9 @@
   Poengsummen får fokus når siden åpnes, så skjermlesere leser den opp (MAR-06).
   Poengsummen står i et kort, og hvert svar i sitt eget kort. Feil svar har rød kant til
   venstre, og lærte spørsmål grønn (designløkka, gruppe 4).
+  Brukertest 6.5: «Vis riktige svar» ble lest som svarene som var riktige, så boksen viser
+  nå nettopp dem (F2). Regelen om to riktige på rad (RIKTIGE_FOR_LAERT)
+  står i poengkortet når noe er lagt i feilbanken, eller når øvingen har åpne rader igjen (F3).
 {% endcomment %}
 
 {% block title %}{% if er_oving %}Øv på feil – {% endif %}Resultat – {{ omfang_navn }}{% endblock %}
@@ -40,6 +44,8 @@
 <p class="mt-2 text-ink-secondary">{{ lagt_i_feilbanken }} spørsmål er lagt i feilbanken.</p>
 {% endif %}{% if antall_laert %}
 <p class="mt-2 text-ink-secondary">{{ antall_laert }} spørsmål er lært.</p>
+{% endif %}{% if lagt_i_feilbanken or er_oving and ov.n %}
+<p class="mt-3 border-l-4 border-accent-strong bg-surface-sunken px-3 py-2 font-semibold">Et spørsmål forsvinner fra feilbanken først når du har svart riktig på det to ganger på rad.</p>
 {% endif %}
 </div>
 {% if antall_laert %}
@@ -78,19 +84,18 @@
   </li>
   {% endfor %}
 </ol>
-{% if skjult_fasit %}
+{% if riktige_svar %}
 
 <details class="fasitboks mt-6">
-  <summary class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted"><span class="fasitboks-pil" aria-hidden="true">▸</span>Vis riktige svar ({{ skjult_fasit|length }})</summary>
-  <p class="mt-3 text-ink-secondary">Riktig svar og begrunnelse for spørsmålene du svarte feil på. Feilbanken endres ikke.</p>
+  <summary class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-border-control bg-surface px-4 py-2 font-semibold text-ink hover:bg-surface-muted"><span class="fasitboks-pil" aria-hidden="true">▸</span>Vis riktige svar ({{ riktige_svar|length }})</summary>
+  <p class="mt-3 text-ink-secondary">Spørsmålene du svarte riktig på, med begrunnelse.</p>
   <ul class="mt-3 flex flex-col gap-2">
-    {% for s in skjult_fasit %}
-    <li class="min-w-0 break-words rounded-lg border border-border-subtle bg-surface p-4 shadow-md">
+    {% for s in riktige_svar %}
+    <li class="min-w-0 break-words rounded-lg border border-border-subtle border-l-4 border-l-success bg-surface p-4 shadow-md">
       <strong{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.nr }}. {{ s.tekst }}</strong><br>
-      <span class="text-ink-secondary">Ditt svar: <span{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.svar }}</span></span><br>
-      <span class="font-semibold">Riktig svar: <span{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.fasit.tekst }}</span></span><br>
-      <span class="text-ink-secondary">Begrunnelse: <span{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.fasit.begrunnelse }}</span></span>{% if s.meldt %}
-      <br><span class="text-ink-secondary">Du har meldt spørsmålet som feil eller uklart, så fasiten kan være feil.</span>{% endif %}
+      <span class="font-semibold">Ditt svar var riktig: <span{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.svar }}</span></span><br>
+      <span class="text-ink-secondary">Begrunnelse: <span{% if s.lang %} lang="{{ s.lang }}"{% endif %}>{{ s.begrunnelse }}</span></span>{% if s.meldt %}
+      <br><span class="text-ink-secondary">Du har meldt spørsmålet som feil eller uklart, så begrunnelsen kan være feil.</span>{% endif %}
     </li>
     {% endfor %}
   </ul>

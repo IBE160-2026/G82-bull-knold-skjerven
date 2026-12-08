@@ -530,9 +530,23 @@ class AxeTest(StaticLiveServerTestCase):
         with zipfile.ZipFile(buffer, "w") as arkiv:
             arkiv.writestr("html.txt", "Et notat om HTML. " * 20)
             arkiv.writestr("css.txt", "Et notat om CSS. " * 20)
+        # Brukertest 6.5 (F1): nivå og antall er skjult til en ZIP-fil er valgt.
+        zip_valg = self.side.locator("#zip-valg")
+        self.assertFalse(zip_valg.is_visible())
+        self.side.set_input_files(
+            "#id_fil",
+            files=[
+                {
+                    "name": "notater.zip",
+                    "mimeType": "application/octet-stream",
+                    "buffer": buffer.getvalue(),
+                }
+            ],
+        )
+        self.assertTrue(zip_valg.is_visible())
         self.side.check("input[name=vanskelighetsgrad][value=lett]")
         self.side.fill("#id_antall", "5")
-        self._last_opp("notater.zip", buffer.getvalue())
+        self.side.locator("#opplasting-knapp").click()
         # Fremdriftssiden lager quizene én om gangen og sender til emnet (S4).
         self.side.wait_for_url(f"**/emner/{emne.pk}/", timeout=30000)
         self.assertEqual(
@@ -694,11 +708,12 @@ class AxeTest(StaticLiveServerTestCase):
         self.seed()
         Okt.objects.filter(type=Okttype.OVING, status=Oktstatus.PABEGYNT).delete()
         okt = start_eller_fortsett_okt(notat=self.notat(DOCX))
+        # Brukertest 6.5 (F2): boksen viser de riktige svarene, så øvingen besvares riktig.
         for rad in okt.innhold:
-            feil = Alternativ.objects.filter(
-                sporsmal_id=rad["sporsmal"], er_riktig=False
+            riktig = Alternativ.objects.filter(
+                sporsmal_id=rad["sporsmal"], er_riktig=True
             ).first()
-            lagre_svar(okt, feil.sporsmal, feil)
+            lagre_svar(okt, riktig.sporsmal, riktig)
         lever_okt(okt)
         self.gaa_til(f"/okter/{okt.pk}/resultat/")
         self.apne_fasitboks()

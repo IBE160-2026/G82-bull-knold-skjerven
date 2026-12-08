@@ -125,6 +125,7 @@
     if (!nytt || !gammelt) return false;
     opptatt = false;
     gammelt.innerHTML = nytt.innerHTML;
+    oppdaterZipValg();
     if (dokument.title) document.title = dokument.title;
     var fokus = gammelt.querySelector("[autofocus]") || gammelt.querySelector("h1");
     if (fokus) {
@@ -134,12 +135,32 @@
     return true;
   }
 
+  // Brukertest 6.5, F1: nivå og antall gjelder bare en ZIP-fil, så gruppen vises bare
+  // når en ZIP-fil er valgt, eller når serveren har satt en feil i den.
+  // Uten skriptet står gruppen alltid synlig.
+  function oppdaterZipValg() {
+    var skjema = hent("opplasting");
+    var gruppe = hent("zip-valg");
+    if (!skjema || !gruppe) return;
+    var felt = filfelt(skjema);
+    var fil = felt && felt.files && felt.files[0];
+    var erZip = !!fil && /\.zip$/i.test(fil.name);
+    gruppe.hidden = !erZip && !gruppe.querySelector('[role="alert"]');
+  }
+
   // MAG-05: når en fil velges, er feilen fra forrige forsøk ikke lenger riktig.
   document.addEventListener("change", function (hendelse) {
     var felt = hendelse.target;
     if (!felt || felt.type !== "file" || !felt.form || felt.form.id !== "opplasting") return;
     if (!opptatt) fjernFeil(felt.form);
+    oppdaterZipValg();
   });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", oppdaterZipValg);
+  } else {
+    oppdaterZipValg();
+  }
 
   document.addEventListener("submit", function (hendelse) {
     var skjema = hendelse.target;

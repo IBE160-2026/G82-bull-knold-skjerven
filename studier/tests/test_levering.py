@@ -243,9 +243,17 @@ class S11Test(LeveringTestCase):
             html, r'<p role="status"[^>]*tabular-nums[^>]*>2 av 5 riktige</p>'
         )
         self.assertIn("3 spørsmål er lagt i feilbanken.", html)
-        # Fem rader, og tre til i «Vis riktige svar» (FR-35).
-        self.assertEqual(del_fasitboks(html)[0].count("Ditt svar:"), 5)
-        self.assertEqual(html.count("Ditt svar:"), 8)
+        # Brukertest 6.5, F3: regelen om to riktige på rad står i poengkortet.
+        self.assertIn(
+            "Et spørsmål forsvinner fra feilbanken først når du har svart riktig"
+            " på det to ganger på rad.",
+            html,
+        )
+        # Fem rader, og de to riktige står også i «Vis riktige svar» (FR-35, brukertest 6.5 F2).
+        resten, boks = del_fasitboks(html)
+        self.assertEqual(resten.count("Ditt svar:"), 5)
+        self.assertIn("Vis riktige svar (2)</summary>", boks)
+        self.assertEqual(boks.count("Ditt svar var riktig:"), 2)
         self.assertEqual(html.count(">Riktig</strong>"), 2)
         self.assertEqual(html.count(">Feil</strong>"), 3)
         self.assertIn('aria-hidden="true">✓</span>', html)
@@ -267,10 +275,13 @@ class S11Test(LeveringTestCase):
         self.assertNotIn("feilbanken", html)
 
     def test_fasit_skjult_for_feil_svar(self):
-        """FR-35: fasiten står bare i den lukkede «Vis riktige svar», aldri ellers på siden."""
+        """Fasiten for feil svar står ingen steder på siden (AD-20, FR-35 endret etter brukertest 6.5).
+
+        Alle svarene er feil, så det er heller ingen «Vis riktige svar».
+        """
         self._levert(set())
         html, boks = del_fasitboks(self._html())
-        self.assertIsNotNone(boks)
+        self.assertIsNone(boks)
         self.assertNotIn("Riktig svar", html)
         self.assertNotIn("Begrunnelse", html)
         for rad in self.okt.innhold:

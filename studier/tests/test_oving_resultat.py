@@ -20,6 +20,12 @@ from studier.services.okter import lagre_svar, lever_okt
 from studier.tests.fabrikk import del_fasitboks
 from studier.tests.test_oving import OvingTestCase
 
+# Brukertest 6.5, F3: regelen om to riktige på rad i poengkortet.
+REGEL = (
+    "Et spørsmål forsvinner fra feilbanken først når du har svart riktig"
+    " på det to ganger på rad."
+)
+
 
 class OvingResultatTestCase(OvingTestCase):
     def _sett_k(self, sporsmal, k):
@@ -89,7 +95,11 @@ class OvingResultatTest(OvingResultatTestCase):
                 f'Begrunnelse: <span lang="en">{s.begrunnelse}</span>', laert_seksjon
             )
         self.assertNotIn(aapne[2].tekst, laert_seksjon)
-        svar_seksjon = html[html.index(">Svar</h2>") :]
+        resten, boks = del_fasitboks(html)
+        svar_seksjon = resten[resten.index(">Svar</h2>") :]
+        # Brukertest 6.5 (F2): alle tre var riktige, så alle står i «Vis riktige svar».
+        self.assertIn("Vis riktige svar (3)</summary>", boks)
+        self.assertIn(aapne[2].begrunnelse, boks)
         # Fasiten gjentas ikke i raden, og lærte rader har «Lært» i stedet for teller.
         self.assertNotIn("Riktig svar:", svar_seksjon)
         self.assertNotIn("Begrunnelse:", svar_seksjon)
@@ -98,7 +108,7 @@ class OvingResultatTest(OvingResultatTestCase):
         )
         self.assertEqual(svar_seksjon.count("av 2 riktige på rad"), 1)
         self.assertIn("1 av 2 riktige på rad", svar_seksjon)
-        self.assertNotIn(aapne[2].begrunnelse, html)
+        self.assertNotIn(aapne[2].begrunnelse, resten)
         # Én fylt og én tom prikk, skjult for skjermlesere.
         rader = {r["tekst"]: r for r in svar.context["rader"]}
         self.assertEqual(rader[aapne[2].tekst]["prikker"], [True, False])
@@ -110,9 +120,9 @@ class OvingResultatTest(OvingResultatTestCase):
     def test_feil_svar(self):
         _, okt = self._levert_oving(k=(1,), riktig=False)
         svar, html = self._resultat(okt)
-        # FR-35: fasiten står bare i den lukkede «Vis riktige svar».
+        # Brukertest 6.5 (F2): ingen riktige svar, så ingen «Vis riktige svar» og ingen fasit.
         html, boks = del_fasitboks(html)
-        self.assertIn("Riktig svar:", boks)
+        self.assertIsNone(boks)
         self.assertIn("0 av 1 riktige", html)
         self.assertIn('<strong class="text-error">Feil</strong>', html)
         self.assertIn(
@@ -137,6 +147,7 @@ class OvingResultatTest(OvingResultatTestCase):
         self.assertIn("Tilbake til notatet", html)
         self.assertNotIn(f'action="{self.ov_url}"', html)
         self.assertNotIn("Øv på feil (", html)
+        self.assertNotIn(REGEL, html)
         main = re.search(r"<main.*?</main>", html, re.DOTALL).group()
         self.assertNotIn("!", main)
 
@@ -145,6 +156,8 @@ class OvingResultatTest(OvingResultatTestCase):
         _, html = self._resultat(okt)
         self.assertNotIn("Feilbanken er tom", html)
         self.assertIn("Øv på feil (1)", html)
+        # Brukertest 6.5, F3: regelen står så lenge noe er igjen i feilbanken.
+        self.assertIn(REGEL, html)
 
     def test_ubesvarte(self):
         aapne = self._rader(3, 0)
@@ -181,6 +194,9 @@ class OvingResultatTest(OvingResultatTestCase):
         self.assertNotIn(">Lært</h2>", html)
         self.assertNotIn("er lært.", html)
         self.assertNotIn("Riktig svar", html)
+        # Svaret i øvingen var riktig, så begrunnelsen står bare i «Vis riktige svar» (F2).
+        html, boks = del_fasitboks(html)
+        self.assertIn(sporsmal.begrunnelse, boks)
         self.assertNotIn("Begrunnelse", html)
         self.assertNotIn('<span class="font-semibold">Lært</span>', html)
         self.assertIn("0 av 2 riktige på rad", html)
@@ -197,6 +213,7 @@ class OvingResultatTest(OvingResultatTestCase):
         self.assertNotIn(">Lært</h2>", html)
         self.assertNotIn("er lært.", html)
         self.assertNotIn("riktige på rad", html)
+        self.assertNotIn(REGEL, html)
         self.assertNotIn("Feilbanken er tom", html)
         self.assertFalse(svar.context["feilbank_tom"])
         self.assertIn(
@@ -210,7 +227,10 @@ class OvingResultatTest(OvingResultatTestCase):
             html,
         )
         self.assertFalse(svar.context["er_oving"])
-        self.assertEqual(html.count("Begrunnelse:"), 1)
+        # Alle svarene var riktige, så de står også i «Vis riktige svar» (F2).
+        resten, boks = del_fasitboks(html)
+        self.assertEqual(resten.count("Begrunnelse:"), 1)
+        self.assertEqual(boks.count("Begrunnelse:"), len(forsok.innhold))
 
     def test_tilgang(self):
         _annen, annens_quiz = self._annen_bruker()
@@ -257,9 +277,7 @@ class OvingResultatSideTest(OvingResultatTestCase):
         self._svar_med(okt, lambda s: s.pk == laert.pk)
         lever_okt(okt)
         svar, html = self._resultat(okt)
-        # FR-35: fasiten for det ikke lærte står bare i den lukkede «Vis riktige svar».
-        html, boks = del_fasitboks(html)
-        self.assertIn(ikke_laert.begrunnelse, boks)
+        # Brukertest 6.5 (F2): det ikke lærte ble besvart feil, så fasiten står ingen steder.
         self.assertNotIn(ikke_laert.alternativer.get(er_riktig=True).tekst, html)
         self.assertNotIn(ikke_laert.begrunnelse, html)
         rader = {r["tekst"]: r for r in svar.context["rader"]}
@@ -292,8 +310,6 @@ class OvingResultatSideTest(OvingResultatTestCase):
         self._svar_med(okt, lambda s: s.pk == aapne[0].pk)
         lever_okt(okt)
         _, html = self._resultat(okt)
-        html, boks = del_fasitboks(html)
-        self.assertIn(aapne[1].alternativer.get(er_riktig=True).tekst, boks)
         self.assertIn(
             "Lært. Riktig svar var: <span>"
             f"{aapne[0].alternativer.get(er_riktig=True).tekst}</span>",

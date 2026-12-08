@@ -120,4 +120,11 @@ Tre lag: Blind Hunter (9 funn), Edge Case Hunter (3) og Verification Gap (0 hull
 - **BH7, Epic 3, Story 3.3 og overskriften på FR-19:** low, patch.
 - **BH8, specen og `app.css` mangler i diffen:** false. De er utelatt bevisst og committes sammen.
 - **BH9 og BH10, «Ditt svar» i kortene og antallet i oppsummeringen:** low, patch.
+## Endret etter brukertest 6.5 (8.12.2026)
 
+I brukertest 6.5 leste D1 «Vis riktige svar» som svarene D1 hadde riktig, men boksen viste fasiten for de feil svarene (funn F2 i `brukertest-6-5.md`). Christian bestemte at navnet beholdes og at innholdet endres:
+
+- Boksen viser nå spørsmålene som ble besvart riktig i økten, med svaret og begrunnelsen. Antallet er det samme som antall riktige.
+- Fasiten for feil svar står ingen steder på resultatsiden før spørsmålet er lært (AD-20 og FR-23 som før denne specen).
+- `skjult_fasit` heter nå `riktige_svar` i viewet `resultat`.
+- FR-19, FR-23, FR-31, FR-35, AD-20, `EXPERIENCE.md`, `DESIGN.md` og `epics-christian.md` er oppdatert. Intent-delen over er ikke endret, fordi den beskriver det Magnus godkjente 6.12.
