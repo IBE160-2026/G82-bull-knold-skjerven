@@ -34,7 +34,7 @@ Dokumentet har tre deler: forberedelse, gjennomføring og funn. Kopier observasj
 | Deltaker | Studieprogram og år | Har brukt quiz-apper før | Enhet for mobiloppgaven | Dato |
 |---|---|---|---|---|
 | D1 | Byggingeniør, NTNU Gjøvik. Ikke medstudent, kjenner lederen. Har ikke sett eller brukt appen før. | Ja, Kahoot | Mobil | 8.12.2026 |
-| D2 | | | | |
+| D2 | Tidligere medisinstudent. Ikke medstudent, søster av lederen. Har ikke sett appen før. | Ja, Kahoot | PC | 8.12.2026 |
 | D3 | | | | |
 | D4 | | | | |
 | D5 | | | | |
@@ -142,6 +142,35 @@ Svar på spørsmålene etterpå:
 4. Ja. Hun ville kanskje brukt sammendraget vel så mye som quizene.
 5. Det hun ville endret, er de tre funnene hun fant (F1–F3).
 
+### D2
+
+Deltaker: D2 · Dato: 8.12.2026 · Leder: Christian · Observatør: Christian (samme person: testen kjøres alene hjemme, så lederen skriver notatene selv) · Enhet i oppgave 7: PC
+
+Oppsett: PC-en hjemme, `runserver 0.0.0.0:8000`, testmodus, `main` på `c61f319` (F1–F3 er rettet).
+
+| # | Løst? (ja / med nøling / gav opp) | Tid (ca.) | Hvor stoppet de? | Hva misforstod de? | Hva sa de? (sitat) |
+|---|---|---|---|---|---|
+| 1 | med nøling | | Innloggingssiden. Prøvde å logge inn før hun hadde registrert seg | Så ikke at hun måtte lage en bruker først. «Registrer deg» er en liten lenke under «Logg inn» (F4) | |
+| 2 | ja | | – | – | |
+| 3 | ja | | – | – | |
+| 4 | ja | | – | – | |
+| 5 | ja | | – | – | |
+| 6 | ja | | – | – | |
+| 7 | ja | | Ingen steder. Fortsatte forsøket på PC-en og leverte | Ingenting | |
+| 8 | ja | | – | – | |
+| 9 | ja | | – | – | |
+| 10 | ja | | – | – | |
+| 11 | ja | | – | – | |
+| 12 | ja | | – | – | |
+
+Svar på spørsmålene etterpå:
+
+1. Det var lett og brukervennlig å starte en quiz. Det vanskeligste var at hun ikke tenkte på å registrere seg før hun prøvde å logge inn.
+2. «Registrere bruker»: det kunne vært tydeligere at man må registrere seg første gang man bruker appen.
+3. Hun syntes det var naturlig at spørsmålene kan inneholde feil når de er laget av KI.
+4. Ja, absolutt. Både sammendragene og å teste seg selv er alltid smart, mener hun, og brukervennligheten var grei.
+5. Det samme som i svar 1 og 2: å gjøre registreringen tydeligere for nye brukere.
+
 ## 3. Funn
 
 Samle funnene etter alle testene. Ett funn per problem. Skriv hvor mange deltakere som møtte det.
@@ -158,6 +187,7 @@ Alvorlighet:
 | F1 | S6 opplasting, oppgave 3–4 | Feltene for nivå og antall vises for alle filer, men brukes bare for en ZIP-fil. Ved én vanlig fil må nivå og antall velges en gang til på notatsiden. Overskriften «Quizer for en ZIP-fil» blir oversett. | 1 (D1) | Alvorlig | Rettet i `f4f8a7a`: feltene vises bare når en ZIP-fil er valgt. |
 | F2 | S11 resultat, oppgave 5 | «Vis riktige svar (N)» blir lest som «vis svarene jeg hadde riktig», men den viser fasiten for de feil svarene. | 1 (D1) | Mindre | Rettet i `f4f8a7a` og etterpå: navnet er beholdt, og boksen viser nå spørsmålene som ble besvart riktig, med begrunnelse. Fasiten for feil svar står i en egen boks, «Se fasit for feil svar (N)», under den (FR-35 og AD-20 endret). |
 | F3 | S12 øvingsresultat, oppgave 8 | Et spørsmål blir lært først etter to riktige på rad (FR-23). Etter ett riktig svar kommer spørsmålet igjen, og D1 trodde det var en feil. Telleren «1 av 2 riktige på rad» forklarte det ikke godt nok. | 1 (D1) | Alvorlig | Rettet i `f4f8a7a`: regelen er beholdt, og poengkortet sier «Et spørsmål forsvinner fra feilbanken først når du har svart riktig på det to ganger på rad.» så lenge noe ligger i feilbanken. |
+| F4 | S1 logg inn, oppgave 1 | En ny bruker prøver å logge inn før hen har registrert seg. «Registrer deg» er en liten lenke under «Logg inn»-knappen, og i testmodus står testbrukeren øverst i kortet, så det ser ut som man kan logge inn med en gang. | 1 (D2) | Mindre | Åpent. |
 
 Åpne punkter føres også i `.logs/<bruker>/issues.md` med lenke til dette dokumentet.
 
@@ -165,10 +195,10 @@ Alvorlighet:
 
 | | |
 |---|---|
-| Antall deltakere | 1 så langt (D1). *(3–5)* |
-| Datoer | 8.12.2026 (D1) |
+| Antall deltakere | 2 så langt (D1, D2). *(3–5)* |
+| Datoer | 8.12.2026 (D1 og D2) |
 | Påbegynt forsøk videreført på mobil | D1, iPhone med Safari. Gikk uten problemer. |
-| Antall funn per alvorlighet | 0 kritiske / 2 alvorlige (F1, F3) / 1 mindre (F2) / 0 kosmetiske |
+| Antall funn per alvorlighet | 0 kritiske / 2 alvorlige (F1, F3) / 2 mindre (F2, F4) / 0 kosmetiske |
 | Rettet | 3 (F1, F2, F3) i `f4f8a7a` |
-| Åpne punkter | 0 så langt |
+| Åpne punkter | 1 (F4) |
 | Konklusjon | *(er kjerneflyten forståelig uten hjelp, og hva er viktigst å rette)* |
