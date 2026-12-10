@@ -99,6 +99,13 @@ class VilkarView(UtenUtloggingSomMalMixin, RedirectURLMixin, TemplateView):
 
 @login_not_required
 @require_http_methods(["GET", "HEAD"])
+def brukervilkar(request):
+    """Brukervilkårene. Offentlig side, slik personvernerklæringen er."""
+    return render(request, "kontoer/brukervilkar.html")
+
+
+@login_not_required
+@require_http_methods(["GET", "HEAD"])
 def personvern(request):
     """S15. Offentlig side."""
     return render(request, "kontoer/personvern.html")
