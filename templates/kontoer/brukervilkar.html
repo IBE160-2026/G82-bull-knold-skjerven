@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Brukervilkår{% endblock %}
+
+{% block innhold %}
+<article aria-labelledby="brukervilkar-tittel" class="tekst rounded-lg border border-border-control bg-surface p-5 shadow-md md:p-8">
+<h1 id="brukervilkar-tittel">Brukervilkår for FåreQuiz</h1>
+<p>Sist oppdatert: 10.12.2026</p>
+<p>Velkommen til FåreQuiz. Disse brukervilkårene («vilkårene») regulerer din bruk av tjenesten FåreQuiz («tjenesten», «vi» eller «oss»). Ved å opprette en brukerkonto eller ta i bruk tjenesten, bekrefter du at du har lest, forstått og akseptert disse vilkårene.</p>
+
+<h2>1. Om tjenesten</h2>
+<p>FåreQuiz er et digitalt læringsverktøy som benytter kunstig intelligens (KI) til å generere quizer og sammendrag basert på notater og pensumtekst du selv laster opp.</p>
+<ul>
+  <li><strong>Formål:</strong> FåreQuiz er laget for egen læring av pensum og forelesninger, ikke for undervisning eller vurdering. Tjenesten er et supplement til studiene og erstatter ikke ordinært pensum, forelesninger eller faglig veiledning.</li>
+  <li><strong>Pris og driftsform:</strong> Tjenesten tilbys per i dag gratis som et studentprosjekt. Vi forbeholder oss retten til å endre funksjonalitet eller avvikle tjenesten uten forvarsel.</li>
+  <li><strong>Tilbyder og kontakt:</strong> Tjenesten drives av rettighetshaverne bak FåreQuiz. For kontaktinformasjon og detaljer om hvem som står bak tjenesten, se vår <a href="{% url 'kontoer:personvern' %}">personvernerklæring</a>.</li>
+</ul>
+
+<h2>2. Brukerkonto og sikkerhet</h2>
+<ul>
+  <li><strong>Aldersgrense:</strong> Du må være minst 15 år for å opprette en brukerkonto og benytte FåreQuiz. Dette kontrolleres ikke av tjenesten.</li>
+  <li><strong>Registrering og passord:</strong> For å bruke tjenesten må du registrere deg med e-postadresse og passord. Kontoen er personlig og kan ikke deles med eller overdras til andre. Du er selv ansvarlig for å velge et sterkt passord, holde innloggingsopplysningene konfidensielle og for all aktivitet som skjer via din konto.</li>
+  <li><strong>Sletting av konto:</strong> Du kan når som helst slette brukerkontoen din selv under «Konto» i menyen. Ved sletting fjernes kontoen og alt tilhørende innhold fra tjenesten umiddelbart, men sikkerhetskopier (backup) oppbevares i inntil 30 dager før endelig sletting. Slettingen kan ikke angres.</li>
+  <li><strong>Stenging ved misbruk:</strong> Vi forbeholder oss retten til å stenge eller slette brukerkontoen og innholdet ditt ved brudd på disse vilkårene eller ved mistanke om misbruk. Dette skjer manuelt, uten forhåndsvarsel.</li>
+</ul>
+
+<h2>3. Brukergenerert innhold og ditt ansvar</h2>
+<ul>
+  <li><strong>Rettigheter til opplastet materiale:</strong> Notater og andre dokumenter som brukere laster opp, tilhører brukeren eller den som har rettighetene til dokumentet, ikke FåreQuiz. Du innestår for at du har nødvendige rettigheter eller tillatelser til å laste opp og bruke materialet i tjenesten (for eksempel at du ikke laster opp opphavsrettsbeskyttet materiale i strid med åndsverkloven).</li>
+  <li><strong>Lisens til FåreQuiz:</strong> Du gir FåreQuiz en begrenset, ikke-eksklusiv rett til å lagre og behandle materialet utelukkende for å levere tjenesten og generere quizer på din forespørsel.</li>
+  <li><strong>Forbud mot personopplysninger:</strong> FåreQuiz er utelukkende beregnet for faglige notater og pensumtekst. Det er ikke tillatt å laste opp særlige kategorier av personopplysninger (sensitive opplysninger, jf. GDPR art. 9), taushetsbelagt informasjon eller personopplysninger om deg selv eller tredjeparter (slik som navn på medstudenter, forelesere eller andre enkeltpersoner). Du er selv ansvarlig for at materialet du laster opp ikke inneholder slike opplysninger. Dersom vi blir kjent med at slikt materiale er lastet opp, forbeholder vi oss retten til å slette innholdet uten forvarsel.</li>
+  <li><strong>Lagring og sletting av notater:</strong> Opplastede notater lagres i tjenesten sammen med det aktuelle emnet. Når du sletter et emne, slettes alle tilhørende notater, quizer og historikk fra tjenesten umiddelbart (med forbehold om inntil 30 dagers lagring i sikkerhetskopi).</li>
+</ul>
+
+<h2>4. Bruk av kunstig intelligens (KI)</h2>
+<ul>
+  <li><strong>KI-generert innhold:</strong> Quizene og sammendragene i FåreQuiz genereres automatisk ved hjelp av kunstig intelligens, modellen Claude Sonnet 5.5 fra Anthropic PBC. Det fremgår også i tjenesten at innholdet er KI-generert, og hvilken modell som er benyttet.</li>
+  <li><strong>Ingen garanti for riktighet:</strong> KI-modeller kan generere unøyaktig, ufullstendig eller feilaktig informasjon («hallusinasjoner»). Du er selv ansvarlig for å kontrollere quizene og svarene opp mot ditt offisielle pensum.</li>
+  <li><strong>Ingen trening på dine data:</strong> Tekst som sendes til KI-leverandøren brukes utelukkende til å generere quiz for deg, og benyttes ikke til å trene eller forbedre KI-modeller.</li>
+</ul>
+
+<h2>5. Immaterielle rettigheter og bruk av tjenesten</h2>
+<ul>
+  <li><strong>Opphavsrett:</strong> Opphavsretten til koden, designet og teksten i tjenesten tilhører rettighetshaverne Christian Rogne Bull, Magnus Gjerstad og Martin Gomnæs Skjerven. Det er kun det vi selv har produsert i tjenesten vi har opphavsrett til. Quizer som lages for en bruker, er bare tilgjengelige for den brukeren, og vi gjør ikke krav på opphavsrett til dem. Alle som får tilgang til tjenesten, kan bruke den til det den er laget for. De har ikke rett til å ta ut, kopiere, publisere, distribuere eller bruke deler av innholdet, herunder disse brukervilkårene eller personvernerklæringen, utenfor tjenesten uten skriftlig avtale med rettighetshaverne.</li>
+  <li><strong>Forbud mot misbruk:</strong> Du forplikter deg til ikke å misbruke tjenesten. Dette inkluderer, men er ikke begrenset til, forbud mot å:
+    <ul>
+      <li>forsøke å få uautorisert tilgang til andre brukeres kontoer, notater eller data,</li>
+      <li>benytte automatiserte verktøy (som «scraping», roboter eller skript) for å hente ut data fra tjenesten,</li>
+      <li>omgå sikkerhetsmekanismer, dekompilere eller foreta omvendt utvikling («reverse engineering») av tjenestens kildekode, eller</li>
+      <li>belaste tjenesten på en måte som forstyrrer driften for andre brukere.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>6. Ansvarsbegrensning</h2>
+<p>Tjenesten leveres «som den er» («as is») og «som tilgjengelig» uten noen form for garantier, verken uttrykkelige eller underforståtte. Vi garanterer ikke at tjenesten vil være feilfri, sikker eller tilgjengelig til enhver tid, eller at KI-genererte quizer er faglig korrekte.</p>
+<p>I den utstrekning det er tillatt etter gjeldende lovgivning, er FåreQuiz og rettighetshaverne ikke ansvarlige for noen form for direkte eller indirekte tap (herunder tap av data, tapte studiepoeng, stryk på eksamen eller økonomisk tap) som følge av bruk av, eller manglende tilgang til, tjenesten.</p>
+
+<h2>7. Personvern</h2>
+<p>Behandling av dine personopplysninger skjer i samsvar med personopplysningsloven og EUs personvernforordning (GDPR). For utfyllende informasjon om hvilke opplysninger vi behandler, hvordan data sendes til vår databehandler (Anthropic PBC) og hvilke rettigheter du har, se vår <a href="{% url 'kontoer:personvern' %}">personvernerklæring</a>.</p>
+
+<h2>8. Endringer i vilkårene</h2>
+<p>Vi kan oppdatere disse brukervilkårene ved behov, for eksempel ved endringer i tjenesten eller gjeldende regelverk. Datoen øverst i dokumentet viser når vilkårene sist ble endret.</p>
+
+<h2>9. Lovvalg og tvisteløsning</h2>
+<p>Disse vilkårene er underlagt og skal tolkes i samsvar med norsk rett. Eventuelle tvister som springer ut av disse vilkårene eller bruken av tjenesten, skal søkes løst i minnelighet. Dersom dette ikke fører frem, avgjøres tvisten ved de ordinære domstoler med Oslo tingrett som avtalt verneting.</p>
+
+<p class="meta"><a href="{% url 'kontoer:vilkar' %}">Tilbake til velkomstsiden</a></p>
+</article>
+{% endblock %}

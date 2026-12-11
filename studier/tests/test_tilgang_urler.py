@@ -19,7 +19,12 @@ from studier.models import Emne, Genereringsjobb, Notat, Okt, Quiz, Zipopplastin
 from studier.tests.fabrikk import godta, lag_bruker, lag_olas
 
 # Sidene en utlogget bruker kan åpne. Alle andre sender til Logg inn med `next`.
-OFFENTLIGE = {"kontoer:logg_inn", "kontoer:registrer", "kontoer:personvern"}
+OFFENTLIGE = {
+    "kontoer:logg_inn",
+    "kontoer:registrer",
+    "kontoer:personvern",
+    "kontoer:brukervilkar",
+}
 
 FANT_IKKE = "Fant ikke siden"
 FINNES_IKKE = 999_999

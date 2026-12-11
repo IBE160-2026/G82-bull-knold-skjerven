@@ -68,6 +68,7 @@ class VilkarMiddleware:
     UNNTATTE_SIDER = (
         "kontoer:vilkar",
         "kontoer:personvern",
+        "kontoer:brukervilkar",
         "kontoer:logg_ut",
         "kontoer:konto",
         "kontoer:slett_konto",
