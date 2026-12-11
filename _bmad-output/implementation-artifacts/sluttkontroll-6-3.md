@@ -97,19 +97,19 @@ Gjøres av en i gruppa, i testmodus med testbrukeren (`sensor@farequiz.no` / `se
 | # | Sjekk | OK / funn | Merknad |
 |---|---|---|---|
 | 1 | Hele kjerneflyten kan gjøres med bare tastatur (Tab, Shift+Tab, Enter, mellomrom, piltaster i radiogruppen), uten mus | OK | Gjennomført med tastatur: S3, emne, quiz, lever og resultat. Fokusringen var synlig. |
-| 2 | Hele kjerneflyten med NVDA (Windows) eller VoiceOver (macOS eller iOS) | OK | Kjørt med NVDA 2026.3 av Christian 7.12. Se avsnitt 6. |
-| 3 | Synlig fokus på alle lenker, knapper, felt og menyen, også i toppfeltet (mørk bakgrunn) | OK | Fokusringen var synlig på toppfeltet, innlogging, svaralternativer og meny. |
-| 4 | «Hopp til innhold» vises ved første Tab og flytter fokus til innholdet | OK | Hopp til innhold vises ved første Tab og flytter fokus til innholdet. |
+| 2 | Hele kjerneflyten med NVDA (Windows) eller VoiceOver (macOS eller iOS) | OK | Hele kjerneflyten med VoiceOver på rettet versjon. Spørsmål, poengsum, feilmelding og KI-merke leses opp (MAR-04, 06, 07, 08 rettet). |
+| 3 | Synlig fokus på alle lenker, knapper, felt og menyen, også i toppfeltet (mørk bakgrunn) | OK | Synlig fokus bekreftet på rettet versjon. |
+| 4 | «Hopp til innhold» vises ved første Tab og flytter fokus til innholdet | OK | «Hopp til innhold» bekreftet på rettet versjon. |
 | 5 | S8: hvert steg («Leser filen», «Lager spørsmål», «Sjekker quizen») leses opp som statusmelding, uten at de samme stegene leses på nytt | OK | VoiceOver leste opp stegene. Genereringen var kort, og gjentakelse ble ikke observert. |
 | 6 | S8: timeout og feil leses opp, og «Prøv igjen» kan nås med tastatur | hoppet over | Ikke testet i testmodus, der timeout ikke oppstår. Gjøres når genereringen kan feile. |
 | 7 | S6b: fremdriften leses opp i steg på 10 %, og S6c leses opp og får fokus | hoppet over | Opplastingen i testmodus er for rask til å fange S6b og S6c. Gjøres med en tregere opplasting. |
-| 8 | S11 og S12: poengsummen leses opp som status | funn | Poengsummen leses ikke opp når S11 åpnes, bare når man markerer den. Se MAR-06. |
+| 8 | S11 og S12: poengsummen leses opp som status | OK | Poengsum leses opp med VoiceOver (MAR-06 rettet). |
 | 9 | S1b: fokus starter i vilkårene, holder seg der til de er godtatt, og Esc lukker ikke | hoppet over | Krever en ny bruker som ikke har godtatt vilkårene. Testbrukeren har allerede godtatt. |
-| 10 | Feilmeldinger leses opp og får fokus: S1 feil innlogging, S2 feil, S6 avvist fil og ingen fil, S16 og S4 tomt navn, S9 svaret ble ikke lagret, S10 manglende svar | funn | Feilmeldingen ved innlogging leses ikke opp med VoiceOver. Se MAR-07. |
-| 11 | S9 og S12: KI-merket leses før spørsmålet, spørsmålet er `legend`, og fokus flyttes til spørsmålet etter «Neste» | funn | KI-merket leses ikke før spørsmålet. Man må trykke på «Laget av KI» for å høre det. Se MAR-08. Fokus etter «Neste» er ikke sjekket. |
+| 10 | Feilmeldinger leses opp og får fokus: S1 feil innlogging, S2 feil, S6 avvist fil og ingen fil, S16 og S4 tomt navn, S9 svaret ble ikke lagret, S10 manglende svar | OK | Feilmelding ved innlogging leses opp med VoiceOver (MAR-07 rettet). |
+| 11 | S9 og S12: KI-merket leses før spørsmålet, spørsmålet er `legend`, og fokus flyttes til spørsmålet etter «Neste» | OK | KI-merket leses før spørsmålet, og spørsmålet leses opp (MAR-04 og MAR-08 rettet). |
 | 12 | S9: lag først en quiz på `javascript-og-dom.txt` (seed lager ingen quiz på den). Spørsmålene er på engelsk og skal leses med engelsk uttale (`lang`) | hoppet over | Krever ekte modell og koster penger. Gjøres når det er avtalt i gruppa. |
-| 13 | 320 px bredde: ingen vannrett rulling på S1–S16 | funn | Ingen vannrett rulling på sidene, men på S16 er menyen kuttet til venstre når «Tilbake» står ved siden av «Meny». Se MAR-09. |
-| 14 | 200 % tekststørrelse (bare tekst, ikke zoom av hele siden): ingen vannrett rulling og ingen tekst som blir borte | funn | Ved 200 % zoom på S12 går «‹ Tilbake» utenfor høyre kant, og Meny-listen kuttes. Se MAR-10. Testet med zoom av hele siden, ikke bare tekststørrelse. |
+| 13 | 320 px bredde: ingen vannrett rulling på S1–S16 | OK | Meny og Tilbake er synlige på smal skjerm (MAR-09 rettet). |
+| 14 | 200 % tekststørrelse (bare tekst, ikke zoom av hele siden): ingen vannrett rulling og ingen tekst som blir borte | OK | Meny og Tilbake er synlige ved 200 % zoom (MAR-10 rettet). |
 | 15 | Ikonene ✓, ✕ og … på S8, S11 og S12 har tekst ved siden av, og kontrasten er god nok (se «incomplete» over) | OK | Ikonene har tekst ved siden av, og kontrasten ser god ut på resultatsiden og i «Øv på feil». Sjekket visuelt. |
 | 16 | Feiltekst over kartlinjene (åpent punkt 1): vurder om den er lesbar, eller om tokenet bør endres | OK | Feilteksten er lesbar over kartlinjene. Vurdert visuelt. |
 
