@@ -36,3 +36,19 @@ Magnus limte inn malen for refleksjonsrapporten med sine egne betraktninger unde
 - Christian og Martin fyller inn gruppeinformasjon og 7.4, og bekrefter opplysningene om seg selv og 2.2.
 - Martin går ekstra gjennom kapittel 5, som Magnus har bedt om.
 - Før innlevering: fjern hjelpetekstene og merknadene, og fyll inn ordantallet.
+
+## 2026-12-12 kl. 12:50 — magnusgjerstad
+
+### Oppgave
+Kutte rapporten til rundt 3500 ord, slik at det er plass til 7.4 fra Martin og Christian.
+
+### Plan
+- Kortet ned alle seksjonene uten å fjerne poengene til Magnus. Mest ble kuttet i 2.2, 2.4, 3.1, 3.3, 5.5, 6.1 og kapittel 7.
+- Hjelpetekstene og merknadene står fortsatt.
+
+### Resultat
+- Uten hjelpetekster og merknader er rapporten nå ca. 3000 ord, med Magnus' 7.4 (ca. 330 ord). Merknaden øverst sier hvor mye plass som er igjen.
+- Merknaden om ordantall nederst er fjernet, fordi den ikke lenger gjelder.
+
+### Åpne punkter
+- Punktet om at rapporten var for lang, er løst. De andre punktene fra økten over gjelder fortsatt.
