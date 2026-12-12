@@ -1,0 +1,38 @@
+# Refleksjonsrapport
+
+## 2026-12-12 kl. 12:33 — magnusgjerstad
+
+### Oppgave
+Magnus limte inn malen for refleksjonsrapporten med sine egne betraktninger under punktene. Ut fra dem skulle det lages et dokument som er klart for levering:
+- Tonen skal være litt akademisk, men muntlig, som en flink førsteårsstudent.
+- Magnus' merknader i store bokstaver beholdes, så Christian og Martin og agentene deres ser ekstra på dem.
+- Konklusjonen fylles ut, og Magnus' personlige refleksjon (7.4) skrives.
+- Vedlegget får tre skjermbilder.
+- Hjelpetekstene i malen står til rett før innlevering.
+
+### Plan
+- 10 avklaringsspørsmål ble besvart:
+  - plassholdere for Christian og Martin
+  - sammenslåingsmøter for brief, PRD og UX
+  - en tredje utfordring fra loggene, merket som skrevet av Claude
+  - ingen setning om at KI hjalp med rapporten
+  - Magnus' bakgrunn og skuffelsen etter første build
+- De to arkitekturene ble funnet i PRD-addendumet fra 11.11: Django mot FastAPI/Flask og Next.js.
+- Årsaken til CSS-feilen ble funnet i designloggen: malene hadde ingen klasser, og Tailwind nullstiller nettleserens stil.
+- Skjermbildene ble tatt med `farequiz.tests_designbilder` i PC-størrelse: S4, S9 og S11.
+
+### Resultat
+- [refleksjonsrapport.md](../../refleksjonsrapport.md) i repo-roten, og bildene i `docs/refleksjon/` (1-emneside, 2-quiz, 3-resultat). Commit `ef16a44`, pushet til `main`.
+- Øverst i rapporten står en merknad om at hjelpetekstene og alle merknader fjernes rett før innlevering.
+- Magnus' merknader er beholdt som `> ⚠️ MERKNAD TIL GJENNOMGANG`. Der Claude har funnet svar, står svaret i kursiv. Nye merknader:
+  - stavemåten til Martins navn (Glomnæs eller Gomnæs)
+  - utfordring 3 (MPO) er skrevet av Claude
+  - avsnittet om konsekvenser og AI Act i 5.2
+  - ordantallet
+- Fakta som ble sjekket: 28 stories i epic 1–6 og 3 i epic 7, rundt 460 commits, 936 tester funnet (designbildetestene kjørte OK).
+
+### Åpne punkter
+- Rapporten er ca. 5100 ord uten hjelpetekster, før Christian og Martin har skrevet 7.4. Den må kortes til 5000 ord eller mindre.
+- Christian og Martin fyller inn gruppeinformasjon og 7.4, og bekrefter opplysningene om seg selv og 2.2.
+- Martin går ekstra gjennom kapittel 5, som Magnus har bedt om.
+- Før innlevering: fjern hjelpetekstene og merknadene, og fyll inn ordantallet.
