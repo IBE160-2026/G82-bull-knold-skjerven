@@ -112,6 +112,11 @@ context:
     - en advarsel om `DEBUG=True`
     - presis tekst om når testmodus er på, og standardmodellen
 
+- **Manuell test med ny klone (12.12.2026):**
+  - Windows: gjort 2.12, se `a1e90c4`.
+  - Mac: gjort av Martin 11.12, uten `.env`. Klonen kjørte fra README-en, seed gikk, og innlogging og Oversikt virket, se `6e632d5`.
+  - 6.2 er satt til `done`.
+
 ## Spec Change Log
 
 ## Review Triage Log

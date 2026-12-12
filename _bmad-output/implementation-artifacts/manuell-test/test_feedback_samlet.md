@@ -165,7 +165,7 @@ Funnene er sortert etter skjermgruppe. Alvorlighet for sammenslåtte funn er den
 | ID | Skjermbilde | Kort beskrivelse | Type | Alvorlighet | Status |
 |---|---|---|---|---|---|
 | **S1: Innlogging** | | | | | |
-| [MAG-01](test_feedback_magnus.md), [MAR-01](test_feedback_martin.md), [MAR-02](test_feedback_martin.md) | S1 | Skjemaet lå nederst, og felt og knapp var vanskelige å se. Se sammenslåtte funn | feil | alvorlig | rettet i `744667a` (PR #18), må sjekkes i nettleser |
+| [MAG-01](test_feedback_magnus.md), [MAR-01](test_feedback_martin.md), [MAR-02](test_feedback_martin.md) | S1 | Skjemaet lå nederst, og felt og knapp var vanskelige å se. Se sammenslåtte funn | feil | alvorlig | rettet i `744667a` (PR #18), bekreftet i nettleser av Martin 11.12 (`d87bc9e`) |
 | [MAR-07](test_feedback_martin.md) | S1 | Feilmeldingen ved feil innlogging leses ikke opp | UU | alvorlig | rettet i `a04bed1`: fokus flyttes til meldingen med fokus.js. OK med NVDA 7.12 (sluttkontroll-6-3.md, avsnitt 6) |
 | **S3 og S4: Oversikt og emne** | | | | | |
 | [CHR-01](test_feedback_christian.md) | S3 | «Fortsett der du slapp» blir rotete og skyver emnene ned. Avgjort: emnene først, «Fortsett der du slapp» under. Sammenslåing med `<details>` står fortsatt som forslag | forbedring | mindre | rettet i `36360cd`: emnene først, siste forsøk vises, resten i `<details>` |

@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 12:26
-last_updated: 2026-12-07
+last_updated: 2026-12-12
 project: G82-bull-knold-skjerven
 project_key: NOKEY
 tracking_system: file-system
@@ -75,13 +75,13 @@ development_status:
   5-3-historikk-per-notat: done
   epic-5-retrospective: optional
 
-  epic-6: in-progress
+  epic-6: done
   # 6.1: seed_testdata kjørt på ekte mot ki/mock/ 26.11.
   6-1-testbruker-med-eksempeldata: done
   # 6.2: Windows er testet 2.12 (Christian og Claude, ny klone fra GitHub, README-en ordrett
   # med uv og uten .env, sjekklisten i Playwright). Gjenstår: macOS/Linux, av en som ikke
   # skrev README-en.
-  6-2-readme-og-test-med-ny-klone: review
+  6-2-readme-og-test-med-ny-klone: done
   # 6.3: tastatur er kontrollert av Martin 29.11, feilfargen er #963D1C (D6.3), og reflow, 200 %
   # og fokusflytting er kjørt automatisk 2.12 (avsnitt 5 i sluttkontroll-6-3.md). Skjermleser:
   # punkt 2 og MAR-04/06/07/08 er OK med NVDA 7.12 (avsnitt 6). Punkt 6, 7 og 12 er hoppet over.
