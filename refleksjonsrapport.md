@@ -11,10 +11,10 @@
 
 **Gruppemedlemmer:**
 - Magnus Gjerstad - 251647, magnus.gjerstad@himolde.no
-- [Navn 2] - [Student-ID/E-post]
+- Christian Rogne Bull - 231833, chbul5469@himolde.no / christian.r.bull@himolde.no
 - [Navn 3] - [Student-ID/E-post]
 
-> ⚠️ **MERKNAD TIL GJENNOMGANG:** Christian og Martin fyller inn navn, studentnummer og e-post. Bunnteksten i appen staver navnet «Martin Gomnæs Skjerven», mens 2.2 sier «Glomnæs». Martin sjekker hvilken skrivemåte som er riktig.
+> ⚠️ **MERKNAD TIL GJENNOMGANG:** Martin fyller inn navn, studentnummer og e-post (Christian er fylt inn 13.12). Bunnteksten i appen staver navnet «Martin Gomnæs Skjerven», mens 2.2 sier «Glomnæs». Martin sjekker hvilken skrivemåte som er riktig.
 
 **Dato:** 15.12.2026
 
@@ -37,7 +37,7 @@ Spørsmål man svarer feil på, havner i en feilbank. Med «Øv på feil» kan m
 
 Gruppa består av Magnus Gjerstad, som er maskiningeniør og jobber fulltid i Bergen, Martin Glomnæs Skjerven, som er rådgiver i Hønefoss, jobber fulltid og har to barn, og Christian Rogne Bull, som er profesjonell ishockeyspiller i Hamar. Derfor har vi organisert arbeidet gjennom meldinger og møter i Teams.
 
-> ⚠️ **MERKNAD TIL GJENNOMGANG:** MARTIN MÅ BEKREFTE opplysningene om seg selv, og CHRISTIAN MÅ BEKREFTE sine.
+> ⚠️ **MERKNAD TIL GJENNOMGANG:** MARTIN MÅ BEKREFTE opplysningene om seg selv. *Christian har bekreftet sine 13.12.*
 
 Alle tre hadde Claude Pro og brukte Claude Code i VS Code. Alle arbeidsdokumentene fra BMad-prosessen lå bare i repoet på GitHub, og hver av oss har en mappe under `.logs/` der Claude skrev en logg for hver arbeidsøkt.
 
