@@ -319,9 +319,19 @@ Selv om jeg synes BMad er for strengt med mindre man vet nøyaktig hva man vil h
 
 Det jeg tar med meg, er at jeg må ha en tydelig idé om hva jeg vil ha. KI kan skrive koden, men den kan ikke vite hva jeg ser for meg hvis jeg ikke har tenkt det gjennom selv. Neste gang vil jeg velge rammeverk etter hvor klar idéen er: iterativt hvis den er uklar, og strengt som BMad hvis den er klar.
 
-**[Navn på gruppemedlem 2]:**
+**Christian Rogne Bull:**
 
-[Personlig refleksjon over egen læring og utvikling]
+Jeg kom inn i dette emnet uten særlig erfaring med programmering. KI hadde jeg brukt en del, både på skolen og ellers, men bare til å stille spørsmål og få svar. Jeg hadde aldri brukt KI til å lage noe. Å bygge en hel app sammen med en KI-agent var derfor helt nytt for meg.
+
+Det som overrasket meg mest, var hvor lang tid det tar. Jeg trodde at når planen først var på plass, ville appen nesten lage seg selv. Etter den første builden virket appen, men det var overraskende mange små ting som måtte endres, både i utseendet og i hvordan ting fungerte. Samtidig ble jeg overrasket over hvor enkelt det er å komme i gang. BMad gjør at man kan følge stegene ett for ett, fra brief og PRD til arkitektur, epics og stories, uten å vite på forhånd hvordan en app bygges.
+
+Jeg lærte mest av to ting. Den første var kvelden 25. november, da jeg bygde ti stories etter hverandre, fra quizgenereringen til «Øv på feil». Da så jeg hvordan planleggingen betalte seg: hver story hadde akseptansekriterier og tester, og agenten kunne jobbe seg gjennom dem mens jeg fulgte med og svarte på spørsmålene. Den andre var brukertesten. Jeg testet appen med tre personer som aldri hadde sett den. De løste alle oppgavene, men fant likevel fem ting vi ikke hadde sett selv, for eksempel at knappen «Vis riktige svar» ble forstått helt annerledes enn vi hadde ment. Over 900 automatiske tester var grønne, men ingen av dem kunne fortelle oss hvordan en ny bruker leser en knapp. Det viste meg at testing med ekte brukere ikke kan erstattes.
+
+At KI-en misforstår meg, synes jeg ikke er så problematisk. Da vi rettet funnene fra brukertesten, tolket agenten ett av dem annerledes enn jeg mente, og det tok to runder før det ble riktig. Løsningen var bare å være tydeligere i neste melding. Det vanskeligste var heller samarbeidet i gruppa: å få oss til å tenke likt om hva appen skulle være, og å finne tid til møter når alle tre har jobb eller trening ved siden av. GitHub fungerte derimot veldig bra. Alle kunne jobbe på sine kvelder og se hva de andre hadde gjort. Det eneste problemet var når to begynte på det samme.
+
+Jeg føler at jeg forstår koden appen består av relativt godt, selv om jeg ikke har skrevet den selv. Jeg kontrollerte arbeidet ved å be agenten vise meg konkrete eksempler på hvordan ting så ut før og etter en endring, for eksempel med skjermbilder, før jeg godkjente at noe ble lagret. Da kunne jeg vurdere resultatet selv i stedet for å stole blindt på at koden gjorde det den skulle.
+
+Jeg tar med meg at dette har vært en kul og lærerik prosess. Jeg har gått fra å bruke KI som et oppslagsverk til å bruke den som en medarbeider som bygger ting, og jeg har lært at det fortsatt er jeg som må bestemme hva som skal lages, og sjekke at det ble riktig. Jeg kommer absolutt til å bruke KI videre, både i studiene og i jobb.
 
 **[Navn på gruppemedlem 3]:**
 
