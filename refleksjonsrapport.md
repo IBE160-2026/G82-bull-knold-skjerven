@@ -14,7 +14,7 @@
 - Christian Rogne Bull - 231833, chbul5469@himolde.no / christian.r.bull@himolde.no
 - [Navn 3] - [Student-ID/E-post]
 
-> ⚠️ **MERKNAD TIL GJENNOMGANG:** Martin fyller inn navn, studentnummer og e-post (Christian er fylt inn 13.12). Navnet skrives «Glomnæs» (bekreftet 14.12, rettet i appen).
+> ⚠️ **MERKNAD TIL GJENNOMGANG:** Martin fyller inn navn, studentnummer og e-post (Christian er fylt inn 13.12). Bunnteksten i appen staver navnet «Martin Gomnæs Skjerven», mens 2.2 sier «Glomnæs». Martin sjekker hvilken skrivemåte som er riktig.
 
 **Dato:** 15.12.2026
 
