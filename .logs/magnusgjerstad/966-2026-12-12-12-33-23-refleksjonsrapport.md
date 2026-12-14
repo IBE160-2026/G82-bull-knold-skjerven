@@ -68,3 +68,19 @@ Status på refleksjonsrapporten, og å rette Martins etternavn til «Glomnæs» 
 
 ### Åpne punkter
 - Martin mangler studentnummer og e-post, bekreftelse av 2.2, gjennomgang av kapittel 5 og sin egen 7.4.
+
+## 2026-12-14 kl. 19:09 — magnusgjerstad
+
+### Oppgave
+Magnus: Martins agent mente at det som står om JavaScript i rapporten er feil. Stemmer det? Etterpå: navnet er likevel «Gomnæs».
+
+### Plan
+- Sjekket rapporten mot koden. JavaScript nevnes bare i 2.3 («litt HTMX og JavaScript»), og det stemmer med `static/js/` (HTMX og seks små skript) og med AD-13.
+- Gikk gjennom Martins branch `refleksjon-martin-kap5` (4 commits 14.12). Ingen av dem gjelder JavaScript.
+- Reverterte 357321c.
+
+### Resultat
+- `7644665`: Appen, testen, prototypen og merknaden i rapporten er tilbake på «Gomnæs». Testene for kontoer passerer. «Glomnæs» i 2.2 i rapporten rettes når Martins branch merges, og branchen merger uten konflikt.
+
+### Åpne punkter
+- Martins branch `refleksjon-martin-kap5` er ikke merget. Gruppa må avgjøre om Martins forslag i 5.3–5.5 skal erstatte teksten som står der nå, eller legges til.
