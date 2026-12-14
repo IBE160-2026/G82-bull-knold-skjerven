@@ -333,9 +333,19 @@ Jeg føler at jeg forstår koden appen består av relativt godt, selv om jeg ikk
 
 Jeg tar med meg at dette har vært en kul og lærerik prosess. Jeg har gått fra å bruke KI som et oppslagsverk til å bruke den som en medarbeider som bygger ting, og jeg har lært at det fortsatt er jeg som må bestemme hva som skal lages, og sjekke at det ble riktig. Jeg kommer absolutt til å bruke KI videre, både i studiene og i jobb.
 
-**[Navn på gruppemedlem 3]:**
+**Martin Gomnæs Skjerven:**
 
-[Personlig refleksjon over egen læring og utvikling]
+Jeg kunne ingenting om programmering da jeg begynte i dette emnet, så jeg var spent på hvordan det skulle gå. Ville jeg i det hele tatt forstå det vi bygde? Akkurat det har jeg kanskje lært mest av.
+
+Det som overrasket meg mest, var at det var mye enklere å designe siden enn jeg trodde. Vi hadde designregler og en prototype, og plutselig hadde vi noe som så ut og virket som en app. Jeg har også vært heldig med gruppa. De andre var flinke, og jeg lærte mye av å jobbe med dem. Jeg hadde trodd det skulle bli vanskeligere å samarbeide med folk jeg ikke kjente, men det gikk fint. Vi hadde felles dokumenter, faste møter og klare roller, og når noe tok tid, klarte vi å ta vare på hverandre.
+
+KI hjalp mye, men ikke alltid. Den brukte ofte lengre tid på å skjønne hva jeg mente enn jeg hadde ventet. Misforståelsene kom gjerne når jeg var for vag. Jeg måtte rett og slett vite hva jeg vil ha før jeg spør.
+
+Jeg har også lært at ting må testes, spesielt når det gjelder universell utforming. Jeg hadde aldri tenkt over hvordan en skjermleser oppfatter en side. Da vi testet med VoiceOver og zoom, fant vi ting som så helt riktige ut, men som var vanskelige å bruke.
+
+Skulle jeg begynt på nytt, ville jeg satt av enda mer tid, særlig i starten, og blitt bedre kjent med kravene før vi begynte å bygge. Vi brukte BMad, som gir god struktur i et skoleprosjekt. Utenfor skolen ville jeg nok ikke brukt den, fordi det er mye arbeid før man ser noe som virker, og lite rom for å endre underveis.
+
+Det jeg tar med meg, er at jeg nå vet mer om hvordan en app bygges. Og at jeg kan hoppe rett inn i noe selv om jeg ikke kan det fra før. Det var sånn jeg kom i gang denne gangen, og det kommer jeg til å gjøre igjen.
 
 ---
 
