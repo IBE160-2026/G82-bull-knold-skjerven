@@ -132,3 +132,20 @@ Lage en ZIP med rapporten og bildene, committe den og pushe til main.
 
 ### Åpne punkter
 - Hvis rapporten endres, må ZIP-fila lages på nytt. Ellers er det ingen nye punkter. Opplastingen på WISEflow står fortsatt i issues.md.
+
+## 2026-12-14 kl. 19:37 — magnusgjerstad
+
+### Oppgave
+Sjekke om repoet er ryddig nok for innlevering, og slette de gamle branchene på GitHub.
+
+### Plan
+- Gikk gjennom filene i roten, `.gitignore`, nøkler i filene og i historikken, store filer, CI og branchene.
+- Kontrollerte at hver branch hadde 0 commits som ikke var i main, før den ble slettet.
+
+### Resultat
+- Ingen ekte nøkler (bare en falsk testnøkkel i `ki/tests_maal_ki_kvalitet.py`), CI er grønn, og det ligger ingen søppelfiler i repoet.
+- Ni branches som var merget, er slettet på GitHub: brukervilkar, fix-logg-inn-synlig, refleksjon-martin-kap5, story-5-3, story-6-1 til 6-5. Bare `main` står igjen.
+- `architecture/technology.md` (Pytagoras, lagt inn av faglærer) er beholdt.
+
+### Åpne punkter
+- Ingen nye.
