@@ -118,3 +118,17 @@ Slå sammen Martins forslag med teksten som sto i 5.3–5.5, fjerne hjelpetekste
 
 ### Åpne punkter
 - Last opp `refleksjonsrapport.md` på WISEflow innen 15.12 kl. 15. Avklar om én laster opp for gruppa, og sjekk om bildene vises. De ligger i `docs/refleksjon/` i repoet.
+
+## 2026-12-14 kl. 19:26 — magnusgjerstad
+
+### Oppgave
+Lage en ZIP med rapporten og bildene, committe den og pushe til main.
+
+### Plan
+- Pakket `refleksjonsrapport.md` og `docs/refleksjon/*.png` med samme mappestruktur som i repoet, slik at bildelenkene virker etter utpakking.
+
+### Resultat
+- `4250ca3`: `refleksjonsrapport-G82.zip` (575 kB) ligger i repo-roten.
+
+### Åpne punkter
+- Hvis rapporten endres, må ZIP-fila lages på nytt. Ellers er det ingen nye punkter. Opplastingen på WISEflow står fortsatt i issues.md.
