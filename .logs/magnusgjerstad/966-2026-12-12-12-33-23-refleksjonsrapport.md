@@ -99,3 +99,22 @@ Hente Martins branch `refleksjon-martin-kap5` og merge den inn i main.
 
 ### Åpne punkter
 - De tre avsnittene merket «Forslag til tekst fra Martin» i 5.3–5.5 står ved siden av den gamle teksten. Før innlevering må gruppa velge mellom dem eller slå dem sammen.
+
+## 2026-12-14 kl. 19:13 — magnusgjerstad
+
+### Oppgave
+Slå sammen Martins forslag med teksten som sto i 5.3–5.5, fjerne hjelpetekstene og fylle inn ordantallet.
+
+### Plan
+- Magnus skrev «5.3 og 5.5». 5.4 hadde også et forslag fra Martin, så alle tre ble slått sammen.
+- Merknadene ble fjernet sammen med hjelpetekstene, slik merknaden øverst i rapporten sa. Alle var besvart.
+- Fjernet hjelpetekstene, merknadene og «Forventet lengde» med et skript. Diffen viser at bare de tre avsnittene i 5.3–5.5 ble skrevet om.
+
+### Resultat
+- `90447fc`: Rapporten er ferdig, med ca. 3870 ord (bildelenkene er ikke telt med).
+- **5.3:** «KI bør brukes til å tenke bedre» er lagt til.
+- **5.4:** Bokføring, tekstskriving og søk er lagt inn før poenget om sikkerhet.
+- **5.5:** Personlige abonnementer og eierskap er vevd inn.
+
+### Åpne punkter
+- Last opp `refleksjonsrapport.md` på WISEflow innen 15.12 kl. 15. Avklar om én laster opp for gruppa, og sjekk om bildene vises. De ligger i `docs/refleksjon/` i repoet.

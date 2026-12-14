@@ -103,5 +103,6 @@
 - [x] 2026-12-12 [refleksjonsrapport](966-2026-12-12-12-33-23-refleksjonsrapport.md) — Christian og Martin fyller inn gruppeinformasjonen og 7.4 og bekrefter 2.2, og Martin går gjennom kapittel 5 (løst for Christian 13.12; Martin står igjen, se neste punkt)
 - [x] 2026-12-14 [refleksjonsrapport](966-2026-12-12-12-33-23-refleksjonsrapport.md) — Martin: studentnummer og e-post, bekreft 2.2, gå gjennom kapittel 5 og skriv 7.4 (løst 2026-12-14 på branchen `refleksjon-martin-kap5`, ikke merget)
 - [x] 2026-12-14 [refleksjonsrapport](966-2026-12-12-12-33-23-refleksjonsrapport.md) — merge `refleksjon-martin-kap5` og avgjør om Martins forslag i 5.3–5.5 skal erstatte teksten som står der nå, eller legges til (merget 2026-12-14; valget i 5.3–5.5 står igjen, se neste punkt)
-- [ ] 2026-12-14 [refleksjonsrapport](966-2026-12-12-12-33-23-refleksjonsrapport.md) — 5.3–5.5: velg mellom «Forslag til tekst fra Martin» og den gamle teksten, eller slå dem sammen, før innlevering
-- [ ] 2026-12-12 [refleksjonsrapport](966-2026-12-12-12-33-23-refleksjonsrapport.md) — før innlevering: fjern hjelpetekstene og merknadene, og fyll inn ordantallet
+- [x] 2026-12-14 [refleksjonsrapport](966-2026-12-12-12-33-23-refleksjonsrapport.md) — 5.3–5.5: velg mellom «Forslag til tekst fra Martin» og den gamle teksten, eller slå dem sammen, før innlevering (løst 2026-12-14)
+- [x] 2026-12-12 [refleksjonsrapport](966-2026-12-12-12-33-23-refleksjonsrapport.md) — før innlevering: fjern hjelpetekstene og merknadene, og fyll inn ordantallet (løst 2026-12-14)
+- [ ] 2026-12-14 [refleksjonsrapport](966-2026-12-12-12-33-23-refleksjonsrapport.md) — last opp refleksjonsrapport.md på WISEflow innen 15.12 kl. 15, og sjekk at bildene vises
