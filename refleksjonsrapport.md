@@ -12,9 +12,7 @@
 **Gruppemedlemmer:**
 - Magnus Gjerstad - 251647, magnus.gjerstad@himolde.no
 - Christian Rogne Bull - 231833, chbul5469@himolde.no / christian.r.bull@himolde.no
-- [Navn 3] - [Student-ID/E-post]
-
-> ⚠️ **MERKNAD TIL GJENNOMGANG:** Martin fyller inn navn, studentnummer og e-post (Christian er fylt inn 13.12). Bunnteksten i appen staver navnet «Martin Gomnæs Skjerven», mens 2.2 sier «Glomnæs». Martin sjekker hvilken skrivemåte som er riktig.
+- Martin Gomnæs Skjerven - 261813, maskj9635@himolde.no
 
 **Dato:** 15.12.2026
 
@@ -35,7 +33,7 @@ Spørsmål man svarer feil på, havner i en feilbank. Med «Øv på feil» kan m
 - Hvilke verktøy brukte dere for samarbeid og hvordan det fungerte? (f.eks. Git, og Teams)
 - Hvordan brukte dere KI-verktøy i prosessen?
 
-Gruppa består av Magnus Gjerstad, som er maskiningeniør og jobber fulltid i Bergen, Martin Glomnæs Skjerven, som er rådgiver i Hønefoss, jobber fulltid og har to barn, og Christian Rogne Bull, som er profesjonell ishockeyspiller i Hamar. Derfor har vi organisert arbeidet gjennom meldinger og møter i Teams.
+Gruppa består av Magnus Gjerstad, som er maskiningeniør og jobber fulltid i Bergen, Martin Gomnæs Skjerven, som er rådgiver i Hønefoss, jobber fulltid og har to barn, og Christian Rogne Bull, som er profesjonell ishockeyspiller i Hamar. Derfor har vi organisert arbeidet gjennom meldinger og møter i Teams.
 
 > ⚠️ **MERKNAD TIL GJENNOMGANG:** MARTIN MÅ BEKREFTE opplysningene om seg selv. *Christian har bekreftet sine 13.12.*
 
