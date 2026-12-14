@@ -324,7 +324,7 @@ class OffentligeSiderTest(TestCase):
         for tekst in (
             "Christian Rogne Bull",
             "Magnus Gjerstad",
-            "Martin Gomnæs Skjerven",
+            "Martin Glomnæs Skjerven",
             "chbul5469@himolde.no",
             "magnus.gjerstad@himolde.no",
             "maskj9635@himolde.no",
