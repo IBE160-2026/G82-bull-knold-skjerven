@@ -52,3 +52,19 @@ Kutte rapporten til rundt 3500 ord, slik at det er plass til 7.4 fra Martin og C
 
 ### Åpne punkter
 - Punktet om at rapporten var for lang, er løst. De andre punktene fra økten over gjelder fortsatt.
+
+## 2026-12-14 kl. 19:00 — magnusgjerstad
+
+### Oppgave
+Status på refleksjonsrapporten, og å rette Martins etternavn til «Glomnæs» (bekreftet av Magnus). Committe og pushe.
+
+### Plan
+- Hentet Christians endringer fra 13.12: gruppeinformasjon, bekreftelse av 2.2 og hans 7.4.
+- Byttet «Gomnæs» med «Glomnæs» i appen, i testen, i prototypen og i merknaden i rapporten. De gamle loggene er ikke endret.
+
+### Resultat
+- `357321c`: Navnet er rettet i `templates/base.html` (bunnteksten), `brukervilkar.html`, `personvern.html`, `kontoer/tests_sider.py` og `prototype/index.html`. Testene for kontoer passerer (83 OK), og ruff er grønn.
+- Rapporten er ca. 3400 ord uten hjelpetekster, med 7.4 fra Magnus og Christian.
+
+### Åpne punkter
+- Martin mangler studentnummer og e-post, bekreftelse av 2.2, gjennomgang av kapittel 5 og sin egen 7.4.
