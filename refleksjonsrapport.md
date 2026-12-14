@@ -12,9 +12,7 @@
 **Gruppemedlemmer:**
 - Magnus Gjerstad - 251647, magnus.gjerstad@himolde.no
 - Christian Rogne Bull - 231833, chbul5469@himolde.no / christian.r.bull@himolde.no
-- [Navn 3] - [Student-ID/E-post]
-
-> ⚠️ **MERKNAD TIL GJENNOMGANG:** Martin fyller inn navn, studentnummer og e-post (Christian er fylt inn 13.12). Bunnteksten i appen staver navnet «Martin Gomnæs Skjerven», mens 2.2 sier «Glomnæs». Martin sjekker hvilken skrivemåte som er riktig.
+- Martin Gomnæs Skjerven - 261813, maskj9635@himolde.no
 
 **Dato:** 15.12.2026
 
@@ -35,9 +33,7 @@ Spørsmål man svarer feil på, havner i en feilbank. Med «Øv på feil» kan m
 - Hvilke verktøy brukte dere for samarbeid og hvordan det fungerte? (f.eks. Git, og Teams)
 - Hvordan brukte dere KI-verktøy i prosessen?
 
-Gruppa består av Magnus Gjerstad, som er maskiningeniør og jobber fulltid i Bergen, Martin Glomnæs Skjerven, som er rådgiver i Hønefoss, jobber fulltid og har to barn, og Christian Rogne Bull, som er profesjonell ishockeyspiller i Hamar. Derfor har vi organisert arbeidet gjennom meldinger og møter i Teams.
-
-> ⚠️ **MERKNAD TIL GJENNOMGANG:** MARTIN MÅ BEKREFTE opplysningene om seg selv. *Christian har bekreftet sine 13.12.*
+Gruppa består av Magnus Gjerstad, som er maskiningeniør og jobber fulltid i Bergen, Martin Gomnæs Skjerven, som er innkjøpsrådgiver for Modum kommune, jobber fulltid og har ett barn, og Christian Rogne Bull, som er profesjonell ishockeyspiller i Hamar. Derfor har vi organisert arbeidet gjennom meldinger og møter i Teams.
 
 Alle tre hadde Claude Pro og brukte Claude Code i VS Code. Alle arbeidsdokumentene fra BMad-prosessen lå bare i repoet på GitHub, og hver av oss har en mappe under `.logs/` der Claude skrev en logg for hver arbeidsøkt.
 
@@ -220,9 +216,7 @@ Man er alltid selv fullt ansvarlig for koden. KI er bare et verktøy, og en snek
 
 Når KI bare har kodet en app, for eksempel et bilspill, mener vi at man ikke må være åpen om det hvis man ikke vil. Når løsningen bruker KI til å lage innhold for brukeren, slik FåreQuiz gjør, må det derimot opplyses om at innholdet kan være laget av KI. Derfor står det over hver quiz at spørsmålene er laget av KI og kan inneholde feil. KI-bidraget i utviklingen er dokumentert i loggene og i commitene.
 
-Uten slik åpenhet kan brukere stole for mye på innhold som kan være feil, og i en studieapp kan det føre til at noen lærer feil. Det kan svekke tilliten hvis det oppdages senere, og i utdanning kan skjult KI-bruk regnes som fusk. EUs KI-forordning (AI Act) stiller også krav om at brukere skal få vite når de møter KI-generert innhold.
-
-> ⚠️ **MERKNAD TIL GJENNOMGANG:** (IDK HVA SOM ER KONSEKVENSENE AV Å IKKE VÆRE ÅPEN) *Det siste avsnittet er skrevet av Claude. Sjekk at det stemmer, særlig påstanden om AI Act.*
+Uten slik åpenhet kan brukere stole for mye på innhold som kan være feil, og i en studieapp kan det føre til at noen lærer feil. Det kan svekke tilliten hvis det oppdages senere, og i utdanning kan skjult KI-bruk regnes som fusk. EUs KI-forordning (AI Act) krever i artikkel 50 at man informeres når man samhandler med et KI-system, og at KI-generert innhold merkes. FåreQuiz vurderes som en tjeneste med begrenset risiko, fordi den brukes til egen læring og ikke til vurdering av studenter. Derfor er det tydelig merket at quizene er laget av KI, og at de kan inneholde feil.
 
 ### 5.3 Påvirkning på læring og kompetanse
 
@@ -232,6 +226,8 @@ Uten slik åpenhet kan brukere stole for mye på innhold som kan være feil, og 
 
 KI-avhengighet gjør at kompetansen handler mer om arkitektur, kreativ tenkning og designvalg enn om koding. Man risikerer å ikke lære å skrive kode selv, og da blir det også vanskeligere å vurdere om KI-ens kode er god.
 
+**Forslag til tekst fra Martin:** KI bør brukes til å tenke bedre og bli utfordret på egen kompetanse, ikke til å tenke mindre. Kompetansen flyttes mot arkitektur og designvalg, og det blir vanskeligere å vurdere KI-ens kode uten å kunne kode selv.
+
 ### 5.4 Arbeidsmarkedet
 
 - Hvordan kan utbredt KI-bruk påvirke fremtidige jobber i IT?
@@ -240,6 +236,8 @@ KI-avhengighet gjør at kompetansen handler mer om arkitektur, kreativ tenkning 
 
 Fremtidige IT-jobber vil legge mindre vekt på å skrive kode. Rollene innen arkitektur og design blir viktigere, og den rene koderollen blir mindre viktig. Når utviklere kan jobbe raskere, kan også ondsinnede hackere det, og de får større kapasitet til å angripe systemer. Derfor tror vi utviklerrollen blir mer sikkerhetsorientert.
 
+**Forslag til tekst fra Martin:** Repetitive oppgaver, som bokføring, og utvikling og skriving av tekster og nyhetsartikler, vil i stor grad tas over av KI. KI kan også brukes som søkemotor, slik at det som i dag er en dyr søketjeneste, blir billigere og mer tilgjengelig. Roller som krever dømmekraft og ansvar, blir derfor viktigere.
+
 ### 5.5 Datasikkerhet og personvern
 
 - Hvilke data delte dere med KI-verktøy?
@@ -247,6 +245,8 @@ Fremtidige IT-jobber vil legge mindre vekt på å skrive kode. Rollene innen ark
 - Hvordan skal man tenke på sikkerhet når man bruker KI?
 
 Vi delte all data med KI-verktøyene, bortsett fra API-nøkler, som ligger i en `.env`-fil utenfor repoet. En risiko er at man med mange abonnementer må godta at dataene brukes til å trene fremtidige modeller. Da kan konkurrenters KI-agenter indirekte få kunnskap om koden din. Appen sender også brukernes notater til Anthropic, og det står i personvernerklæringen.
+
+**Forslag til tekst fra Martin:** Vi delte data med KI-verktøyene, og kode og notater kan inneholde informasjon som ikke skal deles. Hvis man bruker personlige abonnementer, kan vilkårene tillate at data brukes til trening, og det er en risiko for hvem som eier koden og innholdet. API-nøkler ble holdt utenfor repoet. Appen sender brukernes notater til Anthropic, og det står i personvernerklæringen.
 
 ---
 
@@ -333,9 +333,19 @@ Jeg føler at jeg forstår koden appen består av relativt godt, selv om jeg ikk
 
 Jeg tar med meg at dette har vært en kul og lærerik prosess. Jeg har gått fra å bruke KI som et oppslagsverk til å bruke den som en medarbeider som bygger ting, og jeg har lært at det fortsatt er jeg som må bestemme hva som skal lages, og sjekke at det ble riktig. Jeg kommer absolutt til å bruke KI videre, både i studiene og i jobb.
 
-**[Navn på gruppemedlem 3]:**
+**Martin Gomnæs Skjerven:**
 
-[Personlig refleksjon over egen læring og utvikling]
+Jeg kunne ingenting om programmering da jeg begynte i dette emnet, så jeg var spent på hvordan det skulle gå. Ville jeg i det hele tatt forstå det vi bygde? Akkurat det har jeg kanskje lært mest av.
+
+Det som overrasket meg mest, var at det var mye enklere å designe siden enn jeg trodde. Vi hadde designregler og en prototype, og plutselig hadde vi noe som så ut og virket som en app. Jeg har også vært heldig med gruppa. De andre var flinke, og jeg lærte mye av å jobbe med dem. Jeg hadde trodd det skulle bli vanskeligere å samarbeide med folk jeg ikke kjente, men det gikk fint. Vi hadde felles dokumenter, faste møter og klare roller, og når noe tok tid, klarte vi å ta vare på hverandre.
+
+KI hjalp mye, men ikke alltid. Den brukte ofte lengre tid på å skjønne hva jeg mente enn jeg hadde ventet. Misforståelsene kom gjerne når jeg var for vag. Jeg måtte rett og slett vite hva jeg vil ha før jeg spør.
+
+Jeg har også lært at ting må testes, spesielt når det gjelder universell utforming. Jeg hadde aldri tenkt over hvordan en skjermleser oppfatter en side. Da vi testet med VoiceOver og zoom, fant vi ting som så helt riktige ut, men som var vanskelige å bruke.
+
+Skulle jeg begynt på nytt, ville jeg satt av enda mer tid, særlig i starten, og blitt bedre kjent med kravene før vi begynte å bygge. Vi brukte BMad, som gir god struktur i et skoleprosjekt. Utenfor skolen ville jeg nok ikke brukt den, fordi det er mye arbeid før man ser noe som virker, og lite rom for å endre underveis.
+
+Det jeg tar med meg, er at jeg nå vet mer om hvordan en app bygges. Og at jeg kan hoppe rett inn i noe selv om jeg ikke kan det fra før. Det var sånn jeg kom i gang denne gangen, og det kommer jeg til å gjøre igjen.
 
 ---
 
