@@ -33,9 +33,7 @@ Spørsmål man svarer feil på, havner i en feilbank. Med «Øv på feil» kan m
 - Hvilke verktøy brukte dere for samarbeid og hvordan det fungerte? (f.eks. Git, og Teams)
 - Hvordan brukte dere KI-verktøy i prosessen?
 
-Gruppa består av Magnus Gjerstad, som er maskiningeniør og jobber fulltid i Bergen, Martin Gomnæs Skjerven, som er rådgiver i Hønefoss, jobber fulltid og har to barn, og Christian Rogne Bull, som er profesjonell ishockeyspiller i Hamar. Derfor har vi organisert arbeidet gjennom meldinger og møter i Teams.
-
-> ⚠️ **MERKNAD TIL GJENNOMGANG:** MARTIN MÅ BEKREFTE opplysningene om seg selv. *Christian har bekreftet sine 13.12.*
+Gruppa består av Magnus Gjerstad, som er maskiningeniør og jobber fulltid i Bergen, Martin Gomnæs Skjerven, som er innkjøpsrådgiver for Modum kommune, jobber fulltid og har ett barn, og Christian Rogne Bull, som er profesjonell ishockeyspiller i Hamar. Derfor har vi organisert arbeidet gjennom meldinger og møter i Teams.
 
 Alle tre hadde Claude Pro og brukte Claude Code i VS Code. Alle arbeidsdokumentene fra BMad-prosessen lå bare i repoet på GitHub, og hver av oss har en mappe under `.logs/` der Claude skrev en logg for hver arbeidsøkt.
 
