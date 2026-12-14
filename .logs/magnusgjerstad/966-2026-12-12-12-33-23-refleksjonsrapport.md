@@ -84,3 +84,18 @@ Magnus: Martins agent mente at det som står om JavaScript i rapporten er feil. 
 
 ### Åpne punkter
 - Martins branch `refleksjon-martin-kap5` er ikke merget. Gruppa må avgjøre om Martins forslag i 5.3–5.5 skal erstatte teksten som står der nå, eller legges til.
+
+## 2026-12-14 kl. 19:10 — magnusgjerstad
+
+### Oppgave
+Hente Martins branch `refleksjon-martin-kap5` og merge den inn i main.
+
+### Plan
+- Merget de fire commitene fra 14.12 med `--no-ff`. Det ble ingen konflikter.
+
+### Resultat
+- `0d1aa36`: Martins gruppeinformasjon, 2.2 (innkjøpsrådgiver i Modum kommune, ett barn, «Gomnæs»), AI Act-avsnittet med artikkel 50, forslagene hans i 5.3–5.5 og hans 7.4 ligger nå i main.
+- Rapporten er ca. 3960 ord uten hjelpetekster og merknader, med 7.4 for alle tre.
+
+### Åpne punkter
+- De tre avsnittene merket «Forslag til tekst fra Martin» i 5.3–5.5 står ved siden av den gamle teksten. Før innlevering må gruppa velge mellom dem eller slå dem sammen.
