@@ -220,9 +220,7 @@ Man er alltid selv fullt ansvarlig for koden. KI er bare et verktøy, og en snek
 
 Når KI bare har kodet en app, for eksempel et bilspill, mener vi at man ikke må være åpen om det hvis man ikke vil. Når løsningen bruker KI til å lage innhold for brukeren, slik FåreQuiz gjør, må det derimot opplyses om at innholdet kan være laget av KI. Derfor står det over hver quiz at spørsmålene er laget av KI og kan inneholde feil. KI-bidraget i utviklingen er dokumentert i loggene og i commitene.
 
-Uten slik åpenhet kan brukere stole for mye på innhold som kan være feil, og i en studieapp kan det føre til at noen lærer feil. Det kan svekke tilliten hvis det oppdages senere, og i utdanning kan skjult KI-bruk regnes som fusk. EUs KI-forordning (AI Act) stiller også krav om at brukere skal få vite når de møter KI-generert innhold.
-
-> ⚠️ **MERKNAD TIL GJENNOMGANG:** (IDK HVA SOM ER KONSEKVENSENE AV Å IKKE VÆRE ÅPEN) *Det siste avsnittet er skrevet av Claude. Sjekk at det stemmer, særlig påstanden om AI Act.*
+Uten slik åpenhet kan brukere stole for mye på innhold som kan være feil, og i en studieapp kan det føre til at noen lærer feil. Det kan svekke tilliten hvis det oppdages senere, og i utdanning kan skjult KI-bruk regnes som fusk. EUs KI-forordning (AI Act) krever i artikkel 50 at man informeres når man samhandler med et KI-system, og at KI-generert innhold merkes. FåreQuiz vurderes som en tjeneste med begrenset risiko, fordi den brukes til egen læring og ikke til vurdering av studenter. Derfor er det tydelig merket at quizene er laget av KI, og at de kan inneholde feil.
 
 ### 5.3 Påvirkning på læring og kompetanse
 
@@ -232,6 +230,8 @@ Uten slik åpenhet kan brukere stole for mye på innhold som kan være feil, og 
 
 KI-avhengighet gjør at kompetansen handler mer om arkitektur, kreativ tenkning og designvalg enn om koding. Man risikerer å ikke lære å skrive kode selv, og da blir det også vanskeligere å vurdere om KI-ens kode er god.
 
+**Forslag til tekst fra Martin:** KI bør brukes til å tenke bedre og bli utfordret på egen kompetanse, ikke til å tenke mindre. Kompetansen flyttes mot arkitektur og designvalg, og det blir vanskeligere å vurdere KI-ens kode uten å kunne kode selv.
+
 ### 5.4 Arbeidsmarkedet
 
 - Hvordan kan utbredt KI-bruk påvirke fremtidige jobber i IT?
@@ -240,6 +240,8 @@ KI-avhengighet gjør at kompetansen handler mer om arkitektur, kreativ tenkning 
 
 Fremtidige IT-jobber vil legge mindre vekt på å skrive kode. Rollene innen arkitektur og design blir viktigere, og den rene koderollen blir mindre viktig. Når utviklere kan jobbe raskere, kan også ondsinnede hackere det, og de får større kapasitet til å angripe systemer. Derfor tror vi utviklerrollen blir mer sikkerhetsorientert.
 
+**Forslag til tekst fra Martin:** Repetitive oppgaver, som bokføring, og utvikling og skriving av tekster og nyhetsartikler, vil i stor grad tas over av KI. KI kan også brukes som søkemotor, slik at det som i dag er en dyr søketjeneste, blir billigere og mer tilgjengelig. Roller som krever dømmekraft og ansvar, blir derfor viktigere.
+
 ### 5.5 Datasikkerhet og personvern
 
 - Hvilke data delte dere med KI-verktøy?
@@ -247,6 +249,8 @@ Fremtidige IT-jobber vil legge mindre vekt på å skrive kode. Rollene innen ark
 - Hvordan skal man tenke på sikkerhet når man bruker KI?
 
 Vi delte all data med KI-verktøyene, bortsett fra API-nøkler, som ligger i en `.env`-fil utenfor repoet. En risiko er at man med mange abonnementer må godta at dataene brukes til å trene fremtidige modeller. Da kan konkurrenters KI-agenter indirekte få kunnskap om koden din. Appen sender også brukernes notater til Anthropic, og det står i personvernerklæringen.
+
+**Forslag til tekst fra Martin:** Vi delte data med KI-verktøyene, og kode og notater kan inneholde informasjon som ikke skal deles. Hvis man bruker personlige abonnementer, kan vilkårene tillate at data brukes til trening, og det er en risiko for hvem som eier koden og innholdet. API-nøkler ble holdt utenfor repoet. Appen sender brukernes notater til Anthropic, og det står i personvernerklæringen.
 
 ---
 
